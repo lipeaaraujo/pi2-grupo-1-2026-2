@@ -1,6 +1,12 @@
 # Software
 
+## Pré-âmbulo
 
+Bom dia, gente! Repo de software do nosso grupo foi criado com sucesso. Abaixo está o README que foi criado automaticamente, caso achem a documentação útil.
+
+Gostaria só de pedir que sigam a ideia de **não fazer push direto pra main**, abrindo PRs quando forem adicionar novos arquivos para que possamos revisá-los. A ideia não é atormentar, só ter um controle e noção maior das atividades.
+
+Obrigado a todos pelo trabalho até agora. Vamos conseguir fazer um negócio bem legal.
 
 ## Getting started
 
