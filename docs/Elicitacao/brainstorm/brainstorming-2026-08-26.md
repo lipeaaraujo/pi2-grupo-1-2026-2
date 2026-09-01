@@ -1,5 +1,3 @@
-# Brainstorming - 26/08/2026
-
 ## Metodologia
 
 Esse *brainstorm* foi realizado no dia 26 de agosto de 2026. Esta sessão contou com 11 integrantes do grupo, de diferentes áreas, e durou aproximadamente 1h20min. Não foi direcionada com perguntas estruturadas, mas contou com um facilitador conduzindo a reunião de forma informal para debater as definições do projeto e a estrutura do robô em diferentes cenários de arena.
@@ -7,8 +5,6 @@ Esse *brainstorm* foi realizado no dia 26 de agosto de 2026. Esta sessão contou
 Com base na reunião e na ata foram elicitados os requisitos funcionais e não funcionais presentes nas tabelas 2 e 3, respectivamente. Os participantes e o facilitador presentes no dia podem ser observados na tabela 1.
 
 <font size="3"><p style="text-align: center">**Tabela 1 - Participantes** </p></font>
-
-<center>
 
 | **Membros** | **Função** |
 | :--- | :--- |
@@ -24,6 +20,8 @@ Com base na reunião e na ata foram elicitados os requisitos funcionais e não f
 | Samuel Campos Rocha | Participante |
 | Valentina Brigido Gibson | Participante |
 
+<center>
+
 Fonte: Autores. 2026.
 
 </center>
@@ -37,8 +35,6 @@ Fonte: Autores. 2026.
 
 <font size="3"><p style="text-align: center">**Tabela 2 - Requisitos funcionais** </p></font>
 
-<center>
-
 | ID | Descrição | 
 | ------ | ------ |
 | BS1 | O software embarcado deverá executar autonomamente a sequência de inicialização, detecção de oponente, movimentação, detecção de limites e estratégia de combate. |
@@ -46,13 +42,13 @@ Fonte: Autores. 2026.
 | BS3 | O robô deve acionar automaticamente a descida da rampa frontal expansível apenas após o término da temporização obrigatória de 5 segundos. O retorno da rampa à posição inicial (recolhida) ao final da partida será feito manualmente. |
 | BS4 | O robô deve realizar a leitura contínua dos sensores para identificar o inimigo rapidamente e avançar em sua direção de forma agressiva, pois a estratégia adotada é focada em velocidade. |
 
+<center>
+
 Fonte: Autores. 2026.
 
 </center>
 
 <font size="3"><p style="text-align: center">**Tabela 3 - Requisitos não funcionais** </p></font>
-
-<center>
 
 | ID | Descrição | 
 | --- | -------- |
@@ -74,6 +70,8 @@ Fonte: Autores. 2026.
 | BSN16 | O software deve conter tratamento de falhas e demonstrar comportamento seguro diante de leituras inválidas dos sensores de mapeamento. |
 | BSN17 | O robô deverá executar toda a sua operação sem comunicação externa durante a partida. |
 
+<center>
+
 Fonte: Autores. 2026.
 
 </center>
@@ -86,4 +84,4 @@ Fonte: Autores. 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 1.0 | 01/09/2026 | Documentação da técnica e requisitos elicitados | Brunna Louise Martins Rocha | Pendente |
+| 1.0 | 01/09/2026 | Documentação da técnica e requisitos elicitados | Brunna Louise Martins Rocha | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
