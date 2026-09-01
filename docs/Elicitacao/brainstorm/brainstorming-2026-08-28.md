@@ -1,8 +1,37 @@
 ## Metodologia
 
-Para realização da técnica, nos reunimos presencialmente em um grupo de cinco participantes, sendo que um deles assumiu o papel de facilitador. Utilizamos a ferramenta **Excalidraw** como quadro branco virtual para registrar as ideias geradas durante a sessão.
+Para realização da técnica, nos reunimos presencialmente em um grupo de 15 participantes, sendo que um deles assumiu o papel de facilitador. Utilizamos a ferramenta **Excalidraw** como quadro branco virtual para registrar as ideias geradas durante a sessão.
 
-Foram elaboradas algumas perguntas principais, que serviram como guia para a discussão e exploração de ideias. Cada pergunta seria uma rodada e o grupo teria até 5 minutos para responder cada pergunta, garantindo que todos tivessem a oportunidade de contribuir com suas perspectivas. 
+Três integrantes da equipe elaboraram um conjunto de perguntas, em seguida, os mesmos votaram nas que seriam melhores para serem aplicadas durante a sessão de brainstorming. No total foram 6 questões utilizadas, que serviram como guia para a discussão e exploração de ideias. Cada pergunta seria uma rodada e o grupo teria até 5 minutos para responder cada pergunta, garantindo que todos tivessem a oportunidade de contribuir com suas perspectivas. 
+
+<font size="3"><p style="text-align: center">**Tabela 1 - Envolvidos no Brainstorming** </p></font>
+
+
+| **Membros**                       | **Função**    |
+| --------------------------------- | ------------- |
+| Felipe Amorim de Araújo | Facilitador   |
+| Brunna Louise Martins Rocha      | Participante  |
+| Maria Eduarda Barbosa Santos      | Participante  |
+| Rodrigo de Andrade Lima Orlandi | Participante  |
+| André João Cordeiro Gomes       | Participante  |
+| Larissa Stéfane Barboza Santos | Participante  |
+| Samuel Campos Rocha              | Participante  |
+| Ian Lima da costa                | Participante  |
+| Laís Cecília Soares Paes         | Participante  |
+| Guiherme Silva Dutra             | Participante  |
+| Davi Gonçalves Akegawa Pierre    | Participante  |
+| Pedro Cabeceira de Freitas       | Participante  |
+| Angelo Gabriel de Andrade dos Santos  | Participante  |
+| Pedro Cabeceira de Freitas       | Participante  |
+|          | Participante  |
+
+
+
+<center>
+
+Fonte: B. Maria Eduarda. 2026.
+
+</center>
 
 ### Perguntas
 
@@ -12,6 +41,8 @@ Foram elaboradas algumas perguntas principais, que serviram como guia para a dis
 - Quais processos devem ter prioridade quando o robô estiver sendo jogado para fora da arena?
 - Quais processos devem ser os primeiros a iniciarem?
 - O que é o nosso ponto inovador: o que nos diferencia de um robô genérico?
+
+Fonte: A. Felipe; B. Maria Eduarda;  M. Raphael. 2026.
 
 As respostas foram registradas no quadro branco virtual, permitindo uma visualização clara e organizada das ideias.
 
@@ -25,13 +56,13 @@ Fonte: A. Felipe. 2026.
 
 ## Requisitos Elicitados
 
-**Legenda das Tabelas 1 e 2:**
+**Legenda das Tabelas 2 e 3:**
 
 - BSx: Requisito funcionais nº x elicitado pelo Brainstorming
 - BSNx: Requisito não funcionais nº x elicitado pelo Brainstorming
 
 
-<font size="3"><p style="text-align: center">**Tabela 1 - Requisitos funcionais** </p></font>
+<font size="3"><p style="text-align: center">**Tabela 2 - Requisitos funcionais** </p></font>
 
 
 | ID | Descrição |
@@ -57,7 +88,7 @@ Fonte: A. Felipe. 2026.
 
 </center>
 
-<font size="3"><p style="text-align: center">**Tabela 2 - Requisitos não funcionais** </p></font>
+<font size="3"><p style="text-align: center">**Tabela 3 - Requisitos não funcionais** </p></font>
 
 | ID | Descrição |
 | -- | --------- |
@@ -92,5 +123,6 @@ Fonte: A. Felipe. 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 1.0 | 01/09/2026 | Criação da estrutura inicial + perguntas | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
-| 1.1 | 01/09/2026 | Adição do quadro excalidraw e tabela de requisitos | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
+| 1.0 | 01/09/2026 | Criação da estrutura inicial + perguntas | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  [Maria Barbosa](https://gitlab.com/m4dud01) |
+| 1.1 | 01/09/2026 | Adição do quadro excalidraw e tabela de requisitos | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  [Maria Barbosa](https://gitlab.com/m4dud01) |
+| 1.2 | 01/09/2026 | Correções em metodologia + adição tabela de Envolvidos no Brainstorming | [Maria Barbosa](https://gitlab.com/m4dud01) |  |
