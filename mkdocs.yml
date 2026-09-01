@@ -4,6 +4,10 @@ theme:
 
 nav:
   - Introdução: index.md
+  - Guia de contribuição: guia-contribuicao.md
   - Elicitação:
     - Análise de documentação: Elicitacao/analise-documentos.md
     - Benchmarking: Elicitacao/benchmarking.md
+  - Modelos:
+    - Estrutura: Modelos/estrutura.md
+    - Coautoria: coautoria.md
