@@ -4,6 +4,8 @@ theme:
 
 nav:
   - Introdução: index.md
+  - Modelos:
+    - Estrutura: Modelos/estrutura.md
   - Elicitação:
     - Análise de documentação: Elicitacao/analise-documentos.md
     - Benchmarking: Elicitacao/benchmarking.md
