@@ -88,4 +88,4 @@ Fonte: M. Raphael; B. Maria. 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 30/08/2026 | Metodologia + Requisitos  | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) e [Maria Barbosa](https://gitlab.com/m4dud01)  |
+| 0.1 | 30/08/2026 | Metodologia + Requisitos  | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |   |
