@@ -1,5 +1,3 @@
-# Brainstorming - 22/08/2026
-
 ## Metodologia
 
 Esse *brainstorm* foi o primeira a ser realizado, no dia 22 de Agosto de 2026. Esta sessão contou com 12 integrantes do grupo, de diferentes áreas, e durou exatamente 1 hora, 0 minutos e 37 segundos. Não foi direcionada com perguntas estruturadas, mas havia o facilitador conduzindo a reunião.
@@ -11,7 +9,6 @@ Para acessar a ata da reunião, acesse a [Ata dia 22](https://docs.google.com/do
 
 <font size="3"><p style="text-align: center">**Tabela 1 - requisitos funcionais** </p></font>
 
-<center>
 
 | **Membros**                       | **Função**    |
 | --------------------------------- | ------------- |
@@ -29,6 +26,8 @@ Para acessar a ata da reunião, acesse a [Ata dia 22](https://docs.google.com/do
 | Pedro Cabeceira de Freitas       | Participante  |
 | Samuel Campos Rocha              | Participante  |
 
+<center>
+
 Fonte: B. Maria; M. Raphael. 2026.
 
 </center>
@@ -44,7 +43,6 @@ Fonte: B. Maria; M. Raphael. 2026.
 
 <font size="3"><p style="text-align: center">**Tabela 2 - Requisitos funcionais** </p></font>
 
-<center>
 
 | ID | Descrição | 
 | ------ | ------ |
@@ -57,6 +55,8 @@ Fonte: B. Maria; M. Raphael. 2026.
 | BS7 | O robô deve empurrar o adversário, com a rampa, para derrubá-lo ou tombá-lo. |
 | BS8 | O sistema deve detectar situações em que a rampa não desça e executar medidas de segurança previamente definidas. |
 
+<center>
+
 Fonte: M. Raphael; B. Maria. 2026.
 
 </center>
@@ -65,7 +65,6 @@ Fonte: M. Raphael; B. Maria. 2026.
 
 <font size="3"><p style="text-align: center">**Tabela 3 - Requisitos não funcionais** </p></font>
 
-<center>
 
 | ID | Descrição | 
 | --- | -------- |
@@ -73,6 +72,8 @@ Fonte: M. Raphael; B. Maria. 2026.
 | BSN2 |O sistema deve detectar a falha na descida da rampa em até 1 segundo. 
 | BSN3 |Os programas do sistema devem respeitar a capacidade de memória do microprocessador escolhido.
 | BSN4 | A linguagem de programação utilizada no firmware do microprocessador escolhido deve ser compatível com o motor do robô. |
+
+<center>
 
 Fonte: M. Raphael; B. Maria. 2026.
 
@@ -88,4 +89,5 @@ Fonte: M. Raphael; B. Maria. 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 30/08/2026 | Metodologia + Requisitos  | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |   |
+| 0.1 | 30/08/2026 | Metodologia + Requisitos  | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Felipe Amorim](https://gitlab.com/lipeaaraujo)  |
+| 0.2 | 01/09/2026 | Pequenas correções para adequar ao estilo do pages  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
