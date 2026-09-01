@@ -130,3 +130,9 @@ O projeto trata-se na elaboração de uma plataforma autônoma para uma competi�
     <div><strong>Gabryel Nícolas</strong><span>@gabryelns</span></div>
   </a>
 </div>
+
+## Histórico de versão
+
+| Data | Versão | Descrição | Autor |
+| --- | --- | --- | --- |
+| 01/09/2026 | 1.0 | Criação da introdução e da lista de integrantes | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
