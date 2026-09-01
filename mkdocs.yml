@@ -1,0 +1,6 @@
+site_name: Projeto Integrador II 2026.2 - Software - Grupo 01
+theme:
+  name: shadcn
+
+nav:
+  - Introdução: index.md
