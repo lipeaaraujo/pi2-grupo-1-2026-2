@@ -97,13 +97,14 @@ Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivo
 | RF71 | ADTRF18  | O software deve incluir uma rotina de controle nos motores (como um controlador PID simples) para corrigir desvios no alinhamento e garantir movimentação retilínea, evitando colisões contra as paredes laterais da arena. |
 | RF72 | ADTRF19  | Caso sejam utilizados sistemas de sucção por bomba de vácuo, o código deve prever o acionamento sincronizado desses atuadores junto com o estado de combate ou de ataque. |
 
-### Requisitos Não Funcionais (RNF)
-
 <center>
 
 Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 
 </center>
+
+
+### Requisitos Não Funcionais (RNF)
 
 
 <font size="3"><p style="text-align: center">**Tabela 2 - Requisitos não funcionais** </p></font>
