@@ -1,5 +1,8 @@
 ## Introdução
 
+Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivos das atividades de elicitação realizadas pela equipe. A junção dessas informações serviu para organizar os requisitos e reutilizá-los na aplicação da técnica MoSCoW.
+
+
 ## Requisitos Elicitados
 
 **Legenda das Tabelas 1 e 2:**
@@ -12,10 +15,12 @@
 - BSRN3-x: Requisitos não funcionais elicitados pelo Brainstorming do dia 28/08/2026.
 - ADRFx: Requisitos funcionais elicitados pela Análise de Documento.
 - ADRNFx: Requisitos não funcionais elicitados pela Análise de Documento.
+- ADTRFx: Requisitos funcionais elicitados pela Análise de Documento e Tarefas.
+- ADTRNFx: Requisitos não funcionais elicitados pela Análise de Documento e Tarefas.
 - BMRFx: Requisitos funcionais elicitados pelo Benchmarking.
 - BMRNFx: Requisitos não funcionais elicitados pelo Benchmarking.
 
-
+### Requisitos Funcionais (RF)
 
 <font size="3"><p style="text-align: center">**Tabela 1 - Requisitos funcionais** </p></font>
 
@@ -86,7 +91,7 @@
 | RF64 | BMRF19 | O software precisará modular a curva de aceleração de forma gradativa para anular o risco de "empinada" frontal. | 
 | RF65 | BMRF20 | O software embarcado deve reportar via Monitor Serial os valores exatos de resposta (Ping) durante a calibração de bancada. | 
 
-
+### Requisitos Não Funcionais (RNF)
 
 <center>
 
@@ -160,4 +165,4 @@ Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 01/09/2026 | Junção dos requisitos tabelas 1 e 2 | [Felipe Amorim](https://gitlab.com/lipeaaraujo), [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva)  |  |
+| 0.1 | 01/09/2026 | Introdução + Junção dos requisitos presentes nas tabelas 1 e 2 | [Felipe Amorim](https://gitlab.com/lipeaaraujo), [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva)  |  |
