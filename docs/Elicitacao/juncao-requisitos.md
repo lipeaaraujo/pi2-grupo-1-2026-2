@@ -46,7 +46,7 @@ Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivo
 | RF18 | BSRF3-2, BSRF3-7 | O robô deve identificar a posição relativa do inimigo durante a batalha.;O robô deve manter o rastreamento do inimigo durante a batalha sempre que possível. |
 | RF19 | BSRF3-14 | O robô deve retornar à busca pelo inimigo após concluir uma ação de evasão da borda. |
 | RF20 | BMRF04, BSRF3-5 | A lógica do robô deve ativar um protocolo de recuo ao identificar a borda e o oponente na mesma direção. |
-| RF21 | ADRF02, BSRF2-2, BSRF3-11, ADTRF01, ADTRF08, ADTRF14, ADTRF17 | O software deve paralisar o sistema em "estado de espera" com um temporizador por exatos 5 ± 0,2 segundos antes de qualquer movimento. | 
+| RF21 | ADRF02, BSRF2-2, BSRF3-11, ADTRF01, ADTRF09, ADTRF12, ADTRF13 | O software deve paralisar o sistema em "estado de espera" com um temporizador por exatos 5 ± 0,2 segundos antes de qualquer movimento. | 
 | RF22 | ADRF01 | O robô deve iniciar a contagem de tempo apenas após a ativação por um botão de largada manual. |
 | RF23 | BSRF1-3, BSRF2-3, BSRF3-9 | O robô deve acionar automaticamente a descida da rampa frontal expansível apenas após o término da temporização obrigatória de 5 segundos. O retorno da rampa à posição inicial (recolhida) ao final da partida será feito manualmente.  |
 | RF24 | BSRF1-5, BSRF1-4 | O sistema do robô deve ser capaz de identificar que está sendo empurrado e reagir com mecanismos de defesa para evitar ser jogado para fora do limite do campo de batalha. |
@@ -56,10 +56,10 @@ Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivo
 | RF28 | BMRF24 | O algoritmo base deve registrar as falhas de aderência dos pneus para alertar o operador ao término do round. | 
 | RF29 | BSRF3-6 | O robô deve reposicionar-se quando detectar um ataque vindo pelas laterais ou pela traseira. |
 | RF30 | BSRF3-10 | O robô deve controlar os LEDs de sinalização de acordo com o estado inicial da batalha. |
-| RF31 | ADRF03, ADTRF03, ADTRF16 | O sistema eletrônico deve acionar um LED vermelho contínuo durante os 5 segundos de espera inicial. | 
-| RF32 | ADRF04, ADTRF03, ADTRF16 | O software deve desligar o LED vermelho e acionar um LED verde imediatamente após o término do delay de 5s. |
-| RF33 | ADRF09, ADTRF04, ADTRF04, ADTRF17 | O código deve abrigar uma máquina de estados com divisões claras entre "Busca", "Ataque" e "Borda". | 
-| RF34 | **BSRF3-13**, ADTRF17 | O robô deve possuir estados distintos para busca, ataque, empurrão, reposicionamento e fuga da borda. |
+| RF31 | ADRF03, ADTRF03, ADTRF14 | O sistema eletrônico deve acionar um LED vermelho contínuo durante os 5 segundos de espera inicial. | 
+| RF32 | ADRF04, ADTRF03, ADTRF14 | O software deve desligar o LED vermelho e acionar um LED verde imediatamente após o término do delay de 5s. |
+| RF33 | ADRF09, ADTRF04, ADTRF06, ADTRF15 | O código deve abrigar uma máquina de estados com divisões claras entre "Busca", "Ataque" e "Borda". | 
+| RF34 | **BSRF3-13**, ADTRF15 | O robô deve possuir estados distintos para busca, ataque, empurrão, reposicionamento e fuga da borda. |
 | RF35 | BMRF01 | O robô deve comutar entre rotinas de combate a partir da leitura de chaves seletoras antes do início da partida. |
 | RF36 | ADRF18 | Os atuadores devem receber potência simultânea com torque suficiente para empurrar 3kg continuamente. | 
 | RF37 | ADRF14 | A programação deve travar a máquina de estados após um reset de queda de energia momentânea. | 
@@ -71,10 +71,10 @@ Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivo
 | RF44 | BMRF23 | A arquitetura lógica exporá portas para conexão fácil de receptores de Rádio Controle (RC) para testes motores puros. | 
 | RF45 | ADRF07 | O sistema de controle (Ponte H) deve inverter a polaridade da corrente entregue aos motores (frente/ré). | 
 | RF46 | ADRF15 | O circuito elétrico deve dispor de um módulo Step-Up (ex: XL6009) para elevar a tensão enviada aos motores, se necessário. | 
-| RF47 | ADRF10 | O software deve implementar o controle PWM (Pulse Width Modulation) para variar a velocidade dos motores nas curvas. | 
+| RF47 | ADRF10, ADTRF13 | O software deve implementar o controle PWM (Pulse Width Modulation) para variar a velocidade dos motores nas curvas. | 
 | RF48 | ADRF13 | O circuito de potência deve interromper instantaneamente a corrente dos motores ao acionamento da chave geral. | 
 | RF49 | BMRF11 | O sistema eletrônico deve utilizar controladores ESC para a operação de motores *Brushless*, caso ocorra a adoção desse formato. | 
-| RF50 | ADRF12, ADTRF19 | O sistema deve possuir filtro via software (debounce ou média móvel) contra falsos positivos nos sensores. |
+| RF50 | ADRF12, ADTRF16 | O sistema deve possuir filtro via software (debounce ou média móvel) contra falsos positivos nos sensores. |
 | RF51 | ADRF16 | O robô deve acionar o módulo de aumento de aderência (bomba de vácuo, se houver) apenas via software após o tempo de espera. |
 | RF52 | ADRF19 | O sistema deve permitir a calibração prévia dos limiares de luz dos sensores de refletância no próprio código ou em botões auxiliares. |
 | RF53 | ADRF21 | O circuito deve aferir a tensão da bateria e acionar alertas visuais caso a carga atinja níveis críticos. | 
@@ -90,12 +90,12 @@ Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivo
 | RF63 | BMRF17 | O sistema acionará eletroímãs dinâmicos na base para elevar a força normal ao pressentir contato direto iminente. |
 | RF64 | BMRF19 | O software precisará modular a curva de aceleração de forma gradativa para anular o risco de "empinada" frontal. | 
 | RF65 | BMRF20 | O software embarcado deve reportar via Monitor Serial os valores exatos de resposta (Ping) durante a calibração de bancada. | 
-| RF67 | ADTRF02, ADTRF15 |  Qualquer ativação de motor antes de 5 ± 0,2 segundos deve ser travada via firmware. |
+| RF67 | ADTRF02 |  Qualquer ativação de motor antes de 5 ± 0,2 segundos deve ser travada via firmware. |
 | RF68 | ADTRF05 | O sistema não pode depender ou aceitar qualquer tipo de comunicação sem fio (Wi-Fi, Bluetooth, RF) ou por cabo durante a disputa. |
-| RF69 | ADTRF06  | Caso ocorra queda de tensão, reinicialização acidental do microcontrolador ou restauração de energia, o robô deve entrar obrigatoriamente em estado de bloqueio e não poderá acionar os motores até que seja dado um novo comando manual de ativação. |
+| RF69 | ADTRF08, ADTRF17  | Caso ocorra queda de tensão, reinicialização acidental do microcontrolador ou restauração de energia, o robô deve entrar obrigatoriamente em estado de bloqueio e não poderá acionar os motores até que seja dado um novo comando manual de ativação. |
 | RF70 | ADTRF11  | A arquitetura elétrica deve contar com um kill switch (chave mecânica de segurança) de acionamento direto, desprovido de dependência de software, posicionado de forma visível e acessível no exterior do chassi para corte total da energia. |
-| RF71 | ADTRF20  | O software deve incluir uma rotina de controle nos motores (como um controlador PID simples) para corrigir desvios no alinhamento e garantir movimentação retilínea, evitando colisões contra as paredes laterais da arena. |
-| RF72 | ADTRF21  | Caso sejam utilizados sistemas de sucção por bomba de vácuo, o código deve prever o acionamento sincronizado desses atuadores junto com o estado de combate ou de ataque. |
+| RF71 | ADTRF18  | O software deve incluir uma rotina de controle nos motores (como um controlador PID simples) para corrigir desvios no alinhamento e garantir movimentação retilínea, evitando colisões contra as paredes laterais da arena. |
+| RF72 | ADTRF19  | Caso sejam utilizados sistemas de sucção por bomba de vácuo, o código deve prever o acionamento sincronizado desses atuadores junto com o estado de combate ou de ataque. |
 
 ### Requisitos Não Funcionais (RNF)
 
@@ -129,7 +129,7 @@ Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 | RNF17 | BSRN2-13, BMRNF07, ADTRFN20 | O circuito de potência deve suportar a corrente de operação e de travamento dos motores, tolerando a corrente de stall por pelo menos **3 segundos** sem sofrer danos térmicos. |
 | RNF18 | BSRN2-14 | O sistema sensorial frontal deve utilizar aproximadamente **7 sensores**, posicionados de forma a proporcionar cobertura adequada da região frontal do robô. |
 | RNF19 | BSRN2-15 | O software de controle deve possuir uma máquina de estados claramente definida. |
-| RNF20 | BSRN2-16, BSRN3-9, ADTRF05 | O sistema deve detectar a indisponibilidade ou leitura inválida de sensores essenciais em até **1 segundo** e possuir tratamento adequado para essas falhas. |
+| RNF20 | BSRN2-16, BSRN3-9, ADTRF07 | O sistema deve detectar a indisponibilidade ou leitura inválida de sensores essenciais em até **1 segundo** e possuir tratamento adequado para essas falhas. |
 | RNF21 | BSRN2-17, ADRNF01 | O robô deve operar de maneira completamente autônoma durante a partida, sem receber comunicação externa por RF, Bluetooth, Wi-Fi ou tecnologias equivalentes. |
 | RNF22 | BSRN3-2 | O sistema deve iniciar uma ação de recuo em até **150 ms** após detectar o limite da arena.|
 | RNF23 | BSRN3-5 | O processamento relacionado à detecção dos limites da arena deve possuir prioridade superior aos processos de busca e ataque. |
@@ -174,7 +174,7 @@ Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 | RNF62 | ADTRNF15 | O código-fonte deve ser gerenciado por meio de controle de versão em repositório (ex: GitHub/GitLab), com commits organizados que permitam rastrear a evolução das estratégias de combate. |
 | RNF63 | ADTRNF16 | A equipe precisa fornecer um manual passo a passo indicando as bibliotecas, compiladores, versões da IDE e procedimentos necessários para gravar o código no microcontrolador. |
 | RNF64 | ADTRNF17 | Devem ser entregues evidências e registros do código comprovando os testes de temporização de 5 s, comportamento diante de leituras inválidas de sensores e rotinas de prevenção de colisões. |
-
+| RNF65 | ADTRNF21 | O robô pode acionar sistemas de otimização de aderência ao piso, como turbinas para efeito solo (vácuo) ou conjuntos magnéticos de neodímio, desde que operem integrados à alimentação elétrica do robô. |
 
 
 <center>
