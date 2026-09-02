@@ -37,10 +37,10 @@ Fonte: Autores. 2026.
 
 | ID | Descrição | 
 | ------ | ------ |
-| BS1 | O software embarcado deverá executar autonomamente a sequência de inicialização, detecção de oponente, movimentação, detecção de limites e estratégia de combate. |
-| BS2 | O robô deve aguardar um tempo de 5 ± 0,2 segundos antes de iniciar qualquer movimento. Qualquer deslocamento antes de transcorridos esses 5 ± 0,2 segundos resultará em penalidade. |
-| BS3 | O robô deve acionar automaticamente a descida da rampa frontal expansível apenas após o término da temporização obrigatória de 5 segundos. O retorno da rampa à posição inicial (recolhida) ao final da partida será feito manualmente. |
-| BS4 | O robô deve realizar a leitura contínua dos sensores para identificar o inimigo rapidamente e avançar em sua direção de forma agressiva, pois a estratégia adotada é focada em velocidade. |
+| BSRF2-1 | O software embarcado deverá executar autonomamente a sequência de inicialização, detecção de oponente, movimentação, detecção de limites e estratégia de combate. |
+| BSRF2-2 | O robô deve aguardar um tempo de 5 ± 0,2 segundos antes de iniciar qualquer movimento. Qualquer deslocamento antes de transcorridos esses 5 ± 0,2 segundos resultará em penalidade. |
+| BSRF2-3 | O robô deve acionar automaticamente a descida da rampa frontal expansível apenas após o término da temporização obrigatória de 5 segundos. O retorno da rampa à posição inicial (recolhida) ao final da partida será feito manualmente. |
+| BSRF2-4 | O robô deve realizar a leitura contínua dos sensores para identificar o inimigo rapidamente e avançar em sua direção de forma agressiva, pois a estratégia adotada é focada em velocidade. |
 
 <center>
 
@@ -52,23 +52,23 @@ Fonte: Autores. 2026.
 
 | ID | Descrição | 
 | --- | -------- |
-| BSN1 | O volume estipulado do robô (incluindo a rampa recolhida) deve ser de no máximo 20 × 20 cm no setup inicial. Por isso, no início da partida, a rampa deve estar posicionada verticalmente de forma a não extrapolar o limite pré-definido de volume. |
-| BSN2 | A massa total inicial do robô deve ser menor ou igual a 3 kg. A meta construtiva é que o robô seja o mais pesado possível dentro desse limite para ter vantagem de tração. |
-| BSN3 | A definição do sistema de direção deve ser dimensionado para suportar os esforços mecânicos de impacto, manobras bruscas e aceleração no piso da arena. |
-| BSN4 | A estrutura do chassi deve garantir o correto alinhamento estrutural dos eixos de tração para assegurar trajetórias retilíneas precisas e evitar desvios involuntários em direção aos limites da arena. |
-| BSN5 | A estrutura principal e a rampa devem ser projetadas para absorver impactos sem deformação permanente que comprometa a altura livre do solo, a atuação dos eixos ou o volume estipulado de 20 × 20 cm no setup inicial. |
-| BSN6 | A geometria da rampa expansível deve possuir um formato vazado para garantir que não tampe ou prejudique o campo de visão dos sensores frontais quando recolhida ou expandida. |
-| BSN7 | A rampa expansível deve possibilitar a elevação do eixo de tração frontal do oponente, induzindo a perda de atrito e bloqueando evasões em marcha à ré. |
-| BSN8 | O chassi deve ser fabricado exclusivamente por meio de ligas metálicas (alumínio ou aço). |
-| BSN9 | A organização interna das placas e subsistemas eletrônicos deve contar com compartimentos sob medida confeccionados por impressão 3D. |
-| BSN10 | O robô deve ter apenas duas rodas motrizes para privilegiar tempos mínimos de rotação em torno do eixo central geométrico do robô. |
-| BSN11 | O sistema de alimentação elétrica e gerenciamento de energia deve garantir uma autonomia mínima contínua de 5 minutos de operação plena, com massa e atuadores em máxima carga de trabalho. |
-| BSN12 | O sistema de processamento lógico operará na faixa de 5V, exigindo uso de conectores firmes, soldas e integração com Placas de Circuito Impresso, sem o uso de estruturas não definitivas (*Protoboards*). |
-| BSN13 | O circuito de potência deverá comportar a corrente de travamento e operação do motor escolhido para a locomoção de alta velocidade (decisão pendente entre Pololu D35 ou N20). |
-| BSN14 | A arquitetura sensorial frontal será composta por uma matriz de aproximadamente 7 sensores dispostos de modo a gerar um cone projetado de varredura direcional. |
-| BSN15 | O sistema deverá possuir uma máquina de estados claramente definida. |
-| BSN16 | O software deve conter tratamento de falhas e demonstrar comportamento seguro diante de leituras inválidas dos sensores de mapeamento. |
-| BSN17 | O robô deverá executar toda a sua operação sem comunicação externa durante a partida. |
+| BSRN2-1 | O volume estipulado do robô (incluindo a rampa recolhida) deve ser de no máximo 20 × 20 cm no setup inicial. Por isso, no início da partida, a rampa deve estar posicionada verticalmente de forma a não extrapolar o limite pré-definido de volume. |
+| BSRN2-2 | A massa total inicial do robô deve ser menor ou igual a 3 kg. A meta construtiva é que o robô seja o mais pesado possível dentro desse limite para ter vantagem de tração. |
+| BSRN2-3 | A definição do sistema de direção deve ser dimensionado para suportar os esforços mecânicos de impacto, manobras bruscas e aceleração no piso da arena. |
+| BSRN2-4 | A estrutura do chassi deve garantir o correto alinhamento estrutural dos eixos de tração para assegurar trajetórias retilíneas precisas e evitar desvios involuntários em direção aos limites da arena. |
+| BSRN2-5 | A estrutura principal e a rampa devem ser projetadas para absorver impactos sem deformação permanente que comprometa a altura livre do solo, a atuação dos eixos ou o volume estipulado de 20 × 20 cm no setup inicial. |
+| BSRN2-6 | A geometria da rampa expansível deve possuir um formato vazado para garantir que não tampe ou prejudique o campo de visão dos sensores frontais quando recolhida ou expandida. |
+| BSRN2-7 | A rampa expansível deve possibilitar a elevação do eixo de tração frontal do oponente, induzindo a perda de atrito e bloqueando evasões em marcha à ré. |
+| BSRN2-8 | O chassi deve ser fabricado exclusivamente por meio de ligas metálicas (alumínio ou aço). |
+| BSRN2-9 | A organização interna das placas e subsistemas eletrônicos deve contar com compartimentos sob medida confeccionados por impressão 3D. |
+| BSRN2-10 | O robô deve ter apenas duas rodas motrizes para privilegiar tempos mínimos de rotação em torno do eixo central geométrico do robô. |
+| BSRN2-11 | O sistema de alimentação elétrica e gerenciamento de energia deve garantir uma autonomia mínima contínua de 5 minutos de operação plena, com massa e atuadores em máxima carga de trabalho. |
+| BSRN2-12 | O sistema de processamento lógico operará na faixa de 5V, exigindo uso de conectores firmes, soldas e integração com Placas de Circuito Impresso, sem o uso de estruturas não definitivas (*Protoboards*). |
+| BSRN2-13 | O circuito de potência deverá comportar a corrente de travamento e operação do motor escolhido para a locomoção de alta velocidade (decisão pendente entre Pololu D35 ou N20). |
+| BSRN2-14 | A arquitetura sensorial frontal será composta por uma matriz de aproximadamente 7 sensores dispostos de modo a gerar um cone projetado de varredura direcional. |
+| BSRN2-15 | O sistema deverá possuir uma máquina de estados claramente definida. |
+| BSRN2-16 | O software deve conter tratamento de falhas e demonstrar comportamento seguro diante de leituras inválidas dos sensores de mapeamento. |
+| BSRN2-17 | O robô deverá executar toda a sua operação sem comunicação externa durante a partida. |
 
 <center>
 
@@ -84,4 +84,5 @@ Fonte: Autores. 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 1.0 | 01/09/2026 | Documentação da técnica e requisitos elicitados | Brunna Louise Martins Rocha | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
+| 0.1 | 01/09/2026 | Documentação da técnica e requisitos elicitados | Brunna Louise Martins Rocha | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
+| 0.2 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
