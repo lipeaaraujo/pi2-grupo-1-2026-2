@@ -40,13 +40,13 @@ Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivo
 | RF12 | BMRF21 | O circuito precisa identificar quedas abruptas de tensão para blindar sensores sensíveis contra panes lógicas temporárias. | 
 | RF13 | BMRF26 | Dois sensores ultrassônicos devem apresentar configuração paralela com ligeiro ângulo convergente para centralizar o alvo no ataque. |
 | RF14 | BSRF3-3, BSRF1-2 | O robô deve movimentar-se para aumentar seu escopo de informações e procurar o inimigo quando esse não estiver sendo detectado. |
-| RF15 | BSRF1-1, BSRF3-1, ADRF08 | O robô deve comunicar-se com os seus sensores para reconhecer inimigos e detecção de limites.; O robô deve possuir sensores (Ultrassônico HC-SR04 ou Óptico JS40F) para medir a distância e rastrear o oponente. |
+| RF15 | BSRF1-1, BSRF3-1, ADRF08, ADTRF10 | O robô deve comunicar-se com os seus sensores para reconhecer inimigos e detecção de limites.; O robô deve possuir sensores (Ultrassônico HC-SR04 ou Óptico JS40F) para medir a distância e rastrear o oponente. |
 | RF16 | BSRF2-1 | O software embarcado deverá executar autonomamente a sequência de inicialização, detecção de oponente, movimentação, detecção de limites e estratégia de combate. |
 | RF17 | <> BSRF2-4, BSRF3-4 | O robô deve realizar a leitura contínua dos sensores para identificar o inimigo rapidamente e avançar em sua direção de forma agressiva, pois a estratégia adotada é focada em velocidade.;O robô deve avançar em direção ao inimigo quando ele for identificado. |
 | RF18 | BSRF3-2, BSRF3-7 | O robô deve identificar a posição relativa do inimigo durante a batalha.;O robô deve manter o rastreamento do inimigo durante a batalha sempre que possível. |
 | RF19 | BSRF3-14 | O robô deve retornar à busca pelo inimigo após concluir uma ação de evasão da borda. |
 | RF20 | BMRF04, BSRF3-5 | A lógica do robô deve ativar um protocolo de recuo ao identificar a borda e o oponente na mesma direção. |
-| RF21 | ADRF02, BSRF2-2, BSRF3-11 | O software deve paralisar o sistema em "estado de espera" com um temporizador por exatos 5 ± 0,2 segundos antes de qualquer movimento. | 
+| RF21 | ADRF02, BSRF2-2, BSRF3-11, ADTRF01, ADTRF08, ADTRF14, ADTRF17 | O software deve paralisar o sistema em "estado de espera" com um temporizador por exatos 5 ± 0,2 segundos antes de qualquer movimento. | 
 | RF22 | ADRF01 | O robô deve iniciar a contagem de tempo apenas após a ativação por um botão de largada manual. |
 | RF23 | BSRF1-3, BSRF2-3, BSRF3-9 | O robô deve acionar automaticamente a descida da rampa frontal expansível apenas após o término da temporização obrigatória de 5 segundos. O retorno da rampa à posição inicial (recolhida) ao final da partida será feito manualmente.  |
 | RF24 | BSRF1-5, BSRF1-4 | O sistema do robô deve ser capaz de identificar que está sendo empurrado e reagir com mecanismos de defesa para evitar ser jogado para fora do limite do campo de batalha. |
@@ -56,10 +56,10 @@ Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivo
 | RF28 | BMRF24 | O algoritmo base deve registrar as falhas de aderência dos pneus para alertar o operador ao término do round. | 
 | RF29 | BSRF3-6 | O robô deve reposicionar-se quando detectar um ataque vindo pelas laterais ou pela traseira. |
 | RF30 | BSRF3-10 | O robô deve controlar os LEDs de sinalização de acordo com o estado inicial da batalha. |
-| RF31 | ADRF03 | O sistema eletrônico deve acionar um LED vermelho contínuo durante os 5 segundos de espera inicial. | 
-| RF32 | ADRF04 | O software deve desligar o LED vermelho e acionar um LED verde imediatamente após o término do delay de 5s. |
-| RF33 | ADRF09 | O código deve abrigar uma máquina de estados com divisões claras entre "Busca", "Ataque" e "Borda". | 
-| RF34 | **BSRF3-13** | O robô deve possuir estados distintos para busca, ataque, empurrão, reposicionamento e fuga da borda. |
+| RF31 | ADRF03, ADTRF03, ADTRF16 | O sistema eletrônico deve acionar um LED vermelho contínuo durante os 5 segundos de espera inicial. | 
+| RF32 | ADRF04, ADTRF03, ADTRF16 | O software deve desligar o LED vermelho e acionar um LED verde imediatamente após o término do delay de 5s. |
+| RF33 | ADRF09, ADTRF04, ADTRF04, ADTRF17 | O código deve abrigar uma máquina de estados com divisões claras entre "Busca", "Ataque" e "Borda". | 
+| RF34 | **BSRF3-13**, ADTRF17 | O robô deve possuir estados distintos para busca, ataque, empurrão, reposicionamento e fuga da borda. |
 | RF35 | BMRF01 | O robô deve comutar entre rotinas de combate a partir da leitura de chaves seletoras antes do início da partida. |
 | RF36 | ADRF18 | Os atuadores devem receber potência simultânea com torque suficiente para empurrar 3kg continuamente. | 
 | RF37 | ADRF14 | A programação deve travar a máquina de estados após um reset de queda de energia momentânea. | 
@@ -74,7 +74,7 @@ Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivo
 | RF47 | ADRF10 | O software deve implementar o controle PWM (Pulse Width Modulation) para variar a velocidade dos motores nas curvas. | 
 | RF48 | ADRF13 | O circuito de potência deve interromper instantaneamente a corrente dos motores ao acionamento da chave geral. | 
 | RF49 | BMRF11 | O sistema eletrônico deve utilizar controladores ESC para a operação de motores *Brushless*, caso ocorra a adoção desse formato. | 
-| RF50 | ADRF12 | O sistema deve possuir filtro via software (debounce ou média móvel) contra falsos positivos nos sensores. |
+| RF50 | ADRF12, ADTRF19 | O sistema deve possuir filtro via software (debounce ou média móvel) contra falsos positivos nos sensores. |
 | RF51 | ADRF16 | O robô deve acionar o módulo de aumento de aderência (bomba de vácuo, se houver) apenas via software após o tempo de espera. |
 | RF52 | ADRF19 | O sistema deve permitir a calibração prévia dos limiares de luz dos sensores de refletância no próprio código ou em botões auxiliares. |
 | RF53 | ADRF21 | O circuito deve aferir a tensão da bateria e acionar alertas visuais caso a carga atinja níveis críticos. | 
@@ -90,6 +90,12 @@ Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivo
 | RF63 | BMRF17 | O sistema acionará eletroímãs dinâmicos na base para elevar a força normal ao pressentir contato direto iminente. |
 | RF64 | BMRF19 | O software precisará modular a curva de aceleração de forma gradativa para anular o risco de "empinada" frontal. | 
 | RF65 | BMRF20 | O software embarcado deve reportar via Monitor Serial os valores exatos de resposta (Ping) durante a calibração de bancada. | 
+| RF67 | ADTRF02, ADTRF15 |  Qualquer ativação de motor antes de 5 ± 0,2 segundos deve ser travada via firmware. |
+| RF68 | ADTRF05 | O sistema não pode depender ou aceitar qualquer tipo de comunicação sem fio (Wi-Fi, Bluetooth, RF) ou por cabo durante a disputa. |
+| RF69 | ADTRF06  | Caso ocorra queda de tensão, reinicialização acidental do microcontrolador ou restauração de energia, o robô deve entrar obrigatoriamente em estado de bloqueio e não poderá acionar os motores até que seja dado um novo comando manual de ativação. |
+| RF70 | ADTRF11  | A arquitetura elétrica deve contar com um kill switch (chave mecânica de segurança) de acionamento direto, desprovido de dependência de software, posicionado de forma visível e acessível no exterior do chassi para corte total da energia. |
+| RF71 | ADTRF20  | O software deve incluir uma rotina de controle nos motores (como um controlador PID simples) para corrigir desvios no alinhamento e garantir movimentação retilínea, evitando colisões contra as paredes laterais da arena. |
+| RF72 | ADTRF21  | Caso sejam utilizados sistemas de sucção por bomba de vácuo, o código deve prever o acionamento sincronizado desses atuadores junto com o estado de combate ou de ataque. |
 
 ### Requisitos Não Funcionais (RNF)
 
@@ -104,11 +110,11 @@ Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 
 | Tipo  | Rastreabilidade | Descrição |
 | ----- | --------------- | -------------
-| RNF01 | BSRN1-1, BSRN3-1, BSRN3-4 | O sistema deve processar novas leituras dos sensores e atualizar suas decisões em intervalos de até **100 ms**, mantendo a atualização da posição do oponente em pelo menos **10 Hz** quando detectado. |
+| RNF01 | BSRN1-1, BSRN3-1, BSRN3-4, ADTRNF13 | O sistema deve processar novas leituras dos sensores e atualizar suas decisões em intervalos de até **100 ms**, mantendo a atualização da posição do oponente em pelo menos **10 Hz** quando detectado. |
 | RNF02 | BSRN1-2, BSRN3-3 | O sistema deve detectar falhas na descida da rampa em até **1 segundo** após seu acionamento. |
 | RNF03 | BSRN1-3, BSRN3-6 | O software deve respeitar a capacidade de memória do microcontrolador e manter pelo menos **20% da memória RAM disponível** durante a execução normal. |
 | RNF04 | BSRN1-4 | A linguagem e as tecnologias utilizadas no firmware devem ser compatíveis com o microcontrolador, os atuadores e demais componentes utilizados pelo robô. |
-| RNF05 | BSRN2-1, ADRNF11 | O robô, incluindo seus mecanismos recolhidos, deve permanecer dentro de uma base máxima de **20 × 20 cm** no início da partida. |
+| RNF05 | BSRN2-1, ADRNF11, ADTRNF18, ADTRNF06 | O robô, incluindo seus mecanismos recolhidos, deve permanecer dentro de uma base máxima de **20 × 20 cm** no início da partida. |
 | RNF06 | BSRN2-2, ADRNF10 | A massa total do robô no início da partida deve ser de no máximo **3 kg**. |
 | RNF07 | BSRN2-3 | O sistema de direção deve suportar os esforços mecânicos decorrentes de impactos, acelerações e manobras bruscas durante a batalha.|
 | RNF08 | BSRN2-4 | O chassi deve manter o alinhamento dos eixos de tração de modo a evitar desvios involuntários durante deslocamentos retilíneos. |
@@ -119,11 +125,11 @@ Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 | RNF13 | BSRN2-9 | Os componentes eletrônicos internos devem possuir mecanismos adequados de fixação e organização, podendo utilizar suportes confeccionados por impressão 3D. |
 | RNF14 | BSRN2-10 | O robô deve utilizar duas rodas motrizes, permitindo rotações rápidas em torno de seu eixo central. |
 | RNF15 | BSRN2-11, ADRNF08 | O sistema de alimentação deve fornecer autonomia contínua mínima de **5 minutos** sob condições de carga elevada. |
-| RNF16 | BSRN2-12, ADRNF02 | As conexões elétricas devem utilizar soluções definitivas, como PCBs e conexões soldadas, não sendo permitido o uso de protoboards ou fiação solta. |
-| RNF17 | BSRN2-13, BMRNF07 | O circuito de potência deve suportar a corrente de operação e de travamento dos motores, tolerando a corrente de stall por pelo menos **3 segundos** sem sofrer danos térmicos. |
+| RNF16 | BSRN2-12, ADRNF02, ADTRNF03 | As conexões elétricas devem utilizar soluções definitivas, como PCBs e conexões soldadas, não sendo permitido o uso de protoboards ou fiação solta. |
+| RNF17 | BSRN2-13, BMRNF07, ADTRFN20 | O circuito de potência deve suportar a corrente de operação e de travamento dos motores, tolerando a corrente de stall por pelo menos **3 segundos** sem sofrer danos térmicos. |
 | RNF18 | BSRN2-14 | O sistema sensorial frontal deve utilizar aproximadamente **7 sensores**, posicionados de forma a proporcionar cobertura adequada da região frontal do robô. |
 | RNF19 | BSRN2-15 | O software de controle deve possuir uma máquina de estados claramente definida. |
-| RNF20 | BSRN2-16, BSRN3-9  | O sistema deve detectar a indisponibilidade ou leitura inválida de sensores essenciais em até **1 segundo** e possuir tratamento adequado para essas falhas. |
+| RNF20 | BSRN2-16, BSRN3-9, ADTRF05 | O sistema deve detectar a indisponibilidade ou leitura inválida de sensores essenciais em até **1 segundo** e possuir tratamento adequado para essas falhas. |
 | RNF21 | BSRN2-17, ADRNF01 | O robô deve operar de maneira completamente autônoma durante a partida, sem receber comunicação externa por RF, Bluetooth, Wi-Fi ou tecnologias equivalentes. |
 | RNF22 | BSRN3-2 | O sistema deve iniciar uma ação de recuo em até **150 ms** após detectar o limite da arena.|
 | RNF23 | BSRN3-5 | O processamento relacionado à detecção dos limites da arena deve possuir prioridade superior aos processos de busca e ataque. |
@@ -147,12 +153,29 @@ Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 | RNF41 | BMRNF16  | O contorno externo do robô deve evitar saliências e elementos decorativos que possam facilitar o encaixe da rampa do adversário.                                                                         |
 | RNF42 | BMRNF17, ADRNF14 | O circuito eletrônico deve utilizar mecanismos de proteção contra ruído elétrico e EMI, como capacitores de desacoplamento ou optoacopladores. |
 | RNF43 | BMRNF18 | Os arquivos de modelagem CAD devem ser armazenados em plataforma online que permita acesso e continuidade do projeto pela equipe. |
-| RNF44 | ADRNF03 | As conexões sujeitas a esforços mecânicos devem utilizar terminais firmes, como XT60, JST ou bornes parafusados. |
+| RNF44 | ADRNF03, ADTRNF04 | As conexões sujeitas a esforços mecânicos devem utilizar terminais firmes, como XT60, JST ou bornes parafusados. |
 | RNF45 | ADRNF04  | O microcontrolador selecionado deve possuir capacidade de processamento compatível com os requisitos temporais do sistema, considerando frequência superior a **16 MHz** como referência.|
 | RNF46 | ADRNF06  | O circuito de potência deve possuir proteção contra sobrecorrente entre a bateria e os atuadores, utilizando fusível, Poly-switch ou solução equivalente. |
 | RNF47 | ADRNF07 | O robô não deve utilizar dispositivos destinados a interferir ou ofuscar deliberadamente os sensores do adversário.|
 | RNF48 | ADRNF09  | A bateria deve possuir isolamento e fixação adequados para reduzir riscos decorrentes de impactos e aquecimento durante a operação. |
 | RNF49 | ADRNF15 | A estrutura do robô deve permitir acesso aos principais componentes elétricos para manutenção entre as partidas. |
+| RNF50 | ADTRNF19 | O chassi deve ser dotado de proteções sacáveis cobrindo rampas afiadas, quinas e pontas que só poderão ser removidas pelos operadores na arena após a permissão formal do juiz. |
+| RNF51 | ADTRNF20 | O circuito de potência deve conter fusíveis dimensionados para o pico de corrente travada dos motores e ter isolamento térmico/mecânico na célula das baterias contra impactos diretos ou curtos-circuitos. |
+| RNF52 | ADTRNF01 | A massa total do robô, incluindo baterias, estruturas, fluidos e componentes, não pode exceder 3 kg antes da partida. |
+| RNF53 | ADTRNF02 | A integridade construtiva deve garantir que, durante colisões e empurrões bruscos, a soma do peso de componentes involuntariamente soltos na arena não ultrapasse 10 g para evitar penalização instantânea. |
+| RNF54 | ADTRNF05 | O dimensionamento das baterias deve assegurar a operação contínua do robô por no mínimo 5 minutos operando sob carga máxima (com motores e atuadores em travamento nominal). |
+| RNF55 | ADTRNF07 | A montagem mecânica dos eixos de tração deve ser alinhada com tolerância precisa para evitar desvios involuntários em linha reta que levem o robô diretamente às paredes da arena. |
+| RNF56 | ADTRNF08 | O projeto das rodas e materiais da banda de rodagem deve levar em conta o piso real da "piscina" do anfiteatro (concreto pintado, irregular, com canaletas e grelhas de escoamento visíveis), garantindo atrito suficiente sem prender em imperfeições do solo. |
+| RNF57 | ADTRNF09 | Nenhuma peça, lâmina, garra ou componente do robô pode causar perfurações, riscos profundos ou danos à pintura e estrutura do anfiteatro. |
+| RNF58 | ADTRNF10 | É estritamente vedado o uso de substâncias químicas, pós, sprays, chamas, armas de impacto (martelos, tambores rotativos) ou emissores de luz focada (como LEDs IR potentes) que visem inutilizar a eletrônica do oponente. |
+| RNF59 | ADTRNF11 | O desenvolvimento deve obrigatoriamente seguir a metodologia em 3 fases descrita no fluxograma, garantindo que o congelamento do CAD ocorra em conjunto pelos líderes de Integração, Análise Estrutural, Dinâmica e Fabricação. |
+| RNF60 | ADTRNF12 | A equipe deve fornecer a documentação contendo o código-fonte sob controle de versão, os diagramas funcionais do circuito elétrico e relatórios de testes práticos comprovando a leitura correta do sensor de borda, o start delay de 5 s e o comportamento seguro do sistema. |
+| RNF61 | ADTRNF14 | A lógica de leitura de sensores e alteração dos estados do robô não deve utilizar funções de delay travantes durante o combate, permitindo interrupções imediatas ao detectar a borda da arena. |
+| RNF62 | ADTRNF15 | O código-fonte deve ser gerenciado por meio de controle de versão em repositório (ex: GitHub/GitLab), com commits organizados que permitam rastrear a evolução das estratégias de combate. |
+| RNF63 | ADTRNF16 | A equipe precisa fornecer um manual passo a passo indicando as bibliotecas, compiladores, versões da IDE e procedimentos necessários para gravar o código no microcontrolador. |
+| RNF64 | ADTRNF17 | Devem ser entregues evidências e registros do código comprovando os testes de temporização de 5 s, comportamento diante de leituras inválidas de sensores e rotinas de prevenção de colisões. |
+
+
 
 <center>
 
