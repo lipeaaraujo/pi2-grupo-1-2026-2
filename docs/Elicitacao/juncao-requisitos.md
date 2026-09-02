@@ -21,95 +21,70 @@
 
 | Tipo | Rastreabilidade | Descrição |
 | --- | --- | --- |
-| RFX | ADRF05 | O robô deve utilizar sensores ópticos (ex: TCRT5000) para detectar a linha branca do dojô. | 
-| RF0X | BSRF3-8 | O robô deve priorizar ações de prevenção de saída da arena sobre ações de ataque. |
-| RFX | ADRF06 | O software embarcado deve interpretar a leitura do sensor de linha para inverter a rotação dos motores imediatamente. | 
-| RFX | ADRF11 | O microcontrolador deve converter os tempos de resposta do sensor ultrassônico em centímetros. |
-| RFX | ADRF17 | O software embarcado deve ter uma rotina de busca cega (ex: giro constante) em caso de falha de detecção no sensor central. |
-| RFX | BMRF22 | O sistema ativará um protocolo cego de evasão ao computar avarias no sensor frontal durante a colisão. |
-| RFX | BMRF02 | O microcontrolador deve processar dados do sensor ToF (Time-of-Flight) para mensurar distâncias exatas em longos alcances. |
-| RFX | BMRF03 | O sistema precisa isolar a leitura de sensores de alta latência para evitar atrasos na execução do laço principal. |
-| RFX | BMRF07 | O sistema de controle deve calcular a velocidade relativa do alvo cruzado pelos sensores oblíquos. |
-| RFX | BMRF14 | O sistema deve fundir a leitura espacial (Sensor Fusion) de múltiplos sensores cruzados para rastrear alvos velozes. | 
-| RFX | BMRF21 | O circuito precisa identificar quedas abruptas de tensão para blindar sensores sensíveis contra panes lógicas temporárias. | 
-| RFX | BMRF26 | Dois sensores ultrassônicos devem apresentar configuração paralela com ligeiro ângulo convergente para centralizar o alvo no ataque. |
-||||
-| RF0X | BSRF3-3, BSRF1-2 | O robô deve movimentar-se para aumentar seu escopo de informações e procurar o inimigo quando esse não estiver sendo detectado. |
-| RF01 | BSRF1-1, BSRF3-1, ADRF08 | O robô deve comunicar-se com os seus sensores para reconhecer inimigos e detecção de limites.; O robô deve possuir sensores (Ultrassônico HC-SR04 ou Óptico JS40F) para medir a distância e rastrear o oponente. |
-| RF0X | BSRF2-1 | O software embarcado deverá executar autonomamente a sequência de inicialização, detecção de oponente, movimentação, detecção de limites e estratégia de combate. |
-| RF0X | <> BSRF2-4, BSRF3-4 | O robô deve realizar a leitura contínua dos sensores para identificar o inimigo rapidamente e avançar em sua direção de forma agressiva, pois a estratégia adotada é focada em velocidade.;O robô deve avançar em direção ao inimigo quando ele for identificado. |
-| RF0X | BSRF3-2, BSRF3-7 | O robô deve identificar a posição relativa do inimigo durante a batalha.;O robô deve manter o rastreamento do inimigo durante a batalha sempre que possível. |
-| RF0X | BSRF3-14 | O robô deve retornar à busca pelo inimigo após concluir uma ação de evasão da borda. |
-| RFX | BMRF04, BSRF3-5 | A lógica do robô deve ativar um protocolo de recuo ao identificar a borda e o oponente na mesma direção. |
-||||
-| RFX | ADRF02, BSRF2-2, BSRF3-11 | O software deve paralisar o sistema em "estado de espera" com um temporizador por exatos 5 ± 0,2 segundos antes de qualquer movimento. | 
-| RF0X | ADRF01 | O robô deve iniciar a contagem de tempo apenas após a ativação por um botão de largada manual. |
-||||
-| RF03 | BSRF1-3, BSRF2-3, BSRF3-9 | O robô deve acionar automaticamente a descida da rampa frontal expansível apenas após o término da temporização obrigatória de 5 segundos. O retorno da rampa à posição inicial (recolhida) ao final da partida será feito manualmente.  |
-||||
-| RF05 | BSRF1-5, BSRF1-4 | O sistema do robô deve ser capaz de identificar que está sendo empurrado e reagir com mecanismos de defesa para evitar ser jogado para fora do limite do campo de batalha. |
-| RF07 | BSRF1-7 | O robô deve empurrar o adversário, com a rampa, para derrubá-lo ou tombá-lo. |
-| RF06 | BSRF1-6 | O robô deve assumir estratégias diferentes para lidar com diferentes situações. |
-||||
-| RF08 | BSRF1-8 | O sistema deve detectar situações em que a rampa não desça e executar medidas de segurança previamente definidas. |
-| RFX | BMRF24 | O algoritmo base deve registrar as falhas de aderência dos pneus para alertar o operador ao término do round. | 
-||||
-||||
-| RF0X | BSRF3-6 | O robô deve reposicionar-se quando detectar um ataque vindo pelas laterais ou pela traseira. |
-||||
-||||
-| RF0X | BSRF3-10 | O robô deve controlar os LEDs de sinalização de acordo com o estado inicial da batalha. |
-| RFX | ADRF03 | O sistema eletrônico deve acionar um LED vermelho contínuo durante os 5 segundos de espera inicial. | 
-| RFX | ADRF04 | O software deve desligar o LED vermelho e acionar um LED verde imediatamente após o término do delay de 5s. |
-||||
-| RF0X | BSRF3-13 | O robô deve possuir estados distintos para busca, ataque, empurrão, reposicionamento e fuga da borda. |
-| RFX | ADRF09 | O código deve abrigar uma máquina de estados com divisões claras entre "Busca", "Ataque" e "Borda". | 
-| RFX | ADRF14 | A programação deve travar a máquina de estados após um reset de queda de energia momentânea. | 
-| RFX | ADRF23 | O painel de controle físico deve separar nitidamente o botão de *start* de um botão de *reset* global. | 
-| RF0X | BSRF3-12 | O robô deve ajustar a atuação dos motores conforme o estado atual de combate. |
-| RFX | ADRF20 | A lógica de controle deve registrar a última posição conhecida do oponente em variáveis de estado. | 
-| RFX | BMRF15 | A máquina de estados deve prever rotinas fáceis de calibrar na arena via Monitor Serial para teste de contraste de luz. | 
-| RFX | BMRF25 | A central lógica deve executar a transição de estado "Ocioso" para "Ataque Total" em fração inferior a 15 milissegundos. | 
-||||
-| RFX | BMRF23 | A arquitetura lógica exporá portas para conexão fácil de receptores de Rádio Controle (RC) para testes motores puros. | 
-| RFX | ADRF07 | O sistema de controle (Ponte H) deve inverter a polaridade da corrente entregue aos motores (frente/ré). | 
-| RFX | ADRF15 | O circuito elétrico deve dispor de um módulo Step-Up (ex: XL6009) para elevar a tensão enviada aos motores, se necessário. | 
-| RFX | ADRF10 | O software deve implementar o controle PWM (Pulse Width Modulation) para variar a velocidade dos motores nas curvas. | 
-| RFX | ADRF13 | O circuito de potência deve interromper instantaneamente a corrente dos motores ao acionamento da chave geral. | 
-| RFX | BMRF11 | O sistema eletrônico deve utilizar controladores ESC para a operação de motores *Brushless*, caso ocorra a adoção desse formato. | 
-||||
-| RFX | ADRF12 | O sistema deve possuir filtro via software (debounce ou média móvel) contra falsos positivos nos sensores. |
-||||
-| RFX | ADRF16 | O robô deve acionar o módulo de aumento de aderência (bomba de vácuo, se houver) apenas via software após o tempo de espera. |
-||||
-| RFX | ADRF18 | Os atuadores devem receber potência simultânea com torque suficiente para empurrar 3kg continuamente. | 
-||||
-| RFX | ADRF19 | O sistema deve permitir a calibração prévia dos limiares de luz dos sensores de refletância no próprio código ou em botões auxiliares. |
-||||
-| RFX | ADRF21 | O circuito deve aferir a tensão da bateria e acionar alertas visuais caso a carga atinja níveis críticos. | 
-| RFX | BMRF18 | A programação deve compensar a perda de tensão da bateria via multiplicação interna no valor base do PWM. | 
-||||
-| RFX | ADRF22 | O software embarcado deve gravar registros operacionais básicos (ex: interrupções acionadas) em memória EEPROM. |
-||||
-||||
-| RFX | BMRF01 | O robô deve comutar entre rotinas de combate a partir da leitura de chaves seletoras antes do início da partida. |
-||||
-| RFX | BMRF05 | O controlador de tração deve aplicar frenagem ativa no exato instante de detecção da linha branca. | 
-||||
-| RFX | BMRF06 | O software embarcado deve interpretar dados de uma Unidade Inercial (IMU) para avaliar derrapagens. | 
-||||
-| RFX | BMRF09 | O código precisa penalizar qualquer comportamento de "giro infinito" no mesmo eixo por meio de lógica condicional. | 
-| RFX | BMRF08 | A programação deve acionar um giro forçado em baixa velocidade ao confirmar contato físico sem visão frontal direta. | 
-| RFX | BMRF13 | A lógica autônoma deve executar manobras em arco em vez de paradas com giros de 90 graus secos. | 
-| RFX | BMRF16 | O microcontrolador deve disparar um padrão de busca em polígono (avanço e giro) após varreduras circulares infrutíferas. |
-||||
-||||
-||||
-| RFX | BMRF10 | O robô deve possuir lógica de ataque bidirecional em espelho para aproveitar a presença de rampas em ambas as extremidades. | 
-| RFX | BMRF12 | O robô deve acionar módulos transmissores de telemetria de maneira restrita aos treinos para ajuste de parâmetros. | 
-| RFX | BMRF17 | O sistema acionará eletroímãs dinâmicos na base para elevar a força normal ao pressentir contato direto iminente. |
-| RFX | BMRF19 | O software precisará modular a curva de aceleração de forma gradativa para anular o risco de "empinada" frontal. | 
-| RFX | BMRF20 | O software embarcado deve reportar via Monitor Serial os valores exatos de resposta (Ping) durante a calibração de bancada. | 
+| RF01 | ADRF05 | O robô deve utilizar sensores ópticos (ex: TCRT5000) para detectar a linha branca do dojô. | 
+| RF02 | BMRF05 | O controlador de tração deve aplicar frenagem ativa no exato instante de detecção da linha branca. | 
+| RF03 | BSRF3-8 | O robô deve priorizar ações de prevenção de saída da arena sobre ações de ataque. |
+| RF04 | ADRF06 | O software embarcado deve interpretar a leitura do sensor de linha para inverter a rotação dos motores imediatamente. | 
+| RF05 | ADRF11 | O microcontrolador deve converter os tempos de resposta do sensor ultrassônico em centímetros. |
+| RF06 | ADRF17 | O software embarcado deve ter uma rotina de busca cega (ex: giro constante) em caso de falha de detecção no sensor central. |
+| RF07 | BMRF22 | O sistema ativará um protocolo cego de evasão ao computar avarias no sensor frontal durante a colisão. |
+| RF08 | BMRF02 | O microcontrolador deve processar dados do sensor ToF (Time-of-Flight) para mensurar distâncias exatas em longos alcances. |
+| RF09 | BMRF03 | O sistema precisa isolar a leitura de sensores de alta latência para evitar atrasos na execução do laço principal. |
+| RF10 | BMRF07 | O sistema de controle deve calcular a velocidade relativa do alvo cruzado pelos sensores oblíquos. |
+| RF11 | BMRF14 | O sistema deve fundir a leitura espacial (Sensor Fusion) de múltiplos sensores cruzados para rastrear alvos velozes. | 
+| RF12 | BMRF21 | O circuito precisa identificar quedas abruptas de tensão para blindar sensores sensíveis contra panes lógicas temporárias. | 
+| RF13 | BMRF26 | Dois sensores ultrassônicos devem apresentar configuração paralela com ligeiro ângulo convergente para centralizar o alvo no ataque. |
+| RF14 | BSRF3-3, BSRF1-2 | O robô deve movimentar-se para aumentar seu escopo de informações e procurar o inimigo quando esse não estiver sendo detectado. |
+| RF15 | BSRF1-1, BSRF3-1, ADRF08 | O robô deve comunicar-se com os seus sensores para reconhecer inimigos e detecção de limites.; O robô deve possuir sensores (Ultrassônico HC-SR04 ou Óptico JS40F) para medir a distância e rastrear o oponente. |
+| RF16 | BSRF2-1 | O software embarcado deverá executar autonomamente a sequência de inicialização, detecção de oponente, movimentação, detecção de limites e estratégia de combate. |
+| RF17 | <> BSRF2-4, BSRF3-4 | O robô deve realizar a leitura contínua dos sensores para identificar o inimigo rapidamente e avançar em sua direção de forma agressiva, pois a estratégia adotada é focada em velocidade.;O robô deve avançar em direção ao inimigo quando ele for identificado. |
+| RF18 | BSRF3-2, BSRF3-7 | O robô deve identificar a posição relativa do inimigo durante a batalha.;O robô deve manter o rastreamento do inimigo durante a batalha sempre que possível. |
+| RF19 | BSRF3-14 | O robô deve retornar à busca pelo inimigo após concluir uma ação de evasão da borda. |
+| RF20 | BMRF04, BSRF3-5 | A lógica do robô deve ativar um protocolo de recuo ao identificar a borda e o oponente na mesma direção. |
+| RF21 | ADRF02, BSRF2-2, BSRF3-11 | O software deve paralisar o sistema em "estado de espera" com um temporizador por exatos 5 ± 0,2 segundos antes de qualquer movimento. | 
+| RF22 | ADRF01 | O robô deve iniciar a contagem de tempo apenas após a ativação por um botão de largada manual. |
+| RF23 | BSRF1-3, BSRF2-3, BSRF3-9 | O robô deve acionar automaticamente a descida da rampa frontal expansível apenas após o término da temporização obrigatória de 5 segundos. O retorno da rampa à posição inicial (recolhida) ao final da partida será feito manualmente.  |
+| RF24 | BSRF1-5, BSRF1-4 | O sistema do robô deve ser capaz de identificar que está sendo empurrado e reagir com mecanismos de defesa para evitar ser jogado para fora do limite do campo de batalha. |
+| RF25 | BSRF1-7 | O robô deve empurrar o adversário, com a rampa, para derrubá-lo ou tombá-lo. |
+| RF26 | BSRF1-6 | O robô deve assumir estratégias diferentes para lidar com diferentes situações. |
+| RF27 | BSRF1-8 | O sistema deve detectar situações em que a rampa não desça e executar medidas de segurança previamente definidas. |
+| RF28 | BMRF24 | O algoritmo base deve registrar as falhas de aderência dos pneus para alertar o operador ao término do round. | 
+| RF29 | BSRF3-6 | O robô deve reposicionar-se quando detectar um ataque vindo pelas laterais ou pela traseira. |
+| RF30 | BSRF3-10 | O robô deve controlar os LEDs de sinalização de acordo com o estado inicial da batalha. |
+| RF31 | ADRF03 | O sistema eletrônico deve acionar um LED vermelho contínuo durante os 5 segundos de espera inicial. | 
+| RF32 | ADRF04 | O software deve desligar o LED vermelho e acionar um LED verde imediatamente após o término do delay de 5s. |
+| RF33 | ADRF09 | O código deve abrigar uma máquina de estados com divisões claras entre "Busca", "Ataque" e "Borda". | 
+| RF34 | **BSRF3-13** | O robô deve possuir estados distintos para busca, ataque, empurrão, reposicionamento e fuga da borda. |
+| RF35 | BMRF01 | O robô deve comutar entre rotinas de combate a partir da leitura de chaves seletoras antes do início da partida. |
+| RF36 | ADRF18 | Os atuadores devem receber potência simultânea com torque suficiente para empurrar 3kg continuamente. | 
+| RF37 | ADRF14 | A programação deve travar a máquina de estados após um reset de queda de energia momentânea. | 
+| RF38 | ADRF23 | O painel de controle físico deve separar nitidamente o botão de *start* de um botão de *reset* global. | 
+| RF39 | BSRF3-12 | O robô deve ajustar a atuação dos motores conforme o estado atual de combate. |
+| RF40 | ADRF20 | A lógica de controle deve registrar a última posição conhecida do oponente em variáveis de estado. | 
+| RF41 | BMRF15 | A máquina de estados deve prever rotinas fáceis de calibrar na arena via Monitor Serial para teste de contraste de luz. | 
+| RF42 | BMRF25 | A central lógica deve executar a transição de estado "Ocioso" para "Ataque Total" em fração inferior a 15 milissegundos. | 
+| RF44 | BMRF23 | A arquitetura lógica exporá portas para conexão fácil de receptores de Rádio Controle (RC) para testes motores puros. | 
+| RF45 | ADRF07 | O sistema de controle (Ponte H) deve inverter a polaridade da corrente entregue aos motores (frente/ré). | 
+| RF46 | ADRF15 | O circuito elétrico deve dispor de um módulo Step-Up (ex: XL6009) para elevar a tensão enviada aos motores, se necessário. | 
+| RF47 | ADRF10 | O software deve implementar o controle PWM (Pulse Width Modulation) para variar a velocidade dos motores nas curvas. | 
+| RF48 | ADRF13 | O circuito de potência deve interromper instantaneamente a corrente dos motores ao acionamento da chave geral. | 
+| RF49 | BMRF11 | O sistema eletrônico deve utilizar controladores ESC para a operação de motores *Brushless*, caso ocorra a adoção desse formato. | 
+| RF50 | ADRF12 | O sistema deve possuir filtro via software (debounce ou média móvel) contra falsos positivos nos sensores. |
+| RF51 | ADRF16 | O robô deve acionar o módulo de aumento de aderência (bomba de vácuo, se houver) apenas via software após o tempo de espera. |
+| RF52 | ADRF19 | O sistema deve permitir a calibração prévia dos limiares de luz dos sensores de refletância no próprio código ou em botões auxiliares. |
+| RF53 | ADRF21 | O circuito deve aferir a tensão da bateria e acionar alertas visuais caso a carga atinja níveis críticos. | 
+| RF54 | BMRF18 | A programação deve compensar a perda de tensão da bateria via multiplicação interna no valor base do PWM. | 
+| RF55 | ADRF22 | O software embarcado deve gravar registros operacionais básicos (ex: interrupções acionadas) em memória EEPROM. |
+| RF56 | BMRF06 | O software embarcado deve interpretar dados de uma Unidade Inercial (IMU) para avaliar derrapagens. | 
+| RF57 | BMRF09 | O código precisa penalizar qualquer comportamento de "giro infinito" no mesmo eixo por meio de lógica condicional. | 
+| RF58 | BMRF08 | A programação deve acionar um giro forçado em baixa velocidade ao confirmar contato físico sem visão frontal direta. | 
+| RF59 | BMRF13 | A lógica autônoma deve executar manobras em arco em vez de paradas com giros de 90 graus secos. | 
+| RF60 | BMRF16 | O microcontrolador deve disparar um padrão de busca em polígono (avanço e giro) após varreduras circulares infrutíferas. |
+| RF61 | BMRF10 | O robô deve possuir lógica de ataque bidirecional em espelho para aproveitar a presença de rampas em ambas as extremidades. | 
+| RF62 | BMRF12 | O robô deve acionar módulos transmissores de telemetria de maneira restrita aos treinos para ajuste de parâmetros. | 
+| RF63 | BMRF17 | O sistema acionará eletroímãs dinâmicos na base para elevar a força normal ao pressentir contato direto iminente. |
+| RF64 | BMRF19 | O software precisará modular a curva de aceleração de forma gradativa para anular o risco de "empinada" frontal. | 
+| RF65 | BMRF20 | O software embarcado deve reportar via Monitor Serial os valores exatos de resposta (Ping) durante a calibração de bancada. | 
 
 
 
@@ -176,6 +151,13 @@ Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 
 <center>
 
-Fonte: M. Raphael; B. Maria. 2026.
+Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 
 </center>
+
+
+## Histórico de Versões
+
+| Versão | Data | Descrição | Autor(es) | Revisor(es) |
+| ------ | ---- | --------- | --------- | ----------- |
+| 0.1 | 01/09/2026 | Junção dos requisitos tabelas 1 e 2 | [Felipe Amorim](https://gitlab.com/lipeaaraujo), [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva)  |  |
