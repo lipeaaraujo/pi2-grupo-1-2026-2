@@ -4,6 +4,7 @@ theme:
 
 nav:
   - Introdução: index.md
+  - Guia de contribuição: guia-contribuicao.md
   - Elicitação:
     - Brainstorming:
       - Introdução: Elicitacao/brainstorm/README.md
@@ -12,3 +13,6 @@ nav:
       - Brainstorming - 28/08: Elicitacao/brainstorm/brainstorming-2026-08-28.md
     - Análise de documentação: Elicitacao/analise-documentos.md
     - Benchmarking: Elicitacao/benchmarking.md
+  - Modelos:
+    - Estrutura: Modelos/estrutura.md
+    - Coautoria: coautoria.md
