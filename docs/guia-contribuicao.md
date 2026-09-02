@@ -49,7 +49,7 @@ docs: adiciona página de modelagem
 Co-authored-by: Nome do Integrante <email-do-integrante>
 ```
 
-Consulte a [lista de mensagens de coautoria](../coautoria.md) para copiar os dados dos integrantes.
+Consulte a [lista de mensagens de coautoria](coautoria.md) para copiar os dados dos integrantes.
 
 ## Padrão de merge request
 
