@@ -7,36 +7,47 @@ Foi usada na leitura do regulamento oficial e do fluxograma do projeto para extr
 Foi usada mapeando passo a passo a sequência de ações que o robô precisa executar do início ao fim de uma partida. Ao detalhar esse fluxo operacional (*ligar → aguardar 5 s → buscar oponente → atacar ou desviar da borda*),foi possivel ter uma ideia da estrutura da Máquina de Estados do software e os requisitos de tempo de resposta em tempo real.
 
 ### Brainstorm Solo
+
 Foi o meu processo de observação das fotos do ambiente e antecipação de problemas práticos de engenharia. Essa reflexão me permitiu presumir os requisitos que não constavam diretamente no papel, como a necessidade de lidar com as imperfeições e grelhas do piso do tablado, a variação da luz solar nos sensores ópticos e a prevenção da lista preta no chão.
 
-## Requisitos Funcionais (RF)
+## Requisitos Elicitados
+
+**Legenda das Tabelas 1 e 2:**
+
+- ADTRFx: Requisitos funcionais elicitados pela Análise de Documento e Tarefas.
+- ADTRNFx: Requisitos não funcionais elicitados pela Análise de Documento e Tarefas.
+
+### Requisitos Funcionais (RF)
 
 | Código | Nome | Descrição |
 | :--- | :--- | :--- |
-| **ADTRF01** | **Rotina do Temporizador de Partida (Start Delay)** | O robô deve integrar um temporizador de precisão no código que, ao receber o comando de início (botão físico/chave de partida), mantenha o robô absolutamente estático durante o intervalo estrito de 5 ± 0,2 segundos. Qualquer ativação de motor antes desse período deve ser travada via firmware. |
-| **ADTRF02** | **Sinalização do Estado do Combate** | O sistema deve controlar uma saída visual acionando um LED indicador vermelho visível durante a contagem regressiva de 5 s e alternar para um LED verde visível assim que o combate for efetivamente liberado. |
-| **ADTRF03** | **Navegação 100% Autônoma** | O software deve tomar todas as decisões de navegação, busca, ataque e esquiva de forma independente. O sistema não pode depender ou aceitar qualquer tipo de comunicação sem fio (Wi-Fi, Bluetooth, RF) ou por cabo durante a disputa. |
-| **ADTRF04** | **Máquina de Estados e Tratamento de Exceções** | O código deve possuir uma máquina de estados bem definida (Ex: *Início*, *Espera*, *Busca*, *Ataque*, *Recuo da Borda/Parede*) e conter rotinas de tratamento de falhas para evitar comportamentos indefinidos diante de leituras de sensores corrompidas ou ruídos. |
-| **ADTRF05** | **Segurança contra Autoinicialização** | Caso ocorra queda de tensão, reinicialização acidental do microcontrolador ou restauração de energia, o robô deve entrar obrigatoriamente em estado de bloqueio e não poderá acionar os motores até que seja dado um novo comando manual de ativação. |
-| **ADTRF06** | **Envelope Dimensional de Largada** | A estrutura física do robô deve ser projetada para que, no momento do *setup* inicial, ele caiba completamente dentro de uma caixa ou gabarito de 20 × 20 cm (largura e comprimento), sem restrição de limite máximo para a altura. |
-| **ADTRF07** | **Sistemas de Expansão Mecânica** | Caso a equipe adote mecanismos que se desdobram ou expandem para aumentar o campo de ataque após a largada, eles devem ser acionados mecanicamente ou eletricamente apenas após os 5 s iniciais e não podem se soltar da estrutura principal. |
-| **ADTRF08** | **Proteção Físico-Mecânica para Inspeção** | O chassi deve ser dotado de proteções sacáveis cobrindo rampas afiadas, quinas e pontas que só poderão ser removidas pelos operadores na arena após a permissão formal do juiz. |
-| **ADTRF09** | **Detecção da Fita Preta e Prevenção de Colisão em Paredes** | O robô deve ler o contraste do piso para reconhecer os limites do quadrado, que seria de cor preta, que acarretaria em derrota. |
-| **ADTRF10** | **Desligamento Geral de Emergência** | A arquitetura elétrica deve contar com um *kill switch* (chave mecânica de segurança) de acionamento direto, desprovido de dependência de software, posicionado de forma visível e acessível no exterior do chassi para corte total da energia. |
-| **ADTRF11** | **Proteções contra Sobrecorrente e Sobreaquecimento** | O circuito de potência deve conter fusíveis dimensionados para o pico de corrente travada dos motores e ter isolamento térmico/mecânico na célula das baterias contra impactos diretos ou curtos-circuitos. |
-| **ADTRF12** | **Acionamento de Módulos de Força Normal** | O robô pode acionar sistemas de otimização de aderência ao piso, como turbinas para efeito solo (vácuo) ou conjuntos magnéticos de neodímio, desde que operem integrados à alimentação elétrica do robô. |
-| **ADTRF13** | **Contagem Regressiva de Precisão** | O programa deve implementar uma rotina de *delay* ou temporizador acurado via *timers* do microcontrolador que conte exatamente 5 ± 0,2 segundos após o acionamento do botão de partida. |
-| **ADTRF14** | **Bloqueio Físico durante a Espera** | Durante a contagem de 5 s, o código deve manter as saídas dos motores (PWM e pinos de direção) desativadas para impedir qualquer deslocamento prematuro que cause penalidade. |
-| **ADTRF15** | **Troca de Sinais Visuais** | O software deve chavear o pino de saída do LED indicador para vermelho alto (`HIGH`) no início dos 5 s e alternar para verde alto (`HIGH`) e vermelho baixo (`LOW`) imediatamente ao término da contagem. |
-| **ADTRF16** | **Estruturação em Máquina de Estados** | O código deve ser estruturado utilizando uma máquina de estados finitos (*Finite State Machine*) com os seguintes estados principais bem definidos:<br>• `ESTADO_START_DELAY`: Executa a rotina de espera de 5 s.<br>• `ESTADO_BUSCA`: Controla a movimentação de varredura no círculo para localizar o oponente via sensores.<br>• `ESTADO_ATAQUE`: Aplica aceleração máxima aos motores na direção detectada do adversário.<br>• `ESTADO_EVITAR_PAREDE`: Sobrescreve a ordem de ataque e executa uma manobra evasiva (recuo e rotação) ao detectar a fita preta do círculo ou proximidade da parede do anfiteatro. |
-| **ADTRF17** | **Tratamento de Exceções e Filtragem** | O código deve implementar algoritmos de filtragem de sinal (como média móvel ou *debounce*) para leituras de sensores, evitando falsos positivos causados pelas imperfeições do piso ou ruídos de iluminação do anfiteatro. |
-| **ADTRF18** | **Trava de Segurança pós-Reset** | O programa deve inicializar o microcontrolador em um estado de bloqueio padrão (`ESTADO_STANDBY`) de modo que uma reinicialização não desejada (devido a quedas de tensão) exija novo acionamento do botão para reiniciar. |
-| **ADTRF19** | **Controle de Trajetória e Correção** | O software deve incluir uma rotina de controle nos motores (como um controlador PID simples) para corrigir desvios no alinhamento e garantir movimentação retilínea, evitando colisões contra as paredes laterais da arena. |
-| **ADTRF20** | **Acionamento de Atuadores Opcionais** | Caso sejam utilizados sistemas de sucção por bomba de vácuo, o código deve prever o acionamento sincronizado desses atuadores junto com o estado de combate ou de ataque. |
+| **ADTRF01** | **Rotina do Temporizador de Partida (Start Delay)** | O robô deve integrar um temporizador de precisão no código que, ao receber o comando de início (botão físico/chave de partida), mantenha o robô absolutamente estático durante o intervalo estrito de 5 ± 0,2 segundos. |
+| **ADTRF02** | **Rotina do Temporizador de Partida (Start Delay)** | Qualquer ativação de motor antes de 5 ± 0,2 segundos deve ser travada via firmware. |
+| **ADTRF03** | **Sinalização do Estado do Combate** | O sistema deve controlar uma saída visual acionando um LED indicador vermelho visível durante a contagem regressiva de 5 s e alternar para um LED verde visível assim que o combate for efetivamente liberado. |
+| **ADTRF04** | **Navegação 100% Autônoma** | O software deve tomar todas as decisões de navegação, busca, ataque e esquiva de forma independente. |
+| **ADTRF05** | **Navegação 100% Autônoma** | O sistema não pode depender ou aceitar qualquer tipo de comunicação sem fio (Wi-Fi, Bluetooth, RF) ou por cabo durante a disputa. |
+| **ADTRF04** | **Máquina de Estados e Tratamento de Exceções** | O código deve possuir uma máquina de estados bem definida (Ex: *Início*, *Espera*, *Busca*, *Ataque*, *Recuo da Borda/Parede*). |
+| **ADTRF05** | **Máquina de Estados e Tratamento de Exceções** | O código deve conter rotinas de tratamento de falhas para evitar comportamentos indefinidos diante de leituras de sensores corrompidas ou ruídos. |
+| **ADTRF06** | **Segurança contra Autoinicialização** | Caso ocorra queda de tensão, reinicialização acidental do microcontrolador ou restauração de energia, o robô deve entrar obrigatoriamente em estado de bloqueio e não poderá acionar os motores até que seja dado um novo comando manual de ativação. |
+| **ADTRF07** | **Envelope Dimensional de Largada** | A estrutura física do robô deve ser projetada para que, no momento do *setup* inicial, ele caiba completamente dentro de uma caixa ou gabarito de 20 × 20 cm (largura e comprimento), sem restrição de limite máximo para a altura. |
+| **ADTRF08** | **Sistemas de Expansão Mecânica** | Caso a equipe adote mecanismos que se desdobram ou expandem para aumentar o campo de ataque após a largada, eles devem ser acionados mecanicamente ou eletricamente apenas após os 5 s iniciais e não podem se soltar da estrutura principal. |
+| **ADTRF09** | **Proteção Físico-Mecânica para Inspeção** | O chassi deve ser dotado de proteções sacáveis cobrindo rampas afiadas, quinas e pontas que só poderão ser removidas pelos operadores na arena após a permissão formal do juiz. |
+| **ADTRF10** | **Detecção da Fita Preta e Prevenção de Colisão em Paredes** | O robô deve ler o contraste do piso para reconhecer os limites do quadrado, que seria de cor preta, que acarretaria em derrota. |
+| **ADTRF11** | **Desligamento Geral de Emergência** | A arquitetura elétrica deve contar com um *kill switch* (chave mecânica de segurança) de acionamento direto, desprovido de dependência de software, posicionado de forma visível e acessível no exterior do chassi para corte total da energia. |
+| **ADTRF12** | **Proteções contra Sobrecorrente e Sobreaquecimento** | O circuito de potência deve conter fusíveis dimensionados para o pico de corrente travada dos motores e ter isolamento térmico/mecânico na célula das baterias contra impactos diretos ou curtos-circuitos. |
+| **ADTRF13** | **Acionamento de Módulos de Força Normal** | O robô pode acionar sistemas de otimização de aderência ao piso, como turbinas para efeito solo (vácuo) ou conjuntos magnéticos de neodímio, desde que operem integrados à alimentação elétrica do robô. |
+| **ADTRF14** | **Contagem Regressiva de Precisão** | O programa deve implementar uma rotina de *delay* ou temporizador acurado via *timers* do microcontrolador que conte exatamente 5 ± 0,2 segundos após o acionamento do botão de partida. |
+| **ADTRF15** | **Bloqueio Físico durante a Espera** | Durante a contagem de 5 s, o código deve manter as saídas dos motores (PWM e pinos de direção) desativadas para impedir qualquer deslocamento prematuro que cause penalidade. |
+| **ADTRF16** | **Troca de Sinais Visuais** | O software deve chavear o pino de saída do LED indicador para vermelho alto (`HIGH`) no início dos 5 s e alternar para verde alto (`HIGH`) e vermelho baixo (`LOW`) imediatamente ao término da contagem. |
+| **ADTRF17** | **Estruturação em Máquina de Estados** | O código deve ser estruturado utilizando uma máquina de estados finitos (*Finite State Machine*) com os seguintes estados principais bem definidos:<br>• `ESTADO_START_DELAY`: Executa a rotina de espera de 5 s.<br>• `ESTADO_BUSCA`: Controla a movimentação de varredura no círculo para localizar o oponente via sensores.<br>• `ESTADO_ATAQUE`: Aplica aceleração máxima aos motores na direção detectada do adversário.<br>• `ESTADO_EVITAR_PAREDE`: Sobrescreve a ordem de ataque e executa uma manobra evasiva (recuo e rotação) ao detectar a fita preta do círculo ou proximidade da parede do anfiteatro. |
+| **ADTRF18** | **Tratamento de Exceções e Filtragem** | O código deve implementar algoritmos de filtragem de sinal (como média móvel ou *debounce*) para leituras de sensores, evitando falsos positivos causados pelas imperfeições do piso ou ruídos de iluminação do anfiteatro. |
+| **ADTRF19** | **Trava de Segurança pós-Reset** | O programa deve inicializar o microcontrolador em um estado de bloqueio padrão (`ESTADO_STANDBY`) de modo que uma reinicialização não desejada (devido a quedas de tensão) exija novo acionamento do botão para reiniciar. |
+| **ADTRF20** | **Controle de Trajetória e Correção** | O software deve incluir uma rotina de controle nos motores (como um controlador PID simples) para corrigir desvios no alinhamento e garantir movimentação retilínea, evitando colisões contra as paredes laterais da arena. |
+| **ADTRF21** | **Acionamento de Atuadores Opcionais** | Caso sejam utilizados sistemas de sucção por bomba de vácuo, o código deve prever o acionamento sincronizado desses atuadores junto com o estado de combate ou de ataque. |
 
 ---
 
-## Requisitos Não Funcionais (RNF)
+### Requisitos Não Funcionais (RNF)
 
 | Código | Nome | Descrição |
 | :--- | :--- | :--- |
@@ -74,3 +85,4 @@ Documentos disponibilizados pelos professores, que estão no google drive;https:
 | 0.1 | 27/08/2026 | Realização inicial dos Requisitos | [André João](https://gitlab.com/andrezinhojoao3) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
 | 0.2 | 01/09/2026 | Ajustes, e adição do método usado | [André João](https://gitlab.com/andrezinhojoao3) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
 | 0.3 | 02/09/2026 | Normalização das tabelas, dos códigos e das unidades de medida | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  |
+| 0.4 | 02/09/2026 | Correções nos requisitos e na estrutura | [Maria Barbosa](https://gitlab.com/m4dud01) |  |
