@@ -29,11 +29,27 @@ Representa o robô como uma caixa-preta, mostrando apenas as entradas e saídas 
 
 Passo 1: Operador, Dojô e Oponente -> Passo 2: Robô de sumô (processo único) -> Passo 3: Movimento do robô
 
+<center>
+
+![Diagrama de contexto (nível 0) do DFD do robô de sumô](../assets/dfd-nivel-0-contexto.png)
+
+Figura 1: diagrama de contexto (nível 0). Fonte: elaborado pelos autores.
+
+</center>
+
 ### Nível 1 — Diagrama detalhado
 
 Abre o processo central em subprocessos, mostrando o caminho interno da informação.
 
 Passo 1: Ambiente / operador -> Passo 2: Detectar sensores (borda e oponente) -> Passo 3: Processar estratégia (decisão de movimento) -> Passo 4: Controlar motores (comandos de acionamento) -> Passo 5: Atuadores (rodas/motores)
+
+<center>
+
+![Diagrama detalhado (nível 1) do DFD do robô de sumô](../assets/dfd-nivel-1-detalhado.png)
+
+Figura 2: diagrama detalhado (nível 1). Fonte: elaborado pelos autores.
+
+</center>
 
 ## Requisitos Elicitados
 
@@ -82,3 +98,4 @@ Fonte: elaborado pelos autores a partir do DFD.
 | Data | Versão | Descrição | Autor |
 | ---- | ------ | --------- | ----- |
 | 01/09/2026 | 0.1 | Criação do esqueleto do DFD (documento temporário, componentes genéricos) | [Ninja Haiyai](https://gitlab.com/ninjahaiyai) |
+| 01/09/2026 | 0.2 | Adição dos diagramas de contexto (nível 0) e detalhado (nível 1) | [gabryelns](https://gitlab.com/gabryelns) |
