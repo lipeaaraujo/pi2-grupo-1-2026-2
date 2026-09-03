@@ -86,5 +86,5 @@ Fonte: Autores. 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 01/09/2026 | Documentação da técnica e requisitos elicitados | Brunna Louise Martins Rocha | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
+| 0.1 | 01/09/2026 | Documentação da técnica e requisitos elicitados | [Brunna Louise Martins Rocha](https://gitlab.com/brunna-martins) | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
 | 0.2 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |

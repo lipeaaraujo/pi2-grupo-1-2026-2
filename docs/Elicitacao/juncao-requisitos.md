@@ -191,4 +191,5 @@ Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 01/09/2026 | Introdução + Junção dos requisitos presentes nas tabelas 1 e 2 | [Felipe Amorim](https://gitlab.com/lipeaaraujo), [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva)  |  |
+| 0.1 | 01/09/2026 | Introdução + Junção dos requisitos, presentes nas tabelas 1 e 2 | [Felipe Amorim](https://gitlab.com/lipeaaraujo), [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva)  |  |
+| 1.0 | 02/09/2026 | Adição dos requisitos do artefato `analise-documentos-e-tarefas.md`, presentes nas tabelas 1 e 2 | [Maria Barbosa](https://gitlab.com/m4dud01) |  |
