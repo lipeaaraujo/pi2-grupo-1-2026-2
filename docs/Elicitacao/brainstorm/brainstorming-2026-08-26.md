@@ -1,3 +1,5 @@
+# Brainstorming 26/08
+
 ## Metodologia
 
 Esse *brainstorm* foi realizado no dia 26 de agosto de 2026. Esta sessão contou com 11 integrantes do grupo, de diferentes áreas, e durou aproximadamente 1h20min. Não foi direcionada com perguntas estruturadas, mas contou com um facilitador conduzindo a reunião de forma informal para debater as definições do projeto e a estrutura do robô em diferentes cenários de arena.

@@ -1,3 +1,7 @@
+# Brainstorming
+
+## Introdução
+
 O brainstorming é uma técnica de elitação de requisitos que visa estimular a criatividade e a geração de ideias em grupo. Durante uma sessão de brainstorming, os participantes são incentivados a compartilhar suas ideias livremente, sem julgamentos ou críticas, promovendo um ambiente colaborativo e inovador.
 
 O motivo da escolha da técnica de brainstorming foi a necessidade de explorar diferentes perspectivas e ideias para o desenvolvimento do projeto, especialmente em uma fase inicial, onde ainda há muitas incertezas e lacunas de conhecimento.

@@ -1,4 +1,4 @@
-# Documento de Análise de Requisitos: Benchmarking - Robô Sumô Autônomo (3kg)
+# Benchmarking
 
 **Projeto:** Projeto Integrador 2 (PI2)
 

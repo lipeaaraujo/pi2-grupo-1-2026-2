@@ -1,3 +1,5 @@
+# Junção dos Requisitos
+
 ## Introdução
 
 Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivos das atividades de elicitação realizadas pela equipe. A junção dessas informações serviu para organizar os requisitos e reutilizá-los na aplicação da técnica MoSCoW.

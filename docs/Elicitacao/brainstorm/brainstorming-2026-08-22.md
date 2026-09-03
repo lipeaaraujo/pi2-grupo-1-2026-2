@@ -1,3 +1,5 @@
+# Brainstorming 22/08
+
 ## Metodologia
 
 Esse *brainstorm* foi o primeira a ser realizado, no dia 22 de Agosto de 2026. Esta sessão contou com 12 integrantes do grupo, de diferentes áreas, e durou exatamente 1 hora, 0 minutos e 37 segundos. Não foi direcionada com perguntas estruturadas, mas havia o facilitador conduzindo a reunião.

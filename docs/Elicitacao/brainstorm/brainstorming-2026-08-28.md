@@ -1,3 +1,5 @@
+# Brainstorming 28/08
+
 ## Metodologia
 
 Para realização da técnica, nos reunimos presencialmente em um grupo de 15 participantes, sendo que um deles assumiu o papel de facilitador. Utilizamos a ferramenta **Excalidraw** como quadro branco virtual para registrar as ideias geradas durante a sessão.
