@@ -6,8 +6,15 @@ nav:
   - Introdução: index.md
   - Guia de contribuição: guia-contribuicao.md
   - Elicitação:
+    - Brainstorming:
+      - Introdução: Elicitacao/brainstorm/README.md
+      - Brainstorming - 22/08: Elicitacao/brainstorm/brainstorming-2026-08-22.md
+      - Brainstorming - 26/08: Elicitacao/brainstorm/brainstorming-2026-08-26.md
+      - Brainstorming - 28/08: Elicitacao/brainstorm/brainstorming-2026-08-28.md
     - Análise de documentação: Elicitacao/analise-documentos.md
     - Benchmarking: Elicitacao/benchmarking.md
+    - Análise de documentos e tarefas: Elicitacao/analise-documentos-e-tarefas.md
+    - Junção de Requisitos: Elicitacao/juncao-requisitos.md
   - Modelos:
     - Estrutura: Modelos/estrutura.md
     - Coautoria: coautoria.md
