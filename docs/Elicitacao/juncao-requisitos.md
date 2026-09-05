@@ -9,6 +9,8 @@ Nesta etapa, foram reunidos os requisitos identificados a partir de seis arquivo
 
 **Legenda das Tabelas 1 e 2:**
 
+- RFx: Requisito funcional nº x
+- RFNx: Requisito não funcional nº x
 - BSRF1-x: Requisitos funcionais elicitados pelo BRrainstorming do dia 22/08/2026.
 - BSRN1-x: Requisitos não funcionais elicitados pelo Brainstorming do dia 22/08/2026.
 - BSRF2-x: Requisitos funcionais elicitados pelo Brainstorming do dia 26/08/2026.

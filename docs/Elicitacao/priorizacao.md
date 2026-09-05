@@ -12,24 +12,48 @@ passos de como foi realizado a técnica (ex: citar sobre as "regras", sobre a qu
 
 A técnica de priorização MoSCoW foi escolhida devido à sua simplicidade e eficácia em categorizar requisitos em quatro grupos distintos: Must have (Deve ter), Should have (Deveria ter), Could have (Poderia ter) e Won't have (Não terá). O objetivo principal é garantir que os requisitos mais críticos sejam atendidos primeiro, enquanto os menos importantes podem ser adiados ou descartados.
 
-A técnica MoSCoW funciona por meio de uma sessão colaborativa, onde requisito é discutido e classificado de acordo com sua importância. Durante a sessão, foram estabelecidas regras claras para garantir que todos os participantes tivessem voz e que as decisões fossem baseadas em consenso.
+A técnica MoSCoW funciona por meio de uma sessão colaborativa, onde requisito é discutido e classificado de acordo com sua importância. Durante a sessão, foram estabelecidas regras claras para garantir que todos os participantes tivessem voz e que as decisões fossem baseadas em consenso. Antes do início da sessão um dos participantes foi designado como facilitador, responsável por conduzir a discussão e garantir que o processo fosse seguido corretamente.
 
-## Título
+<font size="3"><p style="text-align: center">**Tabela 1 - Envolvidos na Priorização** </p></font>
 
-colocar informações ou estrutura que faz sentido para a técnica
+| **Membros**                       | **Função**    |
+| --------------------------------- | ------------- |
+| Rodrigo de Andrade Lima Orlandi | Facilitador |
+| Samuel Campos Rocha              | Participante  |
+| Felipe Amorim de Araújo | Participante |
+| Brunna Louise Martins Rocha      | Participante  |
+| Raphael Mendes da Silva | Participante  |
+| Maria Eduarda Barbosa Santos      | Participante  |
+| Laís Cecília Soares Paes         | Participante  |
+| Ian Lima da Costa                | Participante  |
+| Julio Roberto | Participante  |
 
+<center>
+
+Fonte: O. Rodrigo; A. Felipe. 2026.
+
+</center>
 
 ## Requisitos Priorizados
 
-Obs.: o código BSx é um exemplo (sendo x o número), alterem esse código de acordo com a técnica em específico.
-
-**Legenda das Tabelas 1 e 2:**
+**Legenda das Tabelas 2 e 3:**
 
 - RFx: Requisito funcional nº x
 - RFNx: Requisito não funcional nº x
+- BSRF1-x: Requisitos funcionais elicitados pelo BRrainstorming do dia 22/08/2026.
+- BSRN1-x: Requisitos não funcionais elicitados pelo Brainstorming do dia 22/08/2026.
+- BSRF2-x: Requisitos funcionais elicitados pelo Brainstorming do dia 26/08/2026.
+- BSRN2-x: Requisitos não funcionais elicitados pelo Brainstorming do dia 26/08/2026.
+- BSRF3-x: Requisitos funcionais elicitados pelo Brainstorming do dia 28/08/2026.
+- BSRN3-x: Requisitos não funcionais elicitados pelo Brainstorming do dia 28/08/2026.
+- ADRFx: Requisitos funcionais elicitados pela Análise de Documento.
+- ADRNFx: Requisitos não funcionais elicitados pela Análise de Documento.
+- ADTRFx: Requisitos funcionais elicitados pela Análise de Documento e Tarefas.
+- ADTRNFx: Requisitos não funcionais elicitados pela Análise de Documento e Tarefas.
+- BMRFx: Requisitos funcionais elicitados pelo Benchmarking.
+- BMRNFx: Requisitos não funcionais elicitados pelo Benchmarking.
 
-<font size="3"><p style="text-align: center">**Tabela 1 - Requisitos funcionais priorizados** </p></font>
-
+<font size="3"><p style="text-align: center">**Tabela 2 - Requisitos funcionais priorizados** </p></font>
 
 | ID | Rastreabilidade | Descrição | Prioridade |
 | ------ | ------ | --- | --- |
@@ -103,11 +127,9 @@ Obs.: o código BSx é um exemplo (sendo x o número), alterem esse código de a
 
 <center>
 
-Fonte: .
+Fonte: A. Felipe; O. Rodrigo. 2026.
 
 </center>
-
-
 
 <font size="3"><p style="text-align: center">**Tabela 2 - Requisitos não funcionais priorizados** </p></font>
 
@@ -182,16 +204,23 @@ Fonte: .
 
 <center>
 
-Fonte: .
+Fonte: A. Felipe; O. Rodrigo. 2026.
 
 </center>
 
 ## Bibliografia
 
-> text
+> International Institute of Business Analysis. (2009). *A Guide to the Business Analysis Body of Knowledge (2 ed.)*. ISBN 978-0-9811292-1-1.
+
+> Wiegers, Karl Eugene (2013). Software Requirements, 3nd Edition. Disponível em https://www.booksfree.org/wp-content/uploads/2022/03/Software_Requirements_3rd_Edition_compressed.pdf. Acesso em: 31 de julho.
+
+> Software & Systems Requirements Engineering: In Practice - Brian Berenbach, Daniel Paulish, Juergen Kazmeier, Arnold Rudorfer
+
+
 
 ## Histórico de Versões
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 1.0 | 05/09/2026 | Criação da estrutura inicial e preenchimento da tabela | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
+| 1.0 | 05/09/2026 | Criação da estrutura inicial e preenchimento da tabela | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | |
+| 1.1 | 05/09/2026 | Atualizando tabela de requisitos e adicionando tabela de participantes | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | | 
