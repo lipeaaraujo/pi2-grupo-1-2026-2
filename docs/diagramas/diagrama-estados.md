@@ -32,3 +32,26 @@ O diagrama abaixo representa a máquina de estados finitos que governa a lógica
 Figura 1: Diagrama de Máquina de Estados. Fonte: elaborado pelos autores.
 
 </center>
+
+## Requisitos Elicitados Atendidos
+
+Os estados e transições modelados no diagrama derivam diretamente dos requisitos priorizados (Must e Should) na etapa de elicitação. A tabela a seguir estabelece a rastreabilidade entre o comportamento visualizado no diagrama e os requisitos funcionais (RF) e não funcionais (RNF) do projeto.
+
+<font size="3"><p style="text-align: center">**Tabela 1: rastreabilidade dos estados e transições**</p></font>
+
+| Estado / Transição | Descrição do Comportamento | Rastreabilidade |
+| :--- | :--- | :--- |
+| **Largada Manual** | O robô permanece inativo até o acionamento via botão de largada manual. | RF20 |
+| **Estado de Espera / Ligar LED Vermelho** | O sistema paralisa as ações motoras por exatos 5 segundos, acionando um LED vermelho contínuo. | RF19, RF30 |
+| **Preparação / Ligar LED Verde** | Concluído o tempo de espera, o robô apaga o LED vermelho, acende o LED verde e aciona a descida automática da rampa. | RF21, RF32 |
+| **Busca** | Estado padrão de locomoção dentro do modo de combate para rastrear e localizar o inimigo. | RF12, RF14, RF33 |
+| **Ataque** | Ocorre ao encontrar o oponente. O robô avança em direção ao inimigo. | RF15, RF24, RF33 |
+| **Fuga** | Reação de emergência ao detectar a linha branca ou perceber que está sendo empurrado. Aciona frenagem ativa e evasão. | RF01, RF02, RF04, RF17, RF33, RNF22 |
+| **Recuo** | Reposicionamento tático acionado durante o ataque caso o robô identifique o oponente e a linha da borda na mesma direção. | RF18, RF28, RF33 |
+| **Parada Inesperada** | Detecção de quedas de energia. Bloqueia a máquina de estados (Sistema Travado) exigindo reset físico. | RF11, RF36, RF37 |
+
+<center>
+
+Fonte: elaborado pelos autores a partir do diagrama e da priorização MoSCoW.
+
+</center>
