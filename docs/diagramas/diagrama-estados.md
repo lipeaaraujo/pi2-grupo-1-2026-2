@@ -48,10 +48,14 @@ Os estados e transições modelados no diagrama derivam diretamente dos requisit
 | **Ataque** | Ocorre ao encontrar o oponente. O robô avança em direção ao inimigo. | RF15, RF24, RF33 |
 | **Fuga** | Reação de emergência ao detectar a linha branca ou perceber que está sendo empurrado. Aciona frenagem ativa e evasão. | RF01, RF02, RF04, RF17, RF33, RNF22 |
 | **Recuo** | Reposicionamento tático acionado durante o ataque caso o robô identifique o oponente e a linha da borda na mesma direção. | RF18, RF28, RF33 |
-| **Parada Inesperada** | Detecção de quedas de energia. Bloqueia a máquina de estados (Sistema Travado) exigindo reset físico. | RF11, RF36, RF37 |
 
 <center>
 
 Fonte: elaborado pelos autores a partir do diagrama e da priorização MoSCoW.
 
 </center>
+
+| Versão | Data | Descrição | Autor | Revisor |
+| --- | --- | --- | --- | --- | 
+| 1.0 | ?? | Criação do documento | Pedro | [DaviPierre](https://github.com/DaviPierre)|
+| 1.1 | 07/09/2026 | Hotfix do diagrama de estados e atualização do documento de acordo e criação da tabela de versões | [DaviPierre](https://github.com/DaviPierre) | |  
