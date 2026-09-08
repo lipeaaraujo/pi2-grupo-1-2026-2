@@ -21,3 +21,4 @@ nav:
     - Coautoria: coautoria.md
   - Diagramas:
     - Diagrama de Fluxo de Dados: diagramas/diagrama-fluxo-dados.md
+    - Diagrama de Decisão: diagramas/diagrama-de-decisao.md
