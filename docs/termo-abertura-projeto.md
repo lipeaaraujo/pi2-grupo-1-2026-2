@@ -18,7 +18,95 @@ Para este projeto, o *tailoring* foi essencial para adaptar um modelo corporativ
 *[Placeholder: Seção a ser preenchida futuramente]*
 
 ## 5. Requisitos e Limites de Escopo
-*[Placeholder: Seção a ser preenchida futuramente]*
+
+### 5.1 Descrição Geral do Produto (Product Scope Statement)
+A solução de engenharia consiste no desenvolvimento de um robô móvel terrestre 100% autônomo, enquadrado na classe de sumô de 3,0 kg, projetado para localizar o adversário e empurrá-lo para fora do tablado de madeira de 2,2 m × 2,2 m (com bordas brancas de 0,2 m).  
+
+Para que o robô seja construído e funcione plenamente em combate, o produto é dividido na integração dos seguintes subsistemas:
+
+* **Estrutura Mecânica:** Envolve o projeto e a fabricação do chassi de sustentação, o dimensionamento e a escolha dos motores de tração, as rodas, a lâmina frontal de ataque e os suportes internos para a fixação de todos os componentes e absorção de impactos.
+* **Eletrônica e Energia:** Envolve o dimensionamento e a escolha das baterias adequadas para garantir a autonomia necessária, a seleção e o posicionamento dos sensores (sensores ópticos para identificar a linha branca da arena e sensores de presença para detectar o oponente), bem como os circuitos e placas de potência para alimentar os motores e a eletrônica com segurança.
+* **Software Embarcado:** Envolve o desenvolvimento e a programação do código gravado no microcontrolador que permite o funcionamento 100% autônomo do robô, sendo responsável por ler os dados dos sensores, tomar decisões de estratégia (procurar, atacar ou recuar) e comandar a movimentação dos motores sem qualquer interferência externa.
+
+### 5.2 Requisitos Obrigatórios
+Para garantir a elegibilidade e a segurança na competição, o projeto deve atender aos seguintes requisitos eliminatórios estabelecidos pelo corpo docente e pelo regulamento da competição:
+
+Para garantir a homologação física, a elegibilidade técnica e a segurança operacional durante o combate, o protótipo deve atender estritamente a todos os parâmetros e critérios eliminatórios estipulados pelo corpo docente no regulamento oficial do desafio:
+
+* **Massa Total:** A massa total do robô deve ser estritamente menor ou igual a 3,0 kg (3000 g), incluindo baterias, lastros e quaisquer mecanismos acoplados.
+* **Geometria de Partida:** No momento da largada (posição inicial estática), a projeção geométrica do robô deve estar totalmente contida em um gabarito de 200 × 200 mm (20 × 20 cm). A dimensão de altura do robô é ilimitada.
+* **Mecanismos de Expansão e Integridade Estrutural:** É autorizada a expansão dimensional do robô somente após o início do combate; todavia, é vedada a separação física do protótipo em múltiplas partes funcionais autônomas. Qualquer desprendimento involuntário de peças ou lastros cuja massa acumulada exceda 10 g acarretará penalização/desclassificação imediata.
+* **Proteção de Quinas e Elementos Perfurantes:** Quaisquer quinas vivas, cantos afiados, pontas estruturais ou lâminas/rampas de ataque devem permanecer com proteções de segurança instaladas até a liberação expressa do juiz para a preparação da partida.
+* **Rigidez e Alinhamento Estrutural:** O chassi e os eixos de tração devem garantir alinhamento para execução de trajetórias retilíneas sem desvios involuntários, com rigidez calculada para absorver colisões sem sofrer deformação plástica permanente que afete a altura livre do solo ou impeça o retorno ao volume inicial de 20 × 20 cm em setup.
+* **Autonomia Total de Operação:** O robô deve operar em modo 100% autônomo, com processamento, fontes energéticas e circuitos embarcados. É terminantemente proibido qualquer uso de controle externo via cabo ou comunicação sem fio (RF, Bluetooth, Wi-Fi) após o disparo da partida.
+* **Temporização Obrigatória (Start Delay):** Após o acionamento mecânico manual, o robô deve permanecer rigorosamente imóvel por 5 ± 0,2 segundos antes de iniciar qualquer deslocamento motriz. Qualquer movimentação precoce antes de completado este intervalo configurará penalidade imediata.
+* **Sinalização Visual de Estado:** Inclusão mandatória de interface luminosa visível por LEDs, na qual um LED vermelho indica o estado de "espera" (contagem regressiva dos 5 segundos de Start Delay) e um LED verde indica que o combate e a movimentação foram formalmente autorizados.
+* **Construção Elétrica e Fixação Mecânica:** Proibição irrestrita do emprego de matrizes de contato temporárias (protoboards), conexões provisórias ou fiações suspensas/soltas. É obrigatório o uso de cabos soldados, conectores mecânicos firmes (ex.: bornes parafusados, conectores XT60, JST) e circuitos montados em Placas de Circuito Impresso (PCBs/PCIs) dedicadas ou shields industriais fixados rigidamente.
+* **Proteção, Seccionamento e Térmica:** A malha de potência deve conter fusíveis de proteção dimensionados para surtos e corrente de rotor bloqueado (*stall*), proteção/isolamento térmico dedicado para o invólucro das baterias e chave geral mecânica (*kill switch*) de fácil acesso externo para corte físico imediato de alimentação.
+* **Autonomia Energética Contínua:** O sistema de armazenamento e distribuição de energia deve garantir autonomia de operação ininterrupta de no mínimo 5 minutos sob regime de carga máxima de trabalho de todos os atuadores e sistemas de bordo.
+* **Arquitetura Lógica e Segurança Pós-Falha:** O firmware embarcado deve implementar uma máquina de estados finitos estruturada com tratamento de falhas. Caso ocorra queda de tensão transitória ou reinicialização elétrica do microcontrolador, o robô fica proibido de retomar movimentações sem que um novo comando manual de partida seja inserido.
+* **Flexibilidade Regulatória de Percepção:** O regulamento oficial não torna obrigatória a utilização de sensores (como ópticos, ultrassônicos, LiDAR ou fim de curso), permitindo a adoção de estratégias autônomas baseadas em rotinas e trajetórias pré-programadas; contudo, a responsabilidade operacional por evitar a colisão antecipada contra as paredes/bordas é inteiramente da equipe.
+
+A partir do entendimento do problema, das restrições eliminatórias e do ambiente de combate da arena, a equipe foi capaz de elicitar, analisar e priorizar um conjunto de requisitos funcionais e não funcionais, que está disponível em: [priorizacao.md](./docs/Elicitacao/priorizacao.md).
+
+### 5.3 Limites de Escopo do Projeto (In-Scope Deliverables)
+Os limites de escopo e os produtos entregáveis exigidos neste projeto compreendem tanto o desenvolvimento dos subsistemas do produto físico quanto o cumprimento dos marcos avaliativos estabelecidos pelo corpo docente.
+
+#### 5.3.1 Entregas Físicas e Hardware do Produto
+* **Estrutura Mecânica:** Chassi usinado e componentes em manufatura aditiva 3D, sistemas de tração e transmissão motriz, além de mecanismos frontais de ataque, fixação e absorção de impacto estrutural.
+* **Eletrônica e Energia:** Banco de baterias dimensionado com autonomia mínima, circuitos de conversão, proteção e sensoriamento implementados em Placas de Circuito Impresso (PCBs) dedicadas e cablagem com conectores fixos.
+* **Software e Controle Embarcado:** Software autônomo baseado em máquina de estados finitos gravado em microcontrolador, responsável pela leitura de sensores, tomada de decisão em tempo real e acionamento dos motores.
+
+#### 5.3.2 Entregáveis do Ponto de Controle 1 (PC1)
+Entrega de relatório técnico e apresentação dos resultados referentes às Fases 1, 2 e 3 do ciclo de vida do projeto, contemplando:
+* **Entendimento do Problema:** Contextualização da disputa de sumô, restrições da nova arena de madeira (2,2 m × 2,2 m).
+* **Concepção da Arquitetura Básica da Solução:** Definição preliminar da integração multidisciplinar entre mecânica, eletrônica/energia e software.
+* **Organização Gerencial do Projeto:**
+  * Artefatos do Termo de Abertura do Projeto (Project Charter/TAP) e Estrutura Analítica do Projeto (EAP/WBS);
+  * Cronograma executivo do semestre e planos de gerenciamento essenciais;
+  * Alocação formal e individual de atividades e responsabilidades para cada membro da equipe;
+  * Estruturação inicial do repositório oficial da equipe no GitLab.
+* **Pré-Projeto da Solução (Documentação Técnica Preliminar):**
+  * *Mecânica:* Desenhos técnicos mecânicos refinados contendo indicações de material, cotagem de suporte à fabricação estrutural, vistas ortográficas projetadas no 1º diedro e representação em perspectiva do objeto;
+  * *Eletrônica e Energia:* Diagramas unifilares e/ou trifilares dos sistemas de alimentação (com indicação de proteção, seccionamento e bitola de condutores); diagramas esquemáticos eletrônicos completos com identificação dos componentes; detalhamento dos barramentos de alimentação (interface entre circuitos e fonte); e diagramas de lógica e protocolos de comunicação física/lógica entre subsistemas (microcontrolador-microcontrolador, microcontrolador-sensores e microcontrolador-atuadores);
+  * *Software/Firmware:* Documentação inicial da lógica de programação contemplando diagramas de classes (se aplicável), diagramas de casos de uso e protocolos de comunicação entre os módulos de software.
+
+#### 5.3.3 Entregáveis do Ponto de Controle 2 (PC2)
+Entrega de relatório técnico descritivo e apresentação dos resultados da Fase 3 do ciclo de vida, contemplando:
+* **Adequações e Evolução do Projeto:** Apresentação documentada das alterações de projeto que impactaram a especificação de componentes, modelos CAD, esquemáticos elétricos finais, protocolos e algoritmos dos subsistemas da solução.
+* **Demonstração Prática de Funcionamento:** Comprovação funcional em bancada (ou protótipo preliminar) de todos os subsistemas operando de forma integrada (mecânica, eletrônica, alimentação e lógica de controle comunicando-se entre si).
+
+#### 5.3.4 Entregáveis do Ponto de Controle 3 (PC3) e Encerramento
+Apresentação dos resultados finais da Fase 4 do ciclo de vida perante a banca examinadora, englobando:
+* **Testes de Integração e Homologação:** Registros dos testes de validação do protótipo final em relação a massa ($\le 3,0\text{ kg}$), dimensões de partida ($200 \times 200\text{ mm}$) e temporização ($5 \pm 0,2\text{ s}$).
+* **Demonstração Completa da Solução:** Robô autônomo plenamente integrado realizando combate real e operacional sobre o tablado de madeira de 2,2 m × 2,2 m.
+* **Documentação Técnica Consolidada:** Repositório do GitLab atualizado com relatórios técnicos finais, código-fonte versionado, modelos CAD finais e esquemáticos elétricos definitivos.
+* **Banner de Apresentação:** Pôster técnico acadêmico sintetizando a arquitetura, metodologia e resultados de engenharia.
+* **Vídeo Promocional:** Peça audiovisual publicitária/pitch demonstrando a solução e seu funcionamento operacional completo.
+
+### 5.4 Limites e Exclusões Explícitas (Out of Scope / Proibições)
+Estão excluídas do escopo técnico deste projeto as seguintes ações, funcionalidades e métodos, listadas de forma transparente para evitar desvios no desenvolvimento e desclassificações em arena:
+
+#### 5.4.1 Proibições do Regulamento (Critérios de Desclassificação)
+* **Armas Destrutivas:** Proibição absoluta de armas intencionalmente destrutivas ou cortantes, incluindo serras, brocas, martelos pesados, tambores rotativos ou qualquer componente perfurocortante exposto.
+* **Agentes Químicos e Inflamáveis:** Proibição estrita de armazenamento, uso ou disparo de substâncias químicas, líquidos, gases comprimidos, lubrificantes, pós ou chamas de qualquer tipo.
+* **Táticas de Sabotagem:** Proibição de estratégias desleais ou de sabotagem ativa, englobando interferência eletromagnética, *jammers* de radiofrequência, e emissores de luz focada (*flashes*, estrobos ou LEDs IR potentes) que visem cegar ou saturar a leitura óptica adversária.
+* **Separação de Componentes:** Proibição de ativação de mecanismos que desprendam intencionalmente peças sobre o tablado ou o desprendimento acidental com massa superior a 10 g.
+* **Comando Externo:** Proibição do uso de qualquer tipo de controle remoto ou recebimento de comandos externos durante toda a partida.
+
+#### 5.4.2 Exclusões Definidas pela Equipe (Requisitos "Won't Have" do MoSCoW)
+Conforme decisões da equipe, as seguintes demandas não serão abordadas ou desenvolvidas neste projeto:
+
+* **Lógicas Múltiplas Situacionais:** Adoção de lógicas sofisticadas para assumir rotinas ou comportamentos diferentes dependendo da situação específica de combate ou chaves seletoras (RF25, RF34).
+* **Efeito Solo por Vácuo:** Utilização e acionamento coordenado via software de módulos mecânicos de otimização de aderência, como bombas e turbinas para efeito solo por vácuo (RF31, RF50, RNF65).
+* **Interface de Depuração RC:** Uso de interfaces ou portas de hardware para recepção de Rádio Controle (RC) para depuração estrita de tração no microcontrolador (RF43).
+* **Rotinas Serial Avançadas:** Desenvolvimento de rotinas para calibração rápida de contraste de iluminação da arena e *ping* de atuadores através do Monitor Serial (RF40, RF64).
+* **Drives Brushless Dedicados:** Dimensionamento de infraestrutura eletrônica utilizando controladores de velocidade modulares (ESC) específicos para motores *Brushless* (RF48).
+* **Fusão Sensorial Inercial:** Coleta contínua e fusão de dados baseada em Unidade de Medida Inercial (IMU) para avaliar ou compensar derrapagens (RF55).
+* **Ataque Espelhado e Atração Magnética:** Integração e dimensionamento de conjunto duplo para propiciar lógica de ataque bidirecional espelhado, bem como a instalação de ímãs e eletroímãs dinâmicos de neodímio na base visando elevar artificialmente a força normal do conjunto mecânico (RF60, RF62, RNF35).
+* **Bloqueio Pós-Falha Crítica:** Estado obrigatório de bloqueio autônomo que proíba os motores após incidentes de reinicialização elétrica ou queda breve de tensão sem intervenção manual (RF67).
+
+A lista detalhada de todos os requisitos funcionais e não funcionais excluídos do escopo está disponível em: [priorizacao.md](./docs/Elicitacao/priorizacao.md).
 
 ## 6. Marcos Críticos do Cronograma (Milestones)
 *[Placeholder: Seção a ser preenchida futuramente]*
@@ -58,3 +146,4 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.0 | 07/09/2026 | Criação do documento Termo de Abertura de Projeto, contendo os tópicos introdução, metodologia, aprovação formal e bibliografia preenchidos, e placeholders para os demais tópicos. | Brunna Louise Martins Rocha |  |
+| 1.1 | 09/09/2026 | Adição da seção de Requisitos e Limites de Escopo. | Brunna Louise Martins Rocha |  |
