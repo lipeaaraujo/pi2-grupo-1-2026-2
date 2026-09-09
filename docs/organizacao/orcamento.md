@@ -63,5 +63,5 @@ Fonte: .
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 27/08/2026 | Criação da estrutura inicial | [Maria Barbosa](https://gitlab.com/m4dud01) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) e [Felipe A.](https://gitlab.com/lipeaaraujo) |
+| 0.1 | 09/09/2026 | Criação da estrutura inicial | [Laís Cecília](https://gitlab.com/laisczt) | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo)|
 
