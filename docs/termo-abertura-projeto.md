@@ -12,7 +12,73 @@ Para este projeto, o *tailoring* foi essencial para adaptar um modelo corporativ
 * **Estrutura de Equipe:** A organização e distribuição das funções da equipe não utilizam os formatos corporativos tradicionais, seguindo a estrutura e os papéis definidos no Plano de Ensino da disciplina (Coordenador Geral/Gestor de Projeto, Diretor de Qualidade/Gestor de Produto, Diretores/Líderes Técnicos e Desenvolvedores/Squads).
 
 ## 3. Identificação do Projeto e Equipe
-*[Placeholder: Seção a ser preenchida futuramente]*
+
+### 3.1 Dados Gerais
+* **Projeto:** Desenvolvimento de Robô Móvel Autônomo de Sumô (3,0 kg)
+* **Nome da Equipe/Robô:** [A definir]
+* **Ciclo Letivo:** 02/2026
+* **Contexto Acadêmico:** Disciplina de Projeto Integrador 2 (PI2), Faculdade de Ciências e Tecnologias em Engenharia (FCTE) - UnB.
+
+### 3.2 Governança e Patrocínio (Corpo Docente)
+A governança executiva e a avaliação técnica do projeto são exercidas pela banca examinadora, composta pelos professores orientadores da disciplina PI2. Como o financiamento do projeto é de responsabilidade exclusiva dos membros do grupo, o corpo docente atua no papel de aprovação institucional. Os professores responsáveis são:
+* Prof. Alex Reis (Eng. de Energia)
+* Prof. Evandro Leonardo Silva Teixeira (Eng. Automotiva)
+* Prof. Rhander Viana (Eng. Automotiva)
+* Prof. Ricardo Matos Chaim (Eng. de Software)
+* Prof. Sandro Augusto Pavlik Haddad (Eng. Eletrônica)
+* Prof. Rafael Castilho Faria Mendes (Eng. Aeroespacial)
+
+### 3.3 Estrutura e Composição da Equipe
+O projeto conta com uma equipe multidisciplinar composta por estudantes de diferentes engenharias. A organização segue uma estrutura matricial adaptada, dividida em um núcleo de gestão integrada e três esquadrões (*squads*) técnicos focados nos subsistemas primários do robô.
+
+#### Núcleo de Gestão
+Responsável pelo gerenciamento do cronograma, controle do escopo, alinhamento metodológico e garantia da qualidade das entregas.
+
+| Nome | Papel | Curso |
+| :--- | :--- | :--- |
+| Rodrigo de Andrade Lima Orlandi | Gestor do Projeto (Coordenador) | Engenharia de Software |
+| Laís Cecília Soares Paes | Gestora do Produto (Dir. de Qualidade) | Engenharia de Software |
+
+#### Squad de Estrutura (Mecânica)
+Responsável pelo projeto em CAD, fabricação do chassi, sistemas de tração, fixação e mecanismos de absorção de impacto/ataque.
+
+| Nome | Papel | Curso |
+| :--- | :--- | :--- |
+| Samuel Campos Rocha | Líder Técnico | Engenharia Aeroespacial |
+| Daniel Ribeiro Gonçalves | Desenvolvedor | Engenharia Automotiva |
+| Katharyna Lisboa Dias | Desenvolvedora | Engenharia Aeroespacial |
+| Valentina Brigido Gibson | Desenvolvedora | Engenharia Aeroespacial |
+
+#### Squad de Eletrônica e Energia
+Responsável pelo dimensionamento e alocação do banco de baterias, sensores, circuitos de potência (PCBs) e integração física do cabeamento.
+
+| Nome | Papel | Curso |
+| :--- | :--- | :--- |
+| Ian Lima | Líder Técnico | Engenharia Eletrônica |
+| Matheus Antônio Ferreira Sales | Desenvolvedor | Engenharia Energia |
+| Angelo Gabriel de Andrade dos Santos | Desenvolvedor | Engenharia Energia |
+
+#### Squad de Software
+Responsável pelo desenvolvimento do firmware, implementação da máquina de estados, tratamento de dados sensoriais e lógica autônoma de movimentação.
+
+| Nome | Papel | Curso |
+| :--- | :--- | :--- |
+| Davi Gonçalves Akegawa Pierre | Líder Técnico | Engenharia de Software |
+| Pedro Cabeceira de Freitas | Desenvolvedor | Engenharia de Software |
+| Brunna Louise Martins Rocha | Desenvolvedora | Engenharia de Software |
+| Larissa Stéfane Barboza Santos | Desenvolvedora | Engenharia de Software |
+| Raphael Mendes da Silva | Desenvolvedor | Engenharia de Software |
+| Maria Eduarda Barbosa Santos | Desenvolvedora | Engenharia de Software |
+| André João Cordeiro Gomes | Desenvolvedor | Engenharia de Software |
+| Mateus Barros de Nascimento | Desenvolvedor | Engenharia de Software |
+| Diego Carlito Rodrigues de Souza | Desenvolvedor | Engenharia de Software |
+| Marcos Antonio Teles de Castilhos | Desenvolvedor | Engenharia de Software |
+| Nathan Benigno Ponce de Abreu | Desenvolvedor | Engenharia de Software |
+| Guiherme Silva Dutra | Desenvolvedor | Engenharia de Software |
+| Felipe Amorim de Araújo | Desenvolvedor | Engenharia de Software |
+| Gabryel Nicolas | Desenvolvedor | Engenharia de Software |
+| Julio Roberto | Desenvolvedor | Engenharia de Software |
+| Igor Sousa Justino | Desenvolvedor | Engenharia de Software |
 
 ## 4. Propósito e Justificativa de Negócio
 *[Placeholder: Seção a ser preenchida futuramente]*
@@ -145,5 +211,6 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 1.0 | 07/09/2026 | Criação do documento Termo de Abertura de Projeto, contendo os tópicos introdução, metodologia, aprovação formal e bibliografia preenchidos, e placeholders para os demais tópicos. | Brunna Louise Martins Rocha |  |
-| 1.1 | 09/09/2026 | Adição da seção de Requisitos e Limites de Escopo. | Brunna Louise Martins Rocha |  |
+| 1.0 | 07/09/2026 | Criação do documento Termo de Abertura de Projeto, contendo os tópicos introdução, metodologia, aprovação formal e bibliografia preenchidos, e placeholders para os demais tópicos. | Brunna Louise Martins Rocha | Pedro Cabeceira |
+| 1.1 | 09/09/2026 | Adição da seção de Requisitos e Limites de Escopo. | Brunna Louise Martins Rocha | Pedro Cabeceira |
+| 1.2 | 10/09/2026 | Adição da seção de Identificação do Projeto e Equipe. | Pedro Cabeceira |  |
