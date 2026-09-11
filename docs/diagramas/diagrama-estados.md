@@ -43,10 +43,11 @@ Os estados e transições modelados no diagrama derivam diretamente dos requisit
 | :--- | :--- | :--- |
 | **Largada Manual** | O robô permanece inativo até o acionamento via botão de largada manual. | RF20 |
 | **Estado de Espera / Ligar LED Vermelho** | O sistema paralisa as ações motoras por exatos 5 segundos, acionando um LED vermelho contínuo. | RF19, RF30 |
-| **Preparação / Ligar LED Verde** | Concluído o tempo de espera, o robô apaga o LED vermelho, acende o LED verde e aciona a descida automática da rampa. | RF21, RF32 |
-| **Busca** | Estado padrão de locomoção dentro do modo de combate para rastrear e localizar o inimigo. | RF12, RF14, RF33 |
+| **Preparação / Ligar LED Verde** | Concluído o tempo de espera, o robô apaga o LED vermelho, acende o LED verde e aciona a descida automática da rampa. | RF21, RF26, RF32, |
+| **Busca** | Estado padrão de locomoção dentro do modo de combate para rastrear e localizar o inimigo. | RF10, RF12, RF14, RF33 |
+| **Busca em Polígono** | Estado em que o robô realiza um avanço para uma nova área de busca | RF58, RF59 |
 | **Ataque** | Ocorre ao encontrar o oponente. O robô avança em direção ao inimigo. | RF15, RF24, RF33 |
-| **Fuga** | Reação de emergência ao detectar a linha branca ou perceber que está sendo empurrado. Aciona frenagem ativa e evasão. | RF01, RF02, RF04, RF17, RF33, RNF22 |
+| **Fuga** | Reação de emergência ao detectar a linha branca ou perceber que está sendo empurrado. Aciona frenagem ativa e evasão. | RF01, RF02, RF04, RF07, RF17, RF23, RF33, RNF22 |
 | **Recuo** | Reposicionamento tático acionado durante o ataque caso o robô identifique o oponente e a linha da borda na mesma direção. | RF18, RF28, RF33 |
 
 <center>
@@ -59,4 +60,4 @@ Fonte: elaborado pelos autores a partir do diagrama e da priorização MoSCoW.
 | --- | --- | --- | --- | --- | 
 | 1.0 | ?? | Criação do documento | Pedro | [DaviPierre](https://github.com/DaviPierre)|
 | 1.1 | 07/09/2026 | Hotfix do diagrama de estados e atualização do documento de acordo e criação da tabela de versões | [DaviPierre](https://github.com/DaviPierre) | |  
-| 1.2 | 11/09/2026 | Hotfix do diagrama de estados | [DaviPierre](https://github.com/DaviPierre) | |  
+| 1.2 | 11/09/2026 | Adição de um novo estado baseado nos requisitos RF58 e RF59 | [DaviPierre](https://github.com/DaviPierre) | |  
