@@ -2,15 +2,16 @@
 
 O gerenciamento de riscos foi realizado de acordo com o PMBOK, que delimita 4 fases, assim como demonstrado na imagem 1. Dessas etapas, as etapas de Monitoramento e Controle de Riscos não estarão dispostas nesta seção.
 
-<font size="3"><p style="text-align: center">**Imagem 1 - X** </p></font>
+<font size="3"><p style="text-align: center">**Imagem 1 - Fases de Gerenciamento de Risco do PMBOK** </p></font>
 
-![fasesPMBOK](assets/fasesPMBOK.png)
+![Fases de Gerenciamento de Risco do PMBOK](assets/fasesPMBOK.png)
 
 <center>
 
-Fonte: X.
+Fonte: M. Raphael; B. Maria. 2026.
 
 </center>
+
 
 ## Planejamento de Risco
 
@@ -47,6 +48,14 @@ Fonte: M. Raphael; B. Maria. 2026.
 
 ## Identificação dos Riscos
 
+A identificação de riscos é a etapa responsável por identificar e listar os riscos envolvidos no projeto de fato. A identificação dos riscos foi realizada principalmente através da:
+
+* Áreas de risco mais prováveis levantadas pelo EAR;
+* Revisão da documentação do projeto, principalmente das atas e gravações de reuniões anteriores; e
+* Sugestões de membros da equipe envolvidos no desenvolvimento de cada área do projeto.
+
+Para representar os riscos identificados de forma organizada e sua conexão com as áreas de risco do EAR, utilizou-se o *diagrama de Ishikawa*, como proposto no livro de Maximiano, (MAXIMIANO, Administração de Projetos, 3º Ed. 2008)
+
 <font size="3"><p style="text-align: center">**Imagem 3 - Diagrama de Ishikawa** </p></font>
 
 ![ishikawa](assets/ishikawa.png)
@@ -58,40 +67,66 @@ Fonte: M. Raphael; B. Maria. 2026.
 </center>
 
 
-## Análise de Riscos
+## Análise de Riscos e Planejamento de Resposta
 
-| Risco | probabilidade | Impacto |  
-| ----- | ------------- | ------- |
-|Superaquecimento criado pelo motor ou pela ESP em si. | | |
-| Rampa pouco próxima ao chão é desvantagem. | | |
-| Risco de componentes com correntes altas. Motor de furadeira podem ter corrente muito alta e ser muito pesado. | | |
-| Preços e disponibilidade de componentes: preço alto e disponibilidade mais internacional. | | |
-| Risco de poucas pessoas capazes nas tecnologias que possuímos. | | |
-| Risco de pouco peso. Mitigador: encher com componentes inúteis. | | |
-| Risco de peso além de 3Kg. Mitigador: cálculo de peso prévio. | | |
-| Risco de atraso na entrega dos componentes. | | |
-| Risco de incompatibilidade entre componentes. | | |
-| Risco de comprar coisas que não será usadas. | | |
-| Risco de participação desigual dos integrantes. | | |
-| Risco de sensores descalibrados. | | |
-| Risco de sensores com baixa resolução | | |
-| Risco de softwares exigindo muito tempo de processamento. | | |
-| Falhas dos subsistemas e componentes por danos físicos | | |
-| Baixo tratamento de entradas e exceções. | | |
-| Risco da priorização incorreta de atividades. | | |
-| Risco de componentes de diferentes voltagens. | | |
-| Risco de baixa taxa de amostragem dos sensores. | | |
-| Risco de softwares exigindo muito tempo de processamento. | | |
-| Risco indisponibilidade do componente. | | |
-| Risco indisponibilidade de subsistemas. | | |
-| Risco componente com defeito de fábrica. | | |
-| Risco na falha na comunicação. | | |
-| Risco de falta de planejamento prévio nos prazos. | | |
-| Risco de Atrasos. | | |
-| Risco de Mudanças repentinas prejudiciais para os prazos. | | |
-| Risco de falta de planejamento para treinamentos. | | |
-| Risco de falta de organização prévia nas atividades. | | |
-| Risco de Conflito de horários. | | |
+A análise de risco foi **qualitativa** com a construção de uma **matriz de probabilidade e impacto** através de uma reunião com os líderes de cada subgrupo. As probabilidades e o impaccto possíveis são "baixa", "média" e "alta". Os riscos foram categorizados através do EAR para facilitar a identificação. 
+
+Já o planejamento de resposta, especificamente a construção de prevenções, mitigações e planos de contingência, foi realizada na mesma reunião.
+
+A reunião pode ser consultada de construção da matriz de probabilidade e impacto pode ser vista aqui: ...
+
+<font size="3"><p style="text-align: center">**Tabela 1 - Matriz de Probabilidade e Impacto**</p></font>
+
+| Risco | Categoria | Probabilidade | Impacto |  Plano de contigência | 
+| ----- | --------- | ------------- | ------- | --------- |  
+| Risco de superaquecimento em geral. | Tolerância a falhas | Médio | Alto | Realização de cálculos prévios para evitar o risco. Caso queime será realizado a compra de um novo componente ou estrutura. |
+| Risco da rampa ficar presa ao chão. | Precisão | Baixo | Alto | Aumentar a altura mínima da rampa. | 
+| Risco de corrente muito alta no motor. | Integração | Médio | Alto | Desenvolver circuito de proteção para evitar queimar. |
+| Risco de preço alto. | Fornecedores | Médio | Médio | Fabricação de estruturas e utilização de componentes mais em conta. |
+| Risco de pouca participação no pagamento do valor total do projeto. | Recursos | Médio | Médio | Agiotagem e cobrança com spam de mensagem de pagamento. | 
+| Risco de evasão dos integrantes do grupo. | Gestão de Pessoas | Médio | Médio | Replanejamento de atividades e redistribuição de responsáveis. | 
+| Risco de poucas pessoas capazes nas tecnologias que possuímos. | Capacitação | Baixo | Médio | Planejamento de capacitação e treinamento. |
+| Risco de peso acima do esperado.  | Recursos | Baixo | Alto | Fatiar o robô, serrando peças e carcaças. |
+| Risco de peso abaixo do esperado.  | Recursos | Baixo | Baixo | Inserir materiais extras que sejam pesados. |
+| Risco de comprar componentes que não serão utilizados. | Recursos | Baixo | Médio | Guardar as notas fiscais para devolução. |
+| Risco de participação desigual dos integrantes. | Gestão de Pessoas | Alta | Médio | Replanejamento e reprovação para os que não querem participar. |
+| Risco de sensores descalibrados. | Precisão | Médio | Baixo | Recalibrar ou compensar descalibração via software. | 
+| Risco de sensores com baixa qualidade. | Precisão | Baixo | Alto | Planejamento prévio das compras, testes dos sensores e, em último caso, a compra alternativa. | 
+| Riscos de falhas dos subsistemas e componentes por danos físicos. | Tolerância a falhas | Médio | Alto | Compactação da estrutura para peças, como rodas, não ficarem expostas e poderem ser danificadas mais facilmente. Além disso, a preparação do chassi para o impacto. |
+| Risco de testes pouco compreensíveis. | Tolerância a falhas | Médio | Baixo | Alocar mais tempo para testar e trabalhar com o robô. | 
+| Risco da priorização incorreta de atividades. | Priorização | Médio | Alto | Aumentar a comunicação com os integrantes para alinhamentos e revisão de decisões. |
+| Risco de componentes de diferentes voltagens. | Integração | Baixo | Alto | Utilizar módulo step-down de proteção para evitar queimar.  | 
+| Risco de alta taxa de amostragem dos sensores, aumentando o processamento. | Desempenho | Alto | Alto | Utilizar linguagem Rust para lidar com múltiplos processamentos. | 
+| Risco de softwares exigindo muito tempo de processamento. | Desempenho | Médio | Alto | Otimizar o código. |
+| Risco de indisponibilidade do componente. | Fornecedores | Baixo | Médio | Substituir por um outro componente similar. | 
+| Risco do componente com defeito de fábrica. | Fornecedores | Baixo | Alto | Testar previamente, dentro do prazo de devolução, e comprar reposição caso detectado. |
+| Risco na falha da comunicação entre as pessoas. | Gestão de Pessoas | Alta | Médio | Alinhamentos frequentes. |
+| Risco de falta de planejamento prévio nos prazos. | Prazos | Médio | Alto | Aceitar risco. Caso seja detectado atrasos por isso, juntar time de emergência para realizar atividades pendentes em tempo recorde. | 
+| Risco de atrasos da equipe. | Prazos | Alto | Alto | Detectar antes do último dia do prazo e realizar plano de realocação de responsáveis nas atividades. |
+| Risco de atrasos nas entregas do fornecedor. | Fornecedores | Médio | Médio | Comprar componentes e materiais do fornecedor mais próximo localmente. |
+| Risco de mudanças repentinas prejudiciais para os prazos. | Prazos | Médio | Alto | Aceitar risco e realizar replanejamento caso ocorra. |  
+| Risco de falta de planejamento para treinamentos. | Capacitação | Baixo | Médio | Consulta aos professores e a recursos de internet sobre o conteúdo a ser treinado. |
+| Risco de falta de organização prévia nas atividades. | Gestão de Pessoas | Médio | Médio | Replanejamento e realocação de pessoas. |
+| Risco de conflito de horários. | | Médio | Baixo | Priorização da realização das atividades no presencial. |
+| Risco do conjunto roda/pneu terem pouca aderência (baixo coeficiente de atrito). | Desempenho | Baixo | Médio | Roda desenvolvida especialmente para aumentar o coeficiente de atrito. |
+| Risco de GPIOs insuficientes no microcontrolador. | Integração | Baixo | Médio | Reduzir o número de sensores ou comprar mais um microcontrolador. | 
+| Risco de estrutura além do limite de dimensões. | Integração | Baixo | Alto | Uso de motores em posições paralelas ao invés de alinhados e uso de engrenagens para deixar as rodas menos expostas. | 
+| Risco das correntes soltarem ou arrebentarem. | Integração | Baixo | Alto | Uso de emenda para firmar as correntes.| 
+| Risco da roda não aguentar o torque do motor. | Integração | Médio | Alto | O material da roda ser adequada ao motor.  |  
+| Risco de incompatibilidade entre subsistemas. | Integração | Baixo | Alto | Realizar testes e a escolha compativel entre os componentes e o software. |
+| Risco no alinhamento das rodas. | Integração |  |  | Inserir corrente para alinhá-las. |
+| Risco de não desenvolverem o chassi no prazo. | Prazos | Médio | Alto | |
+| Risco de falha na instalação do motor. | Integração | Baixo | Alto | |
+| Risco na fabricação da roda | Tolerância a falhas | Médio | Médio |  |
+| Risco na fabricação do pneu | Tolerância a falhas | Médio | Médio |  |
+| Risco do material escolhido ser indevido para a impressão 3D da peça. | Fornecedores | Baixo | Alto | |
+
+<center>
+
+Fonte: M. Raphael; B. Maria. 2026.
+
+</center>
+
 
 ## Bibliografia
 
@@ -105,5 +140,6 @@ Fonte: M. Raphael; B. Maria. 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 30/08/2026 | Planejamento + Responsabilização + Dados levados em conta + EAR + ishikawa + riscos | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |   |
+| 0.1 | 09/09/2026 | Planejamento + Responsabilização + Dados levados em conta + EAR + ishikawa + riscos | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |   |
+| 0.2 | 11/09/2026 | Atualização da identificação + Ishikawa + matriz de probabilidade e impacto | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |   |
 
