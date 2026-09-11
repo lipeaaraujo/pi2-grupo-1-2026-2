@@ -59,3 +59,4 @@ Fonte: elaborado pelos autores a partir do diagrama e da priorização MoSCoW.
 | --- | --- | --- | --- | --- | 
 | 1.0 | ?? | Criação do documento | Pedro | [DaviPierre](https://github.com/DaviPierre)|
 | 1.1 | 07/09/2026 | Hotfix do diagrama de estados e atualização do documento de acordo e criação da tabela de versões | [DaviPierre](https://github.com/DaviPierre) | |  
+| 1.2 | 11/09/2026 | Hotfix do diagrama de estados | [DaviPierre](https://github.com/DaviPierre) | |  
