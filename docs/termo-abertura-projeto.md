@@ -113,7 +113,9 @@ Neste contexto, o valor do projeto traduz-se na solução tecnológica entregue 
 
 A avaliação do sucesso do projeto ocorrerá por meio da aprovação técnica do protótipo nas fases de testes de bancada. Adicionalmente, a conclusão satisfatória do trabalho exige a homologação física do robô na arena de combate. Logo, a máquina deve passar na pesagem oficial, respeitar o gabarito de dimensões iniciais, cumprir a temporização de segurança obrigatória e demonstrar o funcionamento esperado contra outros oponentes. 
 
+### 4.6. Benefícios Acadêmicos e Profissionais
 
+Como o projeto ocorre dentro do ambiente universitário, o retorno esperado não é financeiro, mas sim o aprendizado prático e o desenvolvimento profissional de cada integrante. Dessa forma, a divisão do grupo em núcleos técnicos procura simular o fluxo de trabalho real do mercado de engenharia. Com isso, a equipe pretende ganhar experiência na aplicação de teorias da sala de aula, bem como no aprimoramento de habilidades interpessoais, como a comunicação clara e a resolução de problemas em grupo.
 
 
 ## 5. Requisitos e Limites de Escopo
@@ -246,4 +248,5 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.0 | 07/09/2026 | Criação do documento Termo de Abertura de Projeto, contendo os tópicos introdução, metodologia, aprovação formal e bibliografia preenchidos, e placeholders para os demais tópicos. | Brunna Louise Martins Rocha | Pedro Cabeceira |
 | 1.1 | 09/09/2026 | Adição da seção de Requisitos e Limites de Escopo. | Brunna Louise Martins Rocha | Pedro Cabeceira |
-| 1.2 | 10/09/2026 | Adição da seção de Identificação do Projeto e Equipe. | Pedro Cabeceira |  |
+| 1.2 | 10/09/2026 | Adição da seção de Identificação do Projeto e Equipe. | Pedro Cabeceira | Larissa Stéfane |
+| 1.3 | 11/09/2026 | Adição da seção de Propósito e Justificativa de Negócio | Larissa Stéfane|  |
