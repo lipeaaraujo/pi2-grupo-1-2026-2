@@ -81,7 +81,40 @@ Responsável pelo desenvolvimento do firmware, implementação da máquina de es
 | Igor Sousa Justino | Desenvolvedor | Engenharia de Software |
 
 ## 4. Propósito e Justificativa de Negócio
-*[Placeholder: Seção a ser preenchida futuramente]*
+
+Esta seção detalha os motivos, os objetivos e o valor tecnológico atrelados à construção do robô sumô autônomo. Sendo assim, o propósito e as justificativas do projeto dividem-se em cinco subpartes fundamentais:
+
+### 4.1. Propósito Geral do Projeto
+
+O propósito central deste projeto consiste na concepção, na fabricação e na integração completa de um robô móvel terrestre 100% autônomo, projetado para a categoria de sumô de 3,0 kg. Com base nisso, o equipamento deve localizar, atacar e empurrar o oponente para fora de um tablado de madeira de 2,2 m × 2,2 m, delimitado por bordas brancas. Dessa forma, o sistema operará de maneira independente, sem qualquer intervenção humana ou comunicação externa após a sua ativação inicial na arena.
+
+### 4.2. Motivação e Relevância Tecnológica
+
+A justificativa principal para a execução desta iniciativa reside na oportunidade de aplicar conhecimentos práticos de engenharia na resolução de um problema complexo e palpável. Sendo assim, o desenvolvimento do robô atua como um vetor para a integração de subsistemas mecânicos, eletrônicos e lógicos. Com isso, a equipe multidisciplinar consolida conhecimentos práticos, fomenta a capacidade de criar soluções tecnológicas robustas sob pressão e desenvolve habilidades de resolução de falhas em tempo real.
+
+### 4.3. Desafios Técnicos e Restrições Estratégicas
+
+Como o escopo impõe desafios técnicos bem definidos, a equipe precisa garantir a integridade da estrutura para suportar colisões, confinar todos os componentes em um volume inicial restrito e manter a massa total dentro do limite da categoria. Além disso, o software embarcado exige confiabilidade para operar a máquina de estados e processar os dados sensoriais de forma ágil. A Tabela 3, abaixo, resume as principais restrições técnicas do projeto.
+
+**Tabela 3 - Principais Restrições e Desafios do Projeto**
+
+| Restrição Técnica | Descrição Prática | Subsistema Afetado |
+| :--- | :--- | :--- |
+| **Limite de Massa** | O peso total do robô finalizado não pode exceder 3.000 gramas. | Mecânica / Eletrônica |
+| **Geometria de Partida** | O chassi deve caber em um polígono de 20 × 20 cm antes da largada. | Mecânica |
+| **Start Delay** | O robô deve aguardar exatos 5 ± 0,2 segundos inerte antes de se mover. | Software |
+| **Isolamento de Sinal** | O sistema não pode receber ou emitir sinais de comunicação externa (Wi-Fi, Bluetooth, etc) durante o round. | Eletrônica / Software |
+
+### 4.4. Justificativa do Projeto (O Valor da Solução)
+
+Neste contexto, o valor do projeto traduz-se na solução tecnológica entregue pela equipe de desenvolvimento. Sendo assim, a execução simula um ciclo completo de concepção de hardware e software, com progressão desde a idealização da arquitetura até a integração final de motores e sensores. Portanto, o retorno prático engloba a validação de alternativas de engenharia com limitações de espaço e energia, o que resulta na entrega de um protótipo funcional, seguro e bem documentado nos repositórios da equipe.
+
+### 4.5. Critérios de Sucesso e Homologação
+
+A avaliação do sucesso do projeto ocorrerá por meio da aprovação técnica do protótipo nas fases de testes de bancada. Adicionalmente, a conclusão satisfatória do trabalho exige a homologação física do robô na arena de combate. Logo, a máquina deve passar na pesagem oficial, respeitar o gabarito de dimensões iniciais, cumprir a temporização de segurança obrigatória e demonstrar o funcionamento esperado contra outros oponentes. 
+
+
+
 
 ## 5. Requisitos e Limites de Escopo
 
