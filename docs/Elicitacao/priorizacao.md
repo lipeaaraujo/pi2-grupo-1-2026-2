@@ -34,9 +34,9 @@ Fonte: O. Rodrigo; A. Felipe. 2026.
 
 </center>
 
-## Requisitos Priorizados
+## Legenda dos Requisitos Priorizados
 
-**Legenda das Tabelas 2 e 3:**
+**Legenda das Tabelas 2 a 7:**
 
 - RFx: Requisito funcional nº x
 - RFNx: Requisito não funcional nº x
@@ -52,6 +52,9 @@ Fonte: O. Rodrigo; A. Felipe. 2026.
 - ADTRNFx: Requisitos não funcionais elicitados pela Análise de Documento e Tarefas.
 - BMRFx: Requisitos funcionais elicitados pelo Benchmarking.
 - BMRNFx: Requisitos não funcionais elicitados pelo Benchmarking.
+
+
+## Requisitos Funcionais Priorizados
 
 <font size="3"><p style="text-align: center">**Tabela 2 - Requisitos funcionais priorizados** </p></font>
 
@@ -131,7 +134,9 @@ Fonte: A. Felipe; O. Rodrigo. 2026.
 
 </center>
 
-<font size="3"><p style="text-align: center">**Tabela 2 - Requisitos não funcionais priorizados** </p></font>
+## Requisitos não funcionais priorizados
+
+<font size="3"><p style="text-align: center">**Tabela 3 - Requisitos não funcionais priorizados** </p></font>
 
 | ID | Rastreabilidade | Descrição | Prioridade |
 | ------ | ------ | --- | --- |
@@ -207,6 +212,8 @@ Fonte: A. Felipe; O. Rodrigo. 2026.
 Fonte: A. Felipe; O. Rodrigo. 2026.
 
 </center>
+
+## Requisitos Must Have
 
 <font size="3"><p style="text-align: center">**Tabela 4 - Requisitos Must Have** </p></font>
 
@@ -304,6 +311,8 @@ Fonte: A. Felipe; O. Rodrigo; R. Brunna. 2026.
 
 </center>
 
+## Requisitos Should Have
+
 <font size="3"><p style="text-align: center">**Tabela 5 - Requisitos Should Have** </p></font>
 
 | ID | Rastreabilidade | Descrição |
@@ -340,6 +349,8 @@ Fonte: A. Felipe; O. Rodrigo; R. Brunna. 2026.
 
 </center>
 
+## Requisitos Could Have
+
 <font size="3"><p style="text-align: center">**Tabela 6 - Requisitos Could Have** </p></font>
 
 | ID | Rastreabilidade | Descrição |
@@ -359,6 +370,8 @@ Fonte: A. Felipe; O. Rodrigo; R. Brunna. 2026.
 Fonte: A. Felipe; O. Rodrigo; R. Brunna. 2026.
 
 </center>
+
+## Requisitos Won't Have
 
 <font size="3"><p style="text-align: center">**Tabela 7 - Requisitos Won't Have** </p></font>
 
