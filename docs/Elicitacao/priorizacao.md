@@ -62,8 +62,8 @@ Fonte: O. Rodrigo; A. Felipe. 2026.
 | RF03 | BSRF3-8 | O robô deve priorizar ações de prevenção de saída da arena sobre ações de ataque. | MUST |
 | RF04 | ADRF06 | O software embarcado deve interpretar a leitura do sensor de linha para inverter a rotação dos motores imediatamente. | MUST |
 | RF05 | ADRF11 | O microcontrolador deve converter os tempos de resposta do sensor ultrassônico em distância. | SHOULD |
-| RF06 | ADRF17 | O software embarcado deve ter uma rotina de busca cega (ex: giro constante) em caso de falha de detecção no sensor central. | SHOULD |
-| RF07 | BMRF22 | O sistema ativará um protocolo cego de evasão ao computar avarias no sensor frontal durante a colisão. | COULD |
+| RF06 | ADRF17 | O software embarcado deve ter uma rotina de busca (ex: giro constante) em caso de falha de detecção no sensor central. | SHOULD |
+| RF07 | BMRF22 | O sistema ativará um protocolo de evasão ao computar avarias no sensor frontal durante a colisão. | COULD |
 | RF08 | BMRF02 | O microcontrolador deve processar dados do sensor ToF (Time-of-Flight) para mensurar distâncias exatas em longos alcances. | MUST |
 | RF09 | BMRF07 | O sistema de controle deve calcular a velocidade relativa do alvo cruzado pelos sensores oblíquos. | SHOULD |
 | RF10 | BMRF14 | O sistema deve fundir a leitura espacial (Sensor Fusion) de múltiplos sensores cruzados para rastrear alvos velozes. | SHOULD |
@@ -104,7 +104,7 @@ Fonte: O. Rodrigo; A. Felipe. 2026.
 | RF45 | ADRF15 | O circuito elétrico deve dispor de um módulo Step-Up (ex: XL6009) para elevar a tensão enviada aos motores, se necessário. | SHOULD |
 | RF46 | ADRF10,<br> ADTRF13 | O software deve implementar o controle PWM (Pulse Width Modulation) para variar a velocidade dos motores nas curvas. | SHOULD |
 | RF47 | ADRF13 | O circuito de potência deve interromper instantaneamente a corrente dos motores ao acionamento da chave geral. | MUST |
-| RF48 | BMRF11 | O sistema eletrônico deve utilizar controladores ESC para a operação de motores *Brushless*, caso ocorra a adoção desse formato. | WON'T |
+| RF48 | BMRF11 | O sistema eletrônico deve utilizar controladores ESC para a operação de motores *Brushless*. | WON'T |
 | RF49 | ADRF12,<br> ADTRF16 | O sistema deve possuir filtro via software (debounce ou média móvel) contra falsos positivos nos sensores. | MUST |
 | RF50 | ADRF16 | O robô deve acionar o módulo de aumento de aderência (bomba de vácuo, se houver) apenas via software após o tempo de espera. | WON'T |
 | RF51 | ADRF19 | O sistema deve permitir a calibração prévia dos limiares de luz dos sensores de refletância no próprio código ou em botões auxiliares. | MUST |
@@ -148,7 +148,7 @@ Fonte: A. Felipe; O. Rodrigo. 2026.
 | RNF11 | BSRN2-7 | A rampa deve possuir geometria capaz de elevar o eixo de tração frontal do oponente durante um confronto. | MUST |
 | RNF12 | BSRN2-8 | O chassi deve ser construído utilizando ligas metálicas, como alumínio ou aço. | MUST |
 | RNF13 | BSRN2-9 | Os componentes eletrônicos internos devem possuir mecanismos adequados de fixação e organização, podendo utilizar suportes confeccionados por impressão 3D. | MUST |
-| RNF14 | BSRN2-10 | O robô deve utilizar duas rodas motrizes, permitindo rotações rápidas em torno de seu eixo central. | MUST |
+| RNF14 | BSRN2-10 | O robô deve utilizar quatro rodas motrizes, permitindo rotações rápidas em torno de seu eixo central. | MUST |
 | RNF15 | BSRN2-11,<br> ADRNF08 | O sistema de alimentação deve fornecer autonomia contínua mínima de **5 minutos** sob condições de carga elevada. | MUST |
 | RNF16 | BSRN2-12,<br> ADRNF02,<br> ADTRNF03 | As conexões elétricas devem utilizar soluções definitivas, como PCBs e conexões soldadas, não sendo permitido o uso de protoboards ou fiação solta. | MUST |
 | RNF17 | BSRN2-13,<br> BMRNF07,<br> ADTRFN20 | O circuito de potência deve suportar a corrente de operação e de travamento dos motores, tolerando a corrente de stall por pelo menos **3 segundos** sem sofrer danos térmicos. | MUST |
@@ -258,7 +258,7 @@ Fonte: A. Felipe; O. Rodrigo. 2026.
 | RNF11 | BSRN2-7 | A rampa deve possuir geometria capaz de elevar o eixo de tração frontal do oponente durante um confronto. |
 | RNF12 | BSRN2-8 | O chassi deve ser construído utilizando ligas metálicas, como alumínio ou aço. |
 | RNF13 | BSRN2-9 | Os componentes eletrônicos internos devem possuir mecanismos adequados de fixação e organização, podendo utilizar suportes confeccionados por impressão 3D. |
-| RNF14 | BSRN2-10 | O robô deve utilizar duas rodas motrizes, permitindo rotações rápidas em torno de seu eixo central. |
+| RNF14 | BSRN2-10 | O robô deve utilizar quatro rodas motrizes, permitindo rotações rápidas em torno de seu eixo central. |
 | RNF15 | BSRN2-11,<br> ADRNF08 | O sistema de alimentação deve fornecer autonomia contínua mínima de **5 minutos** sob condições de carga elevada. |
 | RNF16 | BSRN2-12,<br> ADRNF02,<br> ADTRNF03 | As conexões elétricas devem utilizar soluções definitivas, como PCBs e conexões soldadas, não sendo permitido o uso de protoboards ou fiação solta. |
 | RNF17 | BSRN2-13,<br> BMRNF07,<br> ADTRFN20 | O circuito de potência deve suportar a corrente de operação e de travamento dos motores, tolerando a corrente de stall por pelo menos **3 segundos** sem sofrer danos térmicos. |
@@ -309,7 +309,7 @@ Fonte: A. Felipe; O. Rodrigo; R. Brunna. 2026.
 | ID | Rastreabilidade | Descrição |
 | ------ | ------ | --- |
 | RF05 | ADRF11 | O microcontrolador deve converter os tempos de resposta do sensor ultrassônico em distância. |
-| RF06 | ADRF17 | O software embarcado deve ter uma rotina de busca cega (ex: giro constante) em caso de falha de detecção no sensor central. |
+| RF06 | ADRF17 | O software embarcado deve ter uma rotina de busca (ex: giro constante) em caso de falha de detecção no sensor central. |
 | RF09 | BMRF07 | O sistema de controle deve calcular a velocidade relativa do alvo cruzado pelos sensores oblíquos. |
 | RF10 | BMRF14 | O sistema deve fundir a leitura espacial (Sensor Fusion) de múltiplos sensores cruzados para rastrear alvos velozes. |
 | RF18 | BMRF04,<br> BSRF3-5 | A lógica do robô deve ativar um protocolo de recuo ao identificar a borda e o oponente na mesma direção. |
@@ -344,7 +344,7 @@ Fonte: A. Felipe; O. Rodrigo; R. Brunna. 2026.
 
 | ID | Rastreabilidade | Descrição |
 | ------ | ------ | --- |
-| RF07 | BMRF22 | O sistema ativará um protocolo cego de evasão ao computar avarias no sensor frontal durante a colisão. |
+| RF07 | BMRF22 | O sistema ativará um protocolo de evasão ao computar avarias no sensor frontal durante a colisão. |
 | RF26 | BSRF1-8 | O sistema deve detectar situações em que a rampa não desça e executar medidas de segurança previamente definidas. |
 | RF27 | BMRF24 | O algoritmo base deve registrar as falhas de aderência dos pneus para alertar o operador ao término do round. |
 | RF39 | ADRF20 | A lógica de controle deve registrar a última posição conhecida do oponente em variáveis de estado. |
@@ -369,7 +369,7 @@ Fonte: A. Felipe; O. Rodrigo; R. Brunna. 2026.
 | RF34 | BMRF01 | O robô deve comutar entre rotinas de combate a partir da leitura de chaves seletoras antes do início da partida. |
 | RF40 | BMRF15 | A máquina de estados deve prever rotinas fáceis de calibrar na arena via Monitor Serial para teste de contraste de luz. |
 | RF43 | BMRF23 | A arquitetura lógica exporá portas para conexão fácil de receptores de Rádio Controle (RC) para testes motores puros. |
-| RF48 | BMRF11 | O sistema eletrônico deve utilizar controladores ESC para a operação de motores *Brushless*, caso ocorra a adoção desse formato. |
+| RF48 | BMRF11 | O sistema eletrônico deve utilizar controladores ESC para a operação de motores *Brushless*. |
 | RF50 | ADRF16 | O robô deve acionar o módulo de aumento de aderência (bomba de vácuo, se houver) apenas via software após o tempo de espera. |
 | RF55 | BMRF06 | O software embarcado deve interpretar dados de uma Unidade Inercial (IMU) para avaliar derrapagens. |
 | RF60 | BMRF10 | O robô deve possuir lógica de ataque bidirecional em espelho para aproveitar a presença de rampas em ambas as extremidades. |
@@ -401,4 +401,5 @@ Fonte: A. Felipe; O. Rodrigo; R. Brunna. 2026.
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.0 | 05/09/2026 | Criação da estrutura inicial e preenchimento da tabela | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | Brunna Louise Martins Rocha |
 | 1.1 | 05/09/2026 | Atualizando tabela de requisitos e adicionando tabela de participantes | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | Brunna Louise Martins Rocha | 
-| 1.2 | 06/09/2026 | Criação das tabelas de compilação por categoria MoSCoW (Must, Should, Could, Won't) | Brunna Louise Martins Rocha | |
+| 1.2 | 06/09/2026 | Criação das tabelas de compilação por categoria MoSCoW (Must, Should, Could, Won't) | Brunna Louise Martins Rocha | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
+| 1.3 | 13/09/2026 | Correções nos requisitos | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | |
