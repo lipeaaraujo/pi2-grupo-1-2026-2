@@ -12,9 +12,9 @@ Para a modelagem da versão definitiva, adotou-se a elaboração de fluxograma p
 
 ## Legenda
 
-Para facilitar a interpretação visual do diagrama completo e a categorização das ações do robô, aplicou-se o seguinte padrão cromático e geométrico:
+Para facilitar a interpretação visual do diagrama completo e a categorização das ações do robô, aplicou-se o seguinte padrão:
 
-(adicionar tabela)
+
 
 ## Diagramas
 
