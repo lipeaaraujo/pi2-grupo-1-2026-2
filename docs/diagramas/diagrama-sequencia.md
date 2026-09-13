@@ -138,3 +138,4 @@ OBS: Todos os diagramas foram realizados utilizando o canva
 | --- | --- | --- | --- |
 | 05/09/2026 | 1.0 | Documento inicial com introdução e metodologia | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
 | 12/09/2026 | 1.1 | Adiciona rascunhos e versão final | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
+| 13/09/2026 | 1.2 | Ajusta imagens e tags | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
