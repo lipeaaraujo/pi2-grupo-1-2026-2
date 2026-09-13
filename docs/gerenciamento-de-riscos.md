@@ -15,7 +15,7 @@ Fonte: M. Raphael; B. Maria. 2026.
 
 ## Planejamento de Risco
 
-O planejamento de risco é a etapa inicial do gerenciamento de riscos. São atribuídas nesta etapa organização sobre o processo de gerenciamento, declara-se os dados levados em conta para todo o processo e define-se modelos referenciais para o resto do processo, como a estrutura analítica dos riscos (EAR) e Definição de escalas de impacto. ([...] PMBOK,3º Ed., 2004).
+O planejamento de risco é a etapa inicial do gerenciamento de riscos. São atribuídas nesta etapa organização sobre o processo de gerenciamento, declara-se os dados levados em conta para todo o processo e define-se modelos referenciais para o resto do processo, como a estrutura analítica dos riscos (EAR) e Definição de escalas de impacto. (Wikibooks, [s.d.], apud Faria, 2013).
 
 ### Responsabilização
 
@@ -33,7 +33,7 @@ Foram levados em conta no Gerenciamento de Risco as questões e resultados obtid
 
 ### Estrutura analítica dos riscos (EAR)
 
-Segundo o RODRIGO DIAS FARIA, essa técnica é fundamental para identificar as categorias de riscos. RODRIGO DIAS FARIA+(PMBOK,3º Ed., 2004 ) define EAR como uma listagem hierárquica de categorias e subcategorias dos riscos a serem identificados, destacando onde os riscos podem aparecer. A imagem 2 demonstra o EAR desenvolvido.
+Segundo o Faria (2013), essa técnica é fundamental para identificar as categorias de riscos. Wikibooks ([s.d.], apud Faria, 2013) define EAR como uma listagem hierárquica de categorias e subcategorias dos riscos a serem identificados, destacando onde os riscos podem aparecer. A imagem 2 demonstra o EAR desenvolvido.
 
 <font size="3"><p style="text-align: center">**Imagem 2 - EAR** </p></font>
 
@@ -54,7 +54,7 @@ A identificação de riscos é a etapa responsável por identificar e listar os 
 * Revisão da documentação do projeto, principalmente das atas e gravações de reuniões anteriores; e
 * Sugestões de membros da equipe envolvidos no desenvolvimento de cada área do projeto.
 
-Para representar os riscos identificados de forma organizada e sua conexão com as áreas de risco do EAR, utilizou-se o *diagrama de Ishikawa*, como proposto no livro de Maximiano, (MAXIMIANO, Administração de Projetos, 3º Ed. 2008)
+Para representar os riscos identificados de forma organizada e sua conexão com as áreas de risco do EAR, utilizou-se o *diagrama de Ishikawa*, conforme proposto no livro do Maximiano (2008, apud Faria, 2013).
 
 <font size="3"><p style="text-align: center">**Imagem 3 - Diagrama de Ishikawa** </p></font>
 
@@ -73,7 +73,7 @@ A análise de risco foi **qualitativa** com a construção de uma **matriz de pr
 
 Já o planejamento de resposta, especificamente a construção de prevenções, mitigações e planos de contingência, foi realizada na mesma reunião.
 
-A reunião pode ser consultada de construção da matriz de probabilidade e impacto pode ser vista aqui: ...
+A reunião de construção da matriz de probabilidade e impacto pode ser consultada aqui: [Vídeo da reunião]().
 
 <font size="3"><p style="text-align: center">**Tabela 1 - Matriz de Probabilidade e Impacto**</p></font>
 
@@ -114,12 +114,12 @@ A reunião pode ser consultada de construção da matriz de probabilidade e impa
 | Risco das correntes soltarem ou arrebentarem. | Integração | Baixo | Alto | Uso de emenda para firmar as correntes.| 
 | Risco da roda não aguentar o torque do motor. | Integração | Médio | Alto | O material da roda ser adequada ao motor.  |  
 | Risco de incompatibilidade entre subsistemas. | Integração | Baixo | Alto | Realizar testes e a escolha compativel entre os componentes e o software. |
-| Risco no alinhamento das rodas. | Integração |  |  | Inserir corrente para alinhá-las. |
-| Risco de não desenvolverem o chassi no prazo. | Prazos | Médio | Alto | |
-| Risco de falha na instalação do motor. | Integração | Baixo | Alto | |
-| Risco na fabricação da roda | Tolerância a falhas | Médio | Médio |  |
-| Risco na fabricação do pneu | Tolerância a falhas | Médio | Médio |  |
-| Risco do material escolhido ser indevido para a impressão 3D da peça. | Fornecedores | Baixo | Alto | |
+| Risco no alinhamento das rodas. | Integração | Médio | Alto | Simplificação do eixo de transmissão e inserir corrente para alinhá-las para prevenção. |
+| Risco de não desenvolverem o chassi no prazo. | Prazos | Médio | Alto | Aceitar e realizar o mais rápido possível. |
+| Risco de falha na instalação do motor. | Integração | Baixo | Alto | Realização da capacitação dos integrantes responsáveis. |
+| Risco na fabricação da roda | Tolerância a falhas | Médio | Médio | Construção de roda de emergência de policetal não impressas em impressoras 3D. Policetal é um material amplamente disponível. |
+| Risco na fabricação do pneu | Tolerância a falhas | Médio | Médio | Realização da capacitação dos integrantes responsáveis. |
+| Risco do material escolhido ser indevido para a impressão 3D da peça. | Fornecedores | Baixo | Alto | Capacitação preventiva para a escolha de materiais. Caso ocorra, aceitamos o risco. |
 
 <center>
 
@@ -135,6 +135,8 @@ Fonte: M. Raphael; B. Maria. 2026.
 
 > WIKIBOOKS. Project Management/PMBOK/Risk Management. [S. l.], [s. d.]. Disponível em: https://en.wikibooks.org/wiki/Project_Management/PMBOK/Risk_Management. Acesso em: 8 set. 2026.
 
+> MAXIMIANO, Antonio C. Amaru. Administração de projetos: como transformar ideias em resultados. 3. ed. São Paulo: Atlas, 2008.
+
 
 ## Histórico de Versões
 
@@ -142,4 +144,4 @@ Fonte: M. Raphael; B. Maria. 2026.
 | ------ | ---- | --------- | --------- | ----------- |
 | 0.1 | 09/09/2026 | Planejamento + Responsabilização + Dados levados em conta + EAR + ishikawa + riscos | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |   |
 | 0.2 | 11/09/2026 | Atualização da identificação + Ishikawa + matriz de probabilidade e impacto | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |   |
-
+| 1.0 | 13/09/2026 | correções + adicionamento de riscos | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |   |
