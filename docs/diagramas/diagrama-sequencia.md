@@ -84,9 +84,17 @@ Em conjunto, esses elementos permitem ler o diagrama como um conjunto de passos 
 * Revisão do artefato final para garantir que o fluxo permaneça coerente com a lógica de combate e com as restrições de autonomia e segurança.
 
 ## Diagramas
+**Rascunho Guilherme**
+![Rascunho Gui](../assets/diagrama-sequencia/rascunho_gui.png)
 
+**Rascunho Julio**
+![Rascunho Julio](../assets/diagrama-sequencia/rascunho_ju.png)
+
+**Versão Final**
+![Sequencia Final](../assets/diagrama-sequencia/sequencia_final.png)
 ## Histórico de versão
 
 | Data | Versão | Descrição | Autor(es) |
 | --- | --- | --- | --- |
 | 05/09/2026 | 1.0 | Documento inicial com introdução e metodologia | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
+| 12/09/2026 | 1.1 | Adiciona rascunhos e versão final | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
