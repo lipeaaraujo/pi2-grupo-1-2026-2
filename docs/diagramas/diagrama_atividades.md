@@ -1,4 +1,4 @@
-# Diagrama de Atividades e Máquina de Estados
+# Diagrama de Atividades
 
 ## Introdução
 
