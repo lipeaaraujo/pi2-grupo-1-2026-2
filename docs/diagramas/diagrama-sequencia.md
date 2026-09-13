@@ -14,37 +14,45 @@ Os principais componentes do diagrama são:
 
 - **Linha de vida (*lifeline*):** linha tracejada vertical que parte do participante e indica a sua existência durante o cenário. Enquanto a linha está presente, aquele elemento pode enviar ou receber mensagens.
 
-<center>
 
-![Linha-de-vida](../assets/diagrama-sequencia/linha-de-vida.png)
+![Linha-de-vida](../assets/diagrama-sequencia/linha-de-vida.png){: .center}
 
-</center>
+/// caption
+Figura 1: Linha de vida de um participante. Fonte: elaborado pelos autores.
+///
+
 
 - **Barra de ativação (*activation bar* / *focus of control*):** retângulo sobre a linha de vida que marca o intervalo em que o participante está ocupado executando uma operação, por exemplo processando a leitura de um sensor ou acionando os motores.
 
 - **Mensagem síncrona:** seta contínua com ponta preenchida. O emissor espera a conclusão da operação no receptor antes de continuar. É o padrão de uma chamada de função ou de um comando cujo resultado precisa ser conhecido.
 
-<center>
 
-![Mensagem sincrona](../assets/diagrama-sequencia/mensagem-sincrona.png)
+![Mensagem sincrona](../assets/diagrama-sequencia/mensagem-sincrona.png){: .center}
 
-</center>
+/// caption
+Figura 2: Mensagem síncrona. Fonte: elaborado pelos autores.
+///
+
 
 - **Mensagem assíncrona:** seta contínua com ponta aberta. O emissor não bloqueia aguardando a resposta, o que modela eventos, interrupções ou sinais disparados sem espera imediata.
 
-<center>
 
-![Mensagem assíncrona](../assets/diagrama-sequencia/mensagem-assincrona.png)
+![Mensagem assíncrona](../assets/diagrama-sequencia/mensagem-assincrona.png){: .center}
 
-</center>
+/// caption
+Figura 3: Mensagem assíncrona. Fonte: elaborado pelos autores.
+///
+
 
 - **Mensagem de retorno:** seta tracejada, em geral da direita para a esquerda, que devolve o resultado de uma chamada síncrona (por exemplo, a distância medida pelo sensor).
 
-<center>
 
-![Mensagem retorno](../assets/diagrama-sequencia/mensagem-retorno.png)
+![Mensagem retorno](../assets/diagrama-sequencia/mensagem-retorno.png){: .center}
 
-</center>
+/// caption
+Figura 4: Mensagem de retorno. Fonte: elaborado pelos autores.
+///
+
 
 - **Fragmentos combinados:** regiões retangulares que agrupam trechos da sequência sob uma condição. Os operadores mais comuns são `alt` (caminhos alternativos, como “oponente detectado / não detectado”), `opt` (trecho opcional), `loop` (repetição) e `par` (trechos em paralelo).
 
@@ -56,15 +64,29 @@ Os principais componentes do diagrama são:
     align-items: center;
     margin: 1rem 0;
   }
+  .fragmentos-grid figure {
+    margin: 0;
+  }
   .fragmentos-grid img {
     display: block;
     width: 100%;
     height: auto;
   }
+  .fragmentos-grid figcaption {
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
 </style>
 <div class="fragmentos-grid">
+<figure>
 <img src="../assets/diagrama-sequencia/loop.png" alt="Fragmento loop">
+<figcaption>Figura 5: Fragmento combinado <em>loop</em>. Fonte: elaborado pelos autores.</figcaption>
+</figure>
+<figure>
 <img src="../assets/diagrama-sequencia/alternative.png" alt="Fragmento alternative">
+<figcaption>Figura 6: Fragmento combinado <em>alt</em>. Fonte: elaborado pelos autores.</figcaption>
+</figure>
 </div>
 
 Em conjunto, esses elementos permitem ler o diagrama como um conjunto de passos sequenciais do funcionamento do sistema, onde cada mensagem e cada fragmento descreve um passo da colaboração entre as partes do sistema.
@@ -85,13 +107,31 @@ Em conjunto, esses elementos permitem ler o diagrama como um conjunto de passos 
 
 ## Diagramas
 **Rascunho Guilherme**
-![Rascunho Gui](../assets/diagrama-sequencia/rascunho_gui.png)
+
+![Rascunho Gui](../assets/diagrama-sequencia/rascunho_gui.png){: .center}
+
+/// caption
+Figura 7: Rascunho do diagrama de sequência elaborado por Guilherme Silva. Fonte: elaborado pelos autores.
+///
 
 **Rascunho Julio**
-![Rascunho Julio](../assets/diagrama-sequencia/rascunho_ju.png)
+
+![Rascunho Julio](../assets/diagrama-sequencia/rascunho_ju.png){: .center}
+
+/// caption
+Figura 8: Rascunho do diagrama de sequência elaborado por Julio Roberto. Fonte: elaborado pelos autores.
+///
 
 **Versão Final**
-![Sequencia Final](../assets/diagrama-sequencia/sequencia_final.png)
+
+![Sequencia Final](../assets/diagrama-sequencia/sequencia_final.png){: .center}
+
+/// caption
+Figura 9: Diagrama de sequência — versão final. Fonte: elaborado pelos autores.
+///
+
+OBS: Todos os diagramas foram realizados utilizando o canva
+
 ## Histórico de versão
 
 | Data | Versão | Descrição | Autor(es) |

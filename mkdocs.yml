@@ -4,6 +4,14 @@ repo_url: https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01/software/
 theme:
   name: shadcn
 
+markdown_extensions:
+  - attr_list
+  - tables
+  - fenced_code
+  - toc
+  - md_in_html
+  - pymdownx.blocks.caption
+
 nav:
   - Introdução: index.md
   - Guia de contribuição: guia-contribuicao.md
