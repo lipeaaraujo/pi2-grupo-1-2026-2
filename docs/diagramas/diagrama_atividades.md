@@ -26,7 +26,6 @@ Nesta seção, encontram-se as duas iterações do projeto de lógica de control
 **Figura 2 - Fluxo Básico de Combate (Versão Inicial)**
 
 ### Diagrama Completo e Rastreável
-> 💡 *Nota: A imagem abaixo mapeia a arquitetura final. As marcações dentro dos blocos (Ex: RF20, RNF02) indicam a rastreabilidade direta com a documentação de requisitos.*
 
 
 
