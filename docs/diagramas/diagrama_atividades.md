@@ -14,7 +14,7 @@ Para a modelagem da versão definitiva, adotou-se a elaboração de fluxograma p
 
 Para facilitar a interpretação visual do diagrama completo e a categorização das ações do robô, aplicou-se o seguinte padrão:
 
-
+![Legenda do Diagrama](../assets/legendaDiagramaAtividade.drawio.png)
 
 ## Diagramas
 
@@ -28,7 +28,7 @@ Nesta seção, encontram-se as duas iterações do projeto de lógica de control
 
 ### Diagrama Completo e Rastreável
 
-
+![Diagrama Completo de Atividades - Versão Final](../assets/diagrama_completo_atividades.drawio.png)
 
 **Figura 3 - Diagrama Completo e Rastreável de Atividades**
 
@@ -52,9 +52,9 @@ Para garantir a transparência e a rastreabilidade do ciclo de desenvolvimento, 
 | **RF65** | Qualquer ativação de motor antes de 5 ± 0,2 segundos deve ser travada via firmware. | Travar Motores via Firmware. |
 | **RNF03** | O software deve manter pelo menos 20% da memória RAM disponível durante a execução. | Validar Memória RAM Disp. |
 
-## Bibliografia
+## Conclusão
 
-
+A consolidação dessa arquitetura lógica vai muito além de uma simples organização visual para o código. Na prática, o diagrama de atividades projetado funciona como uma ponte entre o ambiente físico e imprevisível da arena e a lógica exata do microcontrolador. Sendo assim, o modelo consegue capturar variáveis caóticas, como derrapagens do chassi, reflexos inesperados de luz ou quedas de tensão, e transformá-las em reações calculadas de defesa e ataque. Dessa forma, a estrutura garante que o robô não dependa apenas de força bruta para a ofensiva, mas que possua resiliência autônoma para contornar falhas de hardware e manter a estabilidade operacional sob as condições extremas do combate.
 
 ## Histórico de Versões
 
