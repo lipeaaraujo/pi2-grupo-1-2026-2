@@ -23,6 +23,7 @@ Nesta seção, encontram-se as duas iterações do projeto de lógica de control
 ### Fluxo Básico Inicial
 
 
+
 **Figura 2 - Fluxo Básico de Combate (Versão Inicial)**
 
 ### Diagrama Completo e Rastreável
