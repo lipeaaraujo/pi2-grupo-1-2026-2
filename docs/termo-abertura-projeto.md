@@ -129,7 +129,7 @@ A solução de engenharia consiste no desenvolvimento de um robô móvel terrest
 Para que o robô seja construído e funcione plenamente em combate, o produto é dividido na integração dos seguintes subsistemas:
 
 * **Estrutura Mecânica:** Envolve o projeto e a fabricação do chassi de sustentação, o dimensionamento e a escolha dos motores de tração, as rodas, a lâmina frontal de ataque e os suportes internos para a fixação de todos os componentes e absorção de impactos.
-* **Eletrônica e Energia:** Envolve o dimensionamento e a escolha das baterias adequadas para garantir a autonomia necessária, a seleção e o posicionamento dos sensores (sensores ópticos para identificar a linha branca da arena e sensores de presença para detectar o oponente), bem como os circuitos e placas de potência para alimentar os motores e a eletrônica com segurança.
+* **Eletrônica e Energia:** Envolve o dimensionamento e a escolha das baterias adequadas para garantir a autonomia necessária, a seleção e o posicionamento dos sensores (sensores ópticos para detectar o oponente e sensores de presença para identificar a linha branca da arena), bem como os circuitos e placas de potência para alimentar os motores e a eletrônica com segurança.
 * **Software Embarcado:** Envolve o desenvolvimento e a programação do código gravado no microcontrolador que permite o funcionamento 100% autônomo do robô, sendo responsável por ler os dados dos sensores, tomar decisões de estratégia (procurar, atacar ou recuar) e comandar a movimentação dos motores sem qualquer interferência externa.
 
 ### 5.2 Requisitos Obrigatórios
@@ -249,11 +249,11 @@ Para o desenvolvimento dos subsistemas mecânicos e eletrônicos, foi realizado 
 | Emenda corrente | - | 19,00 |
 | Microcontrolador | ESP32S3 | 78,00 |
 | 5x Sensor IR de borda | TCRT5000 ou similar | 35,00 |
-| 3x Sensores ToF | VL52L0X | 281,00 |
+| 3x Sensores ToF | VL53L1X | 281,00 |
 | Chassi Metálico | - | 100,00 |
 | Placa frontal Metálica | - | 40,00 |
 | Peças eletrônicas misc. | - | 115,05 |
-| 2X Ponte H | - | 85,00 |
+| 2X Ponte H | BTS7960 | 85,00 |
 | Custo Total Previsto (Aproximado) | | ~ R$ 1.357,64 |
 
 ## 8. Principais Riscos e Diretrizes de Contingência
@@ -308,3 +308,4 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | 1.2 | 10/09/2026 | Adição da seção de Identificação do Projeto e Equipe. | Pedro Cabeceira | Larissa Stéfane |
 | 1.3 | 11/09/2026 | Adição da seção de Propósito e Justificativa de Negócio | Larissa Stéfane| Pedro Cabeceira |
 | 1.4 | 14/09/2026 | Adição das seções de Principais Riscos e Diretrizes de Contingência, Orçamento Preliminar e Recursos e Marcos Críticos do Cronograma (Milestones). | Pedro Cabeceira | Brunna Louise Martins Rocha |
+| 1.5 | 14/09/2026 | Corrige sensores na Tabela de Gastos Previstos. | Brunna Louise Martins Rocha |  |
