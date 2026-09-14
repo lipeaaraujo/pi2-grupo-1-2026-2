@@ -17,7 +17,7 @@ Para o robô sumô, o diagrama de decisão é usado para detalhar a lógica de o
 1. Definição da fase de inicialização: aguardo do botão manual, autoteste de 5 segundos com LED vermelho aceso, verificação de erro e registro em log (UART) em caso de falha.
 2. Definição da transição para o estado operacional: apagar o LED vermelho, acender o LED verde e descer a rampa.
 3. Modelagem do laço principal de combate: busca do inimigo, detecção de borda, detecção de ataque lateral/traseiro, detecção do inimigo e verificação de alcance de empurrão.
-4. Modelagem do submecanismo de busca cega, acionado quando o tempo de detecção do inimigo é excedido.
+4. Modelagem do submecanismo de busca em poligono, acionado quando o tempo de detecção do inimigo é excedido.
 5. Validação da lógica geral do fluxo: início → autoteste → operação → busca → decisão → ação (reposicionar, dar ré, avançar, empurrar).
 
 ## Diagrama
@@ -30,7 +30,7 @@ Passo 2: Busca inimigo -> detectou borda? sim: dá ré / não: segue
 
 Passo 3: Detectou ataque lateral ou traseiro? sim: reposiciona / não: segue
 
-Passo 4: Detectou inimigo? não: tempo de detecção excedido? sim: busca cega / não: volta a buscar inimigo
+Passo 4: Detectou inimigo? não: tempo de detecção excedido? sim: busca em poligono / não: volta a buscar inimigo
 
 Passo 5: Detectou inimigo? sim: inimigo ao alcance de empurrão? sim: empurra com a rampa / não: avança em direção ao inimigo -> volta a buscar inimigo
 
@@ -38,7 +38,8 @@ Passo 5: Detectou inimigo? sim: inimigo ao alcance de empurrão? sim: empurra co
 
 <center>
 
-Figura 1: diagrama de decisão do robô sumô. <br>Fonte: elaborado pelos autores.
+Figura 1: diagrama de decisão do robô sumô. <br>Fonte: elaborado pelos autores.<br>
+Elaborado em: draw.io
 
 </center>
 
@@ -59,7 +60,7 @@ Figura 1: diagrama de decisão do robô sumô. <br>Fonte: elaborado pelos autore
 | DD4 | O robô deve sinalizar o fim do autoteste bem-sucedido apagando o LED vermelho, acendendo o LED verde e descendo a rampa. |
 | DD5 | O robô deve reverter o movimento (dar ré) ao detectar a borda do dojô durante a busca. |
 | DD6 | O robô deve se reposicionar ao detectar um ataque lateral ou traseiro do oponente. |
-| DD7 | O robô deve alternar para uma rotina de busca cega quando o tempo de detecção do inimigo for excedido sem sucesso. |
+| DD7 | O robô deve alternar para uma rotina de busca em poligono quando o tempo de detecção do inimigo for excedido sem sucesso. |
 | DD8 | O robô deve avançar em direção ao inimigo detectado quando este não estiver ao alcance de empurrão. |
 | DD9 | O robô deve empurrar o oponente utilizando a rampa quando este estiver ao alcance de empurrão. |
 
@@ -93,3 +94,4 @@ Fonte: elaborado pelos autores a partir do diagrama de decisão.
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.0 | 07/09/2026 | Criação da documentação do diagrama de decisão | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | |
+| 1.1| 12/09/2026 | Atualização do diagrama de decisão | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | |
