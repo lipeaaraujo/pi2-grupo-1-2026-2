@@ -8,7 +8,10 @@ Ele funciona como o **mapa visual do escopo**, garantindo que $100\%$ do trabalh
 
 ## Nosso EAP
 
-[![EAP Robô Sumô](./assets/Modelo_EAP.png)](https://canva.link/vh9fqozukoxmvcs)
+[![EAP Robô Sumô](./assets/Modelo_EAP.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
+/// caption
+Figura 1: EAP Robô Sumô
+///
 
 ### Cores
 
@@ -65,4 +68,5 @@ Representa a parte em que td o grupo será responsabilizado;
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 13/09/2026 | Criação do documento  | [André Gomes](https://gitlab.com/andrezinhojoao3) |   |
+| 0.1 | 13/09/2026 | Criação do documento  | [André Gomes](https://gitlab.com/andrezinhojoao3) |  Laís Soares |
+| 1.0 | 14/09/2026 | Caption do diagrama, atualizar imagem com maior resolução  | [Laís Soares](https://gitlab.com/Laisczt) |   |
