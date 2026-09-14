@@ -73,7 +73,7 @@ A análise de risco foi **qualitativa** com a construção de uma **matriz de pr
 
 Já o planejamento de resposta, especificamente a construção de prevenções, mitigações e planos de contingência, foi realizada na mesma reunião.
 
-A reunião de construção da matriz de probabilidade e impacto pode ser consultada aqui: [Vídeo da reunião]().
+A reunião de construção da matriz de probabilidade e impacto pode ser consultada aqui: [Vídeo da reunião](https://youtu.be/dayHr0mzWO4).
 
 <font size="3"><p style="text-align: center">**Tabela 1 - Matriz de Probabilidade e Impacto**</p></font>
 
