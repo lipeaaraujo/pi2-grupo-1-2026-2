@@ -15,7 +15,7 @@ Para este projeto, o *tailoring* foi essencial para adaptar um modelo corporativ
 
 ### 3.1 Dados Gerais
 * **Projeto:** Desenvolvimento de Robô Móvel Autônomo de Sumô (3,0 kg)
-* **Nome da Equipe/Robô:** [A definir]
+* **Nome da Equipe/Robô:** Zangão
 * **Ciclo Letivo:** 02/2026
 * **Contexto Acadêmico:** Disciplina de Projeto Integrador 2 (PI2), Faculdade de Ciências e Tecnologias em Engenharia (FCTE) - UnB.
 
@@ -148,7 +148,7 @@ Para garantir a homologação física, a elegibilidade técnica e a segurança o
 * **Arquitetura Lógica e Segurança Pós-Falha:** O firmware embarcado deve implementar uma máquina de estados finitos estruturada com tratamento de falhas. Caso ocorra queda de tensão transitória ou reinicialização elétrica do microcontrolador, o robô fica proibido de retomar movimentações sem que um novo comando manual de partida seja inserido.
 * **Flexibilidade Regulatória de Percepção:** O regulamento oficial não torna obrigatória a utilização de sensores (como ópticos, ultrassônicos, LiDAR ou fim de curso), permitindo a adoção de estratégias autônomas baseadas em rotinas e trajetórias pré-programadas; contudo, a responsabilidade operacional por evitar a colisão antecipada contra as paredes/bordas é inteiramente da equipe.
 
-A partir do entendimento do problema, das restrições eliminatórias e do ambiente de combate da arena, a equipe foi capaz de elicitar, analisar e priorizar um conjunto de requisitos funcionais e não funcionais, que está disponível em: [priorizacao.md](./docs/Elicitacao/priorizacao.md).
+A partir do entendimento do problema, das restrições eliminatórias e do ambiente de combate da arena, a equipe foi capaz de elicitar, analisar e priorizar um conjunto de requisitos funcionais e não funcionais, que está disponível em: [priorizacao.md](./Elicitacao/priorizacao.md).
 
 ### 5.3 Limites de Escopo do Projeto (In-Scope Deliverables)
 Os limites de escopo e os produtos entregáveis exigidos neste projeto compreendem tanto o desenvolvimento dos subsistemas do produto físico quanto o cumprimento dos marcos avaliativos estabelecidos pelo corpo docente.
@@ -207,16 +207,68 @@ Conforme decisões da equipe, as seguintes demandas não serão abordadas ou des
 * **Ataque Espelhado e Atração Magnética:** Integração e dimensionamento de conjunto duplo para propiciar lógica de ataque bidirecional espelhado, bem como a instalação de ímãs e eletroímãs dinâmicos de neodímio na base visando elevar artificialmente a força normal do conjunto mecânico (RF60, RF62, RNF35).
 * **Bloqueio Pós-Falha Crítica:** Estado obrigatório de bloqueio autônomo que proíba os motores após incidentes de reinicialização elétrica ou queda breve de tensão sem intervenção manual (RF67).
 
-A lista detalhada de todos os requisitos funcionais e não funcionais excluídos do escopo está disponível em: [priorizacao.md](./docs/Elicitacao/priorizacao.md).
+A lista detalhada de todos os requisitos funcionais e não funcionais excluídos do escopo está disponível em: [priorizacao.md](./Elicitacao/priorizacao.md).
 
 ## 6. Marcos Críticos do Cronograma (Milestones)
-*[Placeholder: Seção a ser preenchida futuramente]*
+
+O gerenciamento de prazos, etapas de desenvolvimento e entregas deste projeto foi planejado e documentado em um cronograma completo. O planejamento engloba desde a fase atual de concepção (PC1) até o encerramento do projeto, estabelecendo datas críticas de integração, testes e entregas perante a banca.
+
+Abaixo, destacam-se os principais marcos (*Milestones*) previstos para o andamento do projeto:
+
+* **M1 — PC1 (18/09/2026):** Entrega dos requisitos, planejamento, arquitetura inicial, WBS e matriz de riscos.
+* **M2 — Protótipos de Subsistemas (11/10/2026):** Desenvolvimento da mecânica, eletrônica, drivers, sensores e lógica de controle inicial.
+* **M3 — PC2 (23/10/2026):** Apresentação dos subsistemas em funcionamento, integração preliminar e relatório técnico.
+* **M4 — Integração Completa (15/11/2026):** Integração final entre mecânica, eletrônica e software, implementando a máquina de estados, estratégias de borda e de combate.
+* **M5 — PC3 (27/11/2026):** Apresentação do protótipo finalizado, realização dos testes completos e entrega da documentação.
+* **M6 — Release Final (04/12/2026):** Entrega oficial do código, arquivos CAD, esquemáticos, evidências de teste, relatório final, banner e vídeo demonstrativo.
+* **M7 — Encerramento (14/12/2026):** Etapa de organização do repositório, inventário, backup e arquivamento do projeto.
+
+**Cronograma Completo:**
+O detalhamento semanal das atividades de mecânica, eletrônica, software e gestão, bem como as datas exatas de testes e prioridades de execução, encontram-se documentados no artefato de [Cronograma de Desenvolvimento](Cronograma-de-Desenvolvimento.md) do projeto.
 
 ## 7. Orçamento Preliminar e Recursos
-*[Placeholder: Seção a ser preenchida futuramente]*
+
+### 7.1 Fonte de Recursos
+O financiamento do projeto de construção do robô Zangão é de responsabilidade exclusiva da equipe de desenvolvimento. Por se tratar de um projeto acadêmico sem fins lucrativos ou patrocínio corporativo externo, todos os custos associados à aquisição de componentes, materiais de manufatura e fretes serão rateados igualitariamente entre os integrantes do grupo.
+
+### 7.2 Previsão de Gastos e Componentes
+Para o desenvolvimento dos subsistemas mecânicos e eletrônicos, foi realizado um levantamento preliminar dos itens necessários. Abaixo está a tabela consolidada com a estimativa de custos para a aquisição das peças e componentes essenciais para a montagem do protótipo:
+
+| Componente / Peça | Especificação | Valor Estimado (R$) |
+| :--- | :--- | :--- |
+| 2x Motor (+ 6 baterias) | - | 132,80 |
+| 4x Rodas de teste | Hub | 68,00 |
+| 4x Pneu de teste | NEO - Pneu 60mm - Rodas e Esteiras - RoboCore | 37,00 |
+| Silicone para rodas finais | - | 65,00 |
+| 2x Kit Engrenagem | - | 136,00 |
+| Corrente de comando | H25 POP110 | 75,90 |
+| Emenda corrente | - | 19,00 |
+| Microcontrolador | ESP32S3 | 78,00 |
+| 5x Sensor IR de borda | TCRT5000 ou similar | 35,00 |
+| 3x Sensores ToF | VL52L0X | 281,00 |
+| Chassi Metálico | - | 100,00 |
+| Placa frontal Metálica | - | 40,00 |
+| Peças eletrônicas misc. | - | 115,05 |
+| 2X Ponte H | - | 85,00 |
+| **Custo Total Previsto (Aproximado)** | | **~ R$ 1.357,64** |
 
 ## 8. Principais Riscos e Diretrizes de Contingência
-*[Placeholder: Seção a ser preenchida futuramente]*
+
+O gerenciamento de riscos deste projeto foi estruturado com base nas diretrizes do PMBOK, contemplando as fases de Planejamento, Identificação, Análise (qualitativa) e Planejamento de Respostas. Para garantir uma cobertura abrangente, a equipe utilizou ferramentas de mapeamento como a Estrutura Analítica de Riscos (EAR) e o Diagrama de Ishikawa. 
+
+Devido à complexidade multidisciplinar do robô Zangão, os riscos foram categorizados em áreas críticas, como Integração, Tolerância a Falhas, Precisão, Desempenho, Gestão de Pessoas, Prazos, Recursos e Fornecedores. 
+
+Abaixo estão destacados os **principais riscos críticos** (avaliados com alta probabilidade de ocorrência e/ou alto impacto) e as diretrizes primárias de contingência adotadas pela equipe:
+
+* **Risco de atrasos da equipe nas entregas (Probabilidade: Alta | Impacto: Alto):** O cronograma será monitorado rigorosamente. Caso sejam detectados atrasos antes do fim do prazo, haverá um plano de realocação imediata de responsáveis pelas atividades críticas.
+* **Alta taxa de amostragem dos sensores sobrecarregando o processamento (Probabilidade: Alta | Impacto: Alto):** Para mitigar gargalos de desempenho no microcontrolador, a equipe de software utilizará a linguagem Rust, otimizando a capacidade de lidar com múltiplos processamentos.
+* **Falha na comunicação e participação desigual (Probabilidade: Alta | Impacto: Médio):** A mitigação foca em alinhamentos frequentes e replanejamento ágil. Casos de evasão ou falta de comprometimento resultarão em reprovação dos envolvidos e redistribuição das tarefas.
+* **Superaquecimento e queima de componentes (Probabilidade: Média | Impacto: Alto):** Para prevenir falhas elétricas, serão realizados cálculos prévios de dimensionamento. O plano de contingência envolve a compra e substituição imediata dos componentes afetados.
+* **Mudanças repentinas prejudiciais aos prazos (Probabilidade: Média | Impacto: Alto):** A equipe aceitará o risco inerente e realizará replanejamentos de escopo e cronograma caso essas mudanças ocorram.
+* **Incompatibilidade ou falha de integração entre subsistemas (Probabilidade: Baixa | Impacto: Alto):** A prevenção envolve a escolha antecipada e cuidadosa da compatibilidade entre os componentes físicos e o software, validada por meio de testes práticos contínuos.
+
+**Documentação Completa de Riscos:**
+A matriz qualitativa completa de Probabilidade e Impacto — contendo todos os riscos menores, planos de mitigação e planos de prevenção de todas as categorias do EAR — está documentada e detalhada de forma independente no artefato oficial de [Gerenciamento de Riscos](gerenciamento-de-riscos.md) do projeto.
 
 ## 9. Aprovação Formal
 
@@ -249,4 +301,5 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | 1.0 | 07/09/2026 | Criação do documento Termo de Abertura de Projeto, contendo os tópicos introdução, metodologia, aprovação formal e bibliografia preenchidos, e placeholders para os demais tópicos. | Brunna Louise Martins Rocha | Pedro Cabeceira |
 | 1.1 | 09/09/2026 | Adição da seção de Requisitos e Limites de Escopo. | Brunna Louise Martins Rocha | Pedro Cabeceira |
 | 1.2 | 10/09/2026 | Adição da seção de Identificação do Projeto e Equipe. | Pedro Cabeceira | Larissa Stéfane |
-| 1.3 | 11/09/2026 | Adição da seção de Propósito e Justificativa de Negócio | Larissa Stéfane|  |
+| 1.3 | 11/09/2026 | Adição da seção de Propósito e Justificativa de Negócio | Larissa Stéfane| Pedro Cabeceira |
+| 1.4 | 14/09/2026 | Adição das seções de Principais Riscos e Diretrizes de Contingência, Orçamento Preliminar e Recursos e Marcos Críticos do Cronograma (Milestones). | Pedro Cabeceira |  |
