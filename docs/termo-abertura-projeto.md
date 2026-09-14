@@ -34,6 +34,7 @@ O projeto conta com uma equipe multidisciplinar composta por estudantes de difer
 #### Núcleo de Gestão
 Responsável pelo gerenciamento do cronograma, controle do escopo, alinhamento metodológico e garantia da qualidade das entregas.
 
+<font size="3"><p style="text-align: center">**Tabela 1 - Núcleo da Gestão** </p></font>
 | Nome | Papel | Curso |
 | :--- | :--- | :--- |
 | Rodrigo de Andrade Lima Orlandi | Gestor do Projeto (Coordenador) | Engenharia de Software |
@@ -42,6 +43,7 @@ Responsável pelo gerenciamento do cronograma, controle do escopo, alinhamento m
 #### Squad de Estrutura (Mecânica)
 Responsável pelo projeto em CAD, fabricação do chassi, sistemas de tração, fixação e mecanismos de absorção de impacto/ataque.
 
+<font size="3"><p style="text-align: center">**Tabela 2 - Squad de Estrutura** </p></font>
 | Nome | Papel | Curso |
 | :--- | :--- | :--- |
 | Samuel Campos Rocha | Líder Técnico | Engenharia Aeroespacial |
@@ -52,6 +54,7 @@ Responsável pelo projeto em CAD, fabricação do chassi, sistemas de tração, 
 #### Squad de Eletrônica e Energia
 Responsável pelo dimensionamento e alocação do banco de baterias, sensores, circuitos de potência (PCBs) e integração física do cabeamento.
 
+<font size="3"><p style="text-align: center">**Tabela 3 - Squad de Eletrônica e Energia** </p></font>
 | Nome | Papel | Curso |
 | :--- | :--- | :--- |
 | Ian Lima | Líder Técnico | Engenharia Eletrônica |
@@ -61,6 +64,7 @@ Responsável pelo dimensionamento e alocação do banco de baterias, sensores, c
 #### Squad de Software
 Responsável pelo desenvolvimento do firmware, implementação da máquina de estados, tratamento de dados sensoriais e lógica autônoma de movimentação.
 
+<font size="3"><p style="text-align: center">**Tabela 4 - Squad de Software** </p></font>
 | Nome | Papel | Curso |
 | :--- | :--- | :--- |
 | Davi Gonçalves Akegawa Pierre | Líder Técnico | Engenharia de Software |
@@ -96,8 +100,7 @@ A justificativa principal para a execução desta iniciativa reside na oportunid
 
 Como o escopo impõe desafios técnicos bem definidos, a equipe precisa garantir a integridade da estrutura para suportar colisões, confinar todos os componentes em um volume inicial restrito e manter a massa total dentro do limite da categoria. Além disso, o software embarcado exige confiabilidade para operar a máquina de estados e processar os dados sensoriais de forma ágil. A Tabela 3, abaixo, resume as principais restrições técnicas do projeto.
 
-**Tabela 3 - Principais Restrições e Desafios do Projeto**
-
+<font size="3"><p style="text-align: center">**Tabela 5 - Principais Restrições e Desafios do Projeto** </p></font>
 | Restrição Técnica | Descrição Prática | Subsistema Afetado |
 | :--- | :--- | :--- |
 | **Limite de Massa** | O peso total do robô finalizado não pode exceder 3.000 gramas. | Mecânica / Eletrônica |
@@ -234,6 +237,7 @@ O financiamento do projeto de construção do robô Zangão é de responsabilida
 ### 7.2 Previsão de Gastos e Componentes
 Para o desenvolvimento dos subsistemas mecânicos e eletrônicos, foi realizado um levantamento preliminar dos itens necessários. Abaixo está a tabela consolidada com a estimativa de custos para a aquisição das peças e componentes essenciais para a montagem do protótipo:
 
+<font size="3"><p style="text-align: center">**Tabela 6 - Gastos Previstos** </p></font>
 | Componente / Peça | Especificação | Valor Estimado (R$) |
 | :--- | :--- | :--- |
 | 2x Motor (+ 6 baterias) | - | 132,80 |
@@ -250,7 +254,7 @@ Para o desenvolvimento dos subsistemas mecânicos e eletrônicos, foi realizado 
 | Placa frontal Metálica | - | 40,00 |
 | Peças eletrônicas misc. | - | 115,05 |
 | 2X Ponte H | - | 85,00 |
-| **Custo Total Previsto (Aproximado)** | | **~ R$ 1.357,64** |
+| Custo Total Previsto (Aproximado) | | ~ R$ 1.357,64 |
 
 ## 8. Principais Riscos e Diretrizes de Contingência
 
@@ -275,6 +279,7 @@ A matriz qualitativa completa de Probabilidade e Impacto — contendo todos os r
 ### 9.1 Compromisso da Equipe
 Ao aprovarem este documento, os responsáveis pela liderança do projeto firmam o compromisso com os prazos, divisão de atividades e alocação dos recursos necessários para a execução:
 
+<font size="3"><p style="text-align: center">**Tabela 7 - Aprovação do Termo de Abertura de Projeto** </p></font>
 | Papel | Nome | Aceite | Data |
 | :--- | :--- | :--- | :--- |
 | **Gestor do Projeto** | Rodrigo de Andrade Lima Orlandi | [Aceite pendente] | DD/MM/AAAA |
@@ -302,4 +307,4 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | 1.1 | 09/09/2026 | Adição da seção de Requisitos e Limites de Escopo. | Brunna Louise Martins Rocha | Pedro Cabeceira |
 | 1.2 | 10/09/2026 | Adição da seção de Identificação do Projeto e Equipe. | Pedro Cabeceira | Larissa Stéfane |
 | 1.3 | 11/09/2026 | Adição da seção de Propósito e Justificativa de Negócio | Larissa Stéfane| Pedro Cabeceira |
-| 1.4 | 14/09/2026 | Adição das seções de Principais Riscos e Diretrizes de Contingência, Orçamento Preliminar e Recursos e Marcos Críticos do Cronograma (Milestones). | Pedro Cabeceira |  |
+| 1.4 | 14/09/2026 | Adição das seções de Principais Riscos e Diretrizes de Contingência, Orçamento Preliminar e Recursos e Marcos Críticos do Cronograma (Milestones). | Pedro Cabeceira | Brunna Louise Martins Rocha |
