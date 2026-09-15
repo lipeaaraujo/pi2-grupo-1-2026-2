@@ -25,19 +25,18 @@ Para o robô de sumô, este diagrama mapeia a lógica de controle principal, det
 
 O diagrama abaixo representa a máquina de estados finitos que governa a lógica de movimentação e segurança do robô de sumô.
 
-<center>
-
-![Diagrama de Máquina de Estados](../assets/diagramaEstados.png)
-
-Figura 1: Diagrama de Máquina de Estados. Fonte: elaborado pelos autores.
-
-</center>
+![Diagrama de Máquina de Estados](../assets/diagramaEstados.png){: .center}
+/// caption | <
+**Figura 1** — Diagrama de Máquina de Estados.
+///
+/// caption
+Fonte: elaborado pelos autores.
+///
 
 ## Requisitos Elicitados Atendidos
 
 Os estados e transições modelados no diagrama derivam diretamente dos requisitos priorizados (Must e Should) na etapa de elicitação. A tabela a seguir estabelece a rastreabilidade entre o comportamento visualizado no diagrama e os requisitos funcionais (RF) e não funcionais (RNF) do projeto.
 
-<font size="3"><p style="text-align: center">**Tabela 1: rastreabilidade dos estados e transições**</p></font>
 
 | Estado / Transição | Descrição do Comportamento | Rastreabilidade |
 | :--- | :--- | :--- |
@@ -49,15 +48,16 @@ Os estados e transições modelados no diagrama derivam diretamente dos requisit
 | **Ataque** | Ocorre ao encontrar o oponente. O robô avança em direção ao inimigo. | RF15, RF24, RF33 |
 | **Fuga** | Reação de emergência ao detectar a linha branca ou perceber que está sendo empurrado. Aciona frenagem ativa e evasão. | RF01, RF02, RF04, RF07, RF17, RF23, RF33, RNF22 |
 | **Recuo** | Reposicionamento tático acionado durante o ataque caso o robô identifique o oponente e a linha da borda na mesma direção. | RF18, RF28, RF33 |
-
-<center>
-
+/// caption | <
+**Tabela 1** — rastreabilidade dos estados e transições
+///
+/// caption
 Fonte: elaborado pelos autores a partir do diagrama e da priorização MoSCoW.
-
-</center>
+///
 
 | Versão | Data | Descrição | Autor | Revisor |
 | --- | --- | --- | --- | --- | 
 | 1.0 | ?? | Criação do documento | Pedro | [DaviPierre](https://github.com/DaviPierre)|
 | 1.1 | 07/09/2026 | Hotfix do diagrama de estados e atualização do documento de acordo e criação da tabela de versões | [DaviPierre](https://github.com/DaviPierre) | |  
 | 1.2 | 11/09/2026 | Adição de um novo estado baseado nos requisitos RF58 e RF59 | [DaviPierre](https://github.com/DaviPierre) | |  
+| 1.3| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares

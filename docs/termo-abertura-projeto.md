@@ -34,37 +34,45 @@ O projeto conta com uma equipe multidisciplinar composta por estudantes de difer
 #### Núcleo de Gestão
 Responsável pelo gerenciamento do cronograma, controle do escopo, alinhamento metodológico e garantia da qualidade das entregas.
 
-<font size="3"><p style="text-align: center">**Tabela 1 - Núcleo da Gestão** </p></font>
 | Nome | Papel | Curso |
 | :--- | :--- | :--- |
 | Rodrigo de Andrade Lima Orlandi | Gestor do Projeto (Coordenador) | Engenharia de Software |
 | Laís Cecília Soares Paes | Gestora do Produto (Dir. de Qualidade) | Engenharia de Software |
+/// caption | <
+**Tabela 1** — Núcleo da Gestão
+///
 
 #### Squad de Estrutura (Mecânica)
 Responsável pelo projeto em CAD, fabricação do chassi, sistemas de tração, fixação e mecanismos de absorção de impacto/ataque.
 
-<font size="3"><p style="text-align: center">**Tabela 2 - Squad de Estrutura** </p></font>
+
 | Nome | Papel | Curso |
 | :--- | :--- | :--- |
 | Samuel Campos Rocha | Líder Técnico | Engenharia Aeroespacial |
 | Daniel Ribeiro Gonçalves | Desenvolvedor | Engenharia Automotiva |
 | Katharyna Lisboa Dias | Desenvolvedora | Engenharia Aeroespacial |
 | Valentina Brigido Gibson | Desenvolvedora | Engenharia Aeroespacial |
+/// caption | <
+**Tabela 2** — Squad de Estrutura
+///
 
 #### Squad de Eletrônica e Energia
 Responsável pelo dimensionamento e alocação do banco de baterias, sensores, circuitos de potência (PCBs) e integração física do cabeamento.
 
-<font size="3"><p style="text-align: center">**Tabela 3 - Squad de Eletrônica e Energia** </p></font>
+
 | Nome | Papel | Curso |
 | :--- | :--- | :--- |
 | Ian Lima | Líder Técnico | Engenharia Eletrônica |
 | Matheus Antônio Ferreira Sales | Desenvolvedor | Engenharia Energia |
 | Angelo Gabriel de Andrade dos Santos | Desenvolvedor | Engenharia Energia |
+/// caption | <
+**Tabela 3** — Squad de Eletrônica e Energia
+///
 
 #### Squad de Software
 Responsável pelo desenvolvimento do firmware, implementação da máquina de estados, tratamento de dados sensoriais e lógica autônoma de movimentação.
 
-<font size="3"><p style="text-align: center">**Tabela 4 - Squad de Software** </p></font>
+
 | Nome | Papel | Curso |
 | :--- | :--- | :--- |
 | Davi Gonçalves Akegawa Pierre | Líder Técnico | Engenharia de Software |
@@ -83,6 +91,9 @@ Responsável pelo desenvolvimento do firmware, implementação da máquina de es
 | Gabryel Nicolas | Desenvolvedor | Engenharia de Software |
 | Julio Roberto | Desenvolvedor | Engenharia de Software |
 | Igor Sousa Justino | Desenvolvedor | Engenharia de Software |
+/// caption | <
+**Tabela 4** — Squad de Software
+///
 
 ## 4. Propósito e Justificativa de Negócio
 
@@ -100,13 +111,15 @@ A justificativa principal para a execução desta iniciativa reside na oportunid
 
 Como o escopo impõe desafios técnicos bem definidos, a equipe precisa garantir a integridade da estrutura para suportar colisões, confinar todos os componentes em um volume inicial restrito e manter a massa total dentro do limite da categoria. Além disso, o software embarcado exige confiabilidade para operar a máquina de estados e processar os dados sensoriais de forma ágil. A Tabela 3, abaixo, resume as principais restrições técnicas do projeto.
 
-<font size="3"><p style="text-align: center">**Tabela 5 - Principais Restrições e Desafios do Projeto** </p></font>
 | Restrição Técnica | Descrição Prática | Subsistema Afetado |
 | :--- | :--- | :--- |
 | **Limite de Massa** | O peso total do robô finalizado não pode exceder 3.000 gramas. | Mecânica / Eletrônica |
 | **Geometria de Partida** | O chassi deve caber em um polígono de 20 × 20 cm antes da largada. | Mecânica |
 | **Start Delay** | O robô deve aguardar 5 ± 0,2 segundos inerte antes de se mover. | Software |
 | **Isolamento de Sinal** | O sistema não pode receber ou emitir sinais de comunicação externa (Wi-Fi, Bluetooth, etc) durante o round. | Eletrônica / Software |
+/// caption | <
+**Tabela 5** — Principais Restrições e Desafios do Projeto
+///
 
 ### 4.4. Justificativa do Projeto (O Valor da Solução)
 
@@ -235,7 +248,6 @@ O financiamento do projeto de construção do robô Zangão é de responsabilida
 ### 7.2 Previsão de Gastos e Componentes
 Para o desenvolvimento dos subsistemas mecânicos e eletrônicos, foi realizado um levantamento preliminar dos itens necessários. Abaixo está a tabela consolidada com a estimativa de custos para a aquisição das peças e componentes essenciais para a montagem do protótipo:
 
-<font size="3"><p style="text-align: center">**Tabela 6 - Gastos Previstos** </p></font>
 | Componente / Peça | Especificação | Valor Estimado (R$) |
 | :--- | :--- | :--- |
 | 2x Motor (+ 6 baterias) | Motor da Parafusadeira Furadeira The Black Tools TB12A 3/8 a Bateria | 132,80 |
@@ -254,6 +266,9 @@ Para o desenvolvimento dos subsistemas mecânicos e eletrônicos, foi realizado 
 | 2X Ponte H | Módulo Ponte H BTS7960 - DR. ELETRONICO | 85,00 |
 | Custo Total Previsto | Soma exata dos itens | 1.267,75 |
 | Custo por integrante (25 pessoas) | Rateio individual | ~ 50,71 |
+/// caption | <
+**Tabela 6** — Gastos Previstos
+///
 
 ## 8. Principais Riscos e Diretrizes de Contingência
 
@@ -278,7 +293,6 @@ A matriz qualitativa completa de Probabilidade e Impacto — contendo todos os r
 ### 9.1 Compromisso da Equipe
 Ao aprovarem este documento, os responsáveis pela liderança do projeto firmam o compromisso com os prazos, divisão de atividades e alocação dos recursos necessários para a execução:
 
-<font size="3"><p style="text-align: center">**Tabela 7 - Aprovação do Termo de Abertura de Projeto** </p></font>
 | Papel | Nome | Aceite | Data |
 | :--- | :--- | :--- | :--- |
 | **Gestor do Projeto** | Rodrigo de Andrade Lima Orlandi |  Documento aceito | 14/09/2026 |
@@ -286,6 +300,10 @@ Ao aprovarem este documento, os responsáveis pela liderança do projeto firmam 
 | **Líder Técnico (Estrutura)** | Samuel Campos Rocha | Documento aceito | 14/09/2026 |
 | **Líder Técnico (Eletrônica/Energia)** | Ian Lima | Documento aceito | 14/09/2026 |
 | **Líder Técnico (Software)** | Davi Gonçalves Akegawa Pierre | Documento aceito | 14/09/2026 |
+/// caption | <
+**Tabela 7** — Aprovação do Termo de Abertura de Projeto
+///
+
 
 ### 9.2 Homologação da Governança (Corpo Docente)
 A validação externa deste Termo de Abertura ocorre mediante a avaliação e aceite formal da banca examinadora de PI2 durante a entrega e apresentação do **Ponto de Controle 1 (PC1)**:
@@ -313,4 +331,5 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | 1.8 | 14/09/2026 | Realiza alterações solicitadas pela liderança: componentes e preços atualizados na Tabela de Gastos Previstos e correções textuais. | Brunna Louise Martins Rocha |  |
 | 1.9 | 14/09/2026 | Revisão do TAP e aceite do documento. | Laís Soares | Brunna Louise Martins Rocha |
 | 2.0 | 14/09/2026 | Aprovação do documento | Davi Pierre | |
-| 2.0 | 14/09/2026 | Aprovação do documento | Rodrigo Orlandi | |
+| 2.1 | 14/09/2026 | Aprovação do documento | Rodrigo Orlandi | |
+| 3.0| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares

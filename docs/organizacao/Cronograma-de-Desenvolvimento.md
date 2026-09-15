@@ -66,6 +66,9 @@ O desenvolvimento será dividido nas seguintes macrofases:
 | **05/12 – 07/12** | Organização do repositório | Limpeza de branches, issues, documentação e arquivos | Repositório final |
 | **08/12 – 11/12** | Pós-projeto | Retrospectiva, custos finais e lições aprendidas | Relatório de retrospectiva |
 | **12/12 – 14/12** | Encerramento | Backup, inventário e arquivamento | Projeto encerrado |
+/// caption | <
+**Tabela 1** — Cronograma geral
+///
 
 ---
 
@@ -864,4 +867,5 @@ Esse período adicional será utilizado para:
 | Versão | Data | Descrição | Autor | Revisor |
 | --- | --- | --- | --- | --- |
 | 1.0 | 12/09/2026 | Criação da primeira versão do documento | DaviPierre |
+| 1.1| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares
     

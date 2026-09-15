@@ -6,8 +6,6 @@ Para realização da técnica, nos reunimos presencialmente em um grupo de 15 pa
 
 Três integrantes da equipe elaboraram um conjunto de perguntas, em seguida, os mesmos votaram nas que seriam melhores para serem aplicadas durante a sessão de brainstorming. No total foram 6 questões utilizadas, que serviram como guia para a discussão e exploração de ideias. Cada pergunta seria uma rodada e o grupo teria até 5 minutos para responder cada pergunta, garantindo que todos tivessem a oportunidade de contribuir com suas perspectivas. 
 
-<font size="3"><p style="text-align: center">**Tabela 1 - Envolvidos no Brainstorming** </p></font>
-
 
 | **Membros**                       | **Função**    |
 | --------------------------------- | ------------- |
@@ -25,15 +23,12 @@ Três integrantes da equipe elaboraram um conjunto de perguntas, em seguida, os 
 | Pedro Cabeceira de Freitas       | Participante  |
 | Angelo Gabriel de Andrade dos Santos  | Participante  |
 | Pedro Cabeceira de Freitas       | Participante  |
-|          | Participante  |
-
-
-
-<center>
-
+/// caption | <
+**Tabela 1** — Envolvidos no Brainstorming
+///
+/// caption
 Fonte: B. Maria Eduarda. 2026.
-
-</center>
+///
 
 ### Perguntas
 
@@ -44,17 +39,16 @@ Fonte: B. Maria Eduarda. 2026.
 - Quais processos devem ser os primeiros a iniciarem?
 - O que é o nosso ponto inovador: o que nos diferencia de um robô genérico?
 
-Fonte: A. Felipe; B. Maria Eduarda;  M. Raphael. 2026.
-
 As respostas foram registradas no quadro branco virtual, permitindo uma visualização clara e organizada das ideias.
 
-![Quadro excalidraw](./assets/quadro-branco-brainstorming.png)
-
-<center>
-
+![Quadro excalidraw](./assets/quadro-branco-brainstorming.png){: .center}
+/// caption | <
+**Figura 1** — Quadro *Excalidraw*
+///
+/// caption
 Fonte: A. Felipe. 2026.
+///
 
-</center>
 
 ## Requisitos Elicitados
 
@@ -62,9 +56,6 @@ Fonte: A. Felipe. 2026.
 
 - BSx: Requisito funcionais nº x elicitado pelo Brainstorming
 - BSNx: Requisito não funcionais nº x elicitado pelo Brainstorming
-
-
-<font size="3"><p style="text-align: center">**Tabela 2 - Requisitos funcionais** </p></font>
 
 
 | ID | Descrição |
@@ -83,14 +74,12 @@ Fonte: A. Felipe. 2026.
 | BSRF3-12 | O robô deve ajustar a atuação dos motores conforme o estado atual de combate. |
 | BSRF3-13 | O robô deve possuir estados distintos para busca, ataque, empurrão, reposicionamento e fuga da borda. |
 | BSRF3-14 | O robô deve retornar à busca pelo inimigo após concluir uma ação de evasão da borda. |
-
-<center>
-
-Fonte: A. Felipe. 2026.
-
-</center>
-
-<font size="3"><p style="text-align: center">**Tabela 3 - Requisitos não funcionais** </p></font>
+/// caption | <
+**Tabela 2** — Requisitos funcionais
+///
+/// caption
+Fonte: autores.
+///
 
 | ID | Descrição |
 | -- | --------- |
@@ -106,12 +95,12 @@ Fonte: A. Felipe. 2026.
 | BSRN3-10 | O software deve separar os módulos de sensoriamento, tomada de decisão e atuação, permitindo modificar um deles sem necessidade de alterar os demais. |
 | BSRN3-11 | O sistema deve respeitar uma variação máxima de **±100 ms** no temporizador dos 5 segundos iniciais da batalha. |
 | BSRN3-12 | Os processos essenciais de detecção de borda e controle dos motores devem continuar executando mesmo quando um processo secundário apresentar falha. |
-
-<center>
-
-Fonte: A. Felipe. 2026.
-
-</center>
+/// caption | <
+**Tabela 3** — Requisitos não funcionais
+///
+/// caption
+Fonte: Autores
+///
 
 ## Bibliografia
 
@@ -129,4 +118,4 @@ Fonte: A. Felipe. 2026.
 | 0.2 | 01/09/2026 | Adição do quadro excalidraw e tabela de requisitos | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  [Maria Barbosa](https://gitlab.com/m4dud01) |
 | 0.3 | 01/09/2026 | Correções em metodologia + adição tabela de Envolvidos no Brainstorming | [Maria Barbosa](https://gitlab.com/m4dud01) |  |
 | 0.4 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
-
+| 0.5| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares

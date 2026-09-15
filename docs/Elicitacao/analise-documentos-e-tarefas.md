@@ -42,7 +42,8 @@ Foi o meu processo de observação das fotos do ambiente e antecipação de prob
 | **ADTRF17** | **Trava de Segurança pós-Reset** | O programa deve inicializar o microcontrolador em um estado de bloqueio padrão (`ESTADO_STANDBY`) de modo que uma reinicialização não desejada (devido a quedas de tensão) exija novo acionamento do botão para reiniciar. |
 | **ADTRF18** | **Controle de Trajetória e Correção** | O software deve incluir uma rotina de controle nos motores (como um controlador PID simples) para corrigir desvios no alinhamento e garantir movimentação retilínea, evitando colisões contra as paredes laterais da arena. |
 | **ADTRF19** | **Acionamento de Atuadores Opcionais** | Caso sejam utilizados sistemas de sucção por bomba de vácuo, o código deve prever o acionamento sincronizado desses atuadores junto com o estado de combate ou de ataque. |
-
+/// caption | <
+Tabela 1 — Requisitos funcionais
 ---
 
 ### Requisitos Não Funcionais (RNF)

@@ -14,7 +14,13 @@ Para a modelagem da versão definitiva, adotou-se a elaboração de fluxograma p
 
 Para facilitar a interpretação visual do diagrama completo e a categorização das ações do robô, aplicou-se o seguinte padrão:
 
-![Legenda do Diagrama](../assets/legendaDiagramaAtividade.drawio.png)
+![Legenda do Diagrama](../assets/legendaDiagramaAtividade.drawio.png){: .center}
+/// caption | <
+**Figura 1** — Legenda do diagrama
+///
+/// caption
+Fonte: Autores
+///
 
 ## Diagramas
 
@@ -22,15 +28,23 @@ Nesta seção, encontram-se as duas iterações do projeto de lógica de control
 
 ### Fluxo Básico Inicial
 
-![Fluxo Básico de Combate](../assets/diagrama_atividade1.jpeg)
-
-**Figura 2 - Fluxo Básico de Combate (Versão Inicial)**
+![Fluxo Básico de Combate](../assets/diagrama_atividade1.jpeg){: .center}
+/// caption | <
+**Figura 2** — Fluxo Básico de Combate (Versão Inicial)
+///
+/// caption
+Fonte: Autores
+///
 
 ### Diagrama Completo e Rastreável
 
-![Diagrama Completo de Atividades - Versão Final](../assets/diagrama_completo_atividades.drawio.png)
-
-**Figura 3 - Diagrama Completo e Rastreável de Atividades**
+![Diagrama Completo de Atividades - Versão Final](../assets/diagrama_completo_atividades.drawio.png){: .center}
+/// caption | <
+**Figura 3** — Diagrama Completo e Rastreável de Atividades
+///
+/// caption
+Fonte: Autores
+///
 
 ## Requisitos Elicitados Atendidos
 
@@ -51,6 +65,12 @@ Para garantir a transparência e a rastreabilidade do ciclo de desenvolvimento, 
 | **RF52** | O circuito deve aferir a tensão da bateria e acionar alertas visuais para níveis críticos. | Condição: Tensão Inicial OK? |
 | **RF65** | Qualquer ativação de motor antes de 5 ± 0,2 segundos deve ser travada via firmware. | Travar Motores via Firmware. |
 | **RNF03** | O software deve manter pelo menos 20% da memória RAM disponível durante a execução. | Validar Memória RAM Disp. |
+/// caption | <
+**Tabela 1** — Requisitos atendidos pelo diagrama de atividades
+///
+/// caption
+Fonte: Autores
+///
 
 ## Conclusão
 
@@ -62,3 +82,4 @@ A consolidação dessa arquitetura lógica vai muito além de uma simples organi
 | :---: | :---: | :--- | :--- | :--- |
 | 0.1 | 12/09/2026 | Criação do documento base, estruturação do texto e adição do fluxo básico inicial. | Larissa Stéfane | Nathan Abreu  |
 | 1.0 | 12/09/2026 | Adição do diagrama final rastreável, refinamento da metodologia, adequação da linguagem técnica e inserção das tabelas de requisitos. | Larissa Stéfane / Nathan Abreu | Nathan Abreu |
+| 1.1| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares

@@ -9,9 +9,6 @@ E com base na reunião e na ata foram elicitados os requisitos funcionais e não
 Para acessar a ata da reunião, acesse a [Ata dia 22](https://docs.google.com/document/d/1VbuP-v5RalzF7XjHjzU78A1eBi_SqfpdTYuM9vnvBUg/edit?usp=sharing). Para acessar a gravação da reunião, acesse a [Reunião dia 22](https://www.youtube.com/watch?v=H55Kda0xqhc).
 
 
-<font size="3"><p style="text-align: center">**Tabela 1 - requisitos funcionais** </p></font>
-
-
 | **Membros**                       | **Função**    |
 | --------------------------------- | ------------- |
 | Rodrigo de Andrade Lima Orlandi  | Facilitador   |
@@ -27,12 +24,12 @@ Para acessar a ata da reunião, acesse a [Ata dia 22](https://docs.google.com/do
 | Mateus Antônio Ferreira Sales    | Participante  |
 | Pedro Cabeceira de Freitas       | Participante  |
 | Samuel Campos Rocha              | Participante  |
-
-<center>
-
-Fonte: B. Maria; M. Raphael. 2026.
-
-</center>
+/// caption | <
+**Tabela 1** — Participantes da reunião
+///
+/// caption
+Fonte: elaborado pelos autores
+///
 
 ## Requisitos Elicitados
 
@@ -41,10 +38,6 @@ Fonte: B. Maria; M. Raphael. 2026.
 
 - BSx: Requisito funcionais nº x elicitado pelo Brainstorming
 - BSNx: Requisito não funcionais nº x elicitado pelo Brainstorming
-
-
-<font size="3"><p style="text-align: center">**Tabela 2 - Requisitos funcionais** </p></font>
-
 
 | ID | Descrição | 
 | ------ | ------ |
@@ -56,17 +49,12 @@ Fonte: B. Maria; M. Raphael. 2026.
 | BSRF1-6 | O robô deve assumir estratégias diferentes para lidar com diferentes situações. |
 | BSRF1-7 | O robô deve empurrar o adversário, com a rampa, para derrubá-lo ou tombá-lo. |
 | BSRF1-8 | O sistema deve detectar situações em que a rampa não desça e executar medidas de segurança previamente definidas. |
-
-<center>
-
-Fonte: M. Raphael; B. Maria. 2026.
-
-</center>
-
-
-
-<font size="3"><p style="text-align: center">**Tabela 3 - Requisitos não funcionais** </p></font>
-
+/// caption | <
+**Tabela 2** — Requisitos funcionais
+///
+/// caption
+Fonte: elaborado pelos autores.
+///
 
 | ID | Descrição | 
 | --- | -------- |
@@ -74,12 +62,12 @@ Fonte: M. Raphael; B. Maria. 2026.
 | BSRN1-2 |O sistema deve detectar a falha na descida da rampa em até 1 segundo. 
 | BSRN1-3 |Os programas do sistema devem respeitar a capacidade de memória do microprocessador escolhido.
 | BSRN1-4 | A linguagem de programação utilizada no firmware do microprocessador escolhido deve ser compatível com o motor do robô. |
-
-<center>
-
-Fonte: M. Raphael; B. Maria. 2026.
-
-</center>
+/// caption | <
+**Tabela 3** — Requisitos não funcionais
+///
+/// caption
+Fonte: elaborado pelos autores.
+///
 
 
 ## Bibliografia
@@ -94,3 +82,4 @@ Fonte: M. Raphael; B. Maria. 2026.
 | 0.1 | 30/08/2026 | Metodologia + Requisitos  | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Felipe Amorim](https://gitlab.com/lipeaaraujo)  |
 | 0.2 | 01/09/2026 | Pequenas correções para adequar ao estilo do pages  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
 | 0.3 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
+| 0.4| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares

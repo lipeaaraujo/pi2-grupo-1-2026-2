@@ -6,8 +6,6 @@ Esse *brainstorm* foi realizado no dia 26 de agosto de 2026. Esta sessão contou
 
 Com base na reunião e na ata foram elicitados os requisitos funcionais e não funcionais presentes nas tabelas 2 e 3, respectivamente. Os participantes e o facilitador presentes no dia podem ser observados na tabela 1.
 
-<font size="3"><p style="text-align: center">**Tabela 1 - Participantes** </p></font>
-
 | **Membros** | **Função** |
 | :--- | :--- |
 | Rodrigo de Andrade Lima Orlandi | Facilitador |
@@ -21,12 +19,12 @@ Com base na reunião e na ata foram elicitados os requisitos funcionais e não f
 | Pedro Cabeceira de Freitas | Participante |
 | Samuel Campos Rocha | Participante |
 | Valentina Brigido Gibson | Participante |
-
-<center>
-
+/// caption | <
+**Tabela 1** — Participantes
+///
+/// caption
 Fonte: Autores. 2026.
-
-</center>
+///
 
 ## Requisitos Elicitados
 
@@ -35,22 +33,18 @@ Fonte: Autores. 2026.
 - BSx: Requisito funcionais nº x elicitado pelo Brainstorming
 - BSNx: Requisito não funcionais nº x elicitado pelo Brainstorming
 
-<font size="3"><p style="text-align: center">**Tabela 2 - Requisitos funcionais** </p></font>
-
 | ID | Descrição | 
 | ------ | ------ |
 | BSRF2-1 | O software embarcado deverá executar autonomamente a sequência de inicialização, detecção de oponente, movimentação, detecção de limites e estratégia de combate. |
 | BSRF2-2 | O robô deve aguardar um tempo de 5 ± 0,2 segundos antes de iniciar qualquer movimento. Qualquer deslocamento antes de transcorridos esses 5 ± 0,2 segundos resultará em penalidade. |
 | BSRF2-3 | O robô deve acionar automaticamente a descida da rampa frontal expansível apenas após o término da temporização obrigatória de 5 segundos. O retorno da rampa à posição inicial (recolhida) ao final da partida será feito manualmente. |
 | BSRF2-4 | O robô deve realizar a leitura contínua dos sensores para identificar o inimigo rapidamente e avançar em sua direção de forma agressiva, pois a estratégia adotada é focada em velocidade. |
-
-<center>
-
+/// caption | <
+**Tabela 2** - Requisitos funcionais
+///
+/// caption
 Fonte: Autores. 2026.
-
-</center>
-
-<font size="3"><p style="text-align: center">**Tabela 3 - Requisitos não funcionais** </p></font>
+///
 
 | ID | Descrição | 
 | --- | -------- |
@@ -71,10 +65,12 @@ Fonte: Autores. 2026.
 | BSRN2-15 | O sistema deverá possuir uma máquina de estados claramente definida. |
 | BSRN2-16 | O software deve conter tratamento de falhas e demonstrar comportamento seguro diante de leituras inválidas dos sensores de mapeamento. |
 | BSRN2-17 | O robô deverá executar toda a sua operação sem comunicação externa durante a partida. |
-
-<center>
-
+/// caption | <
+**Tabela 3** — Requisitos não funcionais
+///
+/// caption
 Fonte: Autores. 2026.
+///
 
 </center>
 
@@ -88,3 +84,4 @@ Fonte: Autores. 2026.
 | ------ | ---- | --------- | --------- | ----------- |
 | 0.1 | 01/09/2026 | Documentação da técnica e requisitos elicitados | [Brunna Louise Martins Rocha](https://gitlab.com/brunna-martins) | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
 | 0.2 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
+| 0.3| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares

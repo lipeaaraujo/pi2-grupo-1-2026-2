@@ -30,13 +30,15 @@ O resultado foi representado conforme a notação de pacotes da UML. Como o soft
 
 ## Diagrama
 
-<center>
 
-![Diagrama de pacotes do software do robô de sumô](../assets/diagrama-pacotes.jpeg)
+![Diagrama de pacotes do software do robô de sumô](../assets/diagrama-pacotes.jpeg){: .center}
+/// caption | <
+**Figura 1** — Diagrama de pacotes do software do robô de sumô.
+///
+/// caption
+Fonte: elaborado pelos autores.
+///
 
-Figura 1: Diagrama de pacotes do software do robô de sumô. Fonte: elaborado pelos autores.
-
-</center>
 
 ## Descrição dos pacotes
 
@@ -54,6 +56,12 @@ Para facilitar a leitura, os pacotes podem ser compreendidos em cinco grupos: co
 | `hal` | Camada de abstração de hardware | Isolar os detalhes da plataforma física e oferecer uma interface uniforme aos módulos de software. |
 | `config` | Configurações do sistema | Centralizar parâmetros de funcionamento e definições usadas pelos demais pacotes. |
 | `tests` | Testes do software | Reunir os testes responsáveis por verificar isoladamente os comportamentos e as integrações do sistema. |
+/// caption | <
+**Tabela 1** — Descrição dos pacotes
+///
+/// caption
+Fonte: elaborado pelos autores
+///
 
 ## Relações entre os pacotes
 
@@ -102,7 +110,8 @@ A modelagem também evidencia o caminho percorrido pelas informações: os senso
 
 ## Histórico de versões
 
-| Data | Versão | Descrição | Autor |
+|Versão | Data  | Descrição | Autor |
 | --- | --- | --- | --- |
-| 02/09/2026 | 1.0 | Criação da documentação do diagrama de pacotes | [Igor Justino](https://gitlab.com/IgorJustino) |
-| 02/09/2026 | 1.1 | Ampliação da metodologia, análise arquitetural, conclusão e referências | [Igor Justino](https://gitlab.com/IgorJustino) |
+| 1.0 |02/09/2026 | Criação da documentação do diagrama de pacotes | [Igor Justino](https://gitlab.com/IgorJustino) |
+| 1.1 |02/09/2026 | Ampliação da metodologia, análise arquitetural, conclusão e referências | [Igor Justino](https://gitlab.com/IgorJustino) |
+| 1.2| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares

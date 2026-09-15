@@ -34,14 +34,14 @@ Passo 4: Detectou inimigo? não: tempo de detecção excedido? não: volta a bus
 
 Passo 5: Detectou inimigo? sim: inimigo ao alcance de empurrão? sim: empurra com a rampa / não: avança em direção ao inimigo -> volta a buscar inimigo
 
-![Diagrama de decisão do robô sumô](../assets/diagrama-de-decisao.png)
-
-<center>
-
-Figura 1: diagrama de decisão do robô sumô. <br>Fonte: elaborado pelos autores.<br>
+![Diagrama de decisão do robô sumô](../assets/diagrama-de-decisao.png){: .center}
+/// caption | <
+**Figura 1** — diagrama de decisão do robô sumô.
+///
+/// caption
+Fonte: elaborado pelos autores.
 Elaborado em: draw.io
-
-</center>
+///
 
 ## Requisitos Elicitados
 
@@ -49,8 +49,6 @@ Elaborado em: draw.io
 
 - DDx: Requisito funcional nº x elicitado pelo Diagrama de Decisão
 - DDNx: Requisito não funcional nº x elicitado pelo Diagrama de Decisão
-
-<font size="3"><p style="text-align: center">**Tabela 1: requisitos funcionais**</p></font>
 
 | ID | Descrição |
 | ------ | ------ |
@@ -63,25 +61,24 @@ Elaborado em: draw.io
 | DD7 | O robô deve alternar para uma rotina de busca em polígono, composta por movimentos de avanço e giro, quando as varreduras de busca pelo inimigo permanecerem infrutíferas até o término do tempo limite. Após essa rotina, o robô deve retornar à verificação de borda. |
 | DD8 | O robô deve avançar em direção ao inimigo detectado quando este não estiver ao alcance de empurrão. |
 | DD9 | O robô deve empurrar o oponente utilizando a rampa quando este estiver ao alcance de empurrão. |
-
-<center>
-
+/// caption | <
+**Tabela 1** — requisitos funcionais
+///
+/// caption
 Fonte: elaborado pelos autores a partir do diagrama de decisão.
-
-</center>
-
-<font size="3"><p style="text-align: center">**Tabela 2: requisitos não funcionais**</p></font>
+///
 
 | ID | Descrição |
 | :-- | -------: |
 | DDN1 | O ciclo de busca, decisão e ação deve ocorrer em tempo hábil para reagir durante a partida. |
 | DDN2 | O tempo de detecção do inimigo deve ser limitado, de forma a evitar que o robô permaneça indefinidamente em busca sem alternar de estratégia. |
-
-<center>
-
+/// caption | <
+**Tabela 2** — requisitos não funcionais
+///
+/// caption
 Fonte: elaborado pelos autores a partir do diagrama de decisão.
+///
 
-</center>
 
 ## Bibliografia
 
@@ -96,3 +93,4 @@ Fonte: elaborado pelos autores a partir do diagrama de decisão.
 | 1.0 | 07/09/2026 | Criação da documentação do diagrama de decisão | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | |
 | 1.1| 12/09/2026 | Atualização do diagrama de decisão | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | |
 | 1.2 | 14/09/2026 | Adequação do texto ao fluxo atualizado e detalhamento da busca em polígono | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | |
+| 1.3| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares

@@ -17,8 +17,11 @@ Os principais componentes do diagrama são:
 
 ![Linha-de-vida](../assets/diagrama-sequencia/linha-de-vida.png){: .center}
 
+/// caption | <
+**Figura 1** — Linha de vida de um participante. 
+///
 /// caption
-Figura 1: Linha de vida de um participante. Fonte: elaborado pelos autores.
+Fonte: elaborado pelos autores.
 ///
 
 
@@ -29,8 +32,11 @@ Figura 1: Linha de vida de um participante. Fonte: elaborado pelos autores.
 
 ![Mensagem sincrona](../assets/diagrama-sequencia/mensagem-sincrona.png){: .center}
 
+/// caption | <
+**Figura 2** — Mensagem síncrona. 
+///
 /// caption
-Figura 2: Mensagem síncrona. Fonte: elaborado pelos autores.
+Fonte: elaborado pelos autores.
 ///
 
 
@@ -39,8 +45,11 @@ Figura 2: Mensagem síncrona. Fonte: elaborado pelos autores.
 
 ![Mensagem assíncrona](../assets/diagrama-sequencia/mensagem-assincrona.png){: .center}
 
+/// caption | <
+**Figura 3** — Mensagem assíncrona.
+///
 /// caption
-Figura 3: Mensagem assíncrona. Fonte: elaborado pelos autores.
+Fonte: elaborado pelos autores.
 ///
 
 
@@ -49,8 +58,11 @@ Figura 3: Mensagem assíncrona. Fonte: elaborado pelos autores.
 
 ![Mensagem retorno](../assets/diagrama-sequencia/mensagem-retorno.png){: .center}
 
+/// caption | <
+**Figura 4** — Mensagem de retorno.
+///
 /// caption
-Figura 4: Mensagem de retorno. Fonte: elaborado pelos autores.
+Fonte: elaborado pelos autores.
 ///
 
 
@@ -80,12 +92,14 @@ Figura 4: Mensagem de retorno. Fonte: elaborado pelos autores.
 </style>
 <div class="fragmentos-grid">
 <figure>
-<img src="../assets/diagrama-sequencia/loop.png" alt="Fragmento loop">
-<figcaption>Figura 5: Fragmento combinado <em>loop</em>. Fonte: elaborado pelos autores.</figcaption>
+<figcaption><b>Figura 5</b> — Fragmento combinado <em>loop</em>. </figcaption>
+<img src="/assets/diagrama-sequencia/loop.png" alt="Fragmento loop">
+<figcaption>Fonte: elaborado pelos autores.</figcaption>
 </figure>
 <figure>
-<img src="../assets/diagrama-sequencia/alternative.png" alt="Fragmento alternative">
-<figcaption>Figura 6: Fragmento combinado <em>alt</em>. Fonte: elaborado pelos autores.</figcaption>
+<figcaption><b>Figura 6</b> — Fragmento combinado <em>alt</em>. </figcaption>
+<img src="/assets/diagrama-sequencia/alternative.png" alt="Fragmento alternative">
+<figcaption>Fonte: elaborado pelos autores.</figcaption>
 </figure>
 </div>
 
@@ -110,35 +124,43 @@ Em conjunto, esses elementos permitem ler o diagrama como um conjunto de passos 
 
 ![Rascunho Gui](../assets/diagrama-sequencia/rascunho_gui.png){: .center}
 
+/// caption | <
+**Figura 7** — Rascunho do diagrama de sequência elaborado por Guilherme Silva.
+///
 /// caption
-Figura 7: Rascunho do diagrama de sequência elaborado por Guilherme Silva. Fonte: elaborado pelos autores.
+Fonte: elaborado pelos autores.
 ///
 
 **Rascunho Julio**
 
 ![Rascunho Julio](../assets/diagrama-sequencia/rascunho_ju.png){: .center}
 
+/// caption | <
+**Figura 8** — Rascunho do diagrama de sequência elaborado por Julio Roberto.
+///
 /// caption
-Figura 8: Rascunho do diagrama de sequência elaborado por Julio Roberto. Fonte: elaborado pelos autores.
+Fonte: elaborado pelos autores.
 ///
 
 **Versão Final**
 
 ![Sequencia Final](../assets/diagrama-sequencia/sequencia_final.png){: .center}
 
+/// caption | <
+**Figura 9** — Diagrama de sequência — versão final.
+///
 /// caption
-Figura 9: Diagrama de sequência — versão final. Fonte: elaborado pelos autores.
+Fonte: elaborado pelos autores.
 ///
 
 OBS: Todos os diagramas foram realizados utilizando o canva
 
 ## Histórico de versão
 
-| Data | Versão | Descrição | Autor(es) |
+| Versão | Data | Descrição | Autor(es) |
 | --- | --- | --- | --- |
-| 05/09/2026 | 1.0 | Documento inicial com introdução e metodologia | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
-| 12/09/2026 | 1.1 | Adiciona rascunhos e versão final | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
-| 13/09/2026 | 1.2 | Ajusta imagens e tags | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
-| 14/09/2026 | 1.3 | ajusta imagem final | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
-
-Co-authored-by: Julio Roberto da Silva Neto <30409170-JulioR2022@users.noreply.gitlab.com>
+|1.0| 05/09/2026 | Documento inicial com introdução e metodologia | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
+|1.1| 12/09/2026 | Adiciona rascunhos e versão final | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
+|1.2| 13/09/2026 | Ajusta imagens e tags | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
+|1.3| 14/09/2026 | ajusta imagem final | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)|
+| 1.4| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares

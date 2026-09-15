@@ -9,8 +9,11 @@ Ele funciona como o **mapa visual do escopo**, garantindo que $100\%$ do trabalh
 ## Nosso EAP
 
 [![EAP Robô Sumô](./assets/Modelo_EAP.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
+/// caption | <
+**Figura 1** — EAP Robô Sumô
+///
 /// caption
-Figura 1: EAP Robô Sumô
+Fonte: elaborado pelos autores
 ///
 
 ### Cores
@@ -63,6 +66,12 @@ Representa a parte em que td o grupo será responsabilizado;
 | 1.4.2 | <font color="#a51fff"> Teste em pista | Ensaios práticos de navegação e combate no dojo real. |
 | 1.4.3 | <font color="#afff6e"> Validação da dimensão do robô e verificação do peso | Checagem das medidas de envelope e limite máximo de massa do robô. |
 | 1.4.4 |<font color="#a51fff"> Relatório Técnico e manual de instrução | Documentação final do projeto e instruções de uso do robô. |
+/// caption | <
+**Tabela 1** — Detalhamento do EAP
+///
+/// caption
+Fonte: elaborado pelos autores
+///
 
 ## Histórico de Versões
 
@@ -70,3 +79,4 @@ Representa a parte em que td o grupo será responsabilizado;
 | ------ | ---- | --------- | --------- | ----------- |
 | 0.1 | 13/09/2026 | Criação do documento  | [André Gomes](https://gitlab.com/andrezinhojoao3) |  Laís Soares |
 | 1.0 | 14/09/2026 | Caption do diagrama, atualizar imagem com maior resolução  | [Laís Soares](https://gitlab.com/Laisczt) |   |
+| 1.1| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares
