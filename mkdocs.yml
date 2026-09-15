@@ -1,21 +1,51 @@
 site_name: Projeto Integrador II 2026.2 - Software - Grupo 01
+site_url: https://software-be27af.gitlab.io
+repo_url: https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01/software/
 theme:
   name: shadcn
+
+markdown_extensions:
+  - attr_list
+  - tables
+  - fenced_code
+  - toc
+  - md_in_html
+  - pymdownx.blocks.caption
 
 nav:
   - Introdução: index.md
   - Guia de contribuição: guia-contribuicao.md
-  - Elicitação:
+  - Termo de abertura do projeto: termo-abertura-projeto.md
+  - Organizacional: 
+    - Estrutura analítica do projeto: Modelo_EAP.md
+    - Cronograma: organizacao/Cronograma-de-Desenvolvimento.md
+    - Gerênciamento de Riscos: gerenciamento-de-riscos.md
+  - Elicitação de Requisitos:
     - Brainstorming:
       - Introdução: Elicitacao/brainstorm/README.md
       - Brainstorming - 22/08: Elicitacao/brainstorm/brainstorming-2026-08-22.md
       - Brainstorming - 26/08: Elicitacao/brainstorm/brainstorming-2026-08-26.md
       - Brainstorming - 28/08: Elicitacao/brainstorm/brainstorming-2026-08-28.md
-    - Análise de documentação: Elicitacao/analise-documentos.md
     - Benchmarking: Elicitacao/benchmarking.md
+    - Análise de documentação: Elicitacao/analise-documentos.md
     - Análise de documentos e tarefas: Elicitacao/analise-documentos-e-tarefas.md
     - Junção de Requisitos: Elicitacao/juncao-requisitos.md
     - Priorização: Elicitacao/priorizacao.md
+  - Diagramas:
+    - Fluxo de Dados: diagramas/diagrama-fluxo-dados.md
+    - Decisão: diagramas/diagrama-de-decisao.md
+    - Pacotes: diagramas/diagrama-pacotes.md
+    - Atividade: diagramas/diagrama_atividades.md
+    - Estados: diagramas/diagrama-estados.md
+    - Sequência: diagramas/diagrama-sequencia.md
+  - Atas de reunião:
+    - 19/08: ata-2026-08-19
+    - 21/08: ata-2026-08-21
+    - 26/08: ata-2026-08-26
+    - 28/08: ata-2026-08-28
+    - 02/09: ata-2026-09-02
+    - 04/09: ata-2026-09-04
+    - 09/09: ata-2026-09-09
   - Modelos:
     - Estrutura: Modelos/estrutura.md
     - Coautoria: coautoria.md
@@ -27,3 +57,6 @@ nav:
     - Reunião online sobre o robô (21/08): reunioes/ata-2026-08-21.md
     - Segunda reunião (26/08): reunioes/ata-2026-08-26.md
     - Terceira reunião geral (28/08): reunioes/ata-2026-08-28.md
+
+extra_css:
+  - stylesheets/extra.css
