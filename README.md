@@ -142,9 +142,12 @@ Foram efetuadas diversas pesquisas para inspiração quanto à elaboração do r
 
     
 [![Quadro 1](./imagens_relatorio/image2.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
-**Figura 1**: Detalhamento no quadro das faixas de preço. **Fonte**: Elaborado pelos autores em 04/09/2026. 
+/// caption | <
+**Figura 1** — Detalhamento no quadro das faixas de preço.
 ///    
+/// caption
+Fonte: Elaborado pelos autores em 04/09/2026. 
+///
 
 4. ### **Objetivo geral do projeto**  {#objetivo-geral-do-projeto}
 
@@ -326,9 +329,12 @@ A tabela 2, a seguir, detalha os requisitos não funcionais elicitados, revisado
 
 
 [![Diagrama arquitetura](./imagens_relatorio/image1.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
-**Figura 2:** Diagrama de arquitetura da solução
+/// caption | <
+**Figura 2** — Diagrama de arquitetura da solução
 ///    
+/// caption
+Fonte: Autores
+///
 
 A arquitetura geral do robô foi concebida como um fluxo único que conecta as três frentes de engenharia envolvidas no projeto: Estrutura, Eletroenergia e Software em torno de um objetivo comum: perceber o oponente, decidir uma ação e converter essa decisão em força de tração aplicada no piso da arena.
 
@@ -357,9 +363,12 @@ O robô continua sendo efetivamente 4x4 (as quatro rodas recebem tração), mas 
 
 
 [![Diagrama arquitetura](./imagens_relatorio/image16.jpg)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
-**Figura 3**: Detalhamento no quadro da transmissão do veículo. **Fonte**: Elaborado pelos autores em 09/09/2026. 
+/// caption | <
+**Figura 3** — Detalhamento no quadro da transmissão do veículo. 
 ///  
+/// caption
+Fonte: Elaborado pelos autores em 09/09/2026. 
+///
 
 2. #### **Arquitetura do subsistema 02: Motor e pneus** {#arquitetura-do-subsistema-02:-motor-e-pneus}
 
@@ -402,9 +411,12 @@ A rampa frontal foi projetada buscando manter a menor distância possível em re
 Essa configuração tem como objetivo permitir que a extremidade da rampa se mantenha próxima ao solo, dificultando que o robô adversário consiga inserir sua estrutura por baixo do robô ou elevar sua parte frontal. Dessa forma, a geometria da rampa contribui para a estratégia defensiva e ofensiva do robô, favorecendo o contato com o adversário e reduzindo a possibilidade de perda de estabilidade durante o confronto.
 
 [![Quadro_3](./imagens_relatorio/image11.jpg)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
-**Figura 4**: Planejamento da utilização de rampa. Elaborado pelos autores em 26/08/2026.
+/// caption | <
+**Figura 4** — Planejamento da utilização de rampa.
 ///  
+/// caption
+Fonte: Elaborado pelos autores em 26/08/2026.
+///
 
         
 **3.3. Estratégia de Combate**
@@ -424,9 +436,12 @@ O primeiro barramento alimenta diretamente a seção de potência, enviando 12V 
 Por fim, o ESP32 fornece 3.3V para o sistema de sensoriamento. Para gerenciar a comunicação I2C dos sensores de distância (ToF VL53L1X), que possuem o mesmo endereço físico de fábrica, a arquitetura utiliza um multiplexador TCA9548A para evitar conflitos no barramento de dados.
 
 [![Quadro_3](./imagens_relatorio/image6.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
+/// caption | <
 **Figura 5**: Diagrama de Blocos.
 ///  
+/// caption
+Elaborado pelos autores em 13/09/2026.
+///
 
 5. #### **Arquitetura do *software***  {#arquitetura-do-software}
 
@@ -445,9 +460,12 @@ A seguir, uma versão simplificada dos tópicos do Termo de Abertura do Projeto 
 A figura a seguir ilustra os membros do grupo e seus cargos, divididos nas três principais representações das engenharias na FCTE: Software, Estrutura e Eletroenergia.
 
 [![Esrutura_grupo](./imagens_relatorio/image8.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
-**Figura 6**: Estrutura do grupo 1 da disciplina Projeto Integrador 2 \- 2026/2. Elaborado em Draw.IO
+/// caption | <
+**Figura 6** — Estrutura do grupo 1 da disciplina Projeto Integrador 2
 ///  
+/// caption
+Fonte: Elaborado pelos autores em 13/09/2026
+///
 
    
 ### 
@@ -494,9 +512,12 @@ A tabela a seguir informa as contribuições de cada membro da equipe.
 
 
 [![7](./imagens_relatorio/image9.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
+/// caption | <
+**Figura 7** — Estrutura analítica do projeto.
+///
 /// caption
-**Figura 7:** Estrutura analítica do projeto.
-///  
+Fonte: Elaborado pelos autores em 13/09/2026
+///
 
 #### 
 
@@ -508,10 +529,13 @@ O cronograma pode ser verificado no link a seguir: [https://gitlab.com/unb-esw/f
 
 Foram identificadas 10 categorias de riscos relevantes ao projeto, separadas em 3 meta-categorias. Essas estão disponibilizadas na figura 8, a seguir.
 
-[![Esrutura_grupo](./imagens_relatorio/image13.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
-**Figura 8:** Classificação de categorias de risco.
+[![Estrutura_grupo](./imagens_relatorio/image13.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
+/// caption | <
+**Figura 8** — Classificação de categorias de risco.
 ///  
+/// caption
+Fonte: Elaborado pelos autores em 09/09/2026
+///
 
 
 
@@ -618,9 +642,12 @@ Nesse contexto, a Tabela 5 apresenta a classificação dos riscos desta proposta
 
 
 [![7](./imagens_relatorio/image15.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
-**Figura 9:** Diagrama Ishikawa de riscos.
+/// caption | <
+**Figura 9** — Diagrama Ishikawa de riscos.
 ///  
+/// caption
+Fonte: Elaborado pelos autores em 09/09
+///
 
 6. ### **Orçamento estimativo**  {#orçamento-estimativo}
 
@@ -682,14 +709,20 @@ O relatório dos protótipos desenvolvidos em CAD, de acordo com a estrutura sug
      
 
 [![7](./imagens_relatorio/image10.jpg)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
-**Figura 10** \- Diagrama de Blocos da solução proposta do robô.
+/// caption | <
+**Figura 10** — Diagrama de Blocos da solução proposta do robô.
 ///  
+/// caption
+Fonte: elaborado pelos autores
+///
 
 [![7](./imagens_relatorio/image4.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
 /// caption
-**Figura 11** \- Diagrama Unifilar da proposta do robô.
+**Figura 11** — Diagrama Unifilar da proposta do robô.
 ///  
+/// caption
+Fonte: elaborado pelos autores
+///
 
 
 
@@ -706,24 +739,36 @@ No âmbito de Software, além da utilização de IA como possível auxílio a de
 	A partir da elicitação de requisitos, a equipe de *Software* desenvolveu 6 diagramas: Estado, Atividade, Decisão, Pacotes, Fluxo de dados e Sequência. Os diagramas de pacote e atividades não puderam ser incluídos neste relatório por seu tamanho. Eles podem ser visualizados em [software-be27af.gitlab.io/diagrama/diagrama-pacotes.md](http://software-be27af.gitlab.io/diagrama/diagrama-pacotes.md) e [software-be27af.gitlab.io/diagrama/diagrama\_atividades.md](http://software-be27af.gitlab.io/diagrama/diagrama_atividades.md) respectivamente. Os outros diagramas (Figuras 11-14) estão dispostos a seguir:
 
 [![7](./imagens_relatorio/image12.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
+/// caption | <
 **Figura 12:** Diagrama de Estados.
 ///  
+/// caption
+Fonte: elaborado pelos autores
+///
 
 [![7](./imagens_relatorio/image5.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
+/// caption | <
 **Figura 13:** Diagrama de Decisão.
 ///  
+/// caption
+Fonte: elaborado pelos autores
+///
 
 [![7](./imagens_relatorio/image14.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
+/// caption | <
 **Figura 14:**  Diagrama de Sequência.
 ///  
+/// caption
+Fonte: elaborado pelos autores
+///
 
 [![7](./imagens_relatorio/image3.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
-/// caption
+/// caption | <
 **Figura 15:** Diagrama de Fluxo de dados.
 ///  
+/// caption
+Fonte: elaborado pelos autores
+///
 
 
 
