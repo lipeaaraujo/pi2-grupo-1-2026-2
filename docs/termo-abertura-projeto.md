@@ -225,7 +225,7 @@ Abaixo, destacam-se os principais marcos (*Milestones*) previstos para o andamen
 * **M7 — Encerramento (14/12/2026):** Etapa de organização do repositório, inventário, backup e arquivamento do projeto.
 
 **Cronograma Completo:**
-O detalhamento semanal das atividades de mecânica, eletrônica, software e gestão, bem como as datas exatas de testes e prioridades de execução, encontram-se documentados no artefato de [Cronograma de Desenvolvimento](Cronograma-de-Desenvolvimento.md) do projeto.
+O detalhamento semanal das atividades de mecânica, eletrônica, software e gestão, bem como as datas exatas de testes e prioridades de execução, encontram-se documentados no artefato de [Cronograma de Desenvolvimento](organizacao/Cronograma-de-Desenvolvimento.md) do projeto.
 
 ## 7. Orçamento Preliminar e Recursos
 
@@ -282,7 +282,7 @@ Ao aprovarem este documento, os responsáveis pela liderança do projeto firmam 
 | Papel | Nome | Aceite | Data |
 | :--- | :--- | :--- | :--- |
 | **Gestor do Projeto** | Rodrigo de Andrade Lima Orlandi | [Aceite pendente] | DD/MM/AAAA |
-| **Gestor do Produto** | Laís Cecília Soares Paes | [Aceite pendente] | DD/MM/AAAA |
+| **Gestor do Produto** | Laís Cecília Soares Paes | Documento aceito | DD/MM/AAAA |
 | **Líder Técnico (Estrutura)** | Samuel Campos Rocha | Documento aceito | 14/09/2026 |
 | **Líder Técnico (Eletrônica/Energia)** | Ian Lima | Documento aceito | 14/09/2026 |
 | **Líder Técnico (Software)** | Davi Gonçalves Akegawa Pierre | [Aceite pendente] | DD/MM/AAAA |
@@ -311,3 +311,4 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | 1.6 | 14/09/2026 | Revisão do TAP e aceite do documento. | Samuel Campos Rocha | Brunna Louise Martins Rocha |
 | 1.7 | 14/09/2026 | Revisão do TAP e aceite do documento. | Ian Lima da Costa | Brunna Louise Martins Rocha |
 | 1.8 | 14/09/2026 | Realiza alterações solicitadas pela liderança: componentes e preços atualizados na Tabela de Gastos Previstos e correções textuais. | Brunna Louise Martins Rocha |  |
+| 1.9 | 14/09/2026 | Revisão do TAP e aceite do documento. | Laís Soares | Brunna Louise Martins Rocha |
