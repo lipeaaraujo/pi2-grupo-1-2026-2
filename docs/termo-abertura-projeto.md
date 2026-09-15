@@ -128,7 +128,7 @@ A solução de engenharia consiste no desenvolvimento de um robô móvel terrest
 
 Para que o robô seja construído e funcione plenamente em combate, o produto é dividido na integração dos seguintes subsistemas:
 
-* **Estrutura Mecânica:** Envolve o projeto e a fabricação do chassi de sustentação, o dimensionamento e a escolha dos motores de tração, as rodas, a lâmina frontal de ataque e os suportes internos para a fixação de todos os componentes e absorção de impactos.
+* **Estrutura Mecânica:** Envolve o projeto e a fabricação do chassi de sustentação, o dimensionamento e a escolha dos motores de tração, as rodas, a rampa frontal e os suportes internos para a fixação de todos os componentes e absorção de impactos.
 * **Eletrônica e Energia:** Envolve o dimensionamento e a escolha das baterias adequadas para garantir a autonomia necessária, a seleção e o posicionamento dos sensores (sensores ópticos para detectar o oponente e sensores de presença para identificar a linha branca da arena), bem como os circuitos e placas de potência para alimentar os motores e a eletrônica com segurança.
 * **Software Embarcado:** Envolve o desenvolvimento e a programação do código gravado no microcontrolador que permite o funcionamento 100% autônomo do robô, sendo responsável por ler os dados dos sensores, tomar decisões de estratégia (procurar, atacar ou recuar) e comandar a movimentação dos motores sem qualquer interferência externa.
 
