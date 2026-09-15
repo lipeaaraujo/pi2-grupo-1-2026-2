@@ -863,5 +863,5 @@ Esse período adicional será utilizado para:
 
 | Versão | Data | Descrição | Autor | Revisor |
 | --- | --- | --- | --- | --- |
-| 1.0 | 12/09/2026 | Criação da primeira versão do documento | [DaviPierre](www.github.com/DaviPierre) |
+| 1.0 | 12/09/2026 | Criação da primeira versão do documento | DaviPierre |
     

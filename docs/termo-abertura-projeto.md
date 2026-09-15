@@ -312,5 +312,5 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | 1.7 | 14/09/2026 | Revisão do TAP e aceite do documento. | Ian Lima da Costa | Brunna Louise Martins Rocha |
 | 1.8 | 14/09/2026 | Realiza alterações solicitadas pela liderança: componentes e preços atualizados na Tabela de Gastos Previstos e correções textuais. | Brunna Louise Martins Rocha |  |
 | 1.9 | 14/09/2026 | Revisão do TAP e aceite do documento. | Laís Soares | Brunna Louise Martins Rocha |
-| 2.0 | 14/09/2026 | Aprovação do documento | [Davi Pierre](www.github.com/DaviPierre) | |
-| 2.0 | 14/09/2026 | Aprovação do documento | [Rodrigo Orlandi](www.github.com/OrlandiRodrigo) | |
+| 2.0 | 14/09/2026 | Aprovação do documento | Davi Pierre | |
+| 2.0 | 14/09/2026 | Aprovação do documento | Rodrigo Orlandi | |

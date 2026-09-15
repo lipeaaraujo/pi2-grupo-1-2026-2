@@ -34,9 +34,10 @@ nav:
   - Diagramas:
     - Fluxo de Dados: diagramas/diagrama-fluxo-dados.md
     - Decisão: diagramas/diagrama-de-decisao.md
-    - Pacotes: diagrama/diagrama-pacotes.md
-    - Atividade: diagrama/diagrama_atividades.md
-    - Estados: diagrama/diagrama_estados.md
+    - Pacotes: diagramas/diagrama-pacotes.md
+    - Atividade: diagramas/diagrama_atividades.md
+    - Estados: diagramas/diagrama-estados.md
+    - Sequência: diagramas/diagrama-sequencia.md
   - Atas de reunião:
     - 19/08: ata-2026-08-19
     - 21/08: ata-2026-08-21
