@@ -4,31 +4,51 @@ repo_url: https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01/software/
 theme:
   name: shadcn
 
+markdown_extensions:
+  - attr_list
+  - tables
+  - fenced_code
+  - toc
+  - md_in_html
+  - pymdownx.blocks.caption
+
 nav:
   - Introdução: index.md
   - Guia de contribuição: guia-contribuicao.md
+  - Organizacional: 
+    - Termo de abertura do projeto: termo-abertura-projeto.md
+    - Estrutura analítica do projeto: Modelo_EAP.md
+    - Cronograma: organizacao/Cronograma-de-Desenvolvimento.md
   - Elicitação:
     - Brainstorming:
       - Introdução: Elicitacao/brainstorm/README.md
       - Brainstorming - 22/08: Elicitacao/brainstorm/brainstorming-2026-08-22.md
       - Brainstorming - 26/08: Elicitacao/brainstorm/brainstorming-2026-08-26.md
       - Brainstorming - 28/08: Elicitacao/brainstorm/brainstorming-2026-08-28.md
-    - Análise de documentação: Elicitacao/analise-documentos.md
     - Benchmarking: Elicitacao/benchmarking.md
+    - Análise de documentação: Elicitacao/analise-documentos.md
     - Análise de documentos e tarefas: Elicitacao/analise-documentos-e-tarefas.md
     - Junção de Requisitos: Elicitacao/juncao-requisitos.md
     - Priorização: Elicitacao/priorizacao.md
   - Termo de Abertura de Projeto: termo-abertura-projeto.md
+  - Gerênciamento de Riscos: docs/gerenciamento-de-riscos.md
   - Modelos:
     - Estrutura: Modelos/estrutura.md
     - Coautoria: coautoria.md
   - Diagramas:
-    - Diagrama de Fluxo de Dados: diagramas/diagrama-fluxo-dados.md
-    - Diagrama de Decisão: diagramas/diagrama-de-decisao.md
-
-markdown_extensions:
-  - pymdownx.blocks.caption
-  - attr_list
+    - Fluxo de Dados: diagramas/diagrama-fluxo-dados.md
+    - Decisão: diagramas/diagrama-de-decisao.md
+    - Pacotes: diagrama/diagrama-pacotes.md
+    - Atividade: diagrama/diagrama_atividades.md
+    - Estados: diagrama/diagrama_estados.md
+  - Atas de reunião:
+    - 19/08: ata-2026-08-19
+    - 21/08: ata-2026-08-21
+    - 26/08: ata-2026-08-26
+    - 28/08: ata-2026-08-28
+    - 02/09: ata-2026-09-02
+    - 04/09: ata-2026-09-04
+    - 09/09: ata-2026-09-09
 
 extra_css:
   - stylesheets/extra.css

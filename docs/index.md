@@ -131,6 +131,10 @@ O projeto trata-se na elaboração de uma plataforma autônoma para uma competi�
     <img src="https://secure.gravatar.com/avatar/77277c8b87f5f0349964e2d252e4f8f527fd237a14c178b564da0bdf112259ec?s=128&amp;d=identicon" alt="Foto de Gabryel Nícolas">
     <div><strong>Gabryel Nícolas</strong><span>@gabryelns</span></div>
   </a>
+    <a class="participant" href="https://gitlab.com/JulioR2022" target="_blank" rel="noopener noreferrer">
+    <img src="https://secure.gravatar.com/avatar/77277c8b87f5f0349964e2d252e4f8f527fd237a14c178b564da0bdf112259ec?s=128&amp;d=identicon" alt="Foto de Julio Roberto">
+    <div><strong>Julio Roberto</strong><span>@JulioR2022</span></div>
+  </a>
 </div>
 
 ## Histórico de versão
