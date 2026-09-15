@@ -281,11 +281,11 @@ Ao aprovarem este documento, os responsáveis pela liderança do projeto firmam 
 <font size="3"><p style="text-align: center">**Tabela 7 - Aprovação do Termo de Abertura de Projeto** </p></font>
 | Papel | Nome | Aceite | Data |
 | :--- | :--- | :--- | :--- |
-| **Gestor do Projeto** | Rodrigo de Andrade Lima Orlandi | [Aceite pendente] | DD/MM/AAAA |
-| **Gestor do Produto** | Laís Cecília Soares Paes | Documento aceito | DD/MM/AAAA |
+| **Gestor do Projeto** | Rodrigo de Andrade Lima Orlandi |  Documento aceito | 14/09/2026 |
+| **Gestor do Produto** | Laís Cecília Soares Paes | Documento aceito | 14/09/2026 |
 | **Líder Técnico (Estrutura)** | Samuel Campos Rocha | Documento aceito | 14/09/2026 |
 | **Líder Técnico (Eletrônica/Energia)** | Ian Lima | Documento aceito | 14/09/2026 |
-| **Líder Técnico (Software)** | Davi Gonçalves Akegawa Pierre | Documento aceito | DD/MM/AAAA |
+| **Líder Técnico (Software)** | Davi Gonçalves Akegawa Pierre | Documento aceito | 14/09/2026 |
 
 ### 9.2 Homologação da Governança (Corpo Docente)
 A validação externa deste Termo de Abertura ocorre mediante a avaliação e aceite formal da banca examinadora de PI2 durante a entrega e apresentação do **Ponto de Controle 1 (PC1)**:
@@ -313,3 +313,4 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | 1.8 | 14/09/2026 | Realiza alterações solicitadas pela liderança: componentes e preços atualizados na Tabela de Gastos Previstos e correções textuais. | Brunna Louise Martins Rocha |  |
 | 1.9 | 14/09/2026 | Revisão do TAP e aceite do documento. | Laís Soares | Brunna Louise Martins Rocha |
 | 2.0 | 14/09/2026 | Aprovação do documento | [Davi Pierre](www.github.com/DaviPierre) | |
+| 2.0 | 14/09/2026 | Aprovação do documento | [Rodrigo Orlandi](www.github.com/OrlandiRodrigo) | |
