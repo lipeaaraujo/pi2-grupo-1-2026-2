@@ -284,7 +284,7 @@ Ao aprovarem este documento, os responsáveis pela liderança do projeto firmam 
 | :--- | :--- | :--- | :--- |
 | **Gestor do Projeto** | Rodrigo de Andrade Lima Orlandi | [Aceite pendente] | DD/MM/AAAA |
 | **Gestor do Produto** | Laís Cecília Soares Paes | [Aceite pendente] | DD/MM/AAAA |
-| **Líder Técnico (Estrutura)** | Samuel Campos Rocha | [Aceite pendente] | DD/MM/AAAA |
+| **Líder Técnico (Estrutura)** | Samuel Campos Rocha | Documento aceito | 14/09/2026 |
 | **Líder Técnico (Eletrônica/Energia)** | Ian Lima | [Aceite pendente] | DD/MM/AAAA |
 | **Líder Técnico (Software)** | Davi Gonçalves Akegawa Pierre | [Aceite pendente] | DD/MM/AAAA |
 
@@ -309,3 +309,4 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | 1.3 | 11/09/2026 | Adição da seção de Propósito e Justificativa de Negócio | Larissa Stéfane| Pedro Cabeceira |
 | 1.4 | 14/09/2026 | Adição das seções de Principais Riscos e Diretrizes de Contingência, Orçamento Preliminar e Recursos e Marcos Críticos do Cronograma (Milestones). | Pedro Cabeceira | Brunna Louise Martins Rocha |
 | 1.5 | 14/09/2026 | Corrige sensores na Tabela de Gastos Previstos. | Brunna Louise Martins Rocha |  |
+| 1.6 | 14/09/2026 | Revisão do TAP e aceite do documento. | Samuel Campos Rocha |  |
