@@ -47,4 +47,3 @@ markdown_extensions:
 
 extra_css:
   - stylesheets/extra.css
-    - Diagrama de sequência: diagramas/diagrama-sequencia.md
