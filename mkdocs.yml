@@ -40,10 +40,14 @@ nav:
     - Pacotes: diagrama/diagrama-pacotes.md
     - Atividade: diagrama/diagrama_atividades.md
     - Estados: diagrama/diagrama_estados.md
-
-markdown_extensions:
-  - pymdownx.blocks.caption
-  - attr_list
+  - Atas de reunião:
+    - 19/08: ata-2026-08-19
+    - 21/08: ata-2026-08-21
+    - 26/08: ata-2026-08-26
+    - 28/08: ata-2026-08-28
+    - 02/09: ata-2026-09-02
+    - 04/09: ata-2026-09-04
+    - 09/09: ata-2026-09-09
 
 extra_css:
   - stylesheets/extra.css
