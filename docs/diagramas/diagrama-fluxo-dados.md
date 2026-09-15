@@ -41,7 +41,7 @@ Figura 1: diagrama de contexto (nível 0). Fonte: elaborado pelos autores.
 
 Abre o processo central em subprocessos, mostrando o caminho interno da informação.
 
-Passo 1: Ambiente / operador -> Passo 2: Detectar sensores (borda e oponente) -> Passo 3: Processar estratégia (decisão de movimento) -> Passo 4: Controlar motores (comandos de acionamento) -> Passo 5: Atuadores (rodas/motores)
+Passo 1: Ambiente / operador -> Passo 2: Detectar sensores (borda e oponente) -> Passo 3: Tratamento de sensores (interpretação dos sinais) -> Passo 4: Processar estratégia (decisão de movimento) -> Passo 5: Controlar motores (comandos de acionamento) -> Passo 6: Atuadores (rodas/motores)
 
 <center>
 
@@ -99,3 +99,4 @@ Fonte: elaborado pelos autores a partir do DFD.
 | ---- | ------ | --------- | ----- |
 | 01/09/2026 | 0.1 | Criação do esqueleto do DFD (documento temporário, componentes genéricos) | [Ninja Haiyai](https://gitlab.com/ninjahaiyai) |
 | 01/09/2026 | 0.2 | Adição dos diagramas de contexto (nível 0) e detalhado (nível 1) | [gabryelns](https://gitlab.com/gabryelns) |
+| 14/09/2026 | 0.3 | Sincronização do passo a passo do nível 1 com a camada de tratamento de sensores adicionada na imagem | [Ninja Haiyai](https://gitlab.com/ninjahaiyai) |
