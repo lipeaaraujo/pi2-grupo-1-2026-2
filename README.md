@@ -679,16 +679,19 @@ O relatório dos protótipos desenvolvidos em CAD, de acordo com a estrutura sug
 ## **6\. Apêndice 03 – Diagramas elétricos e eletrônicos**  {#6.-apêndice-03-–-diagramas-elétricos-e-eletrônicos}
 
        
-   **Figura 9** \- Diagrama de Blocos da solução proposta do robô.  
-![][image5]
+     
 
-## 
+[![7](./imagens_relatorio/image10.jpg)](https://canva.link/vh9fqozukoxmvcs){: .center}
+/// caption
+**Figura 10** \- Diagrama de Blocos da solução proposta do robô.
+///  
 
-     **Figura 10** \- Diagrama Unifilar da proposta do robô
+[![7](./imagens_relatorio/image4.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
+/// caption
+**Figura 11** \- Diagrama Unifilar da proposta do robô.
+///  
 
-## 
 
-## 
 
 ## **7\. Apêndice 05 – Documentação de *Software***  {#7.-apêndice-05-–-documentação-de-software}
 
@@ -702,17 +705,27 @@ No âmbito de Software, além da utilização de IA como possível auxílio a de
 
 	A partir da elicitação de requisitos, a equipe de *Software* desenvolveu 6 diagramas: Estado, Atividade, Decisão, Pacotes, Fluxo de dados e Sequência. Os diagramas de pacote e atividades não puderam ser incluídos neste relatório por seu tamanho. Eles podem ser visualizados em [software-be27af.gitlab.io/diagrama/diagrama-pacotes.md](http://software-be27af.gitlab.io/diagrama/diagrama-pacotes.md) e [software-be27af.gitlab.io/diagrama/diagrama\_atividades.md](http://software-be27af.gitlab.io/diagrama/diagrama_atividades.md) respectivamente. Os outros diagramas (Figuras 11-14) estão dispostos a seguir:
 
-**Figura 11:** Diagrama de Estados
+[![7](./imagens_relatorio/image12.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
+/// caption
+**Figura 12:** Diagrama de Estados.
+///  
 
-**Figura 12:** Diagrama de Decisão![][image6]
+[![7](./imagens_relatorio/image5.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
+/// caption
+**Figura 13:** Diagrama de Decisão.
+///  
 
-**Figura 13:** Diagrama de Sequência![][image7]
+[![7](./imagens_relatorio/image14.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
+/// caption
+**Figura 14:**  Diagrama de Sequência.
+///  
 
-**Figura 14:** Diagrama de Fluxo de dados![][image8]
+[![7](./imagens_relatorio/image3.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
+/// caption
+**Figura 15:** Diagrama de Fluxo de dados.
+///  
 
- 
 
- 
 
 ## **8\. Apêndice 07 – Memorial de cálculos** {#8.-apêndice-07-–-memorial-de-cálculos}
 
