@@ -14,7 +14,7 @@ Para este projeto, o *tailoring* foi essencial para adaptar um modelo corporativ
 ## 3. Identificação do Projeto e Equipe
 
 ### 3.1 Dados Gerais
-* **Projeto:** Desenvolvimento de Robô Móvel Autônomo de Sumô (3,0 kg)
+* **Projeto:** Desenvolvimento de Robô Móvel Autônomo de Sumô
 * **Nome da Equipe/Robô:** Zangão
 * **Ciclo Letivo:** 02/2026
 * **Contexto Acadêmico:** Disciplina de Projeto Integrador 2 (PI2), Faculdade de Ciências e Tecnologias em Engenharia (FCTE) - UnB.
@@ -105,7 +105,7 @@ Como o escopo impõe desafios técnicos bem definidos, a equipe precisa garantir
 | :--- | :--- | :--- |
 | **Limite de Massa** | O peso total do robô finalizado não pode exceder 3.000 gramas. | Mecânica / Eletrônica |
 | **Geometria de Partida** | O chassi deve caber em um polígono de 20 × 20 cm antes da largada. | Mecânica |
-| **Start Delay** | O robô deve aguardar exatos 5 ± 0,2 segundos inerte antes de se mover. | Software |
+| **Start Delay** | O robô deve aguardar 5 ± 0,2 segundos inerte antes de se mover. | Software |
 | **Isolamento de Sinal** | O sistema não pode receber ou emitir sinais de comunicação externa (Wi-Fi, Bluetooth, etc) durante o round. | Eletrônica / Software |
 
 ### 4.4. Justificativa do Projeto (O Valor da Solução)
@@ -135,8 +135,6 @@ Para que o robô seja construído e funcione plenamente em combate, o produto é
 ### 5.2 Requisitos Obrigatórios
 Para garantir a elegibilidade e a segurança na competição, o projeto deve atender aos seguintes requisitos eliminatórios estabelecidos pelo corpo docente e pelo regulamento da competição:
 
-Para garantir a homologação física, a elegibilidade técnica e a segurança operacional durante o combate, o protótipo deve atender estritamente a todos os parâmetros e critérios eliminatórios estipulados pelo corpo docente no regulamento oficial do desafio:
-
 * **Massa Total:** A massa total do robô deve ser estritamente menor ou igual a 3,0 kg (3000 g), incluindo baterias, lastros e quaisquer mecanismos acoplados.
 * **Geometria de Partida:** No momento da largada (posição inicial estática), a projeção geométrica do robô deve estar totalmente contida em um gabarito de 200 × 200 mm (20 × 20 cm). A dimensão de altura do robô é ilimitada.
 * **Mecanismos de Expansão e Integridade Estrutural:** É autorizada a expansão dimensional do robô somente após o início do combate; todavia, é vedada a separação física do protótipo em múltiplas partes funcionais autônomas. Qualquer desprendimento involuntário de peças ou lastros cuja massa acumulada exceda 10 g acarretará penalização/desclassificação imediata.
@@ -163,7 +161,7 @@ Os limites de escopo e os produtos entregáveis exigidos neste projeto compreend
 
 #### 5.3.2 Entregáveis do Ponto de Controle 1 (PC1)
 Entrega de relatório técnico e apresentação dos resultados referentes às Fases 1, 2 e 3 do ciclo de vida do projeto, contemplando:
-* **Entendimento do Problema:** Contextualização da disputa de sumô, restrições da nova arena de madeira (2,2 m × 2,2 m).
+* **Entendimento do Problema:** Contextualização da disputa de sumô, restrições da arena de madeira (2,2 m × 2,2 m).
 * **Concepção da Arquitetura Básica da Solução:** Definição preliminar da integração multidisciplinar entre mecânica, eletrônica/energia e software.
 * **Organização Gerencial do Projeto:**
   * Artefatos do Termo de Abertura do Projeto (Project Charter/TAP) e Estrutura Analítica do Projeto (EAP/WBS);
@@ -240,21 +238,22 @@ Para o desenvolvimento dos subsistemas mecânicos e eletrônicos, foi realizado 
 <font size="3"><p style="text-align: center">**Tabela 6 - Gastos Previstos** </p></font>
 | Componente / Peça | Especificação | Valor Estimado (R$) |
 | :--- | :--- | :--- |
-| 2x Motor (+ 6 baterias) | - | 132,80 |
-| 4x Rodas de teste | Hub | 68,00 |
+| 2x Motor (+ 6 baterias) | Motor da Parafusadeira Furadeira The Black Tools TB12A 3/8 a Bateria | 132,80 |
+| 4x Rodas de teste | Hub para Roda NEO eixo de 4mm - RoboCore | 68,00 |
 | 4x Pneu de teste | NEO - Pneu 60mm - Rodas e Esteiras - RoboCore | 37,00 |
-| Silicone para rodas finais | - | 65,00 |
-| 2x Kit Engrenagem | - | 136,00 |
-| Corrente de comando | H25 POP110 | 75,90 |
-| Emenda corrente | - | 19,00 |
-| Microcontrolador | ESP32S3 | 78,00 |
+| Silicone para rodas finais | Silicone Platina (para moldagem) | 65,00 |
+| 2x Kit Engrenagem | Engrenagem Simples Asa 25 Passo 1/4 16 Dentes (Kit 4 Peças) | 136,00 |
+| Corrente de comando | Did 25h - Honda Pop 110i / Biz 110i Original | 75,90 |
+| Emenda corrente | Emenda para corrente de comando 25h | 19,00 |
+| Microcontrolador | ESP32-S3 Dual Core Wi-Fi Bluetooth 5 LE | 78,00 |
 | 5x Sensor IR de borda | TCRT5000 ou similar | 35,00 |
-| 3x Sensores ToF | VL53L1X | 281,00 |
-| Chassi Metálico | - | 100,00 |
-| Placa frontal Metálica | - | 40,00 |
-| Peças eletrônicas misc. | - | 115,05 |
-| 2X Ponte H | BTS7960 | 85,00 |
-| Custo Total Previsto (Aproximado) | | ~ R$ 1.357,64 |
+| 3x Sensores ToF | Sensor de Distância a Laser VL53L1X 4 a 400cm - Usinainfo | 281,00 |
+| Chassi Metálico | Materiais a adquirir do ferro velho / estrutura metálica | 100,00 |
+| Placa frontal Metálica | Chapa metálica frontal | 40,00 |
+| Peças eletrônicas misc. | Mux TCA9548A I2C, Placa Perfurada 10x10, Módulo Step-down, fiação e passivos | 115,05 |
+| 2X Ponte H | Módulo Ponte H BTS7960 - DR. ELETRONICO | 85,00 |
+| Custo Total Previsto | Soma exata dos itens | 1.267,75 |
+| Custo por integrante (25 pessoas) | Rateio individual | ~ 50,71 |
 
 ## 8. Principais Riscos e Diretrizes de Contingência
 
@@ -309,5 +308,6 @@ PROJECT MANAGEMENT INSTITUTE. **A Guide to the Project Management Body of Knowle
 | 1.3 | 11/09/2026 | Adição da seção de Propósito e Justificativa de Negócio | Larissa Stéfane| Pedro Cabeceira |
 | 1.4 | 14/09/2026 | Adição das seções de Principais Riscos e Diretrizes de Contingência, Orçamento Preliminar e Recursos e Marcos Críticos do Cronograma (Milestones). | Pedro Cabeceira | Brunna Louise Martins Rocha |
 | 1.5 | 14/09/2026 | Corrige sensores na Tabela de Gastos Previstos. | Brunna Louise Martins Rocha |  |
-| 1.6 | 14/09/2026 | Revisão do TAP e aceite do documento. | Samuel Campos Rocha |  |
-| 1.7 | 14/09/2026 | Revisão do TAP e aceite do documento. | Ian Lima da Costa |  |
+| 1.6 | 14/09/2026 | Revisão do TAP e aceite do documento. | Samuel Campos Rocha | Brunna Louise Martins Rocha |
+| 1.7 | 14/09/2026 | Revisão do TAP e aceite do documento. | Ian Lima da Costa | Brunna Louise Martins Rocha |
+| 1.8 | 14/09/2026 | Realiza alterações solicitadas pela liderança: componentes e preços atualizados na Tabela de Gastos Previstos e correções textuais. | Brunna Louise Martins Rocha |  |
