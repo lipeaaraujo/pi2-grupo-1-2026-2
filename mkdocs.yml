@@ -15,11 +15,12 @@ markdown_extensions:
 nav:
   - Introdução: index.md
   - Guia de contribuição: guia-contribuicao.md
+  - Termo de abertura do projeto: termo-abertura-projeto.md
   - Organizacional: 
-    - Termo de abertura do projeto: termo-abertura-projeto.md
     - Estrutura analítica do projeto: Modelo_EAP.md
     - Cronograma: organizacao/Cronograma-de-Desenvolvimento.md
-  - Elicitação:
+    - Gerênciamento de Riscos: gerenciamento-de-riscos.md
+  - Elicitação de Requisitos:
     - Brainstorming:
       - Introdução: Elicitacao/brainstorm/README.md
       - Brainstorming - 22/08: Elicitacao/brainstorm/brainstorming-2026-08-22.md
@@ -30,11 +31,6 @@ nav:
     - Análise de documentos e tarefas: Elicitacao/analise-documentos-e-tarefas.md
     - Junção de Requisitos: Elicitacao/juncao-requisitos.md
     - Priorização: Elicitacao/priorizacao.md
-  - Termo de Abertura de Projeto: termo-abertura-projeto.md
-  - Gerênciamento de Riscos: docs/gerenciamento-de-riscos.md
-  - Modelos:
-    - Estrutura: Modelos/estrutura.md
-    - Coautoria: coautoria.md
   - Diagramas:
     - Fluxo de Dados: diagramas/diagrama-fluxo-dados.md
     - Decisão: diagramas/diagrama-de-decisao.md
@@ -49,6 +45,9 @@ nav:
     - 02/09: ata-2026-09-02
     - 04/09: ata-2026-09-04
     - 09/09: ata-2026-09-09
+  - Modelos:
+    - Estrutura: Modelos/estrutura.md
+    - Coautoria: coautoria.md
 
 extra_css:
   - stylesheets/extra.css
