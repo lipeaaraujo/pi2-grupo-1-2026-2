@@ -1,3 +1,7 @@
+---
+title: Relatório - PC 1
+---
+
 # Relatório - Ponto de Controle 1
 
 <p class="vvlarge" style="text-align: center"><b>Universidade de Brasília - UnB</b></p>
