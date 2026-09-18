@@ -47,9 +47,6 @@ nav:
     - 02/09: reunioes/ata-2026-09-02.md
     - 04/09: reunioes/ata-2026-09-04.md
     - 09/09: reunioes/ata-2026-09-09.md
-  - Modelos:
-    - Estrutura: Modelos/estrutura.md
-    - Coautoria: coautoria.md
 
 extra_css:
   - stylesheets/extra.css
