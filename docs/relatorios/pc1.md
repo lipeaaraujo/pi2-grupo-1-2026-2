@@ -447,7 +447,7 @@ Entretanto, como o robô utilizará um sistema embarcado com recursos limitados,
 
 ## **3\. Termo de abertura do projeto**  {#3.-termo-de-abertura-do-projeto}
 
-A seguir, uma versão simplificada dos tópicos do Termo de Abertura do Projeto que não foram descritos até então estão detalhados. A versão completa do Termo de Abertura do Projeto está disponível [no repositório da disciplina](https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01/software/-/blob/main/docs/termo-abertura-projeto.md?ref_type=heads).
+A seguir, uma versão simplificada dos tópicos do Termo de Abertura do Projeto que não foram descritos até então estão detalhados. A versão completa do Termo de Abertura do Projeto está disponível [aqui](../termo-abertura-projeto.md).
 
 1. ### **Organização da equipe**  {#organização-da-equipe}
 
@@ -818,7 +818,7 @@ A tabela a seguir detalha os componentes e quantitativos do projeto inicial do r
  
 
 | Nome do Componente  | Quantitativo |
-| :---: | ----- |
+| :--- | ----- |
 | Motor e Bateria \- Parafusadeira Furadeira The Black Tools TB12A 3/8 a Bateria Cor Amarelo Frequência 60Hz  | 2x |
 | Pneu \- 60mm \- Rodas e Esteiras \- RoboCore |       4x |
 | Roda \- HUB V2 \- eixo de 4mm  | 4x |
