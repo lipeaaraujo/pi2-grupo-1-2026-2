@@ -8,10 +8,6 @@ Foi usada na leitura do regulamento oficial e do fluxograma do projeto para extr
 ### Análise de Tarefas
 Foi usada mapeando passo a passo a sequência de ações que o robô precisa executar do início ao fim de uma partida. Ao detalhar esse fluxo operacional (*ligar → aguardar 5 s → buscar oponente → atacar ou desviar da borda*),foi possivel ter uma ideia da estrutura da Máquina de Estados do software e os requisitos de tempo de resposta em tempo real.
 
-### Brainstorm Solo
-
-Foi o meu processo de observação das fotos do ambiente e antecipação de problemas práticos de engenharia. Essa reflexão me permitiu presumir os requisitos que não constavam diretamente no papel, como a necessidade de lidar com as imperfeições e grelhas do piso do tablado, a variação da luz solar nos sensores ópticos e a prevenção da lista preta no chão.
-
 ## Requisitos Elicitados
 
 **Legenda das Tabelas 1 e 2:**
@@ -76,8 +72,9 @@ Tabela 1 — Requisitos funcionais
 
 ## Bibliografia
 
-Documentos disponibilizados pelos professores, que estão no google drive;https://drive.google.com/drive/folders/1rPVBklZ1cf7aNFVxhtYRXkNeKfQeWwCU
-
+1. **[DOC 01]** Regras da Disciplina de PI2 - Sumô de Robôs
+2. **[DOC 02]** [Regras Oficiais RoboCore - Sumô de Robôs](https://copapinhao.com.br/regras/RegrasSumo.pdf).
+3. **[DOC 03]** [TKS Software: Robótica Autônoma – Sumô de Robôs](https://www.tkssoftware.com/roboticaaplicada/projetos.htm).
 
 ---
 
@@ -85,7 +82,8 @@ Documentos disponibilizados pelos professores, que estão no google drive;https:
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 27/08/2026 | Realização inicial dos Requisitos | [André João](https://gitlab.com/andrezinhojoao3) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
-| 0.2 | 01/09/2026 | Ajustes, e adição do método usado | [André João](https://gitlab.com/andrezinhojoao3) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
-| 0.3 | 02/09/2026 | Normalização das tabelas, dos códigos e das unidades de medida | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  |
-| 0.4 | 02/09/2026 | Correções nos requisitos e na estrutura | [Maria Barbosa](https://gitlab.com/m4dud01) |  |
+| 1.1 | 27/08/2026 | Realização inicial dos Requisitos | [André João](https://gitlab.com/andrezinhojoao3) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
+| 1.2 | 01/09/2026 | Ajustes, e adição do método usado | [André João](https://gitlab.com/andrezinhojoao3) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
+| 1.3 | 02/09/2026 | Normalização das tabelas, dos códigos e das unidades de medida | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  |
+| 1.4 | 02/09/2026 | Correções nos requisitos e na estrutura | [Maria Barbosa](https://gitlab.com/m4dud01) |  |
+| 1.5 | 20/09/2026 | Correção da Bibliografia e padronização do versionamento e bibliografia | [Davi Pierre](https://github.com/DaviPierre) | |
