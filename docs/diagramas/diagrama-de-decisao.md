@@ -90,7 +90,7 @@ Fonte: elaborado pelos autores a partir do diagrama de decisão.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 1.0 | 07/09/2026 | Criação da documentação do diagrama de decisão | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | |
-| 1.1| 12/09/2026 | Atualização do diagrama de decisão | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | |
-| 1.2 | 14/09/2026 | Adequação do texto ao fluxo atualizado e detalhamento da busca em polígono | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | |
-| 1.3| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares
+| 1.0 | 07/09/2026 | Criação da documentação do diagrama de decisão | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.1| 12/09/2026 | Atualização do diagrama de decisão | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.2 | 14/09/2026 | Adequação do texto ao fluxo atualizado e detalhamento da busca em polígono | [Diego Carlito](https://gitlab.com/DiegoCarlito) e [Marcos Castilhos](https://gitlab.com/marcosatc147) | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.3| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares | [Davi Pierre](https://github.com/DaviPierre) |
