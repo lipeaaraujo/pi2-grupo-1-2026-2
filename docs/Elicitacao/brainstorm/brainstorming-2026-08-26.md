@@ -80,7 +80,7 @@ Fonte: Autores. 2026.
 
 ## Histórico de Versões
 
-| Versão | Data | Descrição | Autor | Revisor |
+| Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 0.1 | 01/09/2026 | Documentação da técnica e requisitos elicitados | [Brunna Louise Martins Rocha](https://gitlab.com/brunna-martins) | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
 | 0.2 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  [Davi Pierre](https://github.com/DaviPierre) |
