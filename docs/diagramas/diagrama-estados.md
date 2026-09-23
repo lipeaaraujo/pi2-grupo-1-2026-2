@@ -1,5 +1,3 @@
-> ⚠️ **Documento temporário. Passível de mudanças no decorrer da decisão de componentes e decisões do projeto**
-
 # Diagrama de Máquina de Estados
 
 ## Introdução
@@ -55,9 +53,9 @@ Os estados e transições modelados no diagrama derivam diretamente dos requisit
 Fonte: elaborado pelos autores a partir do diagrama e da priorização MoSCoW.
 ///
 
-| Versão | Data | Descrição | Autor | Revisor |
+| Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- | --- | 
 | 1.0 | ?? | Criação do documento | Pedro | [DaviPierre](https://github.com/DaviPierre)|
 | 1.1 | 07/09/2026 | Hotfix do diagrama de estados e atualização do documento de acordo e criação da tabela de versões | [DaviPierre](https://github.com/DaviPierre) | |  
-| 1.2 | 11/09/2026 | Adição de um novo estado baseado nos requisitos RF58 e RF59 | [DaviPierre](https://github.com/DaviPierre) | |  
-| 1.3| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares
+| 1.2 | 11/09/2026 | Adição de um novo estado baseado nos requisitos RF58 e RF59 | [DaviPierre](https://github.com/DaviPierre) | Lais Soares |  
+| 1.3| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares| [Davi Pierre](https://github.com/DaviPierre) |
