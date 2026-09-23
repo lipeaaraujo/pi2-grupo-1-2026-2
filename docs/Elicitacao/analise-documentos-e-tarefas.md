@@ -1,6 +1,6 @@
 # Análise de Documentos e Tarefas
 
-## Metodologia usada
+## Metodologia
 
 ### Análise Documental
 Foi usada na leitura do regulamento oficial e do fluxograma do projeto para extrair as regras e restrições obrigatórias. Foi por meio dela que se identificou os limites  do robô, como o peso máximo de 3 kg, o tamanho de 20 × 20 cm, o tempo de espera de 5 segundos (*start delay*), a sinalização por LEDs e as proibições de comunicação sem fio ou componentes que danifiquem a arena.
@@ -84,6 +84,6 @@ Tabela 1 — Requisitos funcionais
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.1 | 27/08/2026 | Realização inicial dos Requisitos | [André João](https://gitlab.com/andrezinhojoao3) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
 | 1.2 | 01/09/2026 | Ajustes, e adição do método usado | [André João](https://gitlab.com/andrezinhojoao3) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
-| 1.3 | 02/09/2026 | Normalização das tabelas, dos códigos e das unidades de medida | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  |
-| 1.4 | 02/09/2026 | Correções nos requisitos e na estrutura | [Maria Barbosa](https://gitlab.com/m4dud01) |  |
-| 1.5 | 20/09/2026 | Correção da Bibliografia e padronização do versionamento e bibliografia | [Davi Pierre](https://github.com/DaviPierre) | |
+| 1.3 | 02/09/2026 | Normalização das tabelas, dos códigos e das unidades de medida | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.4 | 02/09/2026 | Correções nos requisitos e na estrutura | [Maria Barbosa](https://gitlab.com/m4dud01) | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.5 | 20/09/2026 | Correção da Bibliografia e padronização do versionamento e bibliografia | [Davi Pierre](https://github.com/DaviPierre) |  |
