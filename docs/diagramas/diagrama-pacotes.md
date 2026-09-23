@@ -101,7 +101,7 @@ O diagrama de pacotes fornece uma visão sistêmica da organização planejada p
 
 A modelagem também evidencia o caminho percorrido pelas informações: os sensores representam o ambiente, a estratégia escolhe o comportamento, os atuadores executam a decisão e os mecanismos de segurança supervisionam todo o processo. Com a evolução do projeto, este artefato deverá ser atualizado para permanecer consistente com o código-fonte e com as decisões de hardware efetivamente adotadas.
 
-## Referências
+## Bibliografia
 
 > OBJECT MANAGEMENT GROUP. *OMG Unified Modeling Language (OMG UML), Version 2.5.1*. 2017. Disponível em: <https://www.omg.org/spec/UML/2.5.1/>. Acesso em:  set. 2026.
 
