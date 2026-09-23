@@ -81,5 +81,5 @@ A consolidação dessa arquitetura lógica vai muito além de uma simples organi
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
 | 0.1 | 12/09/2026 | Criação do documento base, estruturação do texto e adição do fluxo básico inicial. | Larissa Stéfane | Nathan Abreu  |
-| 1.0 | 12/09/2026 | Adição do diagrama final rastreável, refinamento da metodologia, adequação da linguagem técnica e inserção das tabelas de requisitos. | Larissa Stéfane / Nathan Abreu | Nathan Abreu |
-| 1.1| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares
+| 1.0 | 12/09/2026 | Adição do diagrama final rastreável, refinamento da metodologia, adequação da linguagem técnica e inserção das tabelas de requisitos. | Larissa Stéfane / Nathan Abreu | Lais Soares |
+| 1.1| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares | [Davi Pierre](https://github.com/DaviPierre) |
