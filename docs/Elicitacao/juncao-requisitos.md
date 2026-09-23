@@ -191,8 +191,8 @@ Fonte: M. Raphael; B. Maria; A. Felipe, 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 01/09/2026 | Introdução + Junção dos requisitos, presentes nas tabelas 1 e 2 | [Felipe Amorim](https://gitlab.com/lipeaaraujo), [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva)  |  |
+| 0.1 | 01/09/2026 | Introdução + Junção dos requisitos, presentes nas tabelas 1 e 2 | [Felipe Amorim](https://gitlab.com/lipeaaraujo), [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva)  | [Davi Pierre](https://github.com/DaviPierre) |
 | 1.0 | 02/09/2026 | Adição dos requisitos do artefato `analise-documentos-e-tarefas.md`, presentes nas tabelas 1 e 2 | [Maria Barbosa](https://gitlab.com/m4dud01) | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
-| 1.1 | 02/09/2026 | Ajuste na renderização da tela | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |  |
+| 1.1 | 02/09/2026 | Ajuste na renderização da tela | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Davi Pierre](https://github.com/DaviPierre) |
 | 1.2 | 04/09/2026 | Ajustes nos requisitos | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Felipe Amorim](https://gitlab.com/lipeaaraujo)| |
-| 1.3 | 05/09/2026 | Correções pontuais de duplicação de requisitos | [Felipe Amorim](https://gitlab.com/lipeaaraujo)|  |
+| 1.3 | 05/09/2026 | Correções pontuais de duplicação de requisitos | [Felipe Amorim](https://gitlab.com/lipeaaraujo)| [Davi Pierre](https://github.com/DaviPierre) |
