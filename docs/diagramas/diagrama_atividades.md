@@ -76,6 +76,13 @@ Fonte: Autores
 
 A consolidação dessa arquitetura lógica vai muito além de uma simples organização visual para o código. Na prática, o diagrama de atividades projetado funciona como uma ponte entre o ambiente físico e imprevisível da arena e a lógica exata do microcontrolador. Sendo assim, o modelo consegue capturar variáveis caóticas, como derrapagens do chassi, reflexos inesperados de luz ou quedas de tensão, e transformá-las em reações calculadas de defesa e ataque. Dessa forma, a estrutura garante que o robô não dependa apenas de força bruta para a ofensiva, mas que possua resiliência autônoma para contornar falhas de hardware e manter a estabilidade operacional sob as condições extremas do combate.
 
+
+## Bibliografia
+
+> IBM. **UML activity diagrams**. Disponível em: https://www.ibm.com/docs/en/rsas/7.5.0?topic=diagrams-activity. Acesso em: 23 set. 2026.
+
+> VISUAL PARADIGM. **How to Draw an Activity Diagram in UML?** Disponível em: https://www.visual-paradigm.com/tutorials/how-to-draw-activity-diagram-in-uml/. Acesso em: 23 set. 2026.
+
 ## Histórico de Versões
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
@@ -83,3 +90,4 @@ A consolidação dessa arquitetura lógica vai muito além de uma simples organi
 | 0.1 | 12/09/2026 | Criação do documento base, estruturação do texto e adição do fluxo básico inicial. | Larissa Stéfane | Nathan Abreu  |
 | 1.0 | 12/09/2026 | Adição do diagrama final rastreável, refinamento da metodologia, adequação da linguagem técnica e inserção das tabelas de requisitos. | Larissa Stéfane / Nathan Abreu | Lais Soares |
 | 1.1| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.2| 23/09/2026 | Adição de Bibliografia | Nathan Abreu | [Davi Pierre](https://github.com/DaviPierre) |
