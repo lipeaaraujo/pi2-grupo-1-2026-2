@@ -53,9 +53,16 @@ Os estados e transições modelados no diagrama derivam diretamente dos requisit
 Fonte: elaborado pelos autores a partir do diagrama e da priorização MoSCoW.
 ///
 
+## Bibliografia
+
+> LUCIDCHART. **O que é um fluxograma? Símbolos, tipos e modelos prontos**. Disponível em: [https://www.lucidchart.com/pages/pt/o-que-e-um-fluxograma](https://www.lucidchart.com/pages/pt/o-que-e-um-fluxograma).
+
+> uml-diagrams. **State Machine Diagrams**. Disponível em: [State Machine Diagrams](https://www-uml--diagrams-org.translate.goog/state-machine-diagrams.html?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt&_x_tr_pto=tc)
+
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- | --- | 
 | 1.0 | ?? | Criação do documento | Pedro | [DaviPierre](https://github.com/DaviPierre)|
 | 1.1 | 07/09/2026 | Hotfix do diagrama de estados e atualização do documento de acordo e criação da tabela de versões | [DaviPierre](https://github.com/DaviPierre) | |  
 | 1.2 | 11/09/2026 | Adição de um novo estado baseado nos requisitos RF58 e RF59 | [DaviPierre](https://github.com/DaviPierre) | Lais Soares |  
 | 1.3| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares| [Davi Pierre](https://github.com/DaviPierre) |
+| 1.4 | 23/09/2026 | Criação da Bibliografia | [Davi Pierre](https://github.com/DaviPierre) | |
