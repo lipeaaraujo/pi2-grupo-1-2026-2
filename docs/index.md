@@ -116,8 +116,8 @@ O projeto trata-se na elaboração de uma plataforma autônoma para uma competi�
     <div><strong>Guilherme Silva Dutra</strong><span>@GuiDutra21</span></div>
   </a>
   <a class="participant" href="https://gitlab.com/ninjahaiyai" target="_blank" rel="noopener noreferrer">
-    <img src="https://secure.gravatar.com/avatar/03f3e8ceaa7108574c3b3563073c6091e995def2fb9000a23abbb578bf83d016?s=128&amp;d=identicon" alt="Foto de Ninja Haiyai">
-    <div><strong>Ninja Haiyai</strong><span>@ninjahaiyai</span></div>
+    <img src="https://secure.gravatar.com/avatar/03f3e8ceaa7108574c3b3563073c6091e995def2fb9000a23abbb578bf83d016?s=128&amp;d=identicon" alt="Foto de Matheus Barros do Nascimento">
+    <div><strong>Matheus Barros do Nascimento</strong><span>@ninjahaiyai</span></div>
   </a>
   <a class="participant" href="https://gitlab.com/IgorJustino" target="_blank" rel="noopener noreferrer">
     <img src="https://secure.gravatar.com/avatar/37497ad1f1e8cf654d04bc179a5098b6ff33eca95f849184bcc3506ca51b939a?s=128&amp;d=identicon" alt="Foto de Igor Justino">
