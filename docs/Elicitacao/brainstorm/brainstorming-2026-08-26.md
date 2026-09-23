@@ -83,5 +83,5 @@ Fonte: Autores. 2026.
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 0.1 | 01/09/2026 | Documentação da técnica e requisitos elicitados | [Brunna Louise Martins Rocha](https://gitlab.com/brunna-martins) | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
-| 0.2 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
-| 0.3| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares
+| 0.2 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  [Davi Pierre](https://github.com/DaviPierre) |
+| 0.3| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares | [Davi Pierre](https://github.com/DaviPierre) |

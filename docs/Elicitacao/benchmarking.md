@@ -140,5 +140,5 @@ Por fim, a análise documental proporcionou uma visão sistêmica sobre as neces
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 30/08/2026 | Criação do documento  | [Larissa Stéfane](https://gitlab.com/LarissaStefane) |   |
-| 0.2 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
+| 0.1 | 30/08/2026 | Criação do documento  | [Larissa Stéfane](https://gitlab.com/LarissaStefane) | [Davi Pierre](https://github.com/DaviPierre) |
+| 0.2 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | [Davi Pierre](https://github.com/DaviPierre) |

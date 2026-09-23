@@ -415,4 +415,4 @@ Fonte: A. Felipe; O. Rodrigo; R. Brunna. 2026.
 | 1.0 | 05/09/2026 | Criação da estrutura inicial e preenchimento da tabela | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | Brunna Louise Martins Rocha |
 | 1.1 | 05/09/2026 | Atualizando tabela de requisitos e adicionando tabela de participantes | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | Brunna Louise Martins Rocha | 
 | 1.2 | 06/09/2026 | Criação das tabelas de compilação por categoria MoSCoW (Must, Should, Could, Won't) | Brunna Louise Martins Rocha | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |
-| 1.3 | 13/09/2026 | Correções nos requisitos | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | |
+| 1.3 | 13/09/2026 | Correções nos requisitos | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Davi Pierre](https://github.com/DaviPierre) |

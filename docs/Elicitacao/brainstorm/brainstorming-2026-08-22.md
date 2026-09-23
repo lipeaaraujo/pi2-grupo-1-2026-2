@@ -79,7 +79,7 @@ Fonte: elaborado pelos autores.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 30/08/2026 | Metodologia + Requisitos  | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Felipe Amorim](https://gitlab.com/lipeaaraujo)  |
-| 0.2 | 01/09/2026 | Pequenas correções para adequar ao estilo do pages  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
-| 0.3 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
-| 0.4| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares
+| 0.1 | 30/08/2026 | Metodologia + Requisitos  | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Felipe Amorim](https://gitlab.com/lipeaaraujo)  | [Davi Pierre](https://github.com/DaviPierre) | 
+| 0.2 | 01/09/2026 | Pequenas correções para adequar ao estilo do pages  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  [Davi Pierre](https://github.com/DaviPierre) |
+| 0.3 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | [Davi Pierre](https://github.com/DaviPierre) |
+| 0.4| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares | [Davi Pierre](https://github.com/DaviPierre) |

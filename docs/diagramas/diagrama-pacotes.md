@@ -101,7 +101,7 @@ O diagrama de pacotes fornece uma visão sistêmica da organização planejada p
 
 A modelagem também evidencia o caminho percorrido pelas informações: os sensores representam o ambiente, a estratégia escolhe o comportamento, os atuadores executam a decisão e os mecanismos de segurança supervisionam todo o processo. Com a evolução do projeto, este artefato deverá ser atualizado para permanecer consistente com o código-fonte e com as decisões de hardware efetivamente adotadas.
 
-## Referências
+## Bibliografia
 
 > OBJECT MANAGEMENT GROUP. *OMG Unified Modeling Language (OMG UML), Version 2.5.1*. 2017. Disponível em: <https://www.omg.org/spec/UML/2.5.1/>. Acesso em:  set. 2026.
 
@@ -110,8 +110,8 @@ A modelagem também evidencia o caminho percorrido pelas informações: os senso
 
 ## Histórico de versões
 
-|Versão | Data  | Descrição | Autor |
-| --- | --- | --- | --- |
-| 1.0 |02/09/2026 | Criação da documentação do diagrama de pacotes | [Igor Justino](https://gitlab.com/IgorJustino) |
-| 1.1 |02/09/2026 | Ampliação da metodologia, análise arquitetural, conclusão e referências | [Igor Justino](https://gitlab.com/IgorJustino) |
-| 1.2| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares
+|Versão | Data  | Descrição | Autor | Revisor |
+| --- | --- | --- | --- | --- |
+| 1.0 |02/09/2026 | Criação da documentação do diagrama de pacotes | [Igor Justino](https://gitlab.com/IgorJustino) | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.1 |02/09/2026 | Ampliação da metodologia, análise arquitetural, conclusão e referências | [Igor Justino](https://gitlab.com/IgorJustino) | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.2| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares | [Davi Pierre](https://github.com/DaviPierre) |
