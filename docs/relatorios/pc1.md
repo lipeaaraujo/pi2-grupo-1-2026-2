@@ -404,7 +404,7 @@ A rampa frontal foi projetada buscando manter a menor distância possível em re
 
 Essa configuração tem como objetivo permitir que a extremidade da rampa se mantenha próxima ao solo, dificultando que o robô adversário consiga inserir sua estrutura por baixo do robô ou elevar sua parte frontal. Dessa forma, a geometria da rampa contribui para a estratégia defensiva e ofensiva do robô, favorecendo o contato com o adversário e reduzindo a possibilidade de perda de estabilidade durante o confronto.
 
-![Quadro_3](../assets/imagens_relatorio/image11.jpg)]{: .center}
+![Quadro_3](../assets/imagens_relatorio/image11.jpg){: .center}
 /// caption | <
 **Figura 4** — Planejamento da utilização de rampa. 
 ///  
