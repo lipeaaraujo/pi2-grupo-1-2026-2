@@ -116,6 +116,6 @@ Fonte: Autores
 | ------ | ---- | --------- | --------- | ----------- |
 | 0.1 | 01/09/2026 | Criação da estrutura inicial + perguntas | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  [Maria Barbosa](https://gitlab.com/m4dud01) |
 | 0.2 | 01/09/2026 | Adição do quadro excalidraw e tabela de requisitos | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  [Maria Barbosa](https://gitlab.com/m4dud01) |
-| 0.3 | 01/09/2026 | Correções em metodologia + adição tabela de Envolvidos no Brainstorming | [Maria Barbosa](https://gitlab.com/m4dud01) |  |
-| 0.4 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |   |
-| 0.5| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares
+| 0.3 | 01/09/2026 | Correções em metodologia + adição tabela de Envolvidos no Brainstorming | [Maria Barbosa](https://gitlab.com/m4dud01) | [Davi Pierre](https://github.com/DaviPierre) |
+| 0.4 | 01/09/2026 | Trocando ids das tabelas  | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |  Lais Soares |
+| 0.5| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares | [Davi Pierre](https://github.com/DaviPierre) |
