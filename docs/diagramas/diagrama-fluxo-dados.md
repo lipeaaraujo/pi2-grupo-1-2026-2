@@ -97,9 +97,9 @@ Fonte: N. Matheus, 2026.
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 01/09/2026 | Criação do esqueleto do DFD (componentes genéricos) | [Matheus Barros do Nascimento](https://gitlab.com/ninjahaiyai) | |
-| 0.2 | 01/09/2026 | Adição dos diagramas de contexto (nível 0) e detalhado (nível 1) | [gabryelns](https://gitlab.com/gabryelns) | |
-| 0.3 | 14/09/2026 | Sincronização do passo a passo do nível 1 com a camada de tratamento de sensores adicionada na imagem | [Matheus Barros do Nascimento](https://gitlab.com/ninjahaiyai) | |
-| 1.0 | 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares | |
-| 1.1 | 22/09/2026 | Padronização do layout do documento conforme o modelo de estrutura | [Matheus Barros do Nascimento](https://gitlab.com/ninjahaiyai) | |
-| 1.2 | 22/09/2026 | Complemento da seção "Requisitos Elicitados" com rastreabilidade aos requisitos consolidados (RF) | [Matheus Barros do Nascimento](https://gitlab.com/ninjahaiyai) | |
+| 0.1 | 01/09/2026 | Criação do esqueleto do DFD (componentes genéricos) | [Matheus Barros do Nascimento](https://gitlab.com/ninjahaiyai) | [Davi Pierre](https://github.com/DaviPierre) |
+| 0.2 | 01/09/2026 | Adição dos diagramas de contexto (nível 0) e detalhado (nível 1) | [gabryelns](https://gitlab.com/gabryelns) | [Davi Pierre](https://github.com/DaviPierre) |
+| 0.3 | 14/09/2026 | Sincronização do passo a passo do nível 1 com a camada de tratamento de sensores adicionada na imagem | [Matheus Barros do Nascimento](https://gitlab.com/ninjahaiyai) | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.0 | 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.1 | 22/09/2026 | Padronização do layout do documento conforme o modelo de estrutura | [Matheus Barros do Nascimento](https://gitlab.com/ninjahaiyai) | [Davi Pierre](https://github.com/DaviPierre) |
+| 1.2 | 22/09/2026 | Complemento da seção "Requisitos Elicitados" com rastreabilidade aos requisitos consolidados (RF) | [Matheus Barros do Nascimento](https://gitlab.com/ninjahaiyai) | [Davi Pierre](https://github.com/DaviPierre) |
