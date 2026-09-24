@@ -428,3 +428,9 @@ Entre seis alternativas avaliadas, apenas duas atenderam simultaneamente aos cri
 - [[10]](#referencias) VPS AUTO PARTS. Motor Vidro Elétrico Universal Mabuchi 12V. Disponível em: https://www.vpsecommerce.com.br/MLB-1880002900-motor-vidro-eletrico-universal- mabuchi-12v-lado-direito-_JM. Acesso em: 22 set. 2026.
 
 - [[11]](#referencias) HUGHES, Austin; DRURY, Bill. Electric Motors and Drives: Fundamentals, Types and Applications. 4. ed. Oxford: Newnes, 2013.
+
+## Histórico de Versões
+
+| Versão | Data | Descrição | Autor(es) | Revisor(es) |
+| ------ | ---- | --------- | --------- | ----------- |
+| 1.0 | 24/09/2026 | Porte do pdf para md | [Laís Cecília](https://gitlab.com/laisczt) | |

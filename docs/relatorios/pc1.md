@@ -833,3 +833,11 @@ A tabela a seguir detalha os componentes e quantitativos do projeto inicial do r
 | 05 Emendas Corrente Norma Asa 25-1 Passo 1/4 6,35mm | 1x |
 | Silicone Platina 30 Shore A Mfm-platinum Sh30 Kit 200g | 1x |
 
+## Histórico de Versões
+
+| Versão | Data | Descrição | Autor(es) | Revisor(es) |
+| ------ | ---- | --------- | --------- | ----------- |
+| 0.1 | 14/09/2026 | Porte do relatório para md | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) | [Laís Cecília](https://gitlab.com/laisczt) | 
+| 0.2 | 14/09/2026 | Imagens no relatório | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) | [Laís Cecília](https://gitlab.com/laisczt) | 
+| 1.0 | 14/09/2026 | Relatório Pronto | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) | [Laís Cecília](https://gitlab.com/laisczt) | 
+| 1.1 | 18/09/2026 | Correções para Gitpages | [Laís Cecília](https://gitlab.com/laisczt) | |
