@@ -24,6 +24,7 @@ nav:
     - Gerênciamento de Riscos: gerenciamento-de-riscos.md
   - Estruturas:
     - Escolha do motor: estruturas/memorialmotor.md
+    - Relatório conjunto roda-pneu: estruturas/relatorio-roda-pneu.md
   - Eletroenergia:
     - Cálculos de energia: eletroenergia/calculos-de-energia.md
   - Software:
