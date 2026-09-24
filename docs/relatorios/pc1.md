@@ -3,23 +3,24 @@ title: Relatório - PC 1
 ---
 
 # Relatório - Ponto de Controle 1
+<div style="text-align: center">
+<p class="vvlarge"><b>Universidade de Brasília - UnB</b></p>
 
-<p class="vvlarge" style="text-align: center"><b>Universidade de Brasília - UnB</b></p>
-
-<p class="vlarge" style="text-align: center"><b>Faculdade de Ciências e Tecnologia - FCTE</b></p>
+<p class="vlarge"><b>Faculdade de Ciências e Tecnologia - FCTE</b></p>
 
 <br>
 
-<p class="large" style="text-align: center"><b>PI2 2026/2 - Grupo 1</b></p>
+<p class="large"><b>PI2 2026/2 - Grupo 1</b></p>
 
-<p class="large" style="text-align: center"><b>Bumblebee - Robô de Sumô</b></p>
+<p class="large"><b>Bumblebee - Robô de Sumô</b></p>
 
 <br><br>
 
-<p class="vlarge" style="text-align: center"><b>Brasília, DF</b></p>
+<p class="vlarge"><b>Brasília, DF</b></p>
 
-<p class="vlarge" style="text-align: center"><b>2026</b></p>
+<p class="vlarge"><b>2026</b></p>
  
+</div>
 
 ## Sumário  {#sumário}
 
