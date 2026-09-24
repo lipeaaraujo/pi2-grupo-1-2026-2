@@ -46,6 +46,9 @@ nav:
       - Atividade: diagramas/diagrama_atividades.md
       - Estados: diagramas/diagrama-estados.md
       - Sequência: diagramas/diagrama-sequencia.md
+    - Benchmark:
+      - Guia operacional: Guia_Operacional_Medicoes_Benchmark_ESP32-S3.md
+      - Ficha Benchmark C vs Rust: benchmark/Ficha_Benchmark_C_vs_Rust_ESP32-S3.md
   - Atas de reunião:
     - Primeira reunião após a aula (19/08): reunioes/ata-2026-08-19.md
     - Reunião online sobre o robô (21/08): reunioes/ata-2026-08-21.md
