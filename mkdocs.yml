@@ -24,6 +24,8 @@ nav:
     - Gerênciamento de Riscos: gerenciamento-de-riscos.md
   - Estruturas:
     - Escolha do motor: estruturas/memorialmotor.md
+  - Eletroenergia:
+    - Cálculos de energia: eletroenergia/calculos-de-energia.md
   - Software:
     - Elicitação de Requisitos:
       - Brainstorming:
