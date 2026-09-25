@@ -24,82 +24,84 @@ title: Relatório - PC 1
 
 ## Sumário  {#sumário}
 
-[**Sumário**](#sumário)
 
-[1\. Introdução](#introdução)
+1. [Introdução](#introdução)
+    1. [Detalhamento do problema](#detalhamento-do-problema)
 
-[A. Detalhamento do problema](#detalhamento-do-problema)
+    2. [Levantamento de normas técnicas relacionadas ao problema](#levantamento-de-normas-técnicas-relacionadas-ao-problema)
 
-[B. Levantamento de normas técnicas relacionadas ao problema](#levantamento-de-normas-técnicas-relacionadas-ao-problema)
+    3. [Identificação de solução comerciais](#identificação-de-solução-comerciais)
 
-[C. Identificação de solução comerciais](#identificação-de-solução-comerciais)
+    4. [Objetivo geral do projeto](#objetivo-geral-do-projeto)
 
-[D. Objetivo geral do projeto](#objetivo-geral-do-projeto)
+    5. [Objetivo específicos do projeto](#objetivo-específicos-do-projeto)
 
-[E. Objetivo específicos do projeto](#objetivo-específicos-do-projeto)
+2. [Concepção e detalhamento da solução](#concepção-e-detalhamento-da-solução)
 
-[2\. Concepção e detalhamento da solução](#concepção-e-detalhamento-da-solução)
+    1. [Requisitos funcionais e não funcionais](#requisitos-funcionais-e-não-funcionais)
 
-[A. Requisitos funcionais e não funcionais](#requisitos-funcionais-e-não-funcionais)
+    2. [Arquitetura geral da solução](#arquitetura-geral-da-solução)
 
-[B. Arquitetura geral da solução](#arquitetura-geral-da-solução)
+        1. [Arquitetura do subsistema 01 \- Transmissão](#arquitetura-do-subsistema-01---transmissão)
 
-[1\. Arquitetura do subsistema 01 \- Transmissão](#arquitetura-do-subsistema-01---transmissão)
+        2. [Arquitetura do subsistema 02: Motor e pneus](#arquitetura-do-subsistema-02:-motor-e-pneus)
 
-[2\. Arquitetura do subsistema 02: Motor e pneus](#arquitetura-do-subsistema-02:-motor-e-pneus)
+        3. [Arquitetura do subsistema 02 \- Chassi, Rampa e estratégia de combate.](#arquitetura-do-subsistema-02---chassi,-rampa-e-estratégia-de-combate.)
 
-[3\. Arquitetura do subsistema 02 \- Chassi, Rampa e estratégia de combate.](#arquitetura-do-subsistema-02---chassi,-rampa-e-estratégia-de-combate.)
+		4. [Arquitetura do subsistema 03 \- Eletroenergia](#arquitetura-do-subsistema-03---eletroenergia)
 
-[4\. Arquitetura do subsistema 03 \- Eletroenergia](#arquitetura-do-subsistema-03---eletroenergia)
+		5. [Arquitetura do software](#arquitetura-do-software)
 
-[5\. Arquitetura do software](#arquitetura-do-software)
+3. [Termo de abertura do projeto](#3.-termo-de-abertura-do-projeto)
 
-[3\. Termo de abertura do projeto](#3.-termo-de-abertura-do-projeto)
+	1. [Organização da equipe](#organização-da-equipe)
 
-[A. Organização da equipe](#organização-da-equipe)
+	2. [Tabela de Contribuição](#tabela-de-contribuicao)
 
-[B. Repositórios](#repositórios)
+	2. [Repositórios](#repositórios)
 
-[C. EAP (Estrutura Analítica de Projeto) Geral do Projeto](#eap-\(estrutura-analítica-de-projeto\)-geral-do-projeto)
+	3. [EAP (Estrutura Analítica de Projeto) Geral do Projeto](#eap-\(estrutura-analítica-de-projeto\)-geral-do-projeto)
 
-[D. Definição de atividades e cronograma de execução](#definição-de-atividades-e-cronograma-de-execução)
+	4. [Definição de atividades e cronograma de execução](#definição-de-atividades-e-cronograma-de-execução)
 
-[E. Levantamento de riscos](#levantamento-de-riscos)
+	5. [Levantamento de riscos](#levantamento-de-riscos)
 
-[F. Orçamento estimativo](#orçamento-estimativo)
+	6. [Orçamento estimativo](#orçamento-estimativo)
 
-[4\. Projeto e construção de subsistemas da solução proposta](#4.-projeto-e-construção-de-subsistemas-da-solução-proposta)
+4. [Projeto e construção de subsistemas da solução proposta](#4.-projeto-e-construção-de-subsistemas-da-solução-proposta)
 
-[A. Projeto do subsistema 03 \- Eletroenergia](#projeto-do-subsistema-03---eletroenergia)
+	1. [Projeto do subsistema 03 \- Eletroenergia](#projeto-do-subsistema-03---eletroenergia)
 
-[1\. Bateria, Motores e Drivers (Pontes H)](#bateria,-motores-e-drivers-\(pontes-h\))
+		1. [Bateria, Motores e Drivers (Pontes H)](#bateria,-motores-e-drivers-\(pontes-h\))
 
-[2\. Capacitores e Fusível](#capacitores-e-fusível)
+		2. [Capacitores e Fusível](#capacitores-e-fusível)
 
-[5\. Apêndice 02 –  Relatório de Desenhos Técnicos](#5.-apêndice-02-–-relatório-de-desenhos-técnicos)
+		3. [Mapeamento de pinos do microcontrolador](#mapeamento-de-pinos-do-microcontrolador)
 
-[6\. Apêndice 03 – Diagramas elétricos e eletrônicos](#6.-apêndice-03-–-diagramas-elétricos-e-eletrônicos)
+5. [Apêndice 02 –  Relatório de Desenhos Técnicos](#5.-apêndice-02-–-relatório-de-desenhos-técnicos)
 
-[7\. Apêndice 05 – Documentação de Software](#7.-apêndice-05-–-documentação-de-software)
+6. [Apêndice 03 – Diagramas elétricos e eletrônicos](#6.-apêndice-03-–-diagramas-elétricos-e-eletrônicos)
 
-[A. Inovação](#inovação)
+7. [Apêndice 05 – Documentação de Software](#7.-apêndice-05-–-documentação-de-software)
 
-[B. Diagramas](#diagramas)
+	1. [Inovação](#inovação)
 
-[8\. Apêndice 07 – Memorial de cálculos](#8.-apêndice-07-–-memorial-de-cálculos)
+	2. [Diagramas](#diagramas)
 
-[9\. Apêndice 12 – Autoavaliação dos integrantes](#9.-apêndice-12-–-autoavaliação-dos-integrantes)
+8. [Apêndice 07 – Memorial de cálculos](#8.-apêndice-07-–-memorial-de-cálculos)
 
-[10\. Referências Bibliográficas](#10.-referências-bibliográficas)
+9. [Apêndice 12 – Autoavaliação dos integrantes](#9.-apêndice-12-–-autoavaliação-dos-integrantes)
 
-[11\. Anexo 01 – Catálogo de componentes utilizados no projeto](#11.-anexo-01-–-catálogo-de-componentes-utilizados-no-projeto)
+10. [Referências Bibliográficas](#10.-referências-bibliográficas)
 
-1. ## **Introdução**  {#introdução}
+11. [Anexo 01 – Catálogo de componentes utilizados no projeto](#11.-anexo-01-–-catálogo-de-componentes-utilizados-no-projeto)
+
+## 1. **Introdução**  {#introdução}
 
 O trabalho descrito a seguir visa, principalmente, atender à ementa da disciplina, que comenta em “*Consolidar, em projetos práticos, os conhecimentos adquiridos nas disciplinas dos cursos de engenharia da Faculdade de Ciências e Tecnologias em Engenharia (**FCTE-UnB**): Automotiva, Eletrônica, Energia, Aeroespacial e Software, a fim de solucionar um problema da vida real definido pelos estudantes e professores orientadores da disciplina*”\[[1](#10.-referências-bibliográficas)\].  
 Para atender ao objetivo, foi sugerido o trabalho de montagem e competição de um robô lutador de sumô como tema principal pelos professores, trabalho o qual integra as engenharias da Faculdade de Ciências e Tecnologia (**FCTE**) em três grupos: estrutura, eletroenergia e *Software*.
 
-1. ### **Detalhamento do problema**  {#detalhamento-do-problema}
+### 1.1 **Detalhamento do problema**  {#detalhamento-do-problema}
 
 O desenvolvimento deste trabalho consiste no processo de planejamento, desenho, montagem e implementação de uma plataforma autônoma de **Sumô** **de Robôs**. Isto é, um robô que deve enfrentar outro robô em um ringue, empurrando-o para fora deste ringue, enquanto evita ser empurrado\[[2](#10.-referências-bibliográficas)\]. Para isso, devem ser seguidas as seguintes regras gerais:
 
@@ -111,11 +113,11 @@ O desenvolvimento deste trabalho consiste no processo de planejamento, desenho, 
   além de diversas regras específicas detalhadas nas regras do robô \[[2](#10.-referências-bibliográficas)\] e trabalhadas ao longo do projeto.
 
 
-2. ### **Levantamento de normas técnicas relacionadas ao problema**  {#levantamento-de-normas-técnicas-relacionadas-ao-problema}
+### 1.2 **Levantamento de normas técnicas relacionadas ao problema**  {#levantamento-de-normas-técnicas-relacionadas-ao-problema}
 
 Nenhuma norma técnica foi levantada em relação ao problema. Para a elaboração do projeto sobre restrições, foi seguido o documento de regras do robô\[[2](#10.-referências-bibliográficas)\], e adicionados requisitos referentes à segurança dos participantes.
 
-3. ### **Identificação de solução comerciais**  {#identificação-de-solução-comerciais}
+### 1.3 **Identificação de solução comerciais**  {#identificação-de-solução-comerciais}
 
 Foram efetuadas diversas pesquisas para inspiração quanto à elaboração do robô. Os casos principais pesquisados e levantados para implementar como benchmarking para a decisão de estratégias e construção foram:
 
@@ -136,11 +138,11 @@ Foram efetuadas diversas pesquisas para inspiração quanto à elaboração do r
 Fonte: Elaborado pelos autores em 04/09/2026. 
 ///   
 
-4. ### **Objetivo geral do projeto**  {#objetivo-geral-do-projeto}
+### 1.4 **Objetivo geral do projeto**  {#objetivo-geral-do-projeto}
 
 Foi decidido que o objetivo do projeto seria cumprir a ementa da disciplina, ao integrar todos os membros de engenharias diferentes em um projeto robô lutador de sumô, de forma que o trabalho seja constante durante e fora o período de aulas, concluindo em um competidor que seja capaz de ganhar qualquer luta em que for colocado.
 
-5. ### **Objetivo específicos do projeto**  {#objetivo-específicos-do-projeto}
+### 1.5 **Objetivo específicos do projeto**  {#objetivo-específicos-do-projeto}
 
 Os objetivos específicos do projeto foram delineados da seguinte forma:
 
@@ -149,9 +151,9 @@ Os objetivos específicos do projeto foram delineados da seguinte forma:
 3) pensar em uma estrutura que contenha um mecanismo de expansão interessante e inovador, comentado nas aulas e nas especificações do robô\[[2](#10.-referências-bibliográficas)\];    
 4) promover a integração entre os grupos de forma concisa e pontual.
 
-2. ## **Concepção e detalhamento da solução**  {#concepção-e-detalhamento-da-solução}
+## 2. **Concepção e detalhamento da solução**  {#concepção-e-detalhamento-da-solução}
 
-1. ### **Requisitos funcionais e não funcionais** {#requisitos-funcionais-e-não-funcionais}
+### 2.1 **Requisitos funcionais e não funcionais** {#requisitos-funcionais-e-não-funcionais}
 
 Os requisitos foram desenvolvidos de forma que contemplassem o quê havia sido solicitado pelos professores da disciplina em termos de regras do robô\[[2](#10.-referências-bibliográficas)\], as decisões de projeto tomadas pelo grupo, a completude das perspectivas do robô (visão geral dos subsistemas) e o ciclo de vida de seu desenvolvimento, incluindo planejamento, consolidação, testes e integração. 
 
@@ -320,7 +322,7 @@ Fonte: Autores
 ///
  
 
-2. ### **Arquitetura geral da solução** {#arquitetura-geral-da-solução}
+### 2.2 **Arquitetura geral da solução** {#arquitetura-geral-da-solução}
 
 
 ![Diagrama arquitetura](../assets/imagens_relatorio/image1.png){: .center}
@@ -347,7 +349,7 @@ A integração entre áreas fica evidente no isolamento físico do chassi (mecâ
 
  
 
-1. #### **Arquitetura do subsistema 01 \- Transmissão** {#arquitetura-do-subsistema-01---transmissão}
+#### 2.2.1 **Arquitetura do subsistema 01 \- Transmissão** {#arquitetura-do-subsistema-01---transmissão}
 
 A transmissão foi projetada priorizando a redução do número de componentes independentes, já que cada peça adicional na cadeia cinemática (engrenagem, eixo, mancal) é uma fonte potencial de folga e desalinhamento, um risco crítico em um robô sujeito a impactos frequentes.
 
@@ -365,7 +367,7 @@ O robô continua sendo efetivamente 4x4 (as quatro rodas recebem tração), mas 
 Fonte: Elaborado pelos autores em 09/09/2026. 
 ///
 
-2. #### **Arquitetura do subsistema 02: Motor e pneus** {#arquitetura-do-subsistema-02:-motor-e-pneus}
+#### 2.2.2 **Arquitetura do subsistema 02: Motor e pneus** {#arquitetura-do-subsistema-02:-motor-e-pneus}
 
    
 
@@ -385,9 +387,9 @@ O motor selecionado, extraído de uma parafusadeira/furadeira The Black Tools TB
 
 Como o requisito mínimo de torque é amplamente atendido, o excedente disponível pode ser deliberadamente "trocado" por velocidade angular na etapa de definição da transmissão (engrenagens e corrente), configurando uma relação de overdrive em vez de uma redução. Essa decisão é sustentada por uma análise histórica de competições de sumô de robôs realizada previamente pelo grupo, na qual se observou que os robôs vencedores tendiam a utilizar motores com maior velocidade de rotação, garantindo resposta mais rápida no combate, enquanto a baixa velocidade figurou entre os motivos mais frequentes de derrota. Dessa forma, a escolha do motor não apenas satisfaz o requisito de tração, como também deixa margem estrutural para priorizar agilidade, um fator identificado como mais decisivo para o desempenho competitivo do que força bruta isolada.
 
-3. #### **Arquitetura do subsistema 02 \- Chassi, Rampa e estratégia de combate.** {#arquitetura-do-subsistema-02---chassi,-rampa-e-estratégia-de-combate.}
+#### 2.2.3 **Arquitetura do subsistema 02 \- Chassi, Rampa e estratégia de combate.** {#arquitetura-do-subsistema-02---chassi,-rampa-e-estratégia-de-combate.}
 
-   **3.1 Chassi**
+   **2.2.3.1 Chassi**
 
    
 
@@ -399,13 +401,13 @@ A ventilação também foi considerada desde a concepção do chassi. Para isso,
 
 Durante o desenvolvimento do CAD preliminar, estão previstas novas modificações no chassi, incluindo a redução de sua altura, a otimização da disposição e quantidade dos furos de ventilação e alterações na geometria da região frontal, de modo a facilitar o processo de fabricação.
 
-**3.2. Rampa**
+**2.2.3.2 Rampa**
 
 A rampa frontal foi projetada buscando manter a menor distância possível em relação ao piso da arena. Para isso, foi adotado um ângulo de aproximadamente 15° e uma espessura de 1,5 mm.
 
 Essa configuração tem como objetivo permitir que a extremidade da rampa se mantenha próxima ao solo, dificultando que o robô adversário consiga inserir sua estrutura por baixo do robô ou elevar sua parte frontal. Dessa forma, a geometria da rampa contribui para a estratégia defensiva e ofensiva do robô, favorecendo o contato com o adversário e reduzindo a possibilidade de perda de estabilidade durante o confronto.
 
-![Quadro_3](../assets/imagens_relatorio/image11.jpg)]{: .center}
+![Quadro_3](../assets/imagens_relatorio/image11.jpg){: .center}
 /// caption | <
 **Figura 4** — Planejamento da utilização de rampa. 
 ///  
@@ -414,7 +416,7 @@ Fonte: Elaborado pelos autores em 26/08/2026.
 ///
 
         
-**3.3. Estratégia de Combate**
+**2.2.3.3 Estratégia de Combate**
 
 A estratégia de combate adotada parte do conceito convencional de robôs de sumô, priorizando o contato frontal e a capacidade de empurrar o adversário para fora da arena. Entretanto, foram previstas algumas adaptações na configuração tradicional, principalmente relacionadas às dimensões, ao centro de gravidade e ao sistema de tração.
 
@@ -422,7 +424,7 @@ Uma das principais características é a redução da altura do robô, buscando 
 
 Além disso, o sistema de locomoção será dimensionado priorizando maior torque nas rodas, buscando aumentar a capacidade de tração e de aplicação de força durante os confrontos. A combinação entre menor altura, maior estabilidade, maior capacidade de torque e a utilização da rampa frontal constitui a base da estratégia de combate adotada para o projeto.
 
-4. #### **Arquitetura do subsistema 03 \- Eletroenergia**  {#arquitetura-do-subsistema-03---eletroenergia}
+#### 2.2.4 **Arquitetura do subsistema 03 \- Eletroenergia**  {#arquitetura-do-subsistema-03---eletroenergia}
 
 A arquitetura do subsistema de eletroenergia foi concebida para isolar a linha de alta potência da linha de controle lógico, garantindo a estabilidade do sistema durante os embates. A fonte primária de energia é a bateria de 12V (pack de íons de lítio) original da própria parafusadeira, que se divide em dois barramentos principais.
 
@@ -438,7 +440,7 @@ Por fim, o ESP32 fornece 3.3V para o sistema de sensoriamento. Para gerenciar a 
 Fonte: Autores
 /// 
 
-5. #### **Arquitetura do *software***  {#arquitetura-do-software}
+#### 2.2.5 **Arquitetura do *software***  {#arquitetura-do-software}
 
 A linguagem Rust está sendo considerada para o desenvolvimento do software embarcado do robô. Um dos principais motivos é sua interoperabilidade com C por meio da FFI (*Foreign Function Interface*), que permite acessar funções e bibliotecas escritas nessa linguagem. Essa característica poderá facilitar a integração com bibliotecas já existentes para o ESP32-S3, embora essas chamadas exijam cuidados adicionais, pois normalmente utilizam blocos `unsafe`.
 
@@ -446,15 +448,15 @@ Outro ponto considerado é o gerenciamento de memória oferecido pelo Rust. A li
 
 Entretanto, como o robô utilizará um sistema embarcado com recursos limitados, o uso da *heap* deverá ser avaliado com cuidado, pois a alocação dinâmica pode aumentar o consumo de memória e tornar o comportamento do sistema menos previsível. Rust também permite desenvolver aplicações sem alocação dinâmica, usando estruturas com capacidade fixa, o que pode ser mais adequado para rotinas críticas de leitura dos sensores e controle dos motores. Portanto, a escolha definitiva da linguagem dependerá de testes de compatibilidade com o ESP32-S3, desempenho, uso de memória e integração com os componentes do robô
 
-## **3\. Termo de abertura do projeto**  {#3.-termo-de-abertura-do-projeto}
+## 3 **Termo de abertura do projeto**  {#3.-termo-de-abertura-do-projeto}
 
 A seguir, uma versão simplificada dos tópicos do Termo de Abertura do Projeto que não foram descritos até então estão detalhados. A versão completa do Termo de Abertura do Projeto está disponível [aqui](../termo-abertura-projeto.md).
 
-1. ### **Organização da equipe**  {#organização-da-equipe}
+### 3.1 **Organização da equipe**  {#organização-da-equipe}
 
 A figura a seguir ilustra os membros do grupo e seus cargos, divididos nas três principais representações das engenharias na FCTE: Software, Estrutura e Eletroenergia.
 
-![Esrutura_grupo](../assets/imagens_relatorio/image8.png){: .center}
+![Estrutura_grupo](../assets/imagens_relatorio/image8.png){: .center}
 /// caption | <
 **Figura 6** — Estrutura do grupo 1 da disciplina Projeto Integrador 2 \- 2026/2. Elaborado em Draw.IO
 ///  
@@ -463,10 +465,9 @@ Fonte: Autores
 ///
 
    
-### 
+### 3.2 **Tabela de contribuição** {#tabela-de-contribuicao}
 
 A tabela a seguir informa as contribuições de cada membro da equipe.  
-
 
 | Integrante | Contribuições |
 | :---: | ----- |
@@ -504,11 +505,11 @@ Fonte: Autores
 
 
 
-2. ### **Repositórios**  {#repositórios}
+### 3.3 **Repositórios**  {#repositórios}
 
 	Os repositórios do projeto podem ser encontrados em: [https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01](https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01). Até o ponto de controle 1 (PC1), só foi utilizado um único repositório (*Software*).
 
-3. ### **EAP (Estrutura Analítica de Projeto) Geral do Projeto**  {#eap-(estrutura-analítica-de-projeto)-geral-do-projeto}
+### 3.4 **EAP (Estrutura Analítica de Projeto) Geral do Projeto**  {#eap-(estrutura-analítica-de-projeto)-geral-do-projeto}
 
 	Um modelo de EAP (Estrutura Analítica do Projeto), é uma representação gráfica/estruturada da decomposição hierárquica do trabalho total de um projeto. Ele é formado pela decomposição do objetivo final(nível 1), em fases principais (nível 2), que por sua vez continuam sendo decompostas até que são alcançados os entregáveis específicos (nível 3 em diante). Ele funciona como o **mapa visual do escopo**, garantindo que 100% do trabalho necessário para a entrega do projeto esteja devidamente mapeado e organizado. 
 
@@ -521,11 +522,11 @@ Fonte: Autores
 
 #### 
 
-4. ### **Definição de atividades e cronograma de execução** {#definição-de-atividades-e-cronograma-de-execução}
+### 3.5 **Definição de atividades e cronograma de execução** {#definição-de-atividades-e-cronograma-de-execução}
 
 O cronograma pode ser verificado em [Cronograma](../organizacao/Cronograma-de-Desenvolvimento.md).
 
-5. ### **Levantamento de riscos**  {#levantamento-de-riscos}
+### 3.6 **Levantamento de riscos**  {#levantamento-de-riscos}
 
 Foram identificadas 10 categorias de riscos relevantes ao projeto, separadas em 3 meta-categorias. Essas estão disponibilizadas na figura 8, a seguir.
 
@@ -659,7 +660,7 @@ Fonte: Autores
 Fonte: Autores
 ///
 
-6. ### **Orçamento estimativo**  {#orçamento-estimativo}
+### 3.7 **Orçamento estimativo**  {#orçamento-estimativo}
 
 	A partir do planejamento provisório feito pela equipe de Estruturas, foi montado um orçamento que inclui os maiores gastos previstos para o projeto, detalhados pela tabela 6, a seguir.
 
@@ -690,33 +691,33 @@ Fonte: Autores
 ///
  
 
-## **4\. Projeto e construção de subsistemas da solução proposta**  {#4.-projeto-e-construção-de-subsistemas-da-solução-proposta}
+## 4. **Projeto e construção de subsistemas da solução proposta**  {#4.-projeto-e-construção-de-subsistemas-da-solução-proposta}
 
-1. ### **Projeto do subsistema 03 \- Eletroenergia** {#projeto-do-subsistema-03---eletroenergia}
+### 4.1 **Projeto do subsistema 03 \- Eletroenergia** {#projeto-do-subsistema-03---eletroenergia}
 
 Este tópico detalha o projeto dos elementos que compõem o subsistema de Eletroenergia do robô sumô. A seguir, são apresentadas e justificadas as especificações técnicas e as escolhas de componentes voltadas para o fornecimento de energia, acionamento mecânico de potência, proteção do circuito e controle lógico do sistema.
 
-1. #### **Bateria, Motores e Drivers (Pontes H)**   {#bateria,-motores-e-drivers-(pontes-h)}
+#### 4.1.1 **Bateria, Motores e Drivers (Pontes H)**   {#bateria,-motores-e-drivers-(pontes-h)}
 
-   O robô utiliza os motores e as baterias de 12V originais de uma parafusadeira comercial. Essa decisão foi tomada visando o melhor custo-benefício e a garantia de que a fonte de energia e os motores já possuem compatibilidade de corrente validada de fábrica. Como os motores de parafusadeira exigem alto torque e podem demandar picos de corrente elevados (corrente de stall) ao empurrar um oponente, optou-se pelo módulo de Ponte H BTS7960, que suporta até 43A contínuos e possui proteção térmica, evitando a queima do circuito de tração. 
+> O robô utiliza os motores e as baterias de 12V originais de uma parafusadeira comercial. Essa decisão foi tomada visando o melhor custo-benefício e a garantia de que a fonte de energia e os motores já possuem compatibilidade de corrente validada de fábrica. Como os motores de parafusadeira exigem alto torque e podem demandar picos de corrente elevados (corrente de stall) ao empurrar um oponente, optou-se pelo módulo de Ponte H BTS7960, que suporta até 43A contínuos e possui proteção térmica, evitando a queima do circuito de tração. 
 
-2. #### **Capacitores e Fusível**  {#capacitores-e-fusível}
+#### 4.1.2 **Capacitores e Fusível**  {#capacitores-e-fusível}
 
-	Foi projetado um sistema de proteção focado em evitar falhas catastróficas e instabilidade lógica. Um fusível automotivo de 30A a 40A foi adicionado em série logo após o terminal positivo da bateria. Este componente é essencial para cortar a corrente imediatamente em caso de curto-circuito ou travamento prolongado (stall) dos motores, prevenindo o risco de superaquecimento e danos irreversíveis às células de íons de lítio do pack da bateria.
+> Foi projetado um sistema de proteção focado em evitar falhas catastróficas e instabilidade lógica. Um fusível automotivo de 30A a 40A foi adicionado em série logo após o terminal positivo da bateria. Este componente é essencial para cortar a corrente imediatamente em caso de curto-circuito ou travamento prolongado (stall) dos motores, prevenindo o risco de superaquecimento e danos irreversíveis às células de íons de lítio do pack da bateria.
 
 Além disso, foram dimensionados capacitores eletrolíticos de 2200uF / 35V, instalados em paralelo na entrada de energia (VCC/GND) de cada ponte H. Esses capacitores atuam filtrando o ruído indutivo e os picos de tensão reversa gerados pela comutação de altas correntes dos motores, impedindo que essas perturbações retornem à placa principal e causem a reinicialização indesejada do ESP32 durante impactos na arena
 
-3. **Mapeamento de pinos do microcontrolador (ESP 32\)**
+#### 4.1.3 **Mapeamento de pinos do microcontrolador (ESP 32)** {#mapeamento-de-pinos-do-microcontrolador}
 
 O mapeamento dos pinos (GPIOs) do ESP32 seguiu critérios rígidos de segurança para evitar travamentos durante o boot. Pinos de inicialização, conhecidos como 'Strapping Pins' (como o IO2 e IO15), foram estritamente evitados para os sensores infravermelhos (IR) de borda. Caso um desses sensores estivesse lendo a faixa branca no exato momento da inicialização do robô, ele poderia enviar um sinal HIGH para o pino de boot, impedindo o ESP32 de ligar corretamente na arena.
 
 Para otimizar a arquitetura, os sensores IR foram alocados em pinos que funcionam exclusivamente como entrada (como o IO34 e IO35), deixando os pinos de propósito geral totalmente livres e seguros para a geração de sinais PWM (LEDC) destinados ao controle das pontes H.
 
-## **5\. Apêndice 02 –  Relatório de Desenhos Técnicos**  {#5.-apêndice-02-–-relatório-de-desenhos-técnicos}
+## 5. **Apêndice 02 –  Relatório de Desenhos Técnicos**  {#5.-apêndice-02-–-relatório-de-desenhos-técnicos}
 
 O relatório dos protótipos desenvolvidos em CAD, de acordo com a estrutura sugerida, está disponível para visualização no seguinte link: [https://drive.google.com/file/d/1QB5PSuXGtVEj9l9CABcEDqCzvjWU7vmg/view?usp=sharing](https://drive.google.com/file/d/1QB5PSuXGtVEj9l9CABcEDqCzvjWU7vmg/view?usp=sharing).
 
-## **6\. Apêndice 03 – Diagramas elétricos e eletrônicos**  {#6.-apêndice-03-–-diagramas-elétricos-e-eletrônicos}
+## 6. **Apêndice 03 – Diagramas elétricos e eletrônicos**  {#6.-apêndice-03-–-diagramas-elétricos-e-eletrônicos}
 
        
      
@@ -740,17 +741,17 @@ Fonte: Autores
 
 
 
-## **7\. Apêndice 05 – Documentação de *Software***  {#7.-apêndice-05-–-documentação-de-software}
+## 7. **Apêndice 05 – Documentação de *Software***  {#7.-apêndice-05-–-documentação-de-software}
 
 O trabalho da engenharia de Software, neste projeto, será principalmente referente à documentação, desenvolvimento da solução de software e auxílio geral. Pelo maior quantitativo de membros, espera-se desenvolver documentação ampla e relevante ao projeto, de forma que comprove o trabalho integrado entre as engenharias.
 
-1. ### **Inovação** {#inovação}
+### 7.1 **Inovação** {#inovação}
 
 No âmbito de Software, além da utilização de IA como possível auxílio a depender da discrepância e maneira de trabalho de cada membro, não foi pensada uma maneira de inovar a construção do robô ao utilizar Software. A equipe escolheu focar em consolidar estratégias de movimento, ataque e recuo do robô e moldar em casos de sucesso anteriores, favorecendo a estabilidade sobre inovação.
 
-2. ### **Diagramas** {#diagramas}
+### 7.2 **Diagramas** {#diagramas}
 
-	A partir da elicitação de requisitos, a equipe de *Software* desenvolveu 6 diagramas: Estado, Atividade, Decisão, Pacotes, Fluxo de dados e Sequência. Os diagramas de pacote e atividades não puderam ser incluídos neste relatório por seu tamanho. Eles podem ser visualizados em [Diagrama de Pacotes](../diagramas/diagrama-pacotes.md) e [Diagrama de Atividades](../diagramas/diagrama_atividades.md) respectivamente. Os outros diagramas (Figuras 12-15) estão dispostos a seguir:
+> A partir da elicitação de requisitos, a equipe de *Software* desenvolveu 6 diagramas: Estado, Atividade, Decisão, Pacotes, Fluxo de dados e Sequência. Os diagramas de pacote e atividades não puderam ser incluídos neste relatório por seu tamanho. Eles podem ser visualizados em [Diagrama de Pacotes](../diagramas/diagrama-pacotes.md) e [Diagrama de Atividades](../diagramas/diagrama_atividades.md) respectivamente. Os outros diagramas (Figuras 12-15) estão dispostos a seguir:
 
 [![7](../assets/imagens_relatorio/image12.png){: .center}](../diagramas/diagrama-estados.md)
 /// caption | <
@@ -786,7 +787,7 @@ Fonte: Autores
 
 
 
-## **8\. Apêndice 07 – Memorial de cálculos** {#8.-apêndice-07-–-memorial-de-cálculos}
+## 8. **Apêndice 07 – Memorial de cálculos** {#8.-apêndice-07-–-memorial-de-cálculos}
 
 **Subsistema de Eletroenergia**   
 10.09.2026 \--\> 1 \- Conversão de velocidade angular \- usamos para encontrar o valor de radianos por segundos, pois o equipamento fornece em rpm.   
@@ -796,12 +797,12 @@ Fonte: Autores
 **Figura 15**: Cálculos realizados referente aos valores conhecidos.  
 ![][image9]
 
-## **9\. Apêndice 12 – Autoavaliação dos integrantes**  {#9.-apêndice-12-–-autoavaliação-dos-integrantes}
+## 9. **Apêndice 12 – Autoavaliação dos integrantes**  {#9.-apêndice-12-–-autoavaliação-dos-integrantes}
 
 Em todos os pontos de controle, todos os integrantes de um grupo devem realizar uma autoavaliação e anexá-la ao relatório entregue pelo grupo. Esta autoavaliação consistirá em uma tabela com os nomes dos alunos do grupo e uma descrição de como cada um deles contribuiu individualmente para o projeto.   
  
 
-## **10\. Referências Bibliográficas**  {#10.-referências-bibliográficas}
+## 10. **Referências Bibliográficas**  {#10.-referências-bibliográficas}
 
 1. VIANA, Rhander. **Plano de Ensino PI2 \- 2026-2**. FCTE, 2026\. Disponível em: [https://unbbr.sharepoint.com/:b:/s/ProjetoIntegrador2-Salageral/IQAZWf2\_6XH6TJGFnHFauCH6ATWbov0j45KAtork21tP\_PE?e=09KuGM](https://unbbr.sharepoint.com/:b:/s/ProjetoIntegrador2-Salageral/IQAZWf2_6XH6TJGFnHFauCH6ATWbov0j45KAtork21tP_PE?e=09KuGM). Acesso em: 13/09/2026;
 2. VIANA, Rhander. **Regras \- Desafio Sumô de Robôs**. FCTE, 2026\. Disponível em: [https://unbbr.sharepoint.com/:b:/s/ProjetoIntegrador2-Salageral/IQCM5vm6i1sqSZDh1P1DKil\_ARNyFTtkjvivY4gxDaWDni0?e=HChp5i](https://unbbr.sharepoint.com/:b:/s/ProjetoIntegrador2-Salageral/IQCM5vm6i1sqSZDh1P1DKil_ARNyFTtkjvivY4gxDaWDni0?e=HChp5i). Acesso em: 13/09/2026; 
@@ -813,7 +814,7 @@ Em todos os pontos de controle, todos os integrantes de um grupo devem realizar 
 
  
 
-## **11\. Anexo 01 – Catálogo de componentes utilizados no projeto**  {#11.-anexo-01-–-catálogo-de-componentes-utilizados-no-projeto}
+## 11. **Anexo 01 – Catálogo de componentes utilizados no projeto**  {#11.-anexo-01-–-catálogo-de-componentes-utilizados-no-projeto}
 
 A tabela a seguir detalha os componentes e quantitativos do projeto inicial do robô referente ao Ponto de Controle 1\. Com o tempo e desenvolvimento, podem ser necessários componentes e materiais adicionais.  
  
@@ -833,3 +834,11 @@ A tabela a seguir detalha os componentes e quantitativos do projeto inicial do r
 | 05 Emendas Corrente Norma Asa 25-1 Passo 1/4 6,35mm | 1x |
 | Silicone Platina 30 Shore A Mfm-platinum Sh30 Kit 200g | 1x |
 
+## Histórico de Versões
+
+| Versão | Data | Descrição | Autor(es) | Revisor(es) |
+| ------ | ---- | --------- | --------- | ----------- |
+| 0.1 | 14/09/2026 | Porte do relatório para md | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) | [Laís Cecília](https://gitlab.com/laisczt) | 
+| 0.2 | 14/09/2026 | Imagens no relatório | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) | [Laís Cecília](https://gitlab.com/laisczt) | 
+| 1.0 | 14/09/2026 | Relatório Pronto | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) | [Laís Cecília](https://gitlab.com/laisczt) | 
+| 1.1 | 18/09/2026 | Correções para Gitpages | [Laís Cecília](https://gitlab.com/laisczt) | |

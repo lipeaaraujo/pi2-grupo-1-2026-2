@@ -79,21 +79,24 @@ Hipóteses simplificadoras: todo o peso do robô está sobre rodas motrizes (tra
 
 Com tração nas quatro rodas, a força horizontal máxima que o robô transmite ao piso antes de patinar é:
 
-[LATEX]
+
+$$𝐹_{máx}~ = \mu_{𝑚á𝑥} \cdot 𝑚 \cdot 𝑔 = 1,3  \times  3,0 \times 9,81 \approx 38,3 N$$
 
 Para comparar motores com relações de redução e rodas diferentes de forma justa, usa-se um critério de potência, que independe da redução e do diâmetro da roda. Pelo modelo linear do motor CC, um conjunto de tração com força de travamento F~s~ (medida no piso) e velocidade sem carga v~0~ tem potência mecânica máxima P~máx~ =
 
 F~s~ · v~0~/4. Daí decorrem dois critérios, avaliados com v~0~ = v~ref~ = 1,0 m/s:
 
-- Critério de aderência (eliminatório): o conjunto deve ser capaz de levar as rodas ao limite de aderência, ou seja, F~s~ ≥ F~máx~. Isso equivale a:
+- **Critério de aderência (eliminatório)**: o conjunto deve ser capaz de levar as rodas ao limite de aderência, ou seja, F~s~ ≥ F~máx~. Isso equivale a:
 
-[LATEX]
+$$𝑃_{𝑚á𝑥,𝑡𝑜𝑡𝑎𝑙} \geq \frac{𝐹_{𝑚á𝑥} \cdot 𝑣_{𝑟𝑒𝑓}}{4} = \frac{38,3 \times 1,0}{4} \approx 9,6 W$$
 
-- Critério de regime contínuo (classificatório): para empurrar continuamente sem sobreaquecer, a Pololu recomenda que motores CC com escovas operem com no máximo 25% da corrente de travamento [[3]].(#referencias) Exigir F~máx~ ≤ 0,25·F~s~ equivale a:
 
-[LATEX]
 
-- Janela de velocidade (classificatório): com a roda de 60 mm, a velocidade máxima deve ficar entre 0,8 m/s (limite inferior adotado pela equipe, considerando que a baixa velocidade figurou entre as causas frequentes de derrota na análise de competições do PC1) e 1,15 m/s (limite superior para parar na faixa branca com tempo de reação de 100 ms, [Seção 7](#velocidade)).
+- **Critério de regime contínuo (classificatório)**: para empurrar continuamente sem sobreaquecer, a Pololu recomenda que motores CC com escovas operem com no máximo 25% da corrente de travamento [[3]](#referencias). Exigir F~máx~ ≤ 0,25·F~s~ equivale a:
+
+$$𝑃_{𝑚á𝑥,𝑡𝑜𝑡𝑎𝑙} \geq 𝐹_{𝑚á𝑥} \cdot 𝑣_{𝑟𝑒𝑓} \approx 38 𝑊$$
+
+- **Janela de velocidade (classificatório)**: com a roda de 60 mm, a velocidade máxima deve ficar entre 0,8 m/s (limite inferior adotado pela equipe, considerando que a baixa velocidade figurou entre as causas frequentes de derrota na análise de competições do PC1) e 1,15 m/s (limite superior para parar na faixa branca com tempo de reação de 100 ms, [Seção 7](#velocidade)).
 
 Complementam a seleção os critérios de disponibilidade e reposição no Brasil, custo do conjunto, massa e dimensões, e facilidade de integração mecânica, avaliados na matriz de decisão ([Seção 5](#matriz-de-decisao)).
 
@@ -104,12 +107,12 @@ Foram levantadas seis alternativas de motorização, cobrindo as soluções usua
 
 | Alternativa | Qtd. | Rotação sem carga (rpm) | Torque de travamento | Corrente de travamento | Massa unit. | Preço unit. | Origem |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| A – Parafusadeira TB12A (RS550 + caixa planetária) [[4]](#referencias)[[5]](#referencias) | 2 | 350 | 19 N·m | ≈ 77 A (estimada) | a medir | ≈ R$ 65 (com bateria) | Nacional, varejo |
-| B – RoboCore 25GA370 12 V 500 rpm [6] | 4 | 500 | 0,73 N·m | 7,5 A | 90 g | R$ 56,90 | Nacional |
+| A – Parafusadeira TB12A (RS550 + caixa planetária) [[4]](#referencias)[[5]](#referencias) | 2 | 350 | 19 N·m | ≈ 77 A (estimada) | a medir | ≈ R$$ 65 (com bateria) | Nacional, varejo |
+| B – RoboCore 25GA370 12 V 500 rpm [6] | 4 | 500 | 0,73 N·m | 7,5 A | 90 g | R$$ 56,90 | Nacional |
 | C – JGB37-520 12 V 319 rpm [[7]](#referencias)[[8]](#referencias) | 4 | 319 | 0,11 a 0,19 N·m | 1,2 A | 144 g | n/d | Importado |
-| D – Pololu 37D 30:1 12 V [[3]](#referencias) | 4 | 330 | 1,37 N·m | 5,5 A | 185 g | US$ 44,95 | Importado |
-| E – JSumo Titan 12 V 500 rpm SP [[9]](#referencias) | 4 | 500 | 0,51 N·m | 1,6 A | n/d | US$ 27,00 | Importado |
-| F – Motor de vidro elétrico tipo Mabuchi 12 V [[10]](#referencias) | 2 | 80 | 8 N·m | 25 A | n/d | R$ 69,90 | Nacional, autopeças |
+| D – Pololu 37D 30:1 12 V [[3]](#referencias) | 4 | 330 | 1,37 N·m | 5,5 A | 185 g | US$$ 44,95 | Importado |
+| E – JSumo Titan 12 V 500 rpm SP [[9]](#referencias) | 4 | 500 | 0,51 N·m | 1,6 A | n/d | US$$ 27,00 | Importado |
+| F – Motor de vidro elétrico tipo Mabuchi 12 V [[10]](#referencias) | 2 | 80 | 8 N·m | 25 A | n/d | R$$ 69,90 | Nacional, autopeças |
 /// caption | <
 **Tabela 3** — Alternativas de motor levantadas e dados de fabricante.
 ///
@@ -154,7 +157,7 @@ A análise por alternativa é a seguinte:
 
 - **C – JGB37-520:** eliminada. Com 6 W no total, os quatro motores juntos não conseguem sequer levar as rodas ao limite de aderência; o robô perderia qualquer disputa de empurrão contra um adversário capaz de atingir esse limite.
 
-- **D – Pololu 37D 30:1:** é a alternativa tecnicamente mais equilibrada entre os motorredutores compactos (47 W, 21% do travamento, 1,04 m/s), mas é importada, custa US\$ 44,95 por unidade antes de frete e impostos e estava sem estoque no fabricante.
+- **D – Pololu 37D 30:1:** é a alternativa tecnicamente mais equilibrada entre os motorredutores compactos (47 W, 21% do travamento, 1,04 m/s), mas é importada, custa US\$$ 44,95 por unidade antes de frete e impostos e estava sem estoque no fabricante.
 
 
 - **E – JSumo Titan 500 SP:** projetada especificamente para sumô, atinge a aderência, mas exigiria 56% do torque de travamento para empurrar continuamente e, com a roda de 60 mm, ultrapassaria a velocidade admissível. Também é importada.
@@ -183,7 +186,7 @@ uma matriz de decisão ponderada. Os pesos e as notas (1 = pior, 5 = melhor) for
 Fonte: Elaborado pelos autores (2026).
 ///
 
-Justificativa das notas: em disponibilidade, A e F são encontradas no varejo e em autopeças de todo o país, B em loja nacional especializada, e D e E dependem de importação. Em custo, A custa cerca de R\$ 130 pelos dois conjuntos, já com duas baterias, contra R\$ 227,60 pelos quatro motores de B e valores em dólar, acrescidos de frete e impostos, para D e E. Em potência, as notas seguem a Figura 2. Em velocidade, A e D ficam dentro da janela com a roda de 60 mm, enquanto B e E exigem trocar a roda e F exige overdrive inviável. Em massa e integração, B é a mais favorável (90 g, eixo compatível com o cubo já adquirido), enquanto A exige suporte e adaptador de eixo e F exige adaptação completa.
+Justificativa das notas: em disponibilidade, A e F são encontradas no varejo e em autopeças de todo o país, B em loja nacional especializada, e D e E dependem de importação. Em custo, A custa cerca de R\$$ 130 pelos dois conjuntos, já com duas baterias, contra R\$$ 227,60 pelos quatro motores de B e valores em dólar, acrescidos de frete e impostos, para D e E. Em potência, as notas seguem a Figura 2. Em velocidade, A e D ficam dentro da janela com a roda de 60 mm, enquanto B e E exigem trocar a roda e F exige overdrive inviável. Em massa e integração, B é a mais favorável (90 g, eixo compatível com o cubo já adquirido), enquanto A exige suporte e adaptador de eixo e F exige adaptação completa.
 
 
 O conjunto da parafusadeira (A) obteve a maior nota (4,40), seguido pelo motorredutor RoboCore (3,50). A diferença decorre principalmente da logística, do custo e da margem de potência. A alternativa B permanece como opção de contingência nacional caso a integração mecânica de A se mostre inviável, desde que acompanhada da troca para rodas de cerca de 40 mm.
@@ -206,7 +209,7 @@ reposição. As especificações do fornecedor estão na Tabela 6 [[4]](#referen
 | Eixo (diâmetro × comprimento) | 3,2 mm × 12 mm |
 | Pinhão | 9, 11, 12, 13 ou 14 dentes |
 | Distância entre furos de fixação | 25 mm |
-| Preço unitário (reposição) | R$ 46,56 |
+| Preço unitário (reposição) | R$$ 46,56 |
 /// caption | <
 **Tabela 6** — Especificações do motor RS550 informadas pelo fornecedor.
 ///
@@ -218,11 +221,13 @@ Fonte: Elaborado pelos autores
 
 Motores CC de ímã permanente apresentam relação aproximadamente linear entre torque e rotação: o torque máximo (T~s~, torque de travamento) ocorre com o eixo parado e cai linearmente até zero na rotação sem carga (ω~0~) [[11]](#referencias). Como a caixa planetária apenas multiplica o torque e divide a rotação, o mesmo comportamento vale na sua saída:
 
-[LATEX]
+$$𝑇_{(𝜔)} = 𝑇_{𝑠}(1 − \frac{\omega}{\omega_{0}})$$ 
 
 A potência mecânica atinge o máximo na metade da rotação sem carga, onde o torque também vale metade do máximo:
 
-[LATEX]
+$$𝑃_{𝑚á𝑥} = \frac{𝑇_{𝑠}}{2} \cdot \frac{\omega_{0}}{2} = \frac{𝑇_{𝑠} \cdot \omega0}{4}$$
+
+$$\omega_{0} = \frac{2\pi \cdot 350}{60} = 36,65  rad/s \Rightarrow P_{máx} = \frac{19 \times 36,65}{4} \approx 174 W$$
 
 Ressalta-se que T~s~ e ω~0~ nunca ocorrem simultaneamente: o produto T~s~ · ω~0~ nãocorresponde a uma potência real, sendo quatro vezes a potência máxima.
 
@@ -230,11 +235,11 @@ Ressalta-se que T~s~ e ω~0~ nunca ocorrem simultaneamente: o produto T~s~ · ω
 
 Cada motor aciona as duas rodas de um lado pela corrente (relação k = 1). O torque por lado no eixo das rodas e o torque correspondente na saída da caixa planetária são:
 
-[LATEX]
+$$T_{lado} = \frac{F_{máx} \cdot r}{2},\ T_{caixa} = \frac{T_{lado} \cdot k}{\eta_{c}}$$
 
 A margem de torque e o ponto de operação durante um empurrão (rotação emque o motor entrega exatamente o torque do limite de aderência) são:
 
-[LATEX]
+$$FS = \frac{T_{s}}{T_{caixa}},\ \eta_{op} = \eta_{0}(1 - \frac{T_{caixa}}{T_{s}})$$ 
 
 | Grandeza | μ = 0,8 | μ = 1,3 |
 | --- | :---: | :---: |
@@ -272,7 +277,7 @@ Mesmo no pior caso (μ = 1,3), o conjunto empurra a cerca de 97% da rotação se
 
 Com relação 1:1 na corrente, a velocidade máxima do robô (sem carga) é:
 
-[LATEX]
+$$v_{máx} = k \cdot \omega_{0} \cdot r = 1 \times 36,65 \times 0,030 = 1,10 m/s$$
 
 Como a força de tração é limitada pela aderência, a aceleração máxima é a~máx~ = μ·g, entre 7,85 m/s² (μ = 0,8) e 12,75 m/s² (μ = 1,3). O robô atinge a velocidade máxima em 0,09 a 0,14 s, percorrendo menos da metade do seu próprio comprimento.
 
@@ -281,11 +286,11 @@ Como a força de tração é limitada pela aderência, a aceleração máxima é
 
 Quando o sensor de borda detecta a faixa branca, o robô precisa parar ou inverter o sentido antes de percorrer os 0,20 m da faixa. A distância de parada é a soma do trecho percorrido durante o tempo de reação com a distância de frenagem, avaliada com o menor atrito (μ~mín~ = 0,8), que é o caso crítico:
 
-[LATEX]
+$$d_{p} = v \cdot t_{r} + \frac{v^{2}}{2\mu_{mín}g} \leq 0,20m$$
 
 Admite-se o sensor de borda na extremidade frontal do robô; cada centímetro de recuo do sensor em relação à ponta da rampa reduz esse limite na mesma medida. Isolando o tempo de reação, obtém-se o máximo admissível:
 
-[LATEX]
+$$t_{r, máx} = \frac{0,20 - v^{2}/(2\mu_{mín}g)}{v} = \frac{0,20 - 0,077}{1,10} \approx 112ms$$
 
 A Tabela 8 e a Figura 4 comparam relações de transmissão possíveis com o
 
@@ -322,8 +327,9 @@ de até 112 ms, permite usar coroas idênticas nos dois eixos, simplificando fab
 
 A partir dos dados da parafusadeira, estimam-se a relação de redução da caixa e os parâmetros elétricos do motor pelo modelo CC ideal [[11]](#referencias), adotando a versão de 12 V com o limite inferior da faixa de rotação informada (21.500 rpm):
 
-[LATEX]
+$$i = \frac{n_{m0}}{n_{0}} = \frac{21500}{350} \approx 61,4,\ T_{s,m} = \frac{T_{s}}{i \cdot \eta_{p}} = \frac{19}{61,4 \times 0,75} \approx 0,41 N \cdot m$$
 
+$$K_{t} \approx \frac{V}{2251} \approx 0,0053 N \cdot m/A,\ I_{s} = \frac{T_{s,m}}{K_{t}} \approx 77A,\ R \approx 0,155\Omega$$
 
 A corrente em qualquer ponto de operação é I = I~0~ + T~m~/K~t~, em que I~0~ é a corrente sem carga (estimada em 1,5 A) e Tm o torque no eixo do motor. Esses valores devem ser confirmados experimentalmente ([Seção 11](#pontos-de-atencao)).
 
@@ -354,7 +360,7 @@ O memorial do PC1 calculou P = T~s~·ω~0~ = 19 × 36,65 ≈ 696 W e, a partir d
 
 No regime dominante (empurrando ou em deslocamento), cada motor consome poucos ampères, e os picos são de curta duração. Adotando conservadoramente corrente média de 5 A por motor e 0,5 A para a eletrônica (~Iméd~ ≈ 10,5 A) e aproveitamento de 80% da capacidade nominal da bateria (C = 1,3 Ah):
 
-[LATEX]
+$$t = \frac{0,8 \cdot C}{I_{méd}} = \frac{0,8 \times 1,3}{10,5} \approx 0,099h \approx 5,9min$$
 
 O resultado atende ao RNF15 (autonomia mínima de 5 min sob carga elevada), com taxa média de descarga de aproximadamente 8C. Como o projeto adquire duas parafusadeiras, a segunda bateria fica disponível como reserva para troca entre partidas, um benefício direto da escolha logística.
 
@@ -428,3 +434,10 @@ Entre seis alternativas avaliadas, apenas duas atenderam simultaneamente aos cri
 - [[10]](#referencias) VPS AUTO PARTS. Motor Vidro Elétrico Universal Mabuchi 12V. Disponível em: https://www.vpsecommerce.com.br/MLB-1880002900-motor-vidro-eletrico-universal- mabuchi-12v-lado-direito-_JM. Acesso em: 22 set. 2026.
 
 - [[11]](#referencias) HUGHES, Austin; DRURY, Bill. Electric Motors and Drives: Fundamentals, Types and Applications. 4. ed. Oxford: Newnes, 2013.
+
+## Histórico de Versões
+
+| Versão | Data | Descrição | Autor(es) | Revisor(es) |
+| ------ | ---- | --------- | --------- | ----------- |
+| 1.0 | 24/09/2026 | Porte do pdf para md | [Laís Cecília](https://gitlab.com/laisczt) | |
+| 1.1 | 24/09/2026 | Cálculos LaTeX arrumados | [Laís Cecília](https://gitlab.com/laisczt) | |

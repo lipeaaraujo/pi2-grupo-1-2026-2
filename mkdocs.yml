@@ -1,4 +1,4 @@
-site_name: Projeto Integrador II 2026.2 - Software - Grupo 01
+site_name: Projeto Integrador II 2026.2 - Grupo 01
 site_url: https://software-be27af.gitlab.io
 repo_url: https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01/software/
 theme:
@@ -19,8 +19,12 @@ markdown_extensions:
       block_syntax: [dollar]
 nav:
   - Introdução: index.md
-  - Guia de contribuição: guia-contribuicao.md
   - Termo de abertura do projeto: termo-abertura-projeto.md
+  - Contribuição:
+    - Guia de contribuição: guia-contribuicao.md
+    - Coautoria: coautoria.md
+    - Atas de reunião: reunioes/rascunho-atas.md
+    - Modelo de estrutura: Modelos/estrutura.md
   - Relatorios:
     - PC1: relatorios/pc1.md
   - Organizacional: 
@@ -29,11 +33,9 @@ nav:
     - Gerênciamento de Riscos: gerenciamento-de-riscos.md
   - Estruturas:
     - Escolha do motor: estruturas/memorialmotor.md
+    - Relatório conjunto roda-pneu: estruturas/relatorio-roda-pneu.md
   - Eletroenergia:
-    - Subsistema de Energia: pc1_eletroenergia/1subsistema_energia.md
-    - Justificativa de Componentes: pc1_eletroenergia/2justificativa_componentes.md
-    - Mitigação e Dimensionamento de Potência: pc1_eletroenergia/3mitigacao_dimensionamento_potencia.md
-    - Dimensionamento Energético: pc1_eletroenergia/4dimensionamento_energetico.md
+    - Cálculos de energia: eletroenergia/calculos-de-energia.md
   - Software:
     - Elicitação de Requisitos:
       - Brainstorming:
@@ -53,6 +55,9 @@ nav:
       - Atividade: diagramas/diagrama_atividades.md
       - Estados: diagramas/diagrama-estados.md
       - Sequência: diagramas/diagrama-sequencia.md
+    - Benchmark:
+      - Guia operacional: benchmark/Guia_Operacional_Medicoes_Benchmark_ESP32-S3.md
+      - Ficha Benchmark C vs Rust: benchmark/Ficha_Benchmark_C_vs_Rust_ESP32-S3.md
   - Atas de reunião:
     - Primeira reunião após a aula (19/08): reunioes/ata-2026-08-19.md
     - Reunião online sobre o robô (21/08): reunioes/ata-2026-08-21.md
