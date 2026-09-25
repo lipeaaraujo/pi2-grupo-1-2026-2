@@ -26,7 +26,7 @@ Para dois motores travados simultaneamente:
 
 $$I_{\text{total}}\approx2\cdot55\ \text{A}=110\ \text{A}$$
 
-Considerando que 110A é a corrente máxima do subsistema que conecta os motores, a ponte H e a ESP32, foi decidido na fase de planejamento que o motor mantenha 50% da potência, regulado por meio da utilização de software para regular a utilização do motor (PWM, pinos na ponte H destinados para o controle PWM), decisão carregada para o resto do planejamento elétrico.
+Considerando que 110A é a corrente máxima do subsistema que conecta os motores, a ponte H e a ESP32, foi decidido na fase de planejamento que **o motor mantenha 50% da potência**, regulado por meio da utilização de software para regular a utilização do motor (PWM, pinos na ponte H destinados para o controle PWM), decisão carregada para o resto do planejamento elétrico.
 
 Esses valores são estimativas de pico, não medições diretas a $12\ \text{V}$ nem correntes contínuas. A corrente real dependerá da queda de tensão da bateria, dos cabos e da ponte H. Para dimensionar o sistema, precisamos verificar a capacidade de pico por canal da ponte H e prever proteção contra travamento prolongado.
 
