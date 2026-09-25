@@ -33,6 +33,7 @@ nav:
     - Estrutura analítica do projeto: Modelo_EAP.md
     - Cronograma: organizacao/Cronograma-de-Desenvolvimento.md
     - Gerênciamento de Riscos: gerenciamento-de-riscos.md
+    - Análise Financeira: organizacao/financeiro.md
   - Estruturas:
     - Dimensionamento:
       - Escolha do motor: estruturas/memorialmotor.md
