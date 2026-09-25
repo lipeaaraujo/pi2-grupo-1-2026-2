@@ -1,5 +1,5 @@
 ---
-title: Cálculos Estruturais
+title: Dimensionamento do Chassi e da Rampa
 ---
 
 ## 1. INTRODUÇÃO
@@ -89,7 +89,7 @@ onde ambos os robôs aceleram do início da rodada até a colisão no centro do 
 
 ### 2.1 Equação Governante
 
-A colisão é modelada pelo princípio do Impulso e Quantidade de Movimento (BEER et al., 2019):
+A colisão é modelada pelo princípio do Impulso e Quantidade de Movimento [[1]](#referencias):
 
 $$\vec{I} = \int_{t1}^{t2} \vec{F}(t)\ d(t) = \Delta \vec{p} = m \cdot \overrightarrow{v_{2}} - m \cdot \overrightarrow{v_{1}}$$
 
@@ -103,7 +103,7 @@ Onde:
 - $|\Delta v| = 𝑣_{\text{rel}} = 𝑣_{\text{nosso}} + 𝑣_{\text{oponente}}$ (no pior cenário de choque frontal inelástico com parada súbita).
 - $\Delta 𝑡$ é a duração temporal do contato da colisão (tempo de deformação elástica dos materiais em contato).
 
-Conforme a mecânica de impacto (BEER et al., 2019), analisamos o choque frontal direto entre dois corpos de massa idêntica com velocidades opostas:
+Conforme a mecânica de impacto [[1]](#referencias), analisamos o choque frontal direto entre dois corpos de massa idêntica com velocidades opostas:
 
 ## 2.2 Dados de Entrada Adotados
 
@@ -149,7 +149,7 @@ cause deformação plástica permanente.
 
 ### 3.1 Propriedades do Material de Referência (Alumínio 6063-T5)
 
-- **Limite de escoamento **($S_{y}$): adotamos conservadoramente $𝑆_{y} = 130$ MPa ($130 N/mm^{2}$) para o alumínio comercial arquitetônico (CALLISTER JR.; RETHWISCH, 2016).
+- **Limite de escoamento **($S_{y}$): adotamos conservadoramente $𝑆_{y} = 130$ MPa ($130 N/mm^{2}$) para o alumínio comercial arquitetônico [[2]](#referencias).
 - **Fator de segurança** ($FS$): adotamos $FS = 1,5$.
 - **Tensão admissível de projeto** ($\sigma_{\text{adm}}$):
 
@@ -157,7 +157,7 @@ $$\sigma_{\text{adm}} = \frac{S_{y}}{FS} = \frac{130}{1,5} \approx 86,67 \text{M
 
 ### 3.2 Geometria e Condições de Contorno da Rampa
 
-- **Material**: Alumínio liga AA 6063-T5 ($S_{y} = 130 MPa,\ \sigma _{\text{adm}} = 86,67 \text{MPa} \text{com} FS = 1,5$) (CALLISTER JR.; RETHWISCH, 2016).
+- **Material**: Alumínio liga AA 6063-T5 ($S_{y} = 130 MPa,\ \sigma _{\text{adm}} = 86,67 \text{MPa} \text{com} FS = 1,5$) [[2]](#referencias).
 
 - **Largura (b)**: 200 mm.
 - **Espessura da chapa (t)**: 1,5 mm.
@@ -175,7 +175,7 @@ Ao conformar um arco cilíndrico com flecha geométrica ℎ ≈ 25 mm ao longo d
 seção (como visto na curvatura manual), a rigidez contra flambagem frontal cresce
 exponencialmente.
 
-Pela teoria das estruturas de casca (YOUNG; BUDYNAS, 2002), sob o impacto
+Pela teoria das estruturas de casca [[3]](#referencias), sob o impacto
 frontal $F_{\text{pico}}$ = 1.200 N, a força se decompõe em:
 
 - Uma componente normal ao solo (que comprime a ponta da rampa contra o
@@ -223,7 +223,7 @@ Como $60 \text{MPa} \leq \sigma _{\text{adm}} = 86,67 \text{MPa}$, a rampa de **
 ### 4.1 Propriedades Mecânicas do Fixador (Aço Classe 8.8)
 
 Conforme a norma NBR ISO 898-1 e manuais de elementos de máquinas
-(SHIGLEY; MISCHKE; BUDYNAS, 2005):
+[[4]](#referencias):
 
 - **Limite de escoamento à tração** ($S_{y}$): 640 MPa.
 - **Limite de escoamento ao cisalhamento puro** ($\tau_{y}$) pelo critério de energia de distorção de von Mises:
@@ -265,7 +265,7 @@ Em chapas finas (𝑡 = 1,5 mm), o modo de falha mais provável não é o parafu
 quebrar, mas sim o parafuso rasgar ou ovalizar o furo do alumínio (tensão de
 esmagamento superficial $\sigma_{b}$).
 
-A tensão de contato no furo é calculada por (HIBBELER, 2010):
+A tensão de contato no furo é calculada por [[5]](#referencias):
 
 $$\sigma_{b} = \frac{F_{\text{parafuso}}}{d \cdot t}$$
 
@@ -308,8 +308,7 @@ mantendo a rigidez).
 
 ### 5.2 Propriedades Mecânicas dos Materiais
 
-De acordo com os manuais de ensaios e ciência dos materiais (CALLISTER
-JR.; RETHWISCH, 2016):
+De acordo com os manuais de ensaios e ciência dos materiais [[2]](#referencias):
 
 - **Aço SAE 1045**:
     - Massa volumétrica ($\rho$): $\approx 7.850\ kg/m^{3}$ (7,85 g/cm^3^).
@@ -345,7 +344,7 @@ motores ou lastro estrategicamente posicionado à frente.
 ### 5.4 Cálculo da Rigidez e Deflexão Central (Flecha Máxima $\delta_{\text{máx}}$)
 
 Modelando o fundo como uma placa bi apoiada nos eixos frontal e traseiro sob
-carga central $P = 30 N$ (HIBBELER, 2010):
+carga central $P = 30 N$ [[5]](#referencias):
 
 $$\delta_{\text{máx}} = \frac{P \cdot L^{3}}{48 \cdot E \cdot I_{Z}}$$
 
@@ -378,7 +377,7 @@ circuito fechado para ímanes de neodímio.
 
 ### 6.1 Balanço Longitudinal de Cargas e Localização Ótima do *CG*
 
-Em um veículo com tração 4x4 (4WD) (BEER et al., 2019), a força máxima de
+Em um veículo com tração 4x4 (4WD) [[1]](#referencias), a força máxima de
 empurrão no dohyo é dada pela soma das forças normais sobre os pneus
 multiplicadas pelo coeficiente de atrito estático ($\mu$):
 
@@ -430,7 +429,7 @@ Para os dois motores juntos em empurrão contínuo: $F_{\text{total}} \approx$ 9
 ### 6.3 Dimensionamento da Transmissão por Corrente ASA 25 (16 Dentes)
 
 Agora verificamos o esforço mecânico sobre a corrente e as engrenagens
-conforme Shigley, Mischke e Budynas (2005):
+[[4]](#referencias):
 
 **Diâmetro primitivo ($D_{p}$) da engrenagem ASA 25 com 𝒁 = 𝟏𝟔 dentes:**
 
@@ -451,7 +450,7 @@ $$F_{\text{corrente}} = \frac{3,5\ N \cdot m}{0,0163\ m} \approx 214,7 N \approx
 
 **Carga de ruptura da corrente ASA 25:**
 
-Segundo a norma ANSI B29.1, a carga mínima de ruptura de tração de uma
+Segundo a norma ANSI B29.1[[9]](#referencias), a carga mínima de ruptura de tração de uma
 corrente ASA 25 de aço é de aproximadamente **3.500 N** ($\approx$ 350 kgf).
 
 **Fator de segurança da corrente (𝑭𝑺):**
@@ -484,9 +483,9 @@ $L_{\text{mancais}} \approx$ 35 mm (0,035 m), com a roda ou engrenagem posiciona
 ### 7.2 Momento Fletor e Tensão Normal Máxima no Eixo M8
 
 O parafuso M8 possui diâmetro externo nominal $d$ = 8 mm e diâmetro do núcleo
-da rosca $d_{r} \approx$ 6,65 mm (conforme norma ISO 68-1).
+da rosca $d_{r} \approx$ 6,65 mm (conforme norma ISO 68-1[[7]](#referencias)).
 Modelando como uma viga bi apoiada sob carga concentrada central
-(HIBBELER, 2010):
+[[5]](#referencias):
 
 $$M_{\text{máx}} = \frac{F_{\text{eixo}} \cdot L_{\text{mancais}}}{4} = \frac{300\ N \cdot 35\ mm}{4} = 2.625\ N \cdot mm = 2,625\ N \cdot m$$
 
@@ -506,8 +505,7 @@ O fator de segurança de $\approx$ 𝟕 confirma que o parafuso M8 não sofrerá
 mesmo sob forte tração da corrente ou choques radiais das rodas.
 
 ### 7.3 Verificação da Capacidade de Carga dos Mancais (688ZZ e KFL08)
-Conforme os manuais de seleção de rolamentos (SHIGLEY; MISCHKE;
-BUDYNAS, 2005):
+Conforme os manuais de seleção de rolamentos [[4]](#referencias):
 
 **Rolamento 688ZZ (Miniatura rígido de esferas):**
 
@@ -548,8 +546,21 @@ $$h_{\text{chassi}} = h_{\text{solo}} - \text{ vão livre } = 25\ mm - 2\ mm = 2
 Portanto, o centro do eixo deve ficar a **25 mm do solo** e a **23 mm acima da
 face inferior externa do chassi.**
 
+## Referências {#referencias}
+
+- [1] BEER, Ferdinand P. et al. Mecânica vetorial para engenheiros: dinâmica. 11. ed. Porto Alegre: AMGH, 2019.
+- [2] CALLISTER JR., William D.; RETHWISCH, David G. Ciência e engenharia de materiais: uma introdução. 9. ed. Rio de Janeiro: LTC, 2016.
+- [3] YOUNG, Warren C.; BUDYNAS, Richard G. Roark’s formulas for stress and strain. 7. ed. New York: McGraw-Hill, 2002.
+- [4] SHIGLEY, Joseph E.; MISCHKE, Charles R.; BUDYNAS, Richard G. Projeto de engenharia mecânica. 7. ed. Porto Alegre: Bookman, 2005.
+- [5] HIBBELER, Russell C. Resistência dos materiais. 7. ed. São Paulo: Pearson Prentice Hall, 2010.
+- [6] INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 898-1: Mechanical properties of fasteners made of carbon steel and alloy steel – Part 1: Bolts, screws and studs with specified property classes. Geneva: ISO, 2013.
+- [7] INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 68-1: ISO general purpose screw threads – Basic profile – Part 1: Metric screw threads. Geneva: ISO, 1998.
+- [8] AMERICAN SOCIETY OF MECHANICAL ENGINEERS. ASME B29.1: Precision power transmission roller chains, attachments, and sprockets. New York: ASME.
+
+
 ## Histórico de Versões
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.0 | 25/09/2026 | Porte do pdf para md | [Laís Cecília](https://gitlab.com/laisczt) | |
+| 1.1 | 25/09/2026 | Extração das citações para referências | [Laís Cecília](https://gitlab.com/laisczt) | |

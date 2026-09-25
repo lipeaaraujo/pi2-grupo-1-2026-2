@@ -34,8 +34,9 @@ nav:
     - Gerênciamento de Riscos: gerenciamento-de-riscos.md
   - Estruturas:
     - Escolha do motor: estruturas/memorialmotor.md
-    - Relatório conjunto roda-pneu: estruturas/relatorio-roda-pneu.md
-    - Cálculos estruturais: estruturas/calculos-estruturais.md
+    - Dimensionamento das Rodas: estruturas/relatorio-roda-pneu.md
+    - Dimensionamento do Chassi e da Rampa: estruturas/calculos-estruturais.md
+    - Conclusões gerais: estruturas/conclusoes-gerais.md
   - Eletroenergia:
     - Subsistema de Energia: eletroenergia/1subsistema_energia.md
     - Justificativa Componentes: eletroenergia/2justificativa_componentes.md

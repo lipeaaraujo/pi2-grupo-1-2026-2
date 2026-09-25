@@ -1,5 +1,5 @@
 ---
-title: Memorial de Seleção e Dimensionamento do Motor
+title: Dimensionamento do motor
 ---
 <div style="text-align: center" class="large">
 <p>Comparação de alternativas de motor e definição da relação de transmissão
@@ -60,7 +60,7 @@ Entretanto, a arena real é de compensado pintado (preto na área de combate e b
 | Massa do robô (m) | 3,0 kg | Limite regulamentar [[2]](#referencias); caso crítico |
 | Aceleração da gravidade (g) | 9,81 m/s² | — |
 | Coeficiente de atrito (μ) | 0,8 a 1,3 | [Seção 2.2](#coeficiente-de-atrito) |
-| Diâmetro da roda (D) | 60 mm (r = 0,030 m) | Roda selecionada (Anexo 01); base comum de comparação |
+| Diâmetro da roda (D) | 50 mm (r = 0,025 m) | [Conjunto roda-pneu](./relatorio-roda-pneu.md); base comum de comparação |
 | Velocidade de referência (vref) | 1,0 m/s | Dentro da janela de velocidade ([Seção 2.4](#criterios-de-selecao)) |
 | Rendimento da corrente (ηc) | 0,95 | Valor conservador para correntes de rolos |
 | Rendimento da caixa planetária (ηp) | 0,75 | Estimativa; usada apenas no eixo do motor |
@@ -96,7 +96,7 @@ $$𝑃_{𝑚á𝑥,𝑡𝑜𝑡𝑎𝑙} \geq \frac{𝐹_{𝑚á𝑥} \cdot 𝑣
 
 $$𝑃_{𝑚á𝑥,𝑡𝑜𝑡𝑎𝑙} \geq 𝐹_{𝑚á𝑥} \cdot 𝑣_{𝑟𝑒𝑓} \approx 38 𝑊$$
 
-- **Janela de velocidade (classificatório)**: com a roda de 60 mm, a velocidade máxima deve ficar entre 0,8 m/s (limite inferior adotado pela equipe, considerando que a baixa velocidade figurou entre as causas frequentes de derrota na análise de competições do PC1) e 1,15 m/s (limite superior para parar na faixa branca com tempo de reação de 100 ms, [Seção 7](#velocidade)).
+- **Janela de velocidade (classificatório)**: a velocidade máxima deve ficar entre 0,8 m/s (limite inferior adotado pela equipe, considerando que a baixa velocidade figurou entre as causas frequentes de derrota na análise de competições do PC1) e 1,15 m/s (limite superior para parar na faixa branca com tempo de reação de 100 ms, [Seção 7](#velocidade)).
 
 Complementam a seleção os critérios de disponibilidade e reposição no Brasil, custo do conjunto, massa e dimensões, e facilidade de integração mecânica, avaliados na matriz de decisão ([Seção 5](#matriz-de-decisao)).
 
@@ -108,7 +108,7 @@ Foram levantadas seis alternativas de motorização, cobrindo as soluções usua
 | Alternativa | Qtd. | Rotação sem carga (rpm) | Torque de travamento | Corrente de travamento | Massa unit. | Preço unit. | Origem |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | A – Parafusadeira TB12A (RS550 + caixa planetária) [[4]](#referencias)[[5]](#referencias) | 2 | 350 | 19 N·m | ≈ 77 A (estimada) | a medir | ≈ R$$ 65 (com bateria) | Nacional, varejo |
-| B – RoboCore 25GA370 12 V 500 rpm [6] | 4 | 500 | 0,73 N·m | 7,5 A | 90 g | R$$ 56,90 | Nacional |
+| B – RoboCore 25GA370 12 V 500 rpm [[6]](#referências) | 4 | 500 | 0,73 N·m | 7,5 A | 90 g | R$$ 56,90 | Nacional |
 | C – JGB37-520 12 V 319 rpm [[7]](#referencias)[[8]](#referencias) | 4 | 319 | 0,11 a 0,19 N·m | 1,2 A | 144 g | n/d | Importado |
 | D – Pololu 37D 30:1 12 V [[3]](#referencias) | 4 | 330 | 1,37 N·m | 5,5 A | 185 g | US$$ 44,95 | Importado |
 | E – JSumo Titan 12 V 500 rpm SP [[9]](#referencias) | 4 | 500 | 0,51 N·m | 1,6 A | n/d | US$$ 27,00 | Importado |
@@ -120,22 +120,22 @@ Foram levantadas seis alternativas de motorização, cobrindo as soluções usua
 Fonte: Elaborado pelos autores (2026).
 ///
 
-Observações sobre os dados: a alternativa C é comercializada em marketplaces por diversos vendedores, e seu torque de travamento varia entre fornecedores para o mesmo modelo (1,1 kgf·cm [[8]](#referencias) a 1,9 kgf·cm [[7]](#referencias)); a alternativa B é indicada pelo próprio fabricante para robôs de 1,36 kg, com a advertência de não operar próximo do travamento [6]; a alternativa D constava sem estoque no fabricante na data da consulta [[3]](#referencias); e a corrente de travamento da alternativa A é estimada a partir dos dados da parafusadeira ([Seção 8](#estimativa-de-correntes)).
+Observações sobre os dados: a alternativa C é comercializada em marketplaces por diversos vendedores, e seu torque de travamento varia entre fornecedores para o mesmo modelo (1,1 kgf·cm [[8]](#referencias) a 1,9 kgf·cm [[7]](#referencias)); a alternativa B é indicada pelo próprio fabricante para robôs de 1,36 kg, com a advertência de não operar próximo do travamento [[6]](#referências); a alternativa D constava sem estoque no fabricante na data da consulta [[3]](#referencias); e a corrente de travamento da alternativa A é estimada a partir dos dados da parafusadeira ([Seção 8](#estimativa-de-correntes)).
 
 ## 4. Triagem técnica {#triagem}
 
-A Tabela 4 aplica os critérios da [Seção 2.4](#criterios-de-selecao) a cada alternativa. A razão T~req~ / T~s~ indica que fração do torque de travamento de cada motor é necessária para atingir o limite de aderência com μ = 1,3 e roda de 60 mm; valores acima de 25% excedem a recomendação de regime contínuo e valores acima de 100% indicam que o motor não consegue fazer a roda patinar.
+A Tabela 4 aplica os critérios da [Seção 2.4](#criterios-de-selecao) a cada alternativa. A razão T~req~ / T~s~ indica que fração do torque de travamento de cada motor é necessária para atingir o limite de aderência com μ = 1,3 e roda de 50 mm; valores acima de 25% excedem a recomendação de regime contínuo e valores acima de 100% indicam que o motor não consegue fazer a roda patinar.
 
 | Alternativa | vmáx (m/s) | T~req~/T~s~ | Pmáx,total | Aderência (≥ 9,6 W) | Regime contínuo (≥ 38 W) | Janela de velocidade |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| A – Parafusadeira | 1,10 | 3% | 348 W | Sim | Sim | Sim |
-| B – RoboCore 25GA370 | 1,57 | 39% | 38 W | Sim | No limite | Não (exige roda de ~40 mm) |
-| C – JGB37-520 | 1,00 | 154% | 6 W | Não | Não | Sim |
-| D – Pololu 37D 30:1 | 1,04 | 21% | 47 W | Sim | Sim | Sim |
-| E – JSumo Titan 500 SP | 1,57 | 56% | 27 W | Sim | Não | Não |
-| F – Vidro elétrico | 0,25 | 8% | 34 W | Sim | Não | Não (exige overdrive ~4:1) |
+| A – Parafusadeira | 0,92 | 3% | 348 W | Sim | Sim | Sim |
+| B – RoboCore 25GA370 | 1,31 | 33% | 38 W | Sim | No limite | Não (exige roda de ~40 mm) |
+| C – JGB37-520 | 0,84 | 128% | 6 W | Não | Não | Sim |
+| D – Pololu 37D 30:1 | 0,86 | 17% | 47 W | Sim | Sim | Sim |
+| E – JSumo Titan 500 SP | 1,31 | 47% | 27 W | Sim | Não | Não |
+| F – Vidro elétrico | 0,21 | 6% | 34 W | Sim | Não | Não (exige overdrive ~4,8:1) |
 /// caption | <
-**Tabela 4** — Triagem técnica das alternativas (μ = 1,3; roda de 60 mm; vref = 1,0 m/s).
+**Tabela 4** — Triagem técnica das alternativas (μ = 1,3; roda de 50 mm; vref = 1,0 m/s).
 ///
 /// caption
 Fonte: Elaborado pelos autores (2026).
@@ -153,16 +153,16 @@ A análise por alternativa é a seguinte:
 
 - **A – RS550 + Caixa planetária:** atende a todos os critérios com ampla folga: 348 W, cerca de nove vezes o limite de regime contínuo, e velocidade de 1,10 m/s dentro da janela. Seus pontos fracos (massa, dimensões e integração da saída da caixa) não aparecem na triagem e são tratados na matriz de decisão e na Seção 11.
 
-- **B – RoboCore 25GA370:** fica exatamente no limite de regime contínuo (38 W). Com a roda de 60 mm a velocidade seria de 1,57 m/s, acima do limite de parada; seria necessário usar rodas de cerca de 40 mm (1,05 m/s, T~req~ / T~s~ ≈ 26%). Tem a vantagem de ser nacional, leve e ter eixo de 4 mm compatível com o cubo de roda já listado no Anexo 01.
+- **B – RoboCore 25GA370:** fica exatamente no limite de regime contínuo (38 W). Com a roda de 50 mm a velocidade seria de 1,31 m/s, acima do limite de parada; seria necessário usar rodas de cerca de 40 mm (1,05 m/s, T~req~ / T~s~ ≈ 26%). Tem a vantagem de ser nacional, leve e ter eixo de 4 mm compatível com o cubo de roda já listado no Anexo 01.
 
 - **C – JGB37-520:** eliminada. Com 6 W no total, os quatro motores juntos não conseguem sequer levar as rodas ao limite de aderência; o robô perderia qualquer disputa de empurrão contra um adversário capaz de atingir esse limite.
 
 - **D – Pololu 37D 30:1:** é a alternativa tecnicamente mais equilibrada entre os motorredutores compactos (47 W, 21% do travamento, 1,04 m/s), mas é importada, custa US\$$ 44,95 por unidade antes de frete e impostos e estava sem estoque no fabricante.
 
 
-- **E – JSumo Titan 500 SP:** projetada especificamente para sumô, atinge a aderência, mas exigiria 56% do torque de travamento para empurrar continuamente e, com a roda de 60 mm, ultrapassaria a velocidade admissível. Também é importada.
+- **E – JSumo Titan 500 SP:** projetada especificamente para sumô, atinge a aderência, mas exigiria 47% do torque de travamento para empurrar continuamente e, com a roda de 50 mm, ultrapassaria a velocidade admissível. Também é importada.
 
-- **F – Mabuchi 12V:** tem torque elevado e excelente disponibilidade no mercado nacional, mas é lento demais (0,25 m/s com a roda de 60 mm). Chegar a 1,0 m/s exigiria overdrive de cerca de 4:1, com coroa de aproximadamente 64 dentes (diâmetro primitivo de ~130 mm), inviável no envelope de 20 × 20 cm. Além disso, sua saída é um pinhão de 8 dentes que exige adaptador próprio.
+- **F – Mabuchi 12V:** tem torque elevado e excelente disponibilidade no mercado nacional, mas é lento demais (0,21 m/s com a roda de 50 mm). Chegar a 1,0 m/s exigiria overdrive de cerca de 4,8:1, com coroa de aproximadamente 77 dentes (diâmetro primitivo de ~156 mm), inviável no envelope de 20 × 20 cm. Além disso, sua saída é um pinhão de 8 dentes que exige adaptador próprio.
 
 ## 5. Matriz de decisão {#matriz-de-decisao}
 
@@ -186,7 +186,7 @@ uma matriz de decisão ponderada. Os pesos e as notas (1 = pior, 5 = melhor) for
 Fonte: Elaborado pelos autores (2026).
 ///
 
-Justificativa das notas: em disponibilidade, A e F são encontradas no varejo e em autopeças de todo o país, B em loja nacional especializada, e D e E dependem de importação. Em custo, A custa cerca de R\$$ 130 pelos dois conjuntos, já com duas baterias, contra R\$$ 227,60 pelos quatro motores de B e valores em dólar, acrescidos de frete e impostos, para D e E. Em potência, as notas seguem a Figura 2. Em velocidade, A e D ficam dentro da janela com a roda de 60 mm, enquanto B e E exigem trocar a roda e F exige overdrive inviável. Em massa e integração, B é a mais favorável (90 g, eixo compatível com o cubo já adquirido), enquanto A exige suporte e adaptador de eixo e F exige adaptação completa.
+Justificativa das notas: em disponibilidade, A e F são encontradas no varejo e em autopeças de todo o país, B em loja nacional especializada, e D e E dependem de importação. Em custo, A custa cerca de R\$ 130 pelos dois conjuntos, já com duas baterias, contra R\$ 227,60 pelos quatro motores de B e valores em dólar, acrescidos de frete e impostos, para D e E. Em potência, as notas seguem a Figura 2. Em velocidade, A e D ficam dentro da janela com a roda de 50 mm, enquanto B e E exigem trocar a roda e F exige overdrive inviável. Em massa e integração, B é a mais favorável (90 g, eixo compatível com o cubo já adquirido), enquanto A exige suporte e adaptador de eixo e F exige adaptação completa.
 
 
 O conjunto da parafusadeira (A) obteve a maior nota (4,40), seguido pelo motorredutor RoboCore (3,50). A diferença decorre principalmente da logística, do custo e da margem de potência. A alternativa B permanece como opção de contingência nacional caso a integração mecânica de A se mostre inviável, desde que acompanhada da troca para rodas de cerca de 40 mm.
@@ -244,11 +244,11 @@ $$FS = \frac{T_{s}}{T_{caixa}},\ \eta_{op} = \eta_{0}(1 - \frac{T_{caixa}}{T_{s}
 | Grandeza | μ = 0,8 | μ = 1,3 |
 | --- | :---: | :---: |
 | Força máxima no piso (~Fmáx~) | 23,5 N | 38,3 N |
-| Torque por lado (T~lado~) | 0,353 N·m | 0,574 N·m |
-| Torque na saída da caixa (T~caixa~) | 0,372 N·m | 0,604 N·m |
-| Fração do torque de travamento | 2,0% | 3,2% |
-| Margem de torque (FS) | 51 | 31 |
-| Rotação no ponto de operação (n~op~) | 343 rpm | 339 rpm |
+| Torque por lado (T~lado~) | 0,294 N·m | 0,478 N·m |
+| Torque na saída da caixa (T~caixa~) | 0,310 N·m | 0,503 N·m |
+| Fração do torque de travamento | 1,6% | 2,6% |
+| Margem de torque (FS) | 61 | 38 |
+| Rotação no ponto de operação (n~op~) | 344 rpm | 341 rpm |
 /// caption | <
 **Tabela 7** — Torque necessário e ponto de operação nos dois limites de atrito.
 ///
@@ -358,7 +358,7 @@ O memorial do PC1 calculou P = T~s~·ω~0~ = 19 × 36,65 ≈ 696 W e, a partir d
 
 ## 9. Autonomia energética {#autonomia}
 
-No regime dominante (empurrando ou em deslocamento), cada motor consome poucos ampères, e os picos são de curta duração. Adotando conservadoramente corrente média de 5 A por motor e 0,5 A para a eletrônica (~Iméd~ ≈ 10,5 A) e aproveitamento de 80% da capacidade nominal da bateria (C = 1,3 Ah):
+No regime dominante (empurrando ou em deslocamento), cada motor consome poucos ampères, e os picos são de curta duração. Adotando conservadoramente corrente média de 5 A por motor e 0,5 A para a eletrônica (I~méd~ ≈ 10,5 A) e aproveitamento de 80% da capacidade nominal da bateria (C = 1,3 Ah):
 
 $$t = \frac{0,8 \cdot C}{I_{méd}} = \frac{0,8 \times 1,3}{10,5} \approx 0,099h \approx 5,9min$$
 
@@ -408,32 +408,40 @@ Fonte: Elaborado pelos autores
 
 ## 12. Conclusão {#conclusao}
 
-Entre seis alternativas avaliadas, apenas duas atenderam simultaneamente aos critérios de aderência, regime contínuo e velocidade com a roda de 60 mm: o conjunto motor RS550 + caixa planetária de parafusadeira e o motorredutor importado Pololu 37D. Na matriz de decisão, que incorpora logística, custo, massa e integração, o conjunto da parafusadeira obteve a maior nota (4,40), à frente do motorredutor nacional RoboCore 25GA370 (3,50), mantido como contingência. O dimensionamento detalhado mostra margem de torque de 31 a 51 vezes o necessário para atingir o limite de aderência, operação em regime de baixa corrente durante o combate e, com transmissão por corrente na relação 1:1, velocidade de 1,10 m/s compatível com a faixa de 0,20 m da arena, desde que o tempo de reação à borda seja inferior a 112 ms. A vantagem logística, disponibilidade nacional, baixo custo e bateria reserva, soma-se a uma escolha que também se sustenta tecnicamente, condicionada à confirmação experimental dos parâmetros estimados (μ, n~0~, I~0~ e I~s~).
+Entre seis alternativas avaliadas, apenas duas atenderam simultaneamente aos critérios de aderência, regime contínuo e velocidade com a roda de 50 mm do conjunto [roda-pneu](./relatorio-roda-pneu.md) : o conjunto motor RS550 + caixa planetária de parafusadeira e o motorredutor importado Pololu 37D. Na matriz de decisão, que incorpora logística, custo, massa e integração, o conjunto da parafusadeira obteve a maior nota (4,40), à frente do motorredutor nacional RoboCore 25GA370 (3,50), mantido como contingência. O dimensionamento detalhado mostra margem de torque de 38 a 61 vezes o necessário para atingir o limite de aderência, operação em regime de baixa corrente durante o combate e, com transmissão por corrente na relação 1:1, velocidade de 0,92 m/s compatível com a faixa de 0,20 m da arena, desde que o tempo de reação à borda seja inferior a 160 ms (recomenda-se limite de 100 ms e meta de 50 ms). A vantagem logística, disponibilidade nacional, baixo custo e bateria reserva, soma-se a uma escolha que também se sustenta tecnicamente, condicionada à confirmação experimental dos parâmetros estimados ($\mu$, n~0~, I~0~ e I~S~).
 
+Do ponto de vista elétrico, cabe uma ressalva quanto ao acionamento. O módulo BTS7960 padrão suporta nominalmente até 43 A de pico em seus semicondutores. Logo, uma corrente de estol sustentada da ordem de 77 A (Seção 1.8) não só danifica o enrolamento e as escovas do motor RS550, como também destrói a ponte H quase instantaneamente. Para contornar esse problema e proteger o conjunto de tração, identificam-se as seguintes frentes de atuação:
+
+- **Limitação de corrente por software**: a própria placa BTS7960 possui pinos de diagnóstico e medição de corrente (R_IS e L_IS), que fornecem um sinal anal�gico proporcional à corrente consumida pelos MOSFETs. Conectando esses pinos a entradas analógicas (ADC) do microcontrolador, é possível implementar uma rotina de controle: se a corrente ultrapassar um limiar seguro (por exemplo, 30 A a 35 A) por mais de uma fração de segundo, o firmware reduz automaticamente o ciclo de trabalho (duty cycle) do PWM, evitando que o motor atinja a corrente de travamento.
+- **Associação de pontes H ou troca de driver**: em projetos competitivos com BTS7960, é comum associar dois circuitos integrados em paralelo ou usar duas placas BTS7960 completas em paralelo por motor, aumentando a capacidade total de corrente. Alternativamente, equipes de sumô costumam migrar para drivers mais robustos, típicos de robótica de combate, como controladoras baseadas em pontes VNH5019 em paralelo, controladoras Roboteq ou ESCs para motores escovados de aeromodelismo/automodelismo de 60 A a 80 A.
+- **Proteção física e eletromecânica**: inserir no circuito de alimentação de cada motor um fusível automotivo de açãoo lenta ou um fusível resetável (Polyswitch/PTC), dimensionado para a faixa de 30 A a 40 A. O dispositivo tolera o pico de partida de poucos milissegundos, mas queima (ou desarma) se o robô travar empurrando a parede ou o adversário.
+- **Ajuste mecânico de tração**: no sumô, é preferível que as rodas girem em falso e derrapem na arena (*dohyo*) antes que o motor atinja o estol. Se o coeficiente de atrito do pneu permitir que o motor continue girando em uma faixa de torque viável, abaixo do ponto de máxima potência ($\approx$ 39 A, Tabela 9), o motor não alcança a corrente de travamento.
+
+Essas soluções são possíveis alternativas a serem implementadas no acionamento do motor do ponto de vista de eletroenergia, mas ainda requerem validação experimental, em conjunto com os ensaios de corrente previstos na Tabela 11.
 
 ## Referências
 
-- [[1]](#referencias) ROBOTSHOP. FingerTech Mini-Sumo Wheel Pair (Red): especificações do pneu e coeficientes de atrito sobre MDF. Disponível em: https://uk.robotshop.com/products/fingertech-mini-sumo-wheels-pair-in-red. Acesso em: 22 set. 2026.
+- [1] ROBOTSHOP. FingerTech Mini-Sumo Wheel Pair (Red): especificações do pneu e coeficientes de atrito sobre MDF. Disponível em: https://uk.robotshop.com/products/fingertech-mini-sumo-wheels-pair-in-red. Acesso em: 22 set. 2026.
 
-- [[2]](#referencias) VIANA, Rhander. Regras – Desafio Sumô de Robôs. FCTE/UnB, 2026.
+- [2](#referencias) VIANA, Rhander. Regras – Desafio Sumô de Robôs. FCTE/UnB, 2026.
 
-- [[3]](#referencias) POLOLU. 12V 37D Metal Gearmotors. Disponível em: https://www.pololu.com/category/271/12v-37d-metal-gearmotors. Acesso em: 22 set. 2026.
+- [3](#referencias) POLOLU. 12V 37D Metal Gearmotors. Disponível em: https://www.pololu.com/category/271/12v-37d-metal-gearmotors. Acesso em: 22 set. 2026.
 
-- [[4]](#referencias) Anúncio do fornecedor: motor RS550 para parafusadeira. Captura de tela das especificações técnicas, 21 set. 2026.
+- [4](#referencias) Anúncio do fornecedor: motor RS550 para parafusadeira. Captura de tela das especificações técnicas, 21 set. 2026.
 
-- [[5]](#referencias) GRUPO 1 – PI2 2026/2. Relatório de entrega PC1. FCTE/UnB, 2026.
+- [5](#referencias) GRUPO 1 – PI2 2026/2. Relatório de entrega PC1. FCTE/UnB, 2026.
 
 - [6] ROBOCORE. Motor com Caixa de Redução 12V 500RPM (25GA370). Disponível em: https://www.robocore.net/motor-caixas-de-reducao/motor-com-caixa-de-reducao-12v- 500rpm. Acesso em: 22 set. 2026.
 
-- [[7]](#referencias) VOLTAAT. 12V JGB37-520 DC Geared Motor – 319 RPM. Disponível em: https://www.voltaat.com/products/12v-high-torque-metal-dc-geared-motor-319-rpm-1-9-kg- cm. Acesso em: 22 set. 2026.
+- [7] VOLTAAT. 12V JGB37-520 DC Geared Motor – 319 RPM. Disponível em: https://www.voltaat.com/products/12v-high-torque-metal-dc-geared-motor-319-rpm-1-9-kg- cm. Acesso em: 22 set. 2026.
 
-- [[8]](#referencias) UELECTRONICS. JGB37-520 Motorreductor 12V 319 RPM / 600 RPM. Disponível em: https://uelectronics.com/producto/jgb37-520-motorreductor-12v-319-rpm-_-600-rpm/. Acesso em: 22 set. 2026.
+- [8] UELECTRONICS. JGB37-520 Motorreductor 12V 319 RPM / 600 RPM. Disponível em: https://uelectronics.com/producto/jgb37-520-motorreductor-12v-319-rpm-_-600-rpm/. Acesso em: 22 set. 2026.
 
-- [[9]](#referencias) JSUMO. Titan Gearhead Motor 12V 500 RPM SP. Disponível em: https://www.jsumo.com/titan-dc-gearhead-motor-12v-500-rpm-sp. Acesso em: 22 set. 2026.
+- [9] JSUMO. Titan Gearhead Motor 12V 500 RPM SP. Disponível em: https://www.jsumo.com/titan-dc-gearhead-motor-12v-500-rpm-sp. Acesso em: 22 set. 2026.
 
-- [[10]](#referencias) VPS AUTO PARTS. Motor Vidro Elétrico Universal Mabuchi 12V. Disponível em: https://www.vpsecommerce.com.br/MLB-1880002900-motor-vidro-eletrico-universal- mabuchi-12v-lado-direito-_JM. Acesso em: 22 set. 2026.
+- [10] VPS AUTO PARTS. Motor Vidro Elétrico Universal Mabuchi 12V. Disponível em: https://www.vpsecommerce.com.br/MLB-1880002900-motor-vidro-eletrico-universal- mabuchi-12v-lado-direito-_JM. Acesso em: 22 set. 2026.
 
-- [[11]](#referencias) HUGHES, Austin; DRURY, Bill. Electric Motors and Drives: Fundamentals, Types and Applications. 4. ed. Oxford: Newnes, 2013.
+- [11] HUGHES, Austin; DRURY, Bill. Electric Motors and Drives: Fundamentals, Types and Applications. 4. ed. Oxford: Newnes, 2013.
 
 ## Histórico de Versões
 
@@ -441,3 +449,4 @@ Entre seis alternativas avaliadas, apenas duas atenderam simultaneamente aos cri
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.0 | 24/09/2026 | Porte do pdf para md | [Laís Cecília](https://gitlab.com/laisczt) | |
 | 1.1 | 24/09/2026 | Cálculos LaTeX arrumados | [Laís Cecília](https://gitlab.com/laisczt) | |
+| 1.2 | 25/09/2026 | Mudança do diâmetro da roda e addendums a conclusão | [Laís Cecília](https://gitlab.com/laisczt) | |
