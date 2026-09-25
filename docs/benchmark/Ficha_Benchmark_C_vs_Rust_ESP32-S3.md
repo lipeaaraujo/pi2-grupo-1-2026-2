@@ -6,9 +6,9 @@
 |---|---|
 | Projeto | Robô de sumô |
 | Disciplina | Projeto Integrador em Engenharia |
-| Equipe |  |
-| Data |  |
-| Placa ESP32-S3 |  |
+| Equipe | Grupo 01 |
+| Data | 22/09/2026 |
+| Microcontrolador | ESP32 S3  |
 | Revisão da ficha | 1.0 |
 
 ## 2. Objetivo
