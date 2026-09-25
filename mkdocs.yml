@@ -13,6 +13,7 @@ markdown_extensions:
   - md_in_html
   - pymdownx.blocks.caption
   - pymdownx.tilde
+  - pymdownx.caret
   - pymdownx.arithmatex:
       generic: true
       inline_syntax: [dollar]
@@ -34,6 +35,7 @@ nav:
   - Estruturas:
     - Escolha do motor: estruturas/memorialmotor.md
     - Relatório conjunto roda-pneu: estruturas/relatorio-roda-pneu.md
+    - Cálculos estruturais: estruturas/calculos-estruturais.md
   - Eletroenergia:
     - Subsistema de Energia: eletroenergia/1subsistema_energia.md
     - Justificativa Componentes: eletroenergia/2justificativa_componentes.md
