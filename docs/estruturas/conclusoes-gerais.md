@@ -13,3 +13,10 @@ A integração dos dimensionamentos leva a um conjunto de parâmetros único par
 - **Proteção elétrica ([Motor](./memorialmotor.md#conclusao))**: a limitação de corrente é premissa tanto da integridade do módulo BTS7960 quanto do dimensionamento da corrente, dos eixos e dos mancais, pois o estol pleno (≈ 77 A) levaria esses componentes perto dos seus limites.
 
 Permanecem como pendências: os ensaios da [Tabela 11 do motor](./memorialmotor.md#atencao) (atrito sobre a arena, rotação, correntes e distância de parada), a definição da distância entre eixos, a confirmação da liga da chapa da rampa e da classe dos parafusos, e a verificação experimental ou numérica da estabilidade da rampa curva.
+
+
+## Histórico de Versões
+
+| Versão | Data | Descrição | Autor(es) | Revisor(es) |
+| ------ | ---- | --------- | --------- | ----------- |
+| 1.0 | 25/09/2026 | Porte do pdf para md | [Laís Cecília](https://gitlab.com/laisczt) | |
