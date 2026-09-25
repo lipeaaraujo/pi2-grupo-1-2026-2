@@ -29,6 +29,11 @@ nav:
     - Gerênciamento de Riscos: gerenciamento-de-riscos.md
   - Estruturas:
     - Escolha do motor: estruturas/memorialmotor.md
+  - Eletroenergia:
+    - Subsistema de Energia: pc1_eletroenergia/1subsistema_energia.md
+    - Justificativa de Componentes: pc1_eletroenergia/2justificativa_componentes.md
+    - Mitigação e Dimensionamento de Potência: pc1_eletroenergia/3mitigacao_dimensionamento_potencia.md
+    - Dimensionamento Energético: pc1_eletroenergia/4dimensionamento_energetico.md
   - Software:
     - Elicitação de Requisitos:
       - Brainstorming:
