@@ -49,26 +49,37 @@ Para viabilizar esta arquitetura sem perdas térmicas ou ineficiência de conver
 * **Bateria de Potência:** Conectada diretamente às Pontes H para fornecer a corrente bruta dos motores, eliminando completamente o uso de conversores DC-DC pesados na linha de tração.  
 * **Bateria Lógica:** Dedicada exclusivamente à alimentação do microcontrolador (ESP32-S3) e dos sensores, isolando o "cérebro" do robô das flutuações mecânicas de tração.
 
-## 3\. Justificativas e Dimensionamento
+## 3\. Diagrama de Blocos
 
-### 3.1 Segurança Térmica e Proteção de Hardware
+![Mensagem sincrona](diagrama_de_blocos.jpeg){: .center}
+
+/// caption | <
+**Figura 1** — Diagrama de Blocos. 
+///
+/// caption
+Fonte: elaborado por Ian Lima.
+///
+
+## 4\. Justificativas e Dimensionamento
+
+### 4.1 Segurança Térmica e Proteção de Hardware
 
 A corrente de *stall* (travamento de rotor) do motor RS-550 possui uma relação linear com a tensão aplicada. Ao reduzir a tensão nominal para metade, 6.0V, a corrente máxima de pico cai proporcionalmente de 56.5A para cerca de **28.2A** por motor. Como a Ponte H BTS7960 possui capacidade nominal de corrente de 43A, o sistema passa a operar com uma margem de segurança térmica superior a 30%. Isso garante que, mesmo em um cenário de empurrão frontal estático prolongado, o driver operará dentro de sua zona de conforto.
 
-### 3.2 Isolamento Lógico e Tolerância à Flutuação de Tensão
+### 4.2 Isolamento Lógico e Tolerância à Flutuação de Tensão
 
 A adoção de baterias gêmeas garante um isolamento galvânico perfeito. Na arena, a alta demanda de corrente dos motores gera quedas bruscas de tensão na bateria principal (*voltage sags*). Como o microcontrolador possui sua bateria independente, ele se mantém imune a esses *brownouts* e evita reinicializações acidentais durante a luta.
 
 A variação de tensão inerente à descarga da bateria (ex: picos de 7.2V e quedas até 5.0V) não afeta a força de empurrão mecânica, já que o robô exige apenas uma pequena fração do torque máximo para vencer o atrito estático dos pneus.
 
-### 3.3 Estabilidade e Proteção contra EMI
+### 4.3 Estabilidade e Proteção contra EMI
 
 A comutação de motores escovados gera ruídos que podem invadir a lógica. Foram implementadas duas barreiras de filtro:
 
 * **Filtro Passa-Baixa:** Soldagem de três capacitores cerâmicos de 100nF diretamente nos terminais de cada motor e na carcaça.  
 * **Reserva de Arranque:** Adição de um capacitor eletrolítico de 2200µF na entrada de alimentação de cada ponte H para absorver os picos de demanda instantânea (*inrush current*) dos motores.
 
-### 3.4 Proteção Lógica e de Inversão de Polaridade
+### 4.4 Proteção Lógica e de Inversão de Polaridade
 
 Para prevenir incêndios e danos catastróficos, o isolamento físico de segurança opera em três frentes:
 
@@ -76,7 +87,7 @@ Para prevenir incêndios e danos catastróficos, o isolamento físico de seguran
 2. **Proteção de Polaridade da Potência:** Feita exclusivamente pelo formato assimétrico dos conectores XT60.  
 3. **Proteção de Polaridade da Lógica:** O MOSFET IRF9540 foi isolado apenas no ramo de alimentação do microcontrolador, onde a corrente é mínima, operando a frio sem riscos de perdas térmicas.
 
-### 3.5 Dimensionamento Energético e Autonomia
+### 4.5 Dimensionamento Energético e Autonomia
 
 Com base nos cálculos de capacidade, o tempo de operação (autonomia) foi dimensionado dividindo a capacidade das baterias pela corrente média consumida nos cenários de arena:
 
@@ -84,7 +95,7 @@ Com base nos cálculos de capacidade, o tempo de operação (autonomia) foi dime
 * **Autonomia de Tração (Busca no Dojô):** Com os motores rodando mais livres (consumo médio de 5 A), a bateria suporta **26,4 minutos contínuos** de busca.  
 * **Autonomia da Lógica:** Com uma bateria lógica de apenas 0.8 Ah (800 mAh) e um consumo constante de componentes de \~0.4 A, o ESP32 e os sensores operarão estáveis por **120 minutos contínuos** (2 horas), dispensando trocas frequentes.
 
-## 4\. Lista de Materiais (BOM) Consolidada
+## 5\. Lista de Materiais (BOM) Consolidada
 
 | Item | Especificação Técnica |
 | :---- | :---- |
