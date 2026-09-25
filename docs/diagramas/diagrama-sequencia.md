@@ -168,4 +168,4 @@ OBS: Todos os diagramas foram realizados utilizando o canva
 |1.2| 13/09/2026 | Ajusta imagens e tags | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)| [Davi Pierre](https://github.com/DaviPierre) |
 |1.3| 14/09/2026 | ajusta imagem final | [Guilherme Silva](https://gitlab.com/GuiDutra21) [Julio Roberto](https://gitlab.com/JulioR2022)| [Davi Pierre](https://github.com/DaviPierre) |
 | 1.4| 14/09/2026 | Padronização de legendas de figuras e tabelas | Laís Soares | [Davi Pierre](https://github.com/DaviPierre) |
-| 1.5| 23/09/2026 | Adiciona bibliografia | [Guilherme Silva](https://gitlab.com/GuiDutra21)
+| 1.5| 23/09/2026 | Adiciona bibliografia | [Guilherme Silva](https://gitlab.com/GuiDutra21) | Laís Soares
