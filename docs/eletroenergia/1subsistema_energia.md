@@ -158,6 +158,12 @@ Com base nos cálculos de capacidade, o tempo de operação (autonomia) foi dime
 | Capacitores de Filtro | Eletrolíticos de 2200µF (Ponte H) e Cerâmicos de 100nF (Motores). |
 | Regulador de Lógica | CI Regulador Linear (LM2596) para rebaixar a tensão da lógica.  |
 | MOSFET IRF9540 | Realocado exclusivamente para proteção de polaridade na linha do microcontrolador. |
+/// caption | <
+**Tabela 1** — Bill of Materials
+///
+/// caption
+Fonte: Elaborado pelos autores(2026).
+///
 
 ## Histórico de versão
 
@@ -165,4 +171,4 @@ Com base nos cálculos de capacidade, o tempo de operação (autonomia) foi dime
 | --- | --- | --- | --- | --- |
 |1.0| 24/09/2026 | Elaboração do documento |  Ian Lima  |  |
 |2.0| 24/09/2026 | Adição de vídeo embed e cálculos do 50%, formatação de cálculos | Rodrigo Orlandi | |
-|2.1| 24/09/2026 | Adição de diagrama 1| Rodrigo Orlandi | |
+|2.1| 24/09/2026 | Adição de diagrama 1| Rodrigo Orlandi |  Laís Soares |

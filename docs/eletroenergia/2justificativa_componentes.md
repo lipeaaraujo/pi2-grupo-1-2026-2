@@ -20,6 +20,12 @@ Para o acionamento, selecionou-se o módulo BTS7960. Com uma capacidade nominal 
 | :---- | :---- | :---- | :---- |
 | Motor RS-550 | Corrente de Stall | 28.2 A | N/A |
 | Driver BTS7960 | Corrente Contínua | 28.2 A (Pico Stall) | 43 A |
+/// caption | <
+Tabela 1 — Componentes Motor e Driver
+///
+/// caption
+Fonte: Elaborado pelos autores (2026).
+///
 
 # 3\. Fonte de Energia e Cabeamento
 
@@ -64,4 +70,4 @@ A alimentação do microcontrolador e dos sensores é fisicamente isolada da lin
 
 | Versão | Data | Descrição | Autor | Revisor | 
 | --- | --- | --- | --- | --- |
-|1.0| 24/09/2026 | Elaboração do documento |  Ian Lima  |  |
+|1.0| 24/09/2026 | Elaboração do documento |  Ian Lima  | Laís Soares |
