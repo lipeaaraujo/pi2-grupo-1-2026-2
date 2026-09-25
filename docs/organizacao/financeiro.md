@@ -84,7 +84,9 @@ Com um total de 25 pessoas, cada integrante deve ter pago cerca de ***R$54.59***
 
 ## Bibliografia
 
-> ATLASSIAN. O que é brainstorming? Disponível em: <https://www.atlassian.com/br/work-management/project-collaboration/brainstorming>. Acesso em: 01 set. 2026.
+> PAES, Laís Cecília Soares. PI2 Tesouraria. [Planilha eletrônica]. 2026. Disponível em: https://docs.google.com/spreadsheets/d/1bebfmcLdrtERr1LYUlhP8u-QI80hvRK58oVOcVcLK1M/edit?usp=sharing . Acesso em: 25 set. 2026.
+
+> GRUPO 03 - ROBÔ DE CARGA. Análise financeira. [S. l.], 2026. Disponível em: https://robo-de-carga-22700a.gitlab.io/Geral/analise-financeira/. Acesso em: 25 set. 2026.
 
 ## Histórico de Versões
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
