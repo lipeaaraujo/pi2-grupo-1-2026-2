@@ -28,6 +28,17 @@ $$I_{\text{total}}\approx2\cdot55\ \text{A}=110\ \text{A}$$
 
 Esses valores são estimativas de pico, não medições diretas a $12\ \text{V}$ nem correntes contínuas. A corrente real dependerá da queda de tensão da bateria, dos cabos e da ponte H. Para dimensionar o sistema, precisamos verificar a capacidade de pico por canal da ponte H e prever proteção contra travamento prolongado.
 
+O diagrama na figura a seguir representa os testes realizados no motor.
+
+![Mensagem sincrona](diagrama_50.jpeg){: .center}
+
+/// caption | <
+**Figura 1** — Diagrama da estrutura de testes. 
+///
+/// caption
+Fonte: elaborado por Marcos Antonio.
+///
+
 
 O vídeo a seguir demonstra testes realizados pela equipe com um motor RS-550.
 <iframe 
@@ -54,7 +65,7 @@ Para viabilizar esta arquitetura sem perdas térmicas ou ineficiência de conver
 ![Mensagem sincrona](diagrama_de_blocos.jpeg){: .center}
 
 /// caption | <
-**Figura 1** — Diagrama de Blocos. 
+**Figura 2** — Diagrama de Blocos. 
 ///
 /// caption
 Fonte: elaborado por Ian Lima.
@@ -114,3 +125,4 @@ Com base nos cálculos de capacidade, o tempo de operação (autonomia) foi dime
 | --- | --- | --- | --- | --- |
 |1.0| 24/09/2026 | Elaboração do documento |  Ian Lima  |  |
 |2.0| 24/09/2026 | Adição de vídeo embed e cálculos do 50%, formatação de cálculos | Rodrigo Orlandi | |
+|2.1| 24/09/2026 | Adição de diagrama 1| Rodrigo Orlandi | |
