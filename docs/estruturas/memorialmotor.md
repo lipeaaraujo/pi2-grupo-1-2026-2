@@ -440,3 +440,4 @@ Entre seis alternativas avaliadas, apenas duas atenderam simultaneamente aos cri
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.0 | 24/09/2026 | Porte do pdf para md | [Laís Cecília](https://gitlab.com/laisczt) | |
+| 1.1 | 24/09/2026 | Cálculos LaTeX arrumados | [Laís Cecília](https://gitlab.com/laisczt) | |
