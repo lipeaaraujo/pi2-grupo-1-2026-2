@@ -18,6 +18,14 @@ A solução de locomoção do robô foi projetada para mitigar falhas comuns em 
 
 O sistema motriz é composto por dois motores RS 550DC 12V de 19000 RPM, equipados com redução planetária própria. O torque nominal do motor é de 24 N/m.
 
+![Rodas no CAD](../assets/rodas.jpg)
+/// caption | <
+**Figura 1** — Roda no CATIA
+///
+/// caption
+Fonte: Elaborado pelos autores (2026).
+///
+
 Com a rotação nominal de 350 RPM ( ~36,65 rad/s), a velocidade base em uma relação de 1:1 seria de 0,916 m/s. Para atingir a meta operacional de 1,0 m/s, a transmissão por corrente ASA 25 foi dimensionada com um overdrive de k ~ 1,09. Este multiplicador é obtido através de um par de engrenagens simples.
 
 | Parâmetro                              | Unidade | Valor Nominal |
@@ -83,3 +91,4 @@ Fonte: Elaborado pelos autores (2026).
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.0 | 24/09/2026 | Porte do docx para md | [Laís Cecília](https://gitlab.com/laisczt) | |
+| 1.1 | 24/09/2026 | Foto das rodas | [Laís Cecília](https://gitlab.com/laisczt) | |
