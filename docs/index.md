@@ -1,6 +1,6 @@
 # Introdução
 
-Página dedicada à documentação dos artefatos de software do grupo 01 da disciplina de Projeto Integrador II do semestre de 2026.2 na UnB, campus FCTE.
+Página dedicada à documentação dos artefatos de estrutura, eletroenergia e software do grupo 01 da disciplina de Projeto Integrador II do semestre de 2026.2 na UnB, campus FCTE.
 
 O projeto trata-se na elaboração de uma plataforma autônoma para uma competição de sumô entre robôs, onde o objetivo é empurrar o adversário para fora dos limites estabelecido pelas regras.
 
@@ -8,6 +8,10 @@ O projeto trata-se na elaboração de uma plataforma autônoma para uma competi�
 - [Regras da competição](./assets/Regras - Desafio Sumô de Robôs.pdf)
 - [Gitlab - Projeto Integrador II](https://gitlab.com/unb-esw/fga-pi2)
 - [Gitlab - Grupo 01](https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01)
+
+## Relatórios
+
+- [Ponto de Controle 1](relatorios/pc1.md)
 
 ## Integrantes
 
@@ -135,10 +139,31 @@ O projeto trata-se na elaboração de uma plataforma autônoma para uma competi�
     <img src="https://secure.gravatar.com/avatar/77277c8b87f5f0349964e2d252e4f8f527fd237a14c178b564da0bdf112259ec?s=128&amp;d=identicon" alt="Foto de Julio Roberto">
     <div><strong>Julio Roberto</strong><span>@JulioR2022</span></div>
   </a>
+  </a>
+    <a class="participant" href="https://gitlab.com/samuelcamposrocha5" target="_blank" rel="noopener noreferrer">
+    <img src="https://secure.gravatar.com/avatar/9d02f6a8e8048dc0a7759e8c1385eca8ee0ce9588e88d4a9fce4f2fa91cc004d?s=1600&amp;d=identicon" alt="Foto de Samuel Campos Rocha">
+    <div><strong>Samuel Campos Rocha</strong><span>@samuelcamposrocha5</span></div>
+  </a>
 </div>
+
+### Integrantes sem GitLab
+
+<div class="large">
+<ul>
+<li> Daniel Ribeiro Gonçalves
+<li> Katharyna Lisboa Dias
+<li> Valentina Brigido Gibson
+<li> Matheus Antônio Ferreira Sales
+<li> Angelo Gabriel de Andrade dos Santos
+<li> Ian Lima
+</ul>
+</div>
+
+
 
 ## Histórico de versão
 
-| Data | Versão | Descrição | Autor |
-| --- | --- | --- | --- |
-| 01/09/2026 | 1.0 | Criação da introdução e da lista de integrantes | [Felipe Amorim](https://gitlab.com/lipeaaraujo) |
+| Data | Versão | Descrição | Autor | Revisor
+| --- | --- | --- | --- | --- |
+| 01/09/2026 | 1.0 | Criação da introdução e da lista de integrantes | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | Laís Soares
+| 23/09/2026 | 1.1 | Adição de integrantes sem GitLab e link pro relatório | Laís Soares |
