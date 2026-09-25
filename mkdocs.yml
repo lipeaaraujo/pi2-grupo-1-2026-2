@@ -3,6 +3,7 @@ site_url: https://software-be27af.gitlab.io
 repo_url: https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01/software/
 theme:
   name: shadcn
+  custom_dir: overrides
   katex_options: {}
 
 markdown_extensions:
