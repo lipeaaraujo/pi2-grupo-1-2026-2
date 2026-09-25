@@ -35,7 +35,11 @@ nav:
     - Escolha do motor: estruturas/memorialmotor.md
     - Relatório conjunto roda-pneu: estruturas/relatorio-roda-pneu.md
   - Eletroenergia:
-    - Cálculos de energia: eletroenergia/calculos-de-energia.md
+    - Subsistema de Energia: eletroenergia/1subsistema_energia.md
+    - Justificativa de Componentes: eletroenergia/2justificativa_componentes.md
+    - Mitigação e Dimensionamento Potencial: eletroenergia/3mitigacao_dimensionamento_potencia.md
+    - Dimensionamento Energético: eletroenergia/4dimensionamento_energetico.md
+    - Cálculos de energia: eletroenergia/5calculos-de-energia.md
   - Software:
     - Elicitação de Requisitos:
       - Brainstorming:
