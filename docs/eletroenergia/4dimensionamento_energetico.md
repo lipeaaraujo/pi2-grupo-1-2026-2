@@ -1,6 +1,6 @@
 # Documento de Dimensionamento Energético e Elétrico: Robô Sumô 3kg
 
-Este relatório consolida as especificações elétricas, o dimensionamento de energia e as análises de viabilidade para a montagem de um robô de sumô autônomo da categoria 3kg, operando com motores RS550 sob limitação de 50% da potência.
+Este relatório consolida as especificações elétricas, o dimensionamento de energia e as análises de viabilidade para a montagem de um robô de sumô autônomo da categoria 3kg, operando com motores RS550 [sob limitação de 50% da potência]((./1subsistema_energia.md#21-explicação-de-50-da-potência)).
 
 # 1\. Lista de Componentes Consolidada
 

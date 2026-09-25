@@ -10,7 +10,7 @@ Como o combate autônomo de robôs impõe desafios técnicos ao hardware, durant
 
 ## Objetivos
 
-O objetivo é atestar a viabilidade técnica e a segurança do estágio de potência do chassi. Portanto, busca-se demonstrar, por meio de cálculos elétricos, que a arquitetura suporta as correntes de rotor bloqueado (stall current) e atenua interferências de alta frequência, o que assegura a estabilidade do microcontrolador durante os embates.
+O objetivo é atestar a viabilidade técnica e a segurança do estágio de potência do chassi. Portanto, busca-se demonstrar, por meio de cálculos elétricos, que a arquitetura suporta as correntes de motor bloqueado (stall current) e atenua interferências de alta frequência, o que assegura a estabilidade do microcontrolador durante os embates.
 
 ## Supressão de Ruído Eletromagnético (EMI)
 
@@ -109,7 +109,7 @@ Em vez de adicionar componentes externos extras, o projeto apoia-se na arquitetu
 
 ## Dimensionamento Analítico da Malha de Potência
 
-O cenário de maior demanda de potência ocorre no embate frontal, momento em que o robô empurra o adversário e as rodas travam contra o piso. Esse estado mecânico recebe o nome de "Rotor Bloqueado" ou Stall.
+O cenário de maior demanda de potência ocorre no embate frontal, momento em que o robô empurra o adversário e as rodas travam contra o piso. Esse estado mecânico recebe o nome de "Motor Bloqueado" ou Stall.
 
 ### Cálculo 4: Corrente de Travamento (Stall Current)
 Nesse instante de contato, a rotação do eixo zera, o que anula a força contra-eletromotriz que aliviava o circuito. A demanda de energia passa a obedecer à resistência dos fios de cobre do motor. Conforme o documento Lei de Ohm [8], a corrente elétrica é diretamente proporcional à tensão e inversamente proporcional à resistência.
