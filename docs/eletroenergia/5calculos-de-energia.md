@@ -13,7 +13,7 @@ Este documento detalha os cálculos de energia para o dimensionamento das bateri
 | Sensor Laser VL53L1X   | 3x             | Lógica       | 3V a 5V                   | 35 mA              | \-                            |
 | Processador ESP32-S3   | 1x             | Lógica       | 3,0V a 3,6V               | ~240 mA            | \-                            |
 | Multiplexador TCA9548A | 1x             | Lógica       | 1,65V a 5,5V              | ~1 mA              | \-                            |
-| Optoacoplador PC817    | 1x             | Lógica       | 3V a 5V                   | ~10 mA             | \-                            |
+| Optoacoplador PC817    | 8x             | Lógica       | 3V a 5V                   | ~10 mA             | \-                            |
 /// caption | <
 **Tabela 1** — Especificacoes dos componentes
 ///
