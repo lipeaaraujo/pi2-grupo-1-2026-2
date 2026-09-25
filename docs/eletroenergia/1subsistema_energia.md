@@ -64,10 +64,48 @@ Para viabilizar esta arquitetura sem perdas térmicas ou ineficiência de conver
 
 ## 3\. Diagrama de Blocos
 
+As figuras 2-6 a seguir representam o diagrama de blocos e os diferentes diagramas unifilares respectivos à estrutura eletrônica do robô. A seção a seguir, Justificativas e Dimensionamento, entra em detalhes sobre as escolhas tomadas.
+
 ![Mensagem sincrona](diagrama_de_blocos.jpeg){: .center}
 
 /// caption | <
 **Figura 2** — Diagrama de Blocos. 
+///
+/// caption
+Fonte: elaborado por Ian Lima.
+///
+
+![Mensagem sincrona](alimentacao_logica.png){: .center}
+
+/// caption | <
+**Figura 3** — Alimentação lógica do circuito. 
+///
+/// caption
+Fonte: elaborado por Ian Lima.
+///
+
+![Mensagem sincrona](alimentacao_potencia.png){: .center}
+
+/// caption | <
+**Figura 4** — Alimentação de potência do circuito. 
+///
+/// caption
+Fonte: elaborado por Ian Lima.
+///
+
+![Mensagem sincrona](atuadores.png){: .center}
+
+/// caption | <
+**Figura 5** — Estrutura dos atuadores no circuito. 
+///
+/// caption
+Fonte: elaborado por Ian Lima.
+///
+
+![Mensagem sincrona](sensoriamento.png){: .center}
+
+/// caption | <
+**Figura 6** — Estrutura dos sensores no circuito. 
 ///
 /// caption
 Fonte: elaborado por Ian Lima.
