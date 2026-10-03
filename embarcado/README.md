@@ -1,53 +1,40 @@
-| Supported Targets | ESP32 | ESP32-C2 | ESP32-C3 | ESP32-C5 | ESP32-C6 | ESP32-C61 | ESP32-H2 | ESP32-H21 | ESP32-H4 | ESP32-P4 | ESP32-S2 | ESP32-S3 | Linux |
-| ----------------- | ----- | -------- | -------- | -------- | -------- | --------- | -------- | --------- | -------- | -------- | -------- | -------- | ----- |
+# Firmware do robô de sumô
 
-# Hello World Example
+Firmware em ESP-IDF (v6.0) para o robô de sumô do grupo 01 — PI2 / FGA-UnB.
 
-Starts a FreeRTOS task to print "Hello World".
+O hardware (sensores, ponte H, pinagem) ainda não está definido: este repositório contém apenas a fundação arquitetural.
 
-(See the README.md file in the upper level 'examples' directory for more information about examples.)
+## Como compilar e executar
 
-## How to use example
+Com o ambiente do ESP-IDF ativado (`export.sh` ou o `activate_idf_*.sh` do EIM):
 
-Follow detailed instructions provided specifically for this example.
-
-Select the instructions depending on Espressif chip installed on your development board:
-
-- [ESP32 Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/stable/get-started/index.html)
-- [ESP32-S2 Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/get-started/index.html)
-
-
-## Example folder contents
-
-The project **hello_world** contains one source file in C language [hello_world_main.c](main/hello_world_main.c). The file is located in folder [main](main).
-
-ESP-IDF projects are built using CMake. The project build configuration is contained in `CMakeLists.txt` files that provide set of directives and instructions describing the project's source files and targets (executable, library, or both).
-
-Below is short explanation of remaining files in the project folder.
-
-```
-├── CMakeLists.txt
-├── pytest_hello_world.py      Python script used for automated testing
-├── main
-│   ├── CMakeLists.txt
-│   └── hello_world_main.c
-└── README.md                  This is the file you are currently reading
+```bash
+idf.py build          # compila
+idf.py flash          # grava na placa (porta detectada automaticamente, ou -p /dev/ttyUSB0)
+idf.py monitor        # abre o monitor serial (sair: Ctrl+])
+idf.py flash monitor  # grava e já abre o monitor
+idf.py fullclean      # apaga build/ por completo
 ```
 
-For more information on structure and contents of ESP-IDF projects, please refer to Section [Build System](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/build-system.html) of the ESP-IDF Programming Guide.
+Configurações padrão ficam em `sdkconfig.defaults` (versionado). O `sdkconfig` gerado e a pasta `build/` não são versionados.
 
-## Troubleshooting
+## Arquitetura
 
-* Program upload failure
+```text
+main ──► application ──► board
+                     ├─► interfaces   (contratos: motor, sensores)
+                     └─► infrastructure/{logging, events}
+```
 
-    * Hardware connection is not correct: run `idf.py -p PORT monitor`, and reboot your board to see if there are any output logs.
-    * The baud rate for downloading is too high: lower your baud rate in the `menuconfig` menu, and try again.
+| Componente | Responsabilidade | Não deve conter |
+| --- | --- | --- |
+| `main` | Composition root: só chama `application_init()` e `application_start()`. | Lógica do robô, acesso a hardware. |
+| `application` | Inicialização, lógica de alto nível, criação das tasks, coordenação de sensores e atuadores. | Acesso direto a GPIO/I2C/SPI/PWM. |
+| `board` | Pinagem, barramentos e hardware compartilhado da placa. | Lógica de controle ou estratégia. |
+| `interfaces` | Contratos (`motor_t`, `distance_sensor_t`, `boundary_sensor_t`) independentes do hardware. | Implementações concretas. |
+| `infrastructure/logging` | Convenção de logging sobre `ESP_LOGx`. | Framework de logging próprio. |
+| `infrastructure/events` | Canais de comunicação entre tasks (queues, notifications, event groups). | Event bus genérico, lógica de controle. |
 
-## Technical support and feedback
+Drivers concretos (ex.: ponte H escolhida) devem implementar as structs de `interfaces` e ser injetados na `application`.
 
-Please use the following feedback channels:
-
-* For technical queries, go to the [esp32.com](https://esp32.com/) forum
-* For a feature request or bug report, create a [GitHub issue](https://github.com/espressif/esp-idf/issues)
-
-We will get back to you as soon as possible.
+Cada componente declara suas dependências no próprio `CMakeLists.txt` (`REQUIRES`/`PRIV_REQUIRES`). O projeto usa `MINIMAL_BUILD`, então toda dependência precisa ser explícita.
