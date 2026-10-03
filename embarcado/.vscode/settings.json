@@ -23,14 +23,12 @@
     "board/esp32-wrover-kit-3.3v.cfg"
   ],
   "idf.port": "detect",
-  "idf.currentSetup": "/home/lipeaaraujo/.espressif/v6.0.2/esp-idf",
   "idf.customExtraVars": {
     "IDF_TARGET": "esp32"
   },
-  "clangd.path": "/home/lipeaaraujo/.espressif/tools/esp-clang/esp-20.1.1_20250829/esp-clang/bin/clangd",
   "clangd.arguments": [
     "--background-index",
     "--query-driver=**",
-    "--compile-commands-dir=/home/lipeaaraujo/Workspace/software/bumblebee/embarcado-bumblebee/build"
+    "--compile-commands-dir=${workspaceFolder}/build"
   ]
 }
