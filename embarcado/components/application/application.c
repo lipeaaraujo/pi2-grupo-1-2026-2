@@ -1,17 +1,77 @@
 #include "application.h"
 #include "board.h"
+#include "boundary_sensor.h"
+#include "distance_sensor.h"
 #include "esp_check.h"
 #include "events.h"
 #include "logging.h"
+#include "mock_boundary_sensor.h"
+#include "mock_distance_sensor.h"
+#include "mock_motor.h"
+#include "motor.h"
+
+#define DISTANCE_SENSOR_COUNT 3 
+#define BOUNDARY_SENSOR_COUNT 5 
 
 static const char *TAG = "application";
+
+static motor_t s_motor;
+static distance_sensor_t s_distance_sensors[DISTANCE_SENSOR_COUNT];
+static boundary_sensor_t s_boundary_sensors[BOUNDARY_SENSOR_COUNT];
+
+static mock_motor_t s_mock_motor;
+static mock_distance_sensor_t s_mock_distance_sensors[DISTANCE_SENSOR_COUNT];
+static mock_boundary_sensor_t s_mock_boundary_sensors[BOUNDARY_SENSOR_COUNT];
+
+static esp_err_t run_simulation_check(void)
+{
+    uint16_t distance_mm = 0;
+    bool on_boundary = false;
+
+    s_mock_distance_sensors[0].distance_mm = 250;
+    s_mock_distance_sensors[1].distance_mm = 1200;
+    s_mock_boundary_sensors[1].on_boundary = true;
+
+    for (int i = 0; i < DISTANCE_SENSOR_COUNT; i++) {
+        ESP_RETURN_ON_ERROR(distance_sensor_read_mm(&s_distance_sensors[i], &distance_mm), TAG,
+                            "Falha ao ler o sensor de distância %d", i);
+        if (distance_mm == DISTANCE_SENSOR_NO_TARGET) {
+            ESP_LOGI(TAG, "Sensor de distância %d: nada detectado", i);
+        } else {
+            ESP_LOGI(TAG, "Sensor de distância %d: %u mm", i, distance_mm);
+        }
+    }
+
+    for (int i = 0; i < BOUNDARY_SENSOR_COUNT; i++) {
+        ESP_RETURN_ON_ERROR(boundary_sensor_is_on_boundary(&s_boundary_sensors[i], &on_boundary), TAG,
+                            "Falha ao ler o sensor de borda %d", i);
+        ESP_LOGI(TAG, "Sensor de borda %d: %s", i, on_boundary ? "sobre a borda" : "dentro do dohyo");
+    }
+
+    ESP_RETURN_ON_ERROR(motor_set_speed(&s_motor, 60, -60), TAG, "Falha ao comandar os motores");
+    ESP_LOGI(TAG, "Motores: esq=%d dir=%d", s_mock_motor.left, s_mock_motor.right);
+
+    ESP_RETURN_ON_FALSE(motor_set_speed(&s_motor, MOTOR_SPEED_MAX + 1, 0) == ESP_ERR_INVALID_ARG,
+                        ESP_FAIL, TAG, "Velocidade fora da faixa deveria ser rejeitada");
+
+    ESP_RETURN_ON_ERROR(motor_stop(&s_motor), TAG, "Falha ao parar os motores");
+    ESP_LOGI(TAG, "Motores: %s", s_mock_motor.stopped ? "parados" : "em movimento");
+
+    return ESP_OK;
+}
 
 esp_err_t application_init(void)
 {
     // TODO: Inicializar o logging, a placa e os eventos, e retornar erro se algum deles falhar.
 
-    // TODO: Inicializar os drivers concretos (motor, sensores) quando o hardware for definido,
-    //       e guardar as instâncias como motor_t / distance_sensor_t / boundary_sensor_t.
+    // TODO: Trocar os mocks pelos drivers concretos (motor, sensores) quando o hardware for definido.
+    s_motor = mock_motor_create(&s_mock_motor);
+    for (int i = 0; i < DISTANCE_SENSOR_COUNT; i++) {
+        s_distance_sensors[i] = mock_distance_sensor_create(&s_mock_distance_sensors[i]);
+    }
+    for (int i = 0; i < BOUNDARY_SENSOR_COUNT; i++) {
+        s_boundary_sensors[i] = mock_boundary_sensor_create(&s_mock_boundary_sensors[i]);
+    }
 
     ESP_LOGI(TAG, "Aplicação inicializada");
     return ESP_OK;
@@ -21,6 +81,8 @@ esp_err_t application_start(void)
 {
     // TODO: Criar a task principal de controle
     // TODO: Implementar a espera dos 5 s obrigatórios do início da luta antes de liberar os motores.
+
+    ESP_RETURN_ON_ERROR(run_simulation_check(), TAG, "Falha na verificação simulada");
 
     ESP_LOGI(TAG, "Aplicação iniciada");
     return ESP_OK;
