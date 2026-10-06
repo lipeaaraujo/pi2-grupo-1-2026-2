@@ -10,11 +10,11 @@
 #include "esp_log.h"
 #include "esp_check.h"
 #include "driver/i2c_master.h"
-#include "vl53l1x.h"
+#include "sensor_distancia.h"
 
 static const char *TAG = "sensor_distancia";
 
-int sensor_distancia_iniciado = 0;
+static int sensor_distancia_iniciado = 0;
 
 #define I2C_PORT_NUM 0
 #define I2C_SPEED_HZ 400000
@@ -32,12 +32,6 @@ int sensor_distancia_iniciado = 0;
 #define SENSOR_3_I2C_SDA_GPIO 13
 #define SENSOR_3_VL53L1X_ADDR_7BIT 0x2B
 
-
-typedef struct
-{
-    vl53l1x_t *configuracao;
-    int modo_de_distancia;
-} sensor_distancia_t;
 
 /**
 * Inicia um sensor.

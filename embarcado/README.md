@@ -25,6 +25,7 @@ Configurações padrão ficam em `sdkconfig.defaults` (versionado). O `sdkconfig
 main ──► application ──► board
                      ├─► interfaces   (contratos: motor, sensores)
                      ├─► mocks        (implementações falsas dos contratos)
+                     ├─► drivers/*    (implementações reais dos contratos)
                      └─► infrastructure/{logging, events}
 ```
 
@@ -35,6 +36,7 @@ main ──► application ──► board
 | `board` | Pinagem, barramentos e hardware compartilhado da placa. | Lógica de controle ou estratégia. |
 | `interfaces` | Contratos (`motor_t`, `distance_sensor_t`, `boundary_sensor_t`) independentes do hardware. | Implementações concretas. |
 | `mocks` | Motor e sensores falsos que implementam `interfaces`, para simular o robô sem hardware. | Lógica de controle, acesso a hardware. |
+| `drivers/*` | Um componente por driver de hardware (ex.: `drivers/vl53l1x`). | Lógica de controle ou estratégia. |
 | `infrastructure/logging` | Convenção de logging sobre `ESP_LOGx`. | Framework de logging próprio. |
 | `infrastructure/events` | Canais de comunicação entre tasks (queues, notifications, event groups). | Event bus genérico, lógica de controle. |
 
