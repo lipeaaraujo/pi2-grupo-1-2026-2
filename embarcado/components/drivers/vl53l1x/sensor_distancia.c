@@ -1,6 +1,6 @@
 /** Simplifica o uso do driver do sensor vl53l1x para devs sem conhecimento de embarcados.
 * Autores: Raphael Mendes da Silva e Maria Eduarda Barbosa Santos
-* 
+*
 */
 
 #include <stdio.h>
@@ -9,77 +9,78 @@
 #include "freertos/task.h"
 #include "esp_log.h"
 #include "esp_check.h"
-#include "driver/i2c_master.h"
 #include "sensor_distancia.h"
+#include "board.h"
 
 static const char *TAG = "sensor_distancia";
 
 static int sensor_distancia_iniciado = 0;
 
-#define I2C_PORT_NUM 0
-#define I2C_SPEED_HZ 400000
-
-
-#define SENSOR_1_I2C_SCL_GPIO 18
-#define SENSOR_1_I2C_SDA_GPIO 17
-#define SENSOR_1_VL53L1X_ADDR_7BIT 0x29
-
-#define SENSOR_2_I2C_SCL_GPIO 16
-#define SENSOR_2_I2C_SDA_GPIO 15
-#define SENSOR_2_VL53L1X_ADDR_7BIT 0x2A
-
-#define SENSOR_3_I2C_SCL_GPIO 14
-#define SENSOR_3_I2C_SDA_GPIO 13
-#define SENSOR_3_VL53L1X_ADDR_7BIT 0x2B
-
+static esp_err_t selecionar_sensor(const sensor_distancia_t *sensor)
+{
+    if (sensor == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+    return board_mux_selecionar_canal(sensor->canal_mux);
+}
 
 /**
 * Inicia um sensor.
-* sensor_distancia_t sensor1 = sensor_distancia_iniciar();
-* sensor_distancia_t sensor2 = sensor_distancia_iniciar();
+* sensor_distancia_t sensor1 = sensor_distancia_iniciar_sensor(BOARD_MUX_CANAL_SENSOR_ESQUERDO);
 */
 
 
 
-/** Inicia um sensor de distância VL53L1X manualmente. Não recomendada para quem não ter noção de programação embarcada.
-*
+/** Inicia um sensor de distância VL53L1X pelo canal do multiplexador.
+* Seleciona o canal no TCA9548A e inicializa o VL53L1X (sempre 0x29).
 */
-sensor_distancia_t sensor_distancia_iniciar_sensor(int sda_gpio, int scl_gpio, int endereco_i2c_sensor) {
-    i2c_master_bus_config_t bus_cfg = {
-        .i2c_port = I2C_PORT_NUM,
-        .sda_io_num = sda_gpio,
-        .scl_io_num = scl_gpio,
-        .clk_source = I2C_CLK_SRC_DEFAULT,
-        .glitch_ignore_cnt = 7,
-        .flags.enable_internal_pullup = true,
-    };
+sensor_distancia_t sensor_distancia_iniciar_sensor(uint8_t canal_mux) {
+    sensor_distancia_t sensor = {0};
+    sensor.canal_mux = canal_mux;
 
-    i2c_master_bus_handle_t bus = NULL;
-    ESP_ERROR_CHECK(i2c_new_master_bus(&bus_cfg, &bus));
+    ESP_ERROR_CHECK(board_mux_selecionar_canal(canal_mux));
+
+    i2c_master_bus_handle_t bus = board_i2c_bus();
+    if (bus == NULL) {
+        ESP_LOGE(TAG, "Barramento I2C não inicializado. Chame board_init() antes.");
+        abort();
+    }
 
     vl53l1x_t *sensor_config = (vl53l1x_t*) calloc(1, sizeof(vl53l1x_t));
-    ESP_ERROR_CHECK(vl53l1x_init(sensor_config, bus, endereco_i2c_sensor));
+    if (sensor_config == NULL) {
+        ESP_LOGE(TAG, "Falha ao alocar configuração do sensor (canal %u)", canal_mux);
+        abort();
+    }
+    ESP_ERROR_CHECK(vl53l1x_init(sensor_config, bus, BOARD_VL53L1X_ADDR));
 
     uint16_t id = 0;
     ESP_ERROR_CHECK(vl53l1x_get_sensor_id(sensor_config, &id));
-    ESP_LOGI(TAG, "Sensor 0x%04X inicializado!", id);
+    ESP_LOGI(TAG, "Sensor do canal %u com ID 0x%04X inicializado!", canal_mux, id);
 
     ESP_ERROR_CHECK(vl53l1x_sensor_init(sensor_config));
-    return (sensor_distancia_t){sensor_config, 0};
+
+    sensor.configuracao = sensor_config;
+    sensor.modo_de_distancia = 0;
+    return sensor;
 }
 
 /**
 * Inicia os 3 sensores de distância VL53L1X já com os argumentos definidos
+* Ordem do vetor: [ESQUERDO, FRONTAL, DIREITO].
 * Retorna os sensores inicalizados ou NULL se já tiver sido inicializado.
  */
 sensor_distancia_t* sensor_distancia_iniciar_sensores(void) {
     if (!sensor_distancia_iniciado)
     {
-        sensor_distancia_t *sensores = (sensor_distancia_t*) malloc(sizeof(sensor_distancia_t)*3);
-        sensores[0] = sensor_distancia_iniciar_sensor(SENSOR_1_I2C_SDA_GPIO, SENSOR_1_I2C_SCL_GPIO, SENSOR_1_VL53L1X_ADDR_7BIT);
-        sensores[1] = sensor_distancia_iniciar_sensor(SENSOR_2_I2C_SDA_GPIO, SENSOR_2_I2C_SCL_GPIO, SENSOR_2_VL53L1X_ADDR_7BIT);
-        sensores[2] = sensor_distancia_iniciar_sensor(SENSOR_3_I2C_SDA_GPIO, SENSOR_3_I2C_SCL_GPIO, SENSOR_3_VL53L1X_ADDR_7BIT);
-        
+        sensor_distancia_t *sensores = (sensor_distancia_t*) malloc(sizeof(sensor_distancia_t) * SENSOR_DISTANCIA_QUANTIDADE);
+        if (sensores == NULL) {
+            ESP_LOGE(TAG, "Falha ao alocar vetor de sensores");
+            abort();
+        }
+        sensores[SENSOR_DISTANCIA_ESQUERDO] = sensor_distancia_iniciar_sensor(BOARD_MUX_CANAL_SENSOR_ESQUERDO);
+        sensores[SENSOR_DISTANCIA_FRONTAL] = sensor_distancia_iniciar_sensor(BOARD_MUX_CANAL_SENSOR_FRONTAL);
+        sensores[SENSOR_DISTANCIA_DIREITO] = sensor_distancia_iniciar_sensor(BOARD_MUX_CANAL_SENSOR_DIREITO);
+
         sensor_distancia_iniciado = 1;
         return sensores;
     } else {
@@ -89,18 +90,25 @@ sensor_distancia_t* sensor_distancia_iniciar_sensores(void) {
 }
 
 
-/**Configura modos de distância e inicializa a 
+/**Configura modos de distância e inicializa a
 * Há 3 modos:
 * CURTO (modo 0): lê até ~1.3m.
 * MÉDIO (modo 1): lê até ~2.9m em ambientes escuros.
 * LONGO (modo 2): lê até ~4m em ambientes escuros.
 *
 * Não há um modo por padrão, a função é necessária ser chamada.
-* 
+*
 * Retorna 1 em sucesso, 0 caso o modo seja inválido.
 */
 int sensor_distancia_definir_modo_de_distancia(sensor_distancia_t *sensor, int modo) {
-    // TODO: ver valores de 
+    if (sensor == NULL || sensor->configuracao == NULL) {
+        return 0;
+    }
+    if (selecionar_sensor(sensor) != ESP_OK) {
+        ESP_LOGW(TAG, "Falha ao selecionar o canal %u do sensor", sensor->canal_mux);
+        return 0;
+    }
+    // TODO: ver valores de
     switch (modo) {
         case 0:
             //TODO
@@ -127,17 +135,21 @@ int sensor_distancia_definir_modo_de_distancia(sensor_distancia_t *sensor, int m
     return 1;
 }
 
-/** 
+/**
 * Começa a leitura de n sensores. Retorna 1 em sucesso, 0 em falha.
 */
 int sensor_distancia_iniciar_leitura(sensor_distancia_t *sensores, unsigned int n) {
     if (sensores == NULL)
     {
         ESP_LOGI(TAG, "Leitura não iniciada. Ponteiro é NULL!\n");
-        return 0;        
+        return 0;
     }
     for (unsigned int si = 0; si < n; si++)
     {
+        if (selecionar_sensor(&sensores[si]) != ESP_OK) {
+            ESP_LOGW(TAG, "Falha ao selecionar o canal %u do sensor %u", sensores[si].canal_mux, si);
+            return 0;
+        }
         ESP_ERROR_CHECK(vl53l1x_start((sensores+si)->configuracao));
     }
     return 1;
@@ -145,47 +157,54 @@ int sensor_distancia_iniciar_leitura(sensor_distancia_t *sensores, unsigned int 
 
 /**
 * Lê n amostras de distãncia do sensor e os filtra através de uma média móvel simples. Lê de acordo com as configurações dos modos de distância, mas permite personalizar a quantidade de amostras lidas.
-* 
+*
 * n_amostras: define quantidade de amostras a serem lidas. Isso afetará diretamente a precisão e o tempo de leitura. Quanto maior o número, mais tempo demora e mais preciso é.
-* 
-* Retorna: a média simples da distância, em milimetros. Retorna o valor máximo do unsigned int caso todas as leituras falhem.
+*
+* Retorna: a média simples da distância, em milimetros. Retorna SENSOR_DISTANCIA_SEM_LEITURA caso todas as leituras falhem.
 *
 */
 unsigned int sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostras)  { // é importante manter os valores pre-definidos no modo de distancia
-    unsigned int resultado = 0;
-    for (size_t amostra_i = 0; amostra_i < n_amostras ; amostra_i++)
+    if (sensor == NULL || sensor->configuracao == NULL || n_amostras <= 0) {
+        return SENSOR_DISTANCIA_SEM_LEITURA;
+    }
+    unsigned int soma = 0;
+    unsigned int validas = 0;
+    for (int amostra_i = 0; amostra_i < n_amostras; amostra_i++)
     {
-        vl53l1x_result_t r = {0};
-        esp_err_t err = vl53l1x_read(sensor->configuracao, &r, 200);
-        if (err == ESP_OK)
-        {
-            if (r.status == 0)
+        if (selecionar_sensor(sensor) != ESP_OK) {
+            ESP_LOGW(TAG, "Falha ao selecionar o canal %u do sensor", sensor->canal_mux);
+        } else {
+            vl53l1x_result_t r = {0};
+            esp_err_t err = vl53l1x_read(sensor->configuracao, &r, 200);
+            if (err == ESP_OK)
             {
-                ESP_LOGI(TAG, "dist=%u mm sigma=%u mm signal=%u kcps ambient=%u kcps",
-                         r.distance_mm, r.sigma_mm, r.signal_kcps, r.ambient_kcps);
-                         
-                resultado =+ r.distance_mm;
+                if (r.status == 0)
+                {
+                    ESP_LOGI(TAG, "dist=%u mm sigma=%u mm signal=%u kcps ambient=%u kcps",
+                             r.distance_mm, r.sigma_mm, r.signal_kcps, r.ambient_kcps);
+
+                    soma += r.distance_mm;
+                    validas++;
+                }
+                else
+                {
+                    ESP_LOGW(TAG, "invalid status=%u dist=%u mm", r.status, r.distance_mm);
+                }
             }
             else
             {
-                ESP_LOGW(TAG, "invalid status=%u dist=%u mm", r.status, r.distance_mm);
+                ESP_LOGW(TAG, "read failed: %s", esp_err_to_name(err));
             }
-        }
-        else
-        {
-            ESP_LOGW(TAG, "read failed: %s", esp_err_to_name(err));
         }
         vTaskDelay(pdMS_TO_TICKS(50));
     }
-    if (resultado == 0) {
-        resultado = -1;
-    } else {
-        resultado = resultado / n_amostras;
+    if (validas == 0) {
+        return SENSOR_DISTANCIA_SEM_LEITURA;
     }
-    return resultado;
+    return soma / validas;
 }
 
-/** 
+/**
 * Lê as amostras que o sensor capturou. Conforme o modo de distância escolhido, filtra n amostras para alcançar sempre cerca de 100ms.
 * Retorna o valor de distância tratado.
 */
@@ -209,7 +228,7 @@ unsigned int sensor_distancia_ler(sensor_distancia_t *sensor)
         break;
     }
     return resultado;
-    
+
 }
 
 /**
@@ -219,10 +238,14 @@ int sensor_distancia_parar_leitura(sensor_distancia_t *sensores, unsigned int n)
     if (sensores == NULL)
     {
         ESP_LOGI(TAG, "Leitura não iniciada. Ponteiro é NULL!\n");
-        return 0;        
+        return 0;
     }
     for (unsigned int pli = 0; pli < n; pli++)
     {
+        if (selecionar_sensor(&sensores[pli]) != ESP_OK) {
+            ESP_LOGW(TAG, "Falha ao selecionar o canal %u do sensor %u", sensores[pli].canal_mux, pli);
+            return 0;
+        }
         ESP_ERROR_CHECK(vl53l1x_stop((sensores+pli)->configuracao));
     }
     return 1;
@@ -232,9 +255,13 @@ int sensor_distancia_parar_leitura(sensor_distancia_t *sensores, unsigned int n)
 *Limpa os n sensores.
 */
 void sensor_distancia_liberar(sensor_distancia_t *sensores, unsigned int n) {
+    if (sensores == NULL) {
+        return;
+    }
     for (unsigned int li = 0; li < n; li++)
     {
         free((sensores+li)->configuracao);
+        (sensores+li)->configuracao = NULL;
     }
     free(sensores);
 }

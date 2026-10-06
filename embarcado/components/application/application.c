@@ -62,7 +62,8 @@ static esp_err_t run_simulation_check(void)
 
 esp_err_t application_init(void)
 {
-    // TODO: Inicializar o logging, a placa e os eventos, e retornar erro se algum deles falhar.
+    ESP_RETURN_ON_ERROR(board_init(), TAG, "Falha ao inicializar a placa");
+    // TODO: Inicializar o logging e os eventos, e retornar erro se algum deles falhar.
 
     // TODO: Trocar os mocks pelos drivers concretos (motor, sensores) quando o hardware for definido.
     s_motor = mock_motor_create(&s_mock_motor);
