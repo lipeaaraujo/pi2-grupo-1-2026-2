@@ -12,7 +12,7 @@ O sensor VL53L1X foi escolhido como nosso sensor de distância. A escolha, integ
 
 ## Especificações Técnicas
 
-![sensor_distancia](img_sensor_distancia.png)
+![sensor_distancia](../../assets/sensor-VL53L1X.png)
 
 * **Tipo de sensor:** Laser VL53L1X
 * **Emissor Laser:** 940 nm (Classe 1)
