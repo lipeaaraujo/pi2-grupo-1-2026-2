@@ -42,4 +42,8 @@ main ──► application ──► board
 
 Drivers concretos (ex.: ponte H escolhida) devem implementar as structs de `interfaces` e ser injetados na `application`.
 
+Os [contratos e a preparação dos fakes](components/interfaces/README.md) detalham
+retornos, ciclo de vida, regras de acesso, cenários para os futuros testes e
+integrações ainda pendentes com a aplicação e os drivers.
+
 Cada componente declara suas dependências no próprio `CMakeLists.txt` (`REQUIRES`/`PRIV_REQUIRES`). O projeto usa `MINIMAL_BUILD`, então toda dependência precisa ser explícita.

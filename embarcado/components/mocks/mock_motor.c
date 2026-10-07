@@ -13,16 +13,16 @@ static esp_err_t mock_motor_set_speed(void *ctx, int left, int right)
     mock_motor_t *mock = ctx;
 
     mock->set_speed_calls++;
-    if (mock->error != ESP_OK) {
-        return mock->error;
-    }
     if (!speed_in_range(left) || !speed_in_range(right)) {
         return ESP_ERR_INVALID_ARG;
+    }
+    if (mock->error != ESP_OK) {
+        return mock->error;
     }
 
     mock->left = left;
     mock->right = right;
-    mock->stopped = false;
+    mock->stopped = (left == 0 && right == 0);
     ESP_LOGD(TAG, "set_speed(esq=%d, dir=%d)", left, right);
     return ESP_OK;
 }
