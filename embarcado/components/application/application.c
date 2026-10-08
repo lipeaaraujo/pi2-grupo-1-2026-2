@@ -10,8 +10,8 @@
 #include "mock_motor.h"
 #include "motor.h"
 
-#define DISTANCE_SENSOR_COUNT 3 
-#define BOUNDARY_SENSOR_COUNT 5 
+#define DISTANCE_SENSOR_COUNT 3
+#define BOUNDARY_SENSOR_COUNT 5
 
 static const char *TAG = "application";
 
@@ -62,8 +62,9 @@ static esp_err_t run_simulation_check(void)
 
 esp_err_t application_init(void)
 {
+    ESP_RETURN_ON_ERROR(logging_init(), TAG, "Falha ao inicializar o logging");
+    ESP_RETURN_ON_ERROR(events_init(), TAG, "Falha ao inicializar infra de eventos");
     ESP_RETURN_ON_ERROR(board_init(), TAG, "Falha ao inicializar a placa");
-    // TODO: Inicializar o logging e os eventos, e retornar erro se algum deles falhar.
 
     // TODO: Trocar os mocks pelos drivers concretos (motor, sensores) quando o hardware for definido.
     s_motor = mock_motor_create(&s_mock_motor);

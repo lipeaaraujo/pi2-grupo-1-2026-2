@@ -1,7 +1,6 @@
 #include "board.h"
 
 #include "esp_check.h"
-#include "logging.h"
 
 static const char *TAG = "board";
 
