@@ -37,5 +37,6 @@ config BUMBLEBEE_BOUNDARY_REVERSE_MS
         int "Tempo de ré ao detectar a borda (ms)"
         range 0 2000
         default 300
+        
 
 endmenu
