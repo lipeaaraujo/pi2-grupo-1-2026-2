@@ -16,7 +16,7 @@
 #include "esp_err.h"
 
 #define EVENTS_DISTANCE_SENSOR_COUNT 3
-#define EVENTS_BOUNDARY_SENSOR_COUNT 5
+#define EVENTS_BOUNDARY_SENSOR_COUNT 4
 
 /* Estados da Luta (EventGroup) */
 #define EVENTS_FIGHT_BIT_START_TRIGGER    (1 << 0) /* Largada*/

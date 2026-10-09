@@ -5,13 +5,13 @@
 #include "esp_check.h"
 #include "events.h"
 #include "logging.h"
-#include "mock_boundary_sensor.h"
 #include "mock_distance_sensor.h"
 #include "mock_motor.h"
 #include "motor.h"
+#include "tcrt5000.h"
 
-#define DISTANCE_SENSOR_COUNT 3
-#define BOUNDARY_SENSOR_COUNT 5
+#define DISTANCE_SENSOR_COUNT EVENTS_DISTANCE_SENSOR_COUNT
+#define BOUNDARY_SENSOR_COUNT EVENTS_BOUNDARY_SENSOR_COUNT
 
 static const char *TAG = "application";
 
@@ -21,7 +21,15 @@ static boundary_sensor_t s_boundary_sensors[BOUNDARY_SENSOR_COUNT];
 
 static mock_motor_t s_mock_motor;
 static mock_distance_sensor_t s_mock_distance_sensors[DISTANCE_SENSOR_COUNT];
-static mock_boundary_sensor_t s_mock_boundary_sensors[BOUNDARY_SENSOR_COUNT];
+
+/* Ordem dos índices: ver BOARD_BORDA_*_GPIO em board.h. */
+static tcrt5000_t s_borda[BOUNDARY_SENSOR_COUNT];
+static const gpio_num_t s_borda_gpio[BOUNDARY_SENSOR_COUNT] = {
+    BOARD_BORDA_0_GPIO,
+    BOARD_BORDA_1_GPIO,
+    BOARD_BORDA_2_GPIO,
+    BOARD_BORDA_3_GPIO,
+};
 
 static esp_err_t run_simulation_check(void)
 {
@@ -30,7 +38,6 @@ static esp_err_t run_simulation_check(void)
 
     s_mock_distance_sensors[0].distance_mm = 250;
     s_mock_distance_sensors[1].distance_mm = 1200;
-    s_mock_boundary_sensors[1].on_boundary = true;
 
     for (int i = 0; i < DISTANCE_SENSOR_COUNT; i++) {
         ESP_RETURN_ON_ERROR(distance_sensor_read_mm(&s_distance_sensors[i], &distance_mm), TAG,
@@ -66,13 +73,15 @@ esp_err_t application_init(void)
     ESP_RETURN_ON_ERROR(events_init(), TAG, "Falha ao inicializar infra de eventos");
     ESP_RETURN_ON_ERROR(board_init(), TAG, "Falha ao inicializar a placa");
 
-    // TODO: Trocar os mocks pelos drivers concretos (motor, sensores) quando o hardware for definido.
+    // TODO: Trocar os mocks pelos drivers concretos (motor, sensores de distância) quando o hardware for definido.
     s_motor = mock_motor_create(&s_mock_motor);
     for (int i = 0; i < DISTANCE_SENSOR_COUNT; i++) {
         s_distance_sensors[i] = mock_distance_sensor_create(&s_mock_distance_sensors[i]);
     }
     for (int i = 0; i < BOUNDARY_SENSOR_COUNT; i++) {
-        s_boundary_sensors[i] = mock_boundary_sensor_create(&s_mock_boundary_sensors[i]);
+        ESP_RETURN_ON_ERROR(tcrt5000_init(&s_borda[i], s_borda_gpio[i], BOARD_BORDA_WHITE_LEVEL), TAG,
+                            "Falha ao inicializar o sensor de borda %d (GPIO %d)", i, (int)s_borda_gpio[i]);
+        s_boundary_sensors[i] = tcrt5000_create(&s_borda[i]);
     }
 
     ESP_LOGI(TAG, "Aplicação inicializada");

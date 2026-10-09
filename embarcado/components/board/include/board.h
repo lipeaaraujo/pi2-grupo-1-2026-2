@@ -32,6 +32,20 @@
 #define BOARD_MUX_CANAL_SENSOR_FRONTAL 1
 #define BOARD_MUX_CANAL_SENSOR_DIREITO 2
 
+/*
+ * Sensores de borda (TCRT5000, saída digital DO). A ordem define o índice
+ * 0..3 usado pela aplicação.
+ * Atenção: GPIO2 e GPIO15 são pinos de strapping. GPIO2 precisa estar em
+ * nível baixo (ou flutuando) no reset para entrar em modo de gravação.
+ */
+#define BOARD_BORDA_0_GPIO GPIO_NUM_19 /* posição: frente */
+#define BOARD_BORDA_1_GPIO GPIO_NUM_4  /* posição: trás */
+#define BOARD_BORDA_2_GPIO GPIO_NUM_2  /* posição: esquerda */
+#define BOARD_BORDA_3_GPIO GPIO_NUM_15 /* posição: direita */
+
+/* Nível (0 ou 1) que o DO dos módulos entrega sobre o branco (confirmado em bancada). */
+#define BOARD_BORDA_WHITE_LEVEL 0
+
 // TODO: Definir as constantes de pinagem (ex.: BOARD_PIN_MOTOR_LEFT_PWM) quando o esquemático for fechado.
 
 /* Inicializa o hardware compartilhado da placa (barramento I2C + TCA9548A). */
