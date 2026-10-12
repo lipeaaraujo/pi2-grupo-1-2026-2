@@ -24,16 +24,6 @@ static esp_err_t selecionar_sensor(const sensor_distancia_t *sensor)
     return board_mux_selecionar_canal(sensor->canal_mux);
 }
 
-/**
-* Inicia um sensor.
-* sensor_distancia_t sensor1 = sensor_distancia_iniciar_sensor(BOARD_MUX_CANAL_SENSOR_ESQUERDO);
-*/
-
-
-
-/** Inicia um sensor de distância VL53L1X pelo canal do multiplexador.
-* Seleciona o canal no TCA9548A e inicializa o VL53L1X (sempre 0x29).
-*/
 sensor_distancia_t sensor_distancia_iniciar_sensor(uint8_t canal_mux) {
     sensor_distancia_t sensor = {0};
     sensor.canal_mux = canal_mux;
@@ -64,11 +54,7 @@ sensor_distancia_t sensor_distancia_iniciar_sensor(uint8_t canal_mux) {
     return sensor;
 }
 
-/**
-* Inicia os 3 sensores de distância VL53L1X já com os argumentos definidos
-* Ordem do vetor: [ESQUERDO, FRONTAL, DIREITO].
-* Retorna os sensores inicalizados ou NULL se já tiver sido inicializado.
- */
+
 sensor_distancia_t* sensor_distancia_iniciar_sensores(void) {
     if (!sensor_distancia_iniciado)
     {
@@ -90,16 +76,6 @@ sensor_distancia_t* sensor_distancia_iniciar_sensores(void) {
 }
 
 
-/**Configura modos de distância e inicializa a
-* Há 3 modos:
-* CURTO (modo 0): lê até ~1.3m.
-* MÉDIO (modo 1): lê até ~2.9m em ambientes escuros.
-* LONGO (modo 2): lê até ~4m em ambientes escuros.
-*
-* Não há um modo por padrão, a função é necessária ser chamada.
-*
-* Retorna 1 em sucesso, 0 caso o modo seja inválido.
-*/
 int sensor_distancia_definir_modo_de_distancia(sensor_distancia_t *sensor, int modo) {
     if (sensor == NULL || sensor->configuracao == NULL) {
         return 0;
@@ -135,9 +111,7 @@ int sensor_distancia_definir_modo_de_distancia(sensor_distancia_t *sensor, int m
     return 1;
 }
 
-/**
-* Começa a leitura de n sensores. Retorna 1 em sucesso, 0 em falha.
-*/
+
 int sensor_distancia_iniciar_leitura(sensor_distancia_t *sensores, unsigned int n) {
     if (sensores == NULL)
     {
@@ -155,14 +129,6 @@ int sensor_distancia_iniciar_leitura(sensor_distancia_t *sensores, unsigned int 
     return 1;
 }
 
-/**
-* Lê n amostras de distãncia do sensor e os filtra através de uma média móvel simples. Lê de acordo com as configurações dos modos de distância, mas permite personalizar a quantidade de amostras lidas.
-*
-* n_amostras: define quantidade de amostras a serem lidas. Isso afetará diretamente a precisão e o tempo de leitura. Quanto maior o número, mais tempo demora e mais preciso é.
-*
-* Retorna: a média simples da distância, em milimetros. Retorna SENSOR_DISTANCIA_SEM_LEITURA caso todas as leituras falhem.
-*
-*/
 unsigned int sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostras)  { // é importante manter os valores pre-definidos no modo de distancia
     if (sensor == NULL || sensor->configuracao == NULL || n_amostras <= 0) {
         return SENSOR_DISTANCIA_SEM_LEITURA;
@@ -204,10 +170,7 @@ unsigned int sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amo
     return soma / validas;
 }
 
-/**
-* Lê as amostras que o sensor capturou. Conforme o modo de distância escolhido, filtra n amostras para alcançar sempre cerca de 100ms.
-* Retorna o valor de distância tratado.
-*/
+
 unsigned int sensor_distancia_ler(sensor_distancia_t *sensor)
 {
     unsigned int resultado = 0;
@@ -231,9 +194,7 @@ unsigned int sensor_distancia_ler(sensor_distancia_t *sensor)
 
 }
 
-/**
-*Para a leitura de n sensores. Retorna 1 em sucesso, 0 em falha.
-*/
+
 int sensor_distancia_parar_leitura(sensor_distancia_t *sensores, unsigned int n) {
     if (sensores == NULL)
     {
@@ -251,9 +212,7 @@ int sensor_distancia_parar_leitura(sensor_distancia_t *sensores, unsigned int n)
     return 1;
 }
 
-/**
-*Limpa os n sensores.
-*/
+
 void sensor_distancia_liberar(sensor_distancia_t *sensores, unsigned int n) {
     if (sensores == NULL) {
         return;
