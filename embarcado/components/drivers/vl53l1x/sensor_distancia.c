@@ -140,6 +140,7 @@ unsigned int sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amo
     {
         if (selecionar_sensor(sensor) != ESP_OK) {
             ESP_LOGW(TAG, "Falha ao selecionar o canal %u do sensor", sensor->canal_mux);
+            return SENSOR_DISTANCIA_SEM_LEITURA;
         } else {
             vl53l1x_result_t r = {0};
             esp_err_t err = vl53l1x_read(sensor->configuracao, &r, 200);
