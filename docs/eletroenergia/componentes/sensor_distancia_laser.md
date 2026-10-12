@@ -108,7 +108,34 @@ Os script completo dessas funções podem ser observadas em [Script_Driver_Senso
 
 ## Testes das funções
 
-[Pendente! Simulador não suporta. Será provavelmente realizado na terça com a placa real, mas se faltar o recurso, esp com sensor, ficará para quarta]
+### Primeira sessão
+
+Foram realizados em 09/08/2026 testes com as funções do driver e da abstração. O teste consistiu em compilar o programa, executa-lo com um sensor de distância conectado e apurar os logs para calibrar os parâmetros de *macro timing* e *inter measurement period*, atributos que o driver pede, mas que são ocultos na abstração. Os resultados apresentaram uma calibragem suficiente e ainda revelaram alguns detalhes de implementação que foram posteriormente inclusos no código.
+
+Foram testados:
+
+* Leitura de distância no modo curto
+    * Objetos próximos
+    * Objetos dentro do escopo
+    * Objetos além do escopo
+* Leitura de distância no modo médio
+    * Objetos próximos
+    * Objetos dentro do escopo
+    * Objetos além do escopo
+* Leituar de distância no modo longo
+    * Objetos próximos
+    * Objetos dentro do escopo
+    * Objetos além do escopo
+
+
+Entre os resultados:
+* Modo curto: vai até 1.3m com dificuldade, ficando no 1.25m.
+* Modo médio: foi até 1.8m. Nos contentamos com isso, não tentamos calibrar além disso.
+* Modo longo: foi mais do que 2.2m, o que já é bom o suficiente por nós (maior do que a arena). Não testamos além, porque não havia espaço.
+* Todos os modos têm dificuldade de capturar dados abaixo de 4cm, como documentado no datasheet.
+* A partir de 1.3m, os modos médio e longo retornam status 4, o que é válido em certas condições, mas menos milimetricamente preciso.
+
+Todos os resultados foram incorporados a implementação da abstração.
 
 ## Bibliografia
 
@@ -124,4 +151,5 @@ Os script completo dessas funções podem ser observadas em [Script_Driver_Senso
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 05/10/2026 | Desenvolvimento das funções + conteúdo das seções | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva)  |  |
+| 0.1 | 05/10/2026 | Desenvolvimento das funções + conteúdo das seções | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) |  |
+| 0.2 | 12/10/2026 | Adição da seção "Testes das funções" | [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) e [Maria Barbosa](https://gitlab.com/m4dud01) |  |
