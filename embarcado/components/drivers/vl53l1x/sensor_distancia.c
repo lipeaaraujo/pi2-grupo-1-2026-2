@@ -84,24 +84,26 @@ int sensor_distancia_definir_modo_de_distancia(sensor_distancia_t *sensor, int m
         ESP_LOGW(TAG, "Falha ao selecionar o canal %u do sensor", sensor->canal_mux);
         return 0;
     }
-    // TODO: ver valores de
+    // macro time: tempo em que o sensor captura fotons de uma amostra.
+    //      Maiores valores aumentam alcance, mas aumentam consumo de energia.
+    //      Min: 1, max: 255.
+    // intermeasurement: tempo entre 2 medições.
+    //      Min: 20ms, max: 60.000ms.
+    // Datasheet não especifica os valores de cada um, então foram colocados valores arbitrários e apurou-se os resultados.
     switch (modo) {
         case 0:
-            //TODO
-            ESP_ERROR_CHECK(vl53l1x_set_macro_timing(sensor->configuracao, 16)); // tempo em que o sensor captura fotons de uma amostra.
-            ESP_ERROR_CHECK(vl53l1x_set_intermeasurement_ms(sensor->configuracao, 20)); // Periodo de mediçao de uma amostra. min: 20, max: 60000ms. Padrão: 100ms.
+            ESP_ERROR_CHECK(vl53l1x_set_macro_timing(sensor->configuracao, 16));
+            ESP_ERROR_CHECK(vl53l1x_set_intermeasurement_ms(sensor->configuracao, 20));
             sensor->modo_de_distancia = 0;
             break;
         case 1:
-            //TODO
             ESP_ERROR_CHECK(vl53l1x_set_macro_timing(sensor->configuracao, 130));
-            ESP_ERROR_CHECK(vl53l1x_set_intermeasurement_ms(sensor->configuracao, 33)); // min: 20, max: 60000ms. Padrão: 100ms
+            ESP_ERROR_CHECK(vl53l1x_set_intermeasurement_ms(sensor->configuracao, 33));
             sensor->modo_de_distancia = 1;
             break;
         case 2:
-            //TODO
             ESP_ERROR_CHECK(vl53l1x_set_macro_timing(sensor->configuracao, 220));
-            ESP_ERROR_CHECK(vl53l1x_set_intermeasurement_ms(sensor->configuracao, 140)); // min: 20, max: 60000ms. Padrão: 100ms
+            ESP_ERROR_CHECK(vl53l1x_set_intermeasurement_ms(sensor->configuracao, 140));
             sensor->modo_de_distancia = 2;
             break;
         default:
@@ -133,8 +135,7 @@ unsigned int sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amo
     if (sensor == NULL || sensor->configuracao == NULL || n_amostras <= 0) {
         return SENSOR_DISTANCIA_SEM_LEITURA;
     }
-    unsigned int soma = 0;
-    unsigned int validas = 0;
+    vl53l1x_result_t resultados[n_amostras];
     for (int amostra_i = 0; amostra_i < n_amostras; amostra_i++)
     {
         if (selecionar_sensor(sensor) != ESP_OK) {
@@ -144,30 +145,38 @@ unsigned int sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amo
             esp_err_t err = vl53l1x_read(sensor->configuracao, &r, 200);
             if (err == ESP_OK)
             {
-                if (r.status == 0)
-                {
-                    ESP_LOGI(TAG, "dist=%u mm sigma=%u mm signal=%u kcps ambient=%u kcps",
-                             r.distance_mm, r.sigma_mm, r.signal_kcps, r.ambient_kcps);
-
-                    soma += r.distance_mm;
-                    validas++;
-                }
-                else
-                {
-                    ESP_LOGW(TAG, "invalid status=%u dist=%u mm", r.status, r.distance_mm);
-                }
+                resultados[amostra_i] = r;
             }
             else
             {
                 ESP_LOGW(TAG, "read failed: %s", esp_err_to_name(err));
+                return SENSOR_DISTANCIA_SEM_LEITURA;
             }
         }
-        vTaskDelay(pdMS_TO_TICKS(50));
+        //vTaskDelay(pdMS_TO_TICKS(50)); // serve só pra leitura até onde sei.
     }
-    if (validas == 0) {
+    int valido = 1;
+    unsigned int soma = 0;
+    for (int amostra_j = 0; amostra_j < n_amostras; amostra_j++) {
+        vl53l1x_result_t resultado_j = resultados[amostra_j];
+        // status 0 = OK; status 4 = out of bounds;
+        // status 4 sem status 2 próximo é confiável, mas menos milimetricamente preciso.
+        if (resultado_j.status == 0 || resultado_j.status == 4) {
+            soma += resultado_j.distance_mm;
+            ESP_LOGI(TAG, "status=%u dist=%u mm sigma=%u mm signal=%u kcps ambient=%u kcps",
+                resultado_j.status, resultado_j.distance_mm, resultado_j.sigma_mm, resultado_j.signal_kcps, resultado_j.ambient_kcps);
+        }
+        else
+        {
+            valido = 0;
+            ESP_LOGW(TAG, "status=%u dist=%u mm sigma=%u mm signal=%u kcps ambient=%u kcps", 
+                        resultado_j.status, resultado_j.distance_mm, resultado_j.sigma_mm, resultado_j.signal_kcps, resultado_j.ambient_kcps);
+        }
+    }
+    if (!valido) {
         return SENSOR_DISTANCIA_SEM_LEITURA;
     }
-    return soma / validas;
+    return soma / n_amostras;
 }
 
 
