@@ -47,6 +47,8 @@ nav:
     - Mitigação Energética: eletroenergia/3mitigacao_dimensionamento_potencia.md
     - Dimensionamento Energético: eletroenergia/4dimensionamento_energetico.md
     - Cálculos de energia: eletroenergia/5calculos-de-energia.md
+    - Componentes:
+        - Sensor de Distância: eletroenergia/componentes/sensor_distancia_laser.md
   - Software:
     - Elicitação de Requisitos:
       - Brainstorming:
