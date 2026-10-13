@@ -31,7 +31,7 @@ esp_err_t application_init(void)
     for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
         s_deps.distance[i] = mock_distance_sensor_create(&s_mock_distance_sensors[i]);
     }
-    for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
+    for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
         s_deps.boundary[i] = mock_boundary_sensor_create(&s_mock_boundary_sensors[i]);
     }
 
@@ -46,7 +46,7 @@ esp_err_t application_start(void)
         return ESP_FAIL;
     }
 
-    if (xTaskCreatePinnedToCore(control_task, "control", 4096, &s_deps, 6, NULL, 1) != pdPASS) {
+    if (xTaskCreatePinnedToCore(control_task, "control", 4096, &s_deps, 5, NULL, 1) != pdPASS) {
         ESP_LOGE(TAG, "Falha ao iniciar a task de controle");
         return ESP_FAIL;
     }
@@ -56,7 +56,7 @@ esp_err_t application_start(void)
         return ESP_FAIL;
     }
 
-    // TODO: botão de largada se tiver
+    // TODO: instalar o botão de largada
 
     ESP_LOGI(TAG, "Aplicação iniciada");
     return ESP_OK;

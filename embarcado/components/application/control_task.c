@@ -1,16 +1,18 @@
 #include "application.h"
 #include "esp_err.h"
-#include "esp_log.h"
 #include "events.h"
+#include "logging.h"
 #include "freertos/idf_additions.h"
 #include "freertos/projdefs.h"
 #include "motor.h"
+#include <inttypes.h>
 #include <stdint.h>
 #include "strategy.h"
 #include "esp_timer.h"
 
 #define START_DELAY_MS 5000
 #define CONTROL_WATCHDOG_MS 50
+#define ERROR_LOG_PERIOD_MS 1000
 
 static const char *TAG = "control";
 
@@ -33,10 +35,15 @@ void control_task(void *arg)
     // TODO(DD3): checar saúde dos sensores
 
     ESP_LOGI(TAG, "LUTA");
+    // TODO: apagar o LED vermelho e acender o verde
+    // TODO: acionar descida da rampa (RF21). Ainda não se sabe se a rampa é acionada por software.
+
     strategy_t strategy;
     strategy_init(&strategy);
     events_boundary_data_t boundary;
     events_distance_data_t distance;
+    uint32_t motor_errors = 0;
+    uint32_t last_error_log_ms = 0;
 
     for (;;) {
         if (events_wait_boundary(&boundary, CONTROL_WATCHDOG_MS) != ESP_OK) {
@@ -48,8 +55,16 @@ void control_task(void *arg)
         strategy_state_t before = strategy.state;
         strategy_cmd_t cmd = strategy_step(&strategy, &in);
         if (strategy.state != before) {
-            ESP_LOGI(TAG, "estado %d -> %d", before, strategy.state);
+            ESP_LOGD(TAG, "estado %d -> %d", before, strategy.state);
         }
-        motor_set_speed(&deps->motor, cmd.left, cmd.right);
+        if (motor_set_speed(&deps->motor, cmd.left, cmd.right) != ESP_OK) {
+            motor_errors++;
+        }
+        /* Log no máximo 1x/s; não há recuperação definida para falha do motor. */
+        if (motor_errors > 0 && in.now_ms - last_error_log_ms >= ERROR_LOG_PERIOD_MS) {
+            ESP_LOGW(TAG, "%" PRIu32 " falhas em motor_set_speed desde o último aviso", motor_errors);
+            motor_errors = 0;
+            last_error_log_ms = in.now_ms;
+        }
     }
 }

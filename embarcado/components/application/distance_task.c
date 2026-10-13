@@ -16,7 +16,6 @@ void distance_task(void *arg)
 {
     const distance_sensor_t *sensors = arg;
     events_distance_data_t data = {0};
-    TickType_t last_wake = xTaskGetTickCount();
 
     for (;;) {
         for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
@@ -24,6 +23,6 @@ void distance_task(void *arg)
         }
         data.timestamp_ms = (uint32_t)(esp_timer_get_time() / 1000);
         events_publish_distance(&data);
-        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(DISTANCE_MIN_PERIOD_MS));
+        vTaskDelay(pdMS_TO_TICKS(DISTANCE_MIN_PERIOD_MS)); /* sem isso a task ocupa a CPU e o watchdog reinicia */
     }
 }

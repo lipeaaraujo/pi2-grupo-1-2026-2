@@ -1,7 +1,10 @@
 #pragma once
+
 #include <stdbool.h>
-#include "events.h"
 #include <stdint.h>
+
+#include "events.h"
+
 typedef enum {
     ST_PARADO,
     ST_FUGA,
@@ -10,18 +13,20 @@ typedef enum {
     ST_BUSCA
 } strategy_state_t;
 
+/* Velocidade de cada motor, -100..100 (ver motor.h). */
 typedef struct {
     int left, right;
 } strategy_cmd_t;
 
 typedef struct {
     const events_boundary_data_t *boundary;
-    const events_distance_data_t *distance;
+    const events_distance_data_t *distance; /* NULL = ainda não há leitura */
     uint32_t now_ms;
 } strategy_input_t;
 
 typedef struct {
-    strategy_state_t state;
+    strategy_state_t state; /* comportamento que venceu no último passo */
+    /* Os tickets 07–10 adicionam aqui o estado de cada comportamento (timers etc.). */
 } strategy_t;
 
 void strategy_init(strategy_t *s);
