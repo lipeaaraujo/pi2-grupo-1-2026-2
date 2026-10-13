@@ -43,7 +43,7 @@ void control_task(void *arg)
             motor_stop(&deps->motor);
             continue;
         }
-        bool has_distance = events_peek_boundary(&distance) == ESP_OK;
+        bool has_distance = events_peek_distance(&distance) == ESP_OK;
         strategy_input_t in = { &boundary, has_distance ? &distance : NULL, now_ms() };
         strategy_state_t before = strategy.state;
         strategy_cmd_t cmd = strategy_step(&strategy, &in);

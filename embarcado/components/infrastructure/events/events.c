@@ -1,17 +1,15 @@
 #include "events.h"
 #include "esp_err.h"
-#include "freertos/projdefs.h"
+#include "freertos/FreeRTOS.h"
 #include "logging.h"
 
-#include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
 #include "freertos/queue.h"
 #include "freertos/semphr.h"
-#include "portmacro.h"
 
 static const char *TAG = "events";
 
-#define SENSOR_QUEUE_CAPACITY 2
+#define SENSOR_QUEUE_CAPACITY 1
 
 static QueueHandle_t s_boundary_queue = NULL;
 static QueueHandle_t s_distance_queue = NULL;
@@ -58,6 +56,10 @@ esp_err_t events_init(void)
 
 esp_err_t events_publish_boundary(const events_boundary_data_t *data)
 {
+    if (data == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
     if (s_boundary_queue == NULL) {
         return ESP_ERR_INVALID_STATE;
     }
@@ -68,16 +70,24 @@ esp_err_t events_publish_boundary(const events_boundary_data_t *data)
 
 esp_err_t events_wait_boundary(events_boundary_data_t *data, uint32_t timeout_ms)
 {
+    if (data == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
     if (s_boundary_queue == NULL) {
         return ESP_ERR_INVALID_STATE;
     }
 
     TickType_t ticks = (timeout_ms == UINT32_MAX) ? portMAX_DELAY : pdMS_TO_TICKS(timeout_ms);
-    return xQueueReceive(s_boundary_queue, data, ticks) == pdTRUE ? ESP_OK : ESP_ERR_NOT_FOUND;
+    return xQueueReceive(s_boundary_queue, data, ticks) == pdTRUE ? ESP_OK : ESP_ERR_TIMEOUT;
 }
 
 esp_err_t events_publish_distance(const events_distance_data_t *data)
 {
+    if (data == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
     if (s_distance_queue == NULL) {
         return ESP_ERR_INVALID_STATE;
     }
@@ -88,6 +98,10 @@ esp_err_t events_publish_distance(const events_distance_data_t *data)
 
 esp_err_t events_peek_distance(events_distance_data_t *data)
 {
+    if (data == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
     if (s_distance_queue == NULL) {
         return ESP_ERR_INVALID_STATE;
     }

@@ -49,7 +49,7 @@ static uint16_t distance_mm(const strategy_input_t *in, int idx)
     if (d == NULL || !d->valid[idx] || in->now_ms - d->timestamp_ms > DISTANCE_MAX_AGE_MS) {
         return DISTANCE_SENSOR_NO_TARGET;
     }
-    return d->distance[idx];
+    return d->distance_mm[idx];
 }
 
 typedef bool (*behavior_fn)(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out);

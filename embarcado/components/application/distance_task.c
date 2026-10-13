@@ -20,7 +20,7 @@ void distance_task(void *arg)
 
     for (;;) {
         for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
-            data.valid[i] = distance_sensor_read_mm(&sensors[i], &data.distance[i]) == ESP_OK;
+            data.valid[i] = distance_sensor_read_mm(&sensors[i], &data.distance_mm[i]) == ESP_OK;
         }
         data.timestamp_ms = (uint32_t)(esp_timer_get_time() / 1000);
         events_publish_distance(&data);
