@@ -56,36 +56,6 @@ esp_err_t events_init(void)
     return ESP_OK;
 }
 
-// esp_err_t events_send_sensor_data(const events_sensor_data_t *data, uint32_t timeout_ms)
-// {
-//     if (s_sensor_queue == NULL) {
-//         return ESP_ERR_INVALID_STATE;
-//     }
-//     if (data == NULL) {
-//         return ESP_ERR_INVALID_ARG;
-//     }
-//
-//     TickType_t ticks = (timeout_ms == UINT32_MAX) ? portMAX_DELAY : pdMS_TO_TICKS(timeout_ms);
-//     BaseType_t res = xQueueSend(s_sensor_queue, data, ticks);
-//
-//     return (res == pdTRUE) ? ESP_OK : ESP_ERR_TIMEOUT;
-// }
-
-// esp_err_t events_receive_sensor_data(events_sensor_data_t *data, uint32_t timeout_ms)
-// {
-//     if (s_sensor_queue == NULL) {
-//         return ESP_ERR_INVALID_STATE;
-//     }
-//     if (data == NULL) {
-//         return ESP_ERR_INVALID_ARG;
-//     }
-//
-//     TickType_t ticks = (timeout_ms == UINT32_MAX) ? portMAX_DELAY : pdMS_TO_TICKS(timeout_ms);
-//     BaseType_t res = xQueueReceive(s_sensor_queue, data, ticks);
-//
-//     return (res == pdTRUE) ? ESP_OK : ESP_ERR_TIMEOUT;
-// }
-
 esp_err_t events_publish_boundary(const events_boundary_data_t *data)
 {
     if (s_boundary_queue == NULL) {
@@ -116,7 +86,7 @@ esp_err_t events_publish_distance(const events_distance_data_t *data)
     return ESP_OK;
 }
 
-esp_err_t events_peek_boundary(events_distance_data_t *data)
+esp_err_t events_peek_distance(events_distance_data_t *data)
 {
     if (s_distance_queue == NULL) {
         return ESP_ERR_INVALID_STATE;
