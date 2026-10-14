@@ -11,7 +11,22 @@
  */
 #pragma once
 
+#include "boundary_sensor.h"
+#include "distance_sensor.h"
 #include "esp_err.h"
+#include "events.h"
+#include "motor.h"
+
+/* Tudo que as tasks precisam para funcionar. Preenchido em application_init(). */
+typedef struct {
+    motor_t motor;
+    distance_sensor_t distance[EVENTS_DISTANCE_SENSOR_COUNT];
+    boundary_sensor_t boundary[EVENTS_BOUNDARY_SENSOR_COUNT];
+} app_deps_t;
+
+void boundary_task(void *arg); /* arg = boundary_sensor_t[EVENTS_BOUNDARY_SENSOR_COUNT] */
+void distance_task(void *arg); /* arg = distance_sensor_t[EVENTS_DISTANCE_SENSOR_COUNT] */
+void control_task(void *arg);  /* arg = app_deps_t * */
 
 /* Inicializa todos os módulos necessários. Deve ser chamada uma única vez. */
 esp_err_t application_init(void);

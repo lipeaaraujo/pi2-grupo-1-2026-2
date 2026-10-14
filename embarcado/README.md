@@ -19,6 +19,20 @@ idf.py qemu           # roda o firmware no emulador, sem placa (sair: Ctrl+A e d
 
 Configurações padrão ficam em `sdkconfig.defaults` (versionado). O `sdkconfig` gerado e a pasta `build/` não são versionados.
 
+## Testes
+
+A estratégia (`components/application/strategy.c`) é testada com Unity no projeto separado `test_app/`, que roda no emulador, sem placa:
+
+```bash
+cd test_app
+idf.py set-target esp32   # só na primeira vez
+idf.py build qemu         # compila e roda os testes (sair: Ctrl+A e depois X)
+```
+
+Na primeira vez, instale o QEMU do ESP-IDF com `python $IDF_PATH/tools/idf_tools.py install qemu-xtensa` (no Linux ele depende da biblioteca `libslirp`, ex.: `sudo dnf install libslirp` / `sudo apt install libslirp0`). Se o `idf.py qemu` disser que o QEMU não está instalado mesmo assim (o `activate_idf_*.sh` do EIM não o coloca no PATH): `export PATH=$(echo ~/.espressif/tools/tools/qemu-xtensa/*/qemu/bin):$PATH`.
+
+O resultado aparece no fim do log (`N Tests 0 Failures 0 Ignored` / `OK`).
+
 ## Arquitetura
 
 ```text
