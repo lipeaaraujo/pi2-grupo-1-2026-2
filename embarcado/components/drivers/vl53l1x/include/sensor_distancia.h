@@ -18,7 +18,10 @@
 #define SENSOR_DISTANCIA_QUANTIDADE 3
 
 /* Retorno de leitura quando nenhuma amostra foi válida. */
-#define SENSOR_DISTANCIA_SEM_LEITURA UINT_MAX
+#define SENSOR_DISTANCIA_LEITURA_INCONFIAVEL UINT16_MAX
+
+/* Houve erro na entrada de sensores, canais de mutex, alguma incompatibilidade com o código */
+#define SENSOR_DISTANCIA_INCOMPATIBILIDADE UINT16_MAX - 1
 
 typedef struct
 {
