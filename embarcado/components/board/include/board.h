@@ -46,7 +46,17 @@
 /* Nível (0 ou 1) que o DO dos módulos entrega sobre o branco (confirmado em bancada). */
 #define BOARD_BORDA_WHITE_LEVEL 0
 
-// TODO: Definir as constantes de pinagem (ex.: BOARD_PIN_MOTOR_LEFT_PWM) quando o esquemático for fechado.
+/* Ponte H do motor esquerdo (BTS7960). Pinos validados na bancada. */
+#define BOARD_MOTOR_LEFT_RPWM_GPIO GPIO_NUM_25
+#define BOARD_MOTOR_LEFT_LPWM_GPIO GPIO_NUM_26
+#define BOARD_MOTOR_LEFT_R_EN_GPIO GPIO_NUM_27
+#define BOARD_MOTOR_LEFT_L_EN_GPIO GPIO_NUM_14
+
+/* Ponte H do motor direito (BTS7960). TODO validar com eletroenergia. Valores provisórios. */
+#define BOARD_MOTOR_RIGHT_RPWM_GPIO GPIO_NUM_32
+#define BOARD_MOTOR_RIGHT_LPWM_GPIO GPIO_NUM_33
+#define BOARD_MOTOR_RIGHT_R_EN_GPIO GPIO_NUM_16
+#define BOARD_MOTOR_RIGHT_L_EN_GPIO GPIO_NUM_17
 
 /* Inicializa o hardware compartilhado da placa (barramento I2C + TCA9548A). */
 esp_err_t board_init(void);
