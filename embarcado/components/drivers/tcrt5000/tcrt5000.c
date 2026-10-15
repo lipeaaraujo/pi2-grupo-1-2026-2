@@ -9,6 +9,10 @@
  * atrasar a detecção da borda.
  */
 #include "tcrt5000.h"
+#include "esp_check.h"
+#include "logging.h"
+
+static const char *TAG = "tcrt5000";
 
 static esp_err_t tcrt5000_is_on_boundary(void *ctx, bool *on_boundary)
 {
@@ -20,9 +24,8 @@ static esp_err_t tcrt5000_is_on_boundary(void *ctx, bool *on_boundary)
 
 esp_err_t tcrt5000_init(tcrt5000_t *dev, gpio_num_t gpio, int white_level)
 {
-    if (white_level != 0 && white_level != 1) {
-        return ESP_ERR_INVALID_ARG;
-    }
+    ESP_RETURN_ON_FALSE(white_level == 0 || white_level == 1, ESP_ERR_INVALID_ARG, TAG,
+                        "white_level inválido: %d", white_level);
 
     /* O módulo já tem saída própria (pull-up na placa); não usar pull interno. */
     gpio_config_t cfg = {
@@ -32,10 +35,7 @@ esp_err_t tcrt5000_init(tcrt5000_t *dev, gpio_num_t gpio, int white_level)
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
         .intr_type = GPIO_INTR_DISABLE,
     };
-    esp_err_t err = gpio_config(&cfg);
-    if (err != ESP_OK) {
-        return err;
-    }
+    ESP_RETURN_ON_ERROR(gpio_config(&cfg), TAG, "falha ao configurar GPIO%d", gpio);
 
     dev->gpio = gpio;
     dev->white_level = white_level;
