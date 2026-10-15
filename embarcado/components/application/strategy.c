@@ -3,6 +3,7 @@
 #include <stddef.h>
 
 #include "distance_sensor.h"
+#include "motor.h"
 
 enum {
    DIST_LEFT = 0,
@@ -10,6 +11,11 @@ enum {
    DIST_RIGHT = 2
 };
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
+
+/* ATAQUE — valores iniciais, calibrar na arena */
+#define ATTACK_RANGE_MM 600 /* abaixo disso, o que está na frente é tratado como oponente */
+#define PUSH_RANGE_MM   150 /* abaixo disso, empurra com tudo */
+#define ATTACK_SPEED    70
 
 /* Borda: TODO confirmar com o time a posição real dos 5 sensores. Valores provisórios. */
 static const bool BOUNDARY_IS_FRONT[EVENTS_BOUNDARY_SENSOR_COUNT] = { true, true, true, false, false };
@@ -55,9 +61,19 @@ static uint16_t distance_mm(const strategy_input_t *in, int idx)
 typedef bool (*behavior_fn)(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out);
 
 static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)        { return false; } // TODO ticket 07
-static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)      { return false; } // TODO ticket 09
 static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out) { return false; } // TODO ticket 10
 static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)       { return false; } // TODO ticket 08
+
+static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
+{
+    uint16_t front = distance_mm(in, DIST_FRONT);
+    if (front >= ATTACK_RANGE_MM) {
+        return false; 
+    }
+    int speed = front < PUSH_RANGE_MM ? MOTOR_SPEED_MAX : ATTACK_SPEED;
+    *out = (strategy_cmd_t){ speed, speed };
+    return true;
+}
 
 static const struct {
     strategy_state_t state;
