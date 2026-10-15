@@ -1,6 +1,12 @@
 #include "distance_sensor.h"
+#include "motor.h"
 #include "strategy.h"
 #include "unity.h"
+
+/* Cópias dos valores privados de strategy.c; atualizar junto se forem recalibrados. */
+#define DIST_FRONT      1
+#define ATTACK_RANGE_MM 600
+#define ATTACK_SPEED    70
 
 static events_boundary_data_t s_boundary;
 static events_distance_data_t s_distance;
@@ -33,7 +39,40 @@ static void test_skeleton_stays_stopped(void)
     TEST_ASSERT_EQUAL_INT(ST_PARADO, s.state);
 }
 
+/* ATAQUE */
+
+static void test_attack_pushes_when_opponent_is_close(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = 100;
+
+    strategy_cmd_t cmd = strategy_step(&s, &in);
+
+    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.left);
+    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_advances_when_opponent_is_in_range(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = 400;
+
+    strategy_cmd_t cmd = strategy_step(&s, &in);
+
+    TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.left);
+    TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
 void run_strategy_tests(void)
 {
     RUN_TEST(test_skeleton_stays_stopped);
+
+    RUN_TEST(test_attack_pushes_when_opponent_is_close);
+    RUN_TEST(test_attack_advances_when_opponent_is_in_range);
 }
