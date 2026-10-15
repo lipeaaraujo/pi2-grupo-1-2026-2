@@ -7,7 +7,7 @@
 
 static void test_mock_motor_init_state(void)
 {
-    mock_motor_t mock;
+    mock_motor_t mock = { 0 };
     motor_t motor = mock_motor_create(&mock);
 
     TEST_ASSERT_NOT_NULL(motor.set_speed);
@@ -21,7 +21,7 @@ static void test_mock_motor_init_state(void)
 
 static void test_mock_motor_valid_commands(void)
 {
-    mock_motor_t mock;
+    mock_motor_t mock = { 0 };
     motor_t motor = mock_motor_create(&mock);
 
     TEST_ASSERT_EQUAL(ESP_OK, motor_set_speed(&motor, -100, 100));
@@ -39,7 +39,7 @@ static void test_mock_motor_valid_commands(void)
 
 static void test_mock_motor_single_side_stop(void)
 {
-    mock_motor_t mock;
+    mock_motor_t mock = { 0 };
     motor_t motor = mock_motor_create(&mock);
 
     TEST_ASSERT_EQUAL(ESP_OK, motor_set_speed(&motor, 0, 60));
@@ -57,7 +57,7 @@ static void test_mock_motor_single_side_stop(void)
 
 static void test_mock_motor_invalid_arguments_rejected(void)
 {
-    mock_motor_t mock;
+    mock_motor_t mock = { 0 };
     motor_t motor = mock_motor_create(&mock);
 
     TEST_ASSERT_EQUAL(ESP_OK, motor_set_speed(&motor, 30, 30));
@@ -79,7 +79,7 @@ static void test_mock_motor_invalid_arguments_rejected(void)
 
 static void test_mock_motor_invalid_arg_precedence_over_operational_error(void)
 {
-    mock_motor_t mock;
+    mock_motor_t mock = { 0 };
     motor_t motor = mock_motor_create(&mock);
 
     TEST_ASSERT_EQUAL(ESP_OK, motor_set_speed(&motor, 40, 40));
@@ -97,8 +97,8 @@ static void test_mock_motor_invalid_arg_precedence_over_operational_error(void)
 
 static void test_bts7960_init_null_checks(void)
 {
-    bts7960_t dev;
-    bts7960_config_t cfg;
+    bts7960_t dev = { 0 };
+    bts7960_config_t cfg = { 0 };
 
     TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, bts7960_init(NULL, &cfg));
     TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, bts7960_init(&dev, NULL));
@@ -106,7 +106,7 @@ static void test_bts7960_init_null_checks(void)
 
 static void test_bts7960_motor_create_vtable(void)
 {
-    bts7960_t dev;
+    bts7960_t dev = { 0 };
     motor_t motor = bts7960_motor_create(&dev);
 
     TEST_ASSERT_NOT_NULL(motor.set_speed);
