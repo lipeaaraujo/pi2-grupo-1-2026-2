@@ -124,6 +124,10 @@ static esp_err_t init_side(const bts7960_side_config_t *side, ledc_timer_t timer
 
 esp_err_t bts7960_init(bts7960_t *dev, const bts7960_config_t *cfg)
 {
+    if (dev == NULL || cfg == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
     dev->cfg = *cfg;
 
     ledc_timer_config_t timer_cfg = {
