@@ -11,11 +11,12 @@ enum {
 };
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
 
-/* Borda: TODO confirmar com o time a posição real dos 5 sensores. Valores provisórios. */
-static const bool BOUNDARY_IS_FRONT[EVENTS_BOUNDARY_SENSOR_COUNT] = { true, true, true, false, false };
+/* Borda: ordem dos índices = BOARD_BORDA_*_GPIO em board.h (frente, trás, esquerda, direita).
+ * TODO confirmar com o time se os sensores laterais contam como frente ou trás. Valores provisórios. */
+static const bool BOUNDARY_IS_FRONT[EVENTS_BOUNDARY_SENSOR_COUNT] = { true, false, false, false };
 
 /* -1 = lado esquerdo, 0 = centro, +1 = lado direito */
-static const int BOUNDARY_SIDE[EVENTS_BOUNDARY_SENSOR_COUNT] = { -1, 0, +1, -1, +1 };
+static const int BOUNDARY_SIDE[EVENTS_BOUNDARY_SENSOR_COUNT] = { 0, 0, -1, +1 };
 
 static bool boundary_hit(const strategy_input_t *in, int i)
 {
