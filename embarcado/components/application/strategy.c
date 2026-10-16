@@ -57,7 +57,20 @@ typedef bool (*behavior_fn)(strategy_t *s, const strategy_input_t *in, strategy_
 
 static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)        { return false; } // TODO ticket 07
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)      { return false; } // TODO ticket 09
-static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out) { return false; } // TODO ticket 10
+
+// Adapter do ticket 10: mantém o contrato da máquina de estratégias.
+static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
+{
+    int left = 0;
+    int right = 0;
+    bool handled = reposicionamento_atualizar(&s->reposicionamento,
+                                              in->boundary, in->distance, in->now_ms,
+                                              &left, &right);
+    if (handled) {
+        *out = (strategy_cmd_t){ .left = left, .right = right };
+    }
+    return handled;
+}
 static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)       { return false; } // TODO ticket 08
 
 static const struct {
