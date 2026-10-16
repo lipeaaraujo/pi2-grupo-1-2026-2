@@ -176,7 +176,7 @@ esp_err_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostr
         }
     }
     if (!valido) {
-        *distance_mm = DISTANCE_SENSOR_NO_TARGET;
+        *distancia_mm = DISTANCE_SENSOR_NO_TARGET;
         return ESP_OK;
     }
     *distancia_mm = soma / n_amostras;
@@ -189,7 +189,7 @@ esp_err_t sensor_distancia_ler(sensor_distancia_t *sensor, uint16_t* distancia_m
     if (sensor == NULL) {
         return ESP_ERR_INVALID_ARG;
     }
-    uint16_t distancia = 0;
+
     esp_err_t resultado;
 
     switch (sensor->modo_de_distancia)
@@ -246,7 +246,7 @@ void sensor_distancia_liberar(sensor_distancia_t *sensores, unsigned int n) {
 distance_sensor_t sensor_distancia_como_interface(sensor_distancia_t *sensor)
 {
     return (distance_sensor_t){
-        .read_mm = sensor_distancia_ler,
+        .read_mm = (void *) sensor_distancia_ler,
         .ctx = sensor
     };
 }

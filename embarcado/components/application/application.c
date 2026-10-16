@@ -8,7 +8,7 @@
 #include "freertos/idf_additions.h"
 #include "freertos/projdefs.h"
 #include "logging.h"
-#include "mock_distance_sensor.h"
+#include "sensor_distancia.h"
 #include "tcrt5000.h"
 
 static const char *TAG = "application";
@@ -39,8 +39,6 @@ static const bts7960_config_t s_motor_cfg = {
     .timer = BOARD_MOTOR_LEDC_TIMER,
 };
 
-static mock_distance_sensor_t s_mock_distance_sensors[EVENTS_DISTANCE_SENSOR_COUNT];
-
 /* Ordem dos índices: ver BOARD_BORDA_*_GPIO em board.h. */
 static tcrt5000_t s_borda[EVENTS_BOUNDARY_SENSOR_COUNT];
 static const gpio_num_t s_borda_gpio[EVENTS_BOUNDARY_SENSOR_COUNT] = {
@@ -59,10 +57,15 @@ esp_err_t application_init(void)
     ESP_RETURN_ON_ERROR(bts7960_init(&s_motor, &s_motor_cfg), TAG, "Falha ao inicializar as pontes H");
     s_deps.motor = bts7960_motor_create(&s_motor);
 
-    // TODO: Trocar os mocks pelos drivers concretos (sensores de distância) quando o hardware for definido.
+    sensor_distancia_t *sensores = sensor_distancia_iniciar_sensores();
     for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
-        s_deps.distance[i] = mock_distance_sensor_create(&s_mock_distance_sensors[i]);
+        sensor_distancia_definir_modo_de_distancia(&sensores[i], 0); /* modo curto: ~1,3 m, 100 ms filtrado */
     }
+    sensor_distancia_iniciar_leitura(sensores, EVENTS_DISTANCE_SENSOR_COUNT); /* modo contínuo */
+    for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
+        s_deps.distance[i] = sensor_distancia_como_interface(&sensores[i]);
+    }
+    
     for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
         ESP_RETURN_ON_ERROR(tcrt5000_init(&s_borda[i], s_borda_gpio[i], BOARD_BORDA_WHITE_LEVEL), TAG,
                             "Falha ao inicializar o sensor de borda %d (GPIO %d)", i, (int)s_borda_gpio[i]);
