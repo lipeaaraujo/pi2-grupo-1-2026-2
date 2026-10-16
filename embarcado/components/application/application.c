@@ -23,8 +23,8 @@ static const bts7960_config_t s_motor_cfg = {
         .lpwm_gpio = BOARD_MOTOR_LEFT_LPWM_GPIO,
         .r_en_gpio = BOARD_MOTOR_LEFT_R_EN_GPIO,
         .l_en_gpio = BOARD_MOTOR_LEFT_L_EN_GPIO,
-        .rpwm_channel = LEDC_CHANNEL_0,
-        .lpwm_channel = LEDC_CHANNEL_1,
+        .rpwm_channel = BOARD_MOTOR_LEFT_RPWM_CHANNEL,
+        .lpwm_channel = BOARD_MOTOR_LEFT_LPWM_CHANNEL,
         .invert = false,
     },
     .right = {
@@ -32,11 +32,11 @@ static const bts7960_config_t s_motor_cfg = {
         .lpwm_gpio = BOARD_MOTOR_RIGHT_LPWM_GPIO,
         .r_en_gpio = BOARD_MOTOR_RIGHT_R_EN_GPIO,
         .l_en_gpio = BOARD_MOTOR_RIGHT_L_EN_GPIO,
-        .rpwm_channel = LEDC_CHANNEL_2,
-        .lpwm_channel = LEDC_CHANNEL_3,
+        .rpwm_channel = BOARD_MOTOR_RIGHT_RPWM_CHANNEL,
+        .lpwm_channel = BOARD_MOTOR_RIGHT_LPWM_CHANNEL,
         .invert = false,
     },
-    .timer = LEDC_TIMER_0,
+    .timer = BOARD_MOTOR_LEDC_TIMER,
 };
 
 static mock_distance_sensor_t s_mock_distance_sensors[EVENTS_DISTANCE_SENSOR_COUNT];

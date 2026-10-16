@@ -15,6 +15,7 @@
 
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
+#include "driver/ledc.h"
 #include "esp_err.h"
 
 /* Barramento I2C compartilhado entre ESP32 e TCA9548A. */
@@ -51,12 +52,19 @@
 #define BOARD_MOTOR_LEFT_LPWM_GPIO GPIO_NUM_26
 #define BOARD_MOTOR_LEFT_R_EN_GPIO GPIO_NUM_27
 #define BOARD_MOTOR_LEFT_L_EN_GPIO GPIO_NUM_14
+#define BOARD_MOTOR_LEFT_RPWM_CHANNEL LEDC_CHANNEL_0
+#define BOARD_MOTOR_LEFT_LPWM_CHANNEL LEDC_CHANNEL_1
 
 /* Ponte H do motor direito (BTS7960). TODO validar com eletroenergia. Valores provisórios. */
 #define BOARD_MOTOR_RIGHT_RPWM_GPIO GPIO_NUM_32
 #define BOARD_MOTOR_RIGHT_LPWM_GPIO GPIO_NUM_33
 #define BOARD_MOTOR_RIGHT_R_EN_GPIO GPIO_NUM_16
 #define BOARD_MOTOR_RIGHT_L_EN_GPIO GPIO_NUM_17
+#define BOARD_MOTOR_RIGHT_RPWM_CHANNEL LEDC_CHANNEL_2
+#define BOARD_MOTOR_RIGHT_LPWM_CHANNEL LEDC_CHANNEL_3
+
+/* Timer LEDC compartilhado pelos 4 canais PWM das pontes H. */
+#define BOARD_MOTOR_LEDC_TIMER LEDC_TIMER_0
 
 /* Inicializa o hardware compartilhado da placa (barramento I2C + TCA9548A). */
 esp_err_t board_init(void);

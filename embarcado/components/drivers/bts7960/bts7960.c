@@ -24,14 +24,9 @@
 #define PWM_SPEED_MODE LEDC_LOW_SPEED_MODE
 #define PWM_RESOLUTION LEDC_TIMER_10_BIT
 #define PWM_FREQ_HZ 20000
-#define DUTY_MAX 1023
+#define DUTY_MAX ((1U << PWM_RESOLUTION) - 1)
 
 static const char *TAG = "bts7960";
-
-static bool speed_in_range(int speed)
-{
-    return speed >= -MOTOR_SPEED_MAX && speed <= MOTOR_SPEED_MAX;
-}
 
 /*
  * Sem log: chamada pelo loop de controle. Os erros são devolvidos e
@@ -69,7 +64,7 @@ static esp_err_t bts7960_set_speed(void *ctx, int left, int right)
 {
     bts7960_t *dev = ctx;
 
-    if (!speed_in_range(left) || !speed_in_range(right)) {
+    if (!motor_speed_in_range(left) || !motor_speed_in_range(right)) {
         return ESP_ERR_INVALID_ARG;
     }
 
@@ -142,7 +137,8 @@ esp_err_t bts7960_init(bts7960_t *dev, const bts7960_config_t *cfg)
     ESP_RETURN_ON_ERROR(init_side(&cfg->left, cfg->timer), TAG, "Falha ao inicializar a ponte H esquerda");
     ESP_RETURN_ON_ERROR(init_side(&cfg->right, cfg->timer), TAG, "Falha ao inicializar a ponte H direita");
 
-    ESP_LOGI(TAG, "Pontes H inicializadas (PWM %d Hz, 10 bits, motores parados)", PWM_FREQ_HZ);
+    ESP_LOGI(TAG, "Pontes H inicializadas (PWM %d Hz, %d bits, motores parados)", PWM_FREQ_HZ,
+             (int)PWM_RESOLUTION);
     return ESP_OK;
 }
 

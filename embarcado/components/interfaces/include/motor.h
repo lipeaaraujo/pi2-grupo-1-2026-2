@@ -14,6 +14,8 @@
  */
 #pragma once
 
+#include <stdbool.h>
+
 #include "esp_err.h"
 
 /*
@@ -22,6 +24,12 @@
  * Limites elétricos (ex.: teto de PWM) ficam dentro do driver, não aqui.
  */
 #define MOTOR_SPEED_MAX 100
+
+/* true se speed está em -MOTOR_SPEED_MAX..MOTOR_SPEED_MAX. */
+static inline bool motor_speed_in_range(int speed)
+{
+    return speed >= -MOTOR_SPEED_MAX && speed <= MOTOR_SPEED_MAX;
+}
 
 typedef struct {
     /*
