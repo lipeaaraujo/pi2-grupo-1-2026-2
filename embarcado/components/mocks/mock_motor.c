@@ -3,17 +3,12 @@
 
 static const char *TAG = "mock_motor";
 
-static bool speed_in_range(int speed)
-{
-    return speed >= -MOTOR_SPEED_MAX && speed <= MOTOR_SPEED_MAX;
-}
-
 static esp_err_t mock_motor_set_speed(void *ctx, int left, int right)
 {
     mock_motor_t *mock = ctx;
 
     mock->set_speed_calls++;
-    if (!speed_in_range(left) || !speed_in_range(right)) {
+    if (!motor_speed_in_range(left) || !motor_speed_in_range(right)) {
         return ESP_ERR_INVALID_ARG;
     }
     if (mock->error != ESP_OK) {
