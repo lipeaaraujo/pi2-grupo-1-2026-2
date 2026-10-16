@@ -2,7 +2,7 @@
 
 Firmware em ESP-IDF (v6.0) para o robô de sumô do grupo 01 — PI2 / FGA-UnB.
 
-O hardware (sensores, ponte H, pinagem) ainda não está definido: este repositório contém apenas a fundação arquitetural.
+Drivers reais: ponte H BTS7960 (`drivers/bts7960`) e sensores de borda TCRT5000 (`drivers/tcrt5000`). Os sensores de distância ainda usam o fake. A pinagem fica em `components/board/include/board.h`; o que ainda não foi validado com o time de eletroenergia está marcado com `TODO`.
 
 ## Como compilar e executar
 
@@ -21,7 +21,7 @@ Configurações padrão ficam em `sdkconfig.defaults` (versionado). O `sdkconfig
 
 ## Testes
 
-A estratégia (`components/application/strategy.c`) é testada com Unity no projeto separado `test_app/`, que roda no emulador, sem placa:
+A estratégia (`components/application/strategy.c`) e o contrato `motor_t` (fake do motor e validações do driver BTS7960) são testados com Unity no projeto separado `test_app/`, que roda no emulador, sem placa:
 
 ```bash
 cd test_app

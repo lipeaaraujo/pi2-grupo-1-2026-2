@@ -1,2 +1,2 @@
-idf_component_register(SRCS "test_main.c" "test_strategy.c"
-                       PRIV_REQUIRES unity application)
+idf_component_register(SRCS "test_main.c" "test_strategy.c" "test_motor.c"
+                       PRIV_REQUIRES unity application mocks bts7960)
