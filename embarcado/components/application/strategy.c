@@ -5,9 +5,9 @@
 #include "distance_sensor.h"
 
 enum {
-   DIST_LEFT = 0,
-   DIST_FRONT = 1,
-   DIST_RIGHT = 2
+    DIST_LEFT = 0,
+    DIST_FRONT = 1,
+    DIST_RIGHT = 2
 };
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
 
@@ -58,7 +58,34 @@ typedef bool (*behavior_fn)(strategy_t *s, const strategy_input_t *in, strategy_
 static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)        { return false; } // TODO ticket 07
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)      { return false; } // TODO ticket 09
 static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out) { return false; } // TODO ticket 10
-static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)       { return false; } // TODO ticket 08
+
+/* Busca (ticket 08): comportamento padrão da luta. Só chega aqui quando
+ * fuga, ataque e reposiciona não reivindicaram o controle. Gira sobre o
+ * próprio eixo e usa os sensores laterais pra girar na direção do
+ * oponente quando ele aparece de lado. */
+static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
+{
+    (void)s; /* v1 sem memória: sentido padrão fixo */
+
+    uint16_t d_esq = distance_mm(in, DIST_LEFT);
+    uint16_t d_dir = distance_mm(in, DIST_RIGHT);
+
+    /* Sentido do giro: oponente à esquerda -> gira pra esquerda;
+     * à direita -> pra direita; sem leitura válida -> sentido padrão. */
+    int sentido = +1;
+    if (d_esq != DISTANCE_SENSOR_NO_TARGET &&
+        (d_dir == DISTANCE_SENSOR_NO_TARGET || d_esq < d_dir)) {
+        sentido = -1;
+    }
+
+    /* Giro sobre o eixo: um motor pra frente, outro pra trás.
+     * TODO confirmar no strategy.h o nome dos campos do cmd e no Kconfig
+     * a opção de velocidade de busca antes do commit. */
+    out->motor_esquerdo =  sentido * CONFIG_ROBOT_VELOCIDADE_BUSCA;
+    out->motor_direito  = -sentido * CONFIG_ROBOT_VELOCIDADE_BUSCA;
+
+    return true;
+}
 
 static const struct {
     strategy_state_t state;
