@@ -131,17 +131,17 @@ int sensor_distancia_iniciar_leitura(sensor_distancia_t *sensores, unsigned int 
     return 1;
 }
 
-uint16_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostras)  { // é importante manter os valores pre-definidos no modo de distancia
+esp_err_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostras, uint16_t* distancia_mm)  { // é importante manter os valores pre-definidos no modo de distancia
     if (sensor == NULL || sensor->configuracao == NULL || n_amostras <= 0) {
         ESP_LOGW(TAG, "Falha nos argumentos - (sensor == NULL) = %d; (sensor->configuracao == NULL) = %d; n_amostras: %d\n", sensor == NULL, sensor->configuracao == NULL, n_amostras);        
-        return SENSOR_DISTANCIA_INCOMPATIBILIDADE;
+        return ESP_ERR_INVALID_ARG;
     }
     vl53l1x_result_t resultados[n_amostras];
     for (int amostra_i = 0; amostra_i < n_amostras; amostra_i++)
     {
         if (selecionar_sensor(sensor) != ESP_OK) {
             ESP_LOGW(TAG, "Falha ao selecionar o canal %u do sensor", sensor->canal_mux);
-            return SENSOR_DISTANCIA_INCOMPATIBILIDADE;
+            return ESP_FAIL;
         } else {
             vl53l1x_result_t r = {0};
             esp_err_t err = vl53l1x_read(sensor->configuracao, &r, 200);
@@ -152,7 +152,7 @@ uint16_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostra
             else
             {
                 ESP_LOGW(TAG, "Falha de leitura: %s", esp_err_to_name(err));
-                return SENSOR_DISTANCIA_INCOMPATIBILIDADE;
+                return ESP_FAIL;
             }
         }
         //vTaskDelay(pdMS_TO_TICKS(50)); // serve só pra leitura até onde sei.
@@ -176,29 +176,35 @@ uint16_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostra
         }
     }
     if (!valido) {
-        return SENSOR_DISTANCIA_SEM_LEITURA;
+        *distance_mm = DISTANCE_SENSOR_NO_TARGET;
+        return ESP_OK;
     }
-    return soma / n_amostras;
+    *distancia_mm = soma / n_amostras;
+    return ESP_OK;
 }
 
 
-uint16_t sensor_distancia_ler(sensor_distancia_t *sensor)
+esp_err_t sensor_distancia_ler(sensor_distancia_t *sensor, uint16_t* distancia_mm)
 {
-    uint16_t resultado = 0;
+    if (sensor == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+    uint16_t distancia = 0;
+    esp_err_t resultado;
 
     switch (sensor->modo_de_distancia)
     {
     case 0:
-        resultado = sensor_distancia_ler_filtrado(sensor, 5); // 100ms / 20ms
+        resultado = sensor_distancia_ler_filtrado(sensor, 5, distancia_mm); // 100ms / 20ms
         break;
     case 1:
-        resultado = sensor_distancia_ler_filtrado(sensor, 3); // 100ms / 33ms
+        resultado = sensor_distancia_ler_filtrado(sensor, 3, distancia_mm); // 100ms / 33ms
         break;
     case 2:
-        resultado = sensor_distancia_ler_filtrado(sensor, 1); // 100ms / 133ms
+        resultado = sensor_distancia_ler_filtrado(sensor, 1, distancia_mm); // 100ms / 133ms
         break;
     default:
-        return 0;
+        return ESP_ERR_INVALID_ARG;
         break;
     }
     return resultado;
@@ -235,4 +241,12 @@ void sensor_distancia_liberar(sensor_distancia_t *sensores, unsigned int n) {
         (sensores+li)->configuracao = NULL;
     }
     free(sensores);
+}
+
+distance_sensor_t sensor_distancia_como_interface(sensor_distancia_t *sensor)
+{
+    return (distance_sensor_t){
+        .read_mm = sensor_distancia_ler,
+        .ctx = sensor
+    };
 }

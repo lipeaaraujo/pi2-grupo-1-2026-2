@@ -10,6 +10,8 @@
 #include <stdint.h>
 
 #include "vl53l1x.h"
+#include "distance_sensor.h"
+
 
 /* Índices do vetor retornado por sensor_distancia_iniciar_sensores(). */
 #define SENSOR_DISTANCIA_ESQUERDO 0
@@ -17,11 +19,6 @@
 #define SENSOR_DISTANCIA_DIREITO 2
 #define SENSOR_DISTANCIA_QUANTIDADE 3
 
-/* Retorno de leitura quando nenhuma amostra foi válida. */
-#define SENSOR_DISTANCIA_LEITURA_INCONFIAVEL UINT16_MAX
-
-/* Houve erro na entrada de sensores, canais de mutex, alguma incompatibilidade com o código */
-#define SENSOR_DISTANCIA_INCOMPATIBILIDADE UINT16_MAX - 1
 
 typedef struct
 {
@@ -64,16 +61,16 @@ int sensor_distancia_iniciar_leitura(sensor_distancia_t *sensores, unsigned int 
 *
 * n_amostras: define quantidade de amostras a serem lidas. Isso afetará diretamente a precisão e o tempo de leitura. Quanto maior o número, mais tempo demora e mais preciso é.
 *
-* Retorna: a média simples da distância, em milimetros. Retorna SENSOR_DISTANCIA_SEM_LEITURA caso todas as leituras falhem.
+* No argumento distancia_mm, retorna: a média simples da distância, em milimetros. Retorna SENSOR_DISTANCIA_SEM_LEITURA caso todas as leituras falhem.
 *
 */
-unsigned int sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostras);
+esp_err_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostras, uint16_t* distancia_mm)  { // é importante manter os valores pre-definidos no modo de distancia
 
 /**
 * Lê as amostras que o sensor capturou. Conforme o modo de distância escolhido, filtra n amostras para alcançar sempre cerca de 100ms.
-* Retorna o valor de distância tratado.
+* No argumento distancia_mm, retorna o valor de distância tratado.
 */
-unsigned int sensor_distancia_ler(sensor_distancia_t *sensor);
+esp_err_t sensor_distancia_ler(sensor_distancia_t *sensor, uint16_t* distancia_mm)
 
 /**
 *Para a leitura de n sensores. Retorna 1 em sucesso, 0 em falha.
@@ -84,3 +81,6 @@ int sensor_distancia_parar_leitura(sensor_distancia_t *sensores, unsigned int n)
 *Limpa os n sensores, liberando a memória alocada para eles.
 */
 void sensor_distancia_liberar(sensor_distancia_t *sensores, unsigned int n);
+
+/* Devolve a interface distance_sensor_t ligada a sensor. sensor deve continuar vivo. */
+distance_sensor_t sensor_distancia_como_interface(sensor_distancia_t *sensor);
