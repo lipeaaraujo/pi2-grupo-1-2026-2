@@ -79,10 +79,10 @@ static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out
     }
 
     /* Giro sobre o eixo: um motor pra frente, outro pra trás.
-     * TODO confirmar no strategy.h o nome dos campos do cmd e no Kconfig
-     * a opção de velocidade de busca antes do commit. */
-    out->motor_esquerdo =  sentido * CONFIG_ROBOT_VELOCIDADE_BUSCA;
-    out->motor_direito  = -sentido * CONFIG_ROBOT_VELOCIDADE_BUSCA;
+     * Velocidades em -100..100, conforme strategy.h.
+     * TODO confirmar no Kconfig o nome da opção de velocidade de busca. */
+    out->left  =  sentido * CONFIG_ROBOT_VELOCIDADE_BUSCA;
+    out->right = -sentido * CONFIG_ROBOT_VELOCIDADE_BUSCA;
 
     return true;
 }
