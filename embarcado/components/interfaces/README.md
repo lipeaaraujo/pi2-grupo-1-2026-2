@@ -100,18 +100,5 @@ quanto as saídas, o estado e os contadores relevantes.
 Ponteiros nulos e uso concorrente sem sincronização violam as precondições:
 não há retorno de erro definido para esses casos nesta versão do contrato.
 
-## Integrações pendentes com outras frentes
-
-Estas tarefas ainda não estão implementadas por esta consolidação:
-
-1. **Aplicação/arquitetura:** receber as interfaces por uma configuração de
-   dependências e escolher fakes ou drivers no ponto de montagem da aplicação.
-2. **Aplicação/board:** separar a demonstração de `application_start()` e permitir
-   inicialização com fakes sem configurar I2C. Atualmente, `application_init()`
-   chama `board_init()` mesmo ao usar fakes.
-4. **Drivers/FreeRTOS:** definir limites de bloqueio e coordenar o uso do
-   multiplexador entre sensores/tasks, cobrindo seleção do canal e acesso ao
-   sensor na mesma região protegida.
-
 Os fakes permitem preparar cenários funcionais, mas não validam temporização,
 concorrência, comportamento elétrico ou resposta física dos atuadores.

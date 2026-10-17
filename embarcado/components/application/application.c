@@ -58,14 +58,18 @@ esp_err_t application_init(void)
     s_deps.motor = bts7960_motor_create(&s_motor);
 
     sensor_distancia_t *sensores = sensor_distancia_iniciar_sensores();
+    ESP_RETURN_ON_FALSE(sensores != NULL, ESP_ERR_INVALID_STATE, TAG, "Sensores de distância já inicializados");
     for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
-        sensor_distancia_definir_modo_de_distancia(&sensores[i], 0); /* modo curto: ~1,3 m, 100 ms filtrado */
+        /* modo curto: ~1,3 m, 100 ms filtrado */
+        ESP_RETURN_ON_FALSE(sensor_distancia_definir_modo_de_distancia(&sensores[i], 0), ESP_FAIL, TAG,
+                            "Falha ao definir o modo do sensor de distância %d", i);
     }
-    sensor_distancia_iniciar_leitura(sensores, EVENTS_DISTANCE_SENSOR_COUNT); /* modo contínuo */
+    ESP_RETURN_ON_FALSE(sensor_distancia_iniciar_leitura(sensores, EVENTS_DISTANCE_SENSOR_COUNT), ESP_FAIL, TAG,
+                        "Falha ao iniciar a leitura dos sensores de distância"); /* modo contínuo */
     for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
         s_deps.distance[i] = sensor_distancia_como_interface(&sensores[i]);
     }
-    
+
     for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
         ESP_RETURN_ON_ERROR(tcrt5000_init(&s_borda[i], s_borda_gpio[i], BOARD_BORDA_WHITE_LEVEL), TAG,
                             "Falha ao inicializar o sensor de borda %d (GPIO %d)", i, (int)s_borda_gpio[i]);

@@ -61,7 +61,8 @@ int sensor_distancia_iniciar_leitura(sensor_distancia_t *sensores, unsigned int 
 *
 * n_amostras: define quantidade de amostras a serem lidas. Isso afetará diretamente a precisão e o tempo de leitura. Quanto maior o número, mais tempo demora e mais preciso é.
 *
-* No argumento distancia_mm, retorna: a média simples da distância, em milimetros. Retorna SENSOR_DISTANCIA_SEM_LEITURA caso todas as leituras falhem.
+* No argumento distancia_mm, retorna: a média simples da distância, em milimetros, ou DISTANCE_SENSOR_NO_TARGET se alguma amostra tiver status inválido.
+* Em falha de seleção do canal ou de leitura, devolve erro e não altera distancia_mm.
 *
 */
 esp_err_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostras, uint16_t* distancia_mm); // é importante manter os valores pre-definidos no modo de distancia

@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "esp_log.h"
+#include "logging.h"
 #include "esp_check.h"
 #include "sensor_distancia.h"
 #include "board.h"
@@ -70,7 +70,7 @@ sensor_distancia_t* sensor_distancia_iniciar_sensores(void) {
         sensor_distancia_iniciado = 1;
         return sensores;
     } else {
-        ESP_LOGI(TAG, "Operação de inicialização não concluída. Sensores já estavam inicializados!\n");
+        ESP_LOGI(TAG, "Operação de inicialização não concluída. Sensores já estavam inicializados!");
         return NULL;
     }
 }
@@ -117,7 +117,7 @@ int sensor_distancia_definir_modo_de_distancia(sensor_distancia_t *sensor, int m
 int sensor_distancia_iniciar_leitura(sensor_distancia_t *sensores, unsigned int n) {
     if (sensores == NULL)
     {
-        ESP_LOGI(TAG, "Leitura não iniciada. Ponteiro é NULL!\n");
+        ESP_LOGI(TAG, "Leitura não iniciada. Ponteiro é NULL!");
         return 0;
     }
     for (unsigned int si = 0; si < n; si++)
@@ -133,14 +133,13 @@ int sensor_distancia_iniciar_leitura(sensor_distancia_t *sensores, unsigned int 
 
 esp_err_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostras, uint16_t* distancia_mm)  { // é importante manter os valores pre-definidos no modo de distancia
     if (sensor == NULL || sensor->configuracao == NULL || n_amostras <= 0) {
-        ESP_LOGW(TAG, "Falha nos argumentos - (sensor == NULL) = %d; (sensor->configuracao == NULL) = %d; n_amostras: %d\n", sensor == NULL, sensor->configuracao == NULL, n_amostras);        
         return ESP_ERR_INVALID_ARG;
     }
     vl53l1x_result_t resultados[n_amostras];
     for (int amostra_i = 0; amostra_i < n_amostras; amostra_i++)
     {
+        // Sem log de falha aqui: caminho de leitura rápido. Quem chama loga quando a falha começa.
         if (selecionar_sensor(sensor) != ESP_OK) {
-            ESP_LOGW(TAG, "Falha ao selecionar o canal %u do sensor", sensor->canal_mux);
             return ESP_FAIL;
         } else {
             vl53l1x_result_t r = {0};
@@ -151,7 +150,6 @@ esp_err_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostr
             }
             else
             {
-                ESP_LOGW(TAG, "Falha de leitura: %s", esp_err_to_name(err));
                 return ESP_FAIL;
             }
         }
@@ -161,18 +159,16 @@ esp_err_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostr
     uint16_t soma = 0;
     for (int amostra_j = 0; amostra_j < n_amostras; amostra_j++) {
         vl53l1x_result_t resultado_j = resultados[amostra_j];
+        ESP_LOGD(TAG, "canal=%u status=%u dist=%u mm sigma=%u mm signal=%u kcps ambient=%u kcps", sensor->canal_mux,
+                 resultado_j.status, resultado_j.distance_mm, resultado_j.sigma_mm, resultado_j.signal_kcps, resultado_j.ambient_kcps);
         // status 0 = OK; status 4 = out of bounds;
         // status 4 sem status 2 próximo é confiável, mas menos milimetricamente preciso.
         if (resultado_j.status == 0 || resultado_j.status == 4) {
             soma += resultado_j.distance_mm;
-            //ESP_LOGI(TAG, "status=%u dist=%u mm sigma=%u mm signal=%u kcps ambient=%u kcps",
-            //    resultado_j.status, resultado_j.distance_mm, resultado_j.sigma_mm, resultado_j.signal_kcps, resultado_j.ambient_kcps);
         }
         else
         {
             valido = 0;
-            //ESP_LOGW(TAG, "status=%u dist=%u mm sigma=%u mm signal=%u kcps ambient=%u kcps", 
-            //            resultado_j.status, resultado_j.distance_mm, resultado_j.sigma_mm, resultado_j.signal_kcps, resultado_j.ambient_kcps);
         }
     }
     if (!valido) {
@@ -215,7 +211,7 @@ esp_err_t sensor_distancia_ler(sensor_distancia_t *sensor, uint16_t* distancia_m
 int sensor_distancia_parar_leitura(sensor_distancia_t *sensores, unsigned int n) {
     if (sensores == NULL)
     {
-        ESP_LOGW(TAG, "Leitura não iniciada. Ponteiro é NULL!\n");
+        ESP_LOGW(TAG, "Leitura não iniciada. Ponteiro é NULL!");
         return 0;
     }
     for (unsigned int pli = 0; pli < n; pli++)
@@ -232,7 +228,7 @@ int sensor_distancia_parar_leitura(sensor_distancia_t *sensores, unsigned int n)
 
 void sensor_distancia_liberar(sensor_distancia_t *sensores, unsigned int n) {
     if (sensores == NULL) {
-        ESP_LOGW(TAG, "Liberação não iniciada. Ponteiro é NULL!\n");
+        ESP_LOGW(TAG, "Liberação não iniciada. Ponteiro é NULL!");
         return;
     }
     for (unsigned int li = 0; li < n; li++)
