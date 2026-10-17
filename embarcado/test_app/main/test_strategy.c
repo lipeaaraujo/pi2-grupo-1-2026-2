@@ -69,10 +69,82 @@ static void test_attack_advances_when_opponent_is_in_range(void)
     TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
 }
 
+/* Nos casos abaixo só se verifica que o ATAQUE não assumiu: outro comportamento
+ * (ex.: BUSCA) pode assumir quando for implementado. */
+
+static void test_attack_ignores_opponent_at_exact_range(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = ATTACK_RANGE_MM;
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_ignores_no_target(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = DISTANCE_SENSOR_NO_TARGET;
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_ignores_invalid_reading(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = 100;
+    s_distance.valid[DIST_FRONT] = false;
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_ignores_stale_reading(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = 100;
+    s_distance.timestamp_ms = 1000 - 201; /* 201 ms de idade: passa do limite de 200 ms */
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_ignores_missing_distance_data(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    in.distance = NULL;
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+// TODO: borda dianteira + oponente na frente → FUGA vence (quando a FUGA estiver implementada).
+
 void run_strategy_tests(void)
 {
     RUN_TEST(test_skeleton_stays_stopped);
 
     RUN_TEST(test_attack_pushes_when_opponent_is_close);
     RUN_TEST(test_attack_advances_when_opponent_is_in_range);
+    RUN_TEST(test_attack_ignores_opponent_at_exact_range);
+    RUN_TEST(test_attack_ignores_no_target);
+    RUN_TEST(test_attack_ignores_invalid_reading);
+    RUN_TEST(test_attack_ignores_stale_reading);
+    RUN_TEST(test_attack_ignores_missing_distance_data);
 }
