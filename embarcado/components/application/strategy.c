@@ -79,10 +79,9 @@ static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out
     }
 
     /* Giro sobre o eixo: um motor pra frente, outro pra trás.
-     * Velocidades em -100..100, conforme strategy.h.
-     * TODO confirmar no Kconfig o nome da opção de velocidade de busca. */
-    out->left  =  sentido * CONFIG_ROBOT_VELOCIDADE_BUSCA;
-    out->right = -sentido * CONFIG_ROBOT_VELOCIDADE_BUSCA;
+     * Velocidade configurável no menuconfig (BUMBLEBEE_SEARCH_SPEED_PCT, padrão 40%). */
+    out->left  =  sentido * CONFIG_BUMBLEBEE_SEARCH_SPEED_PCT;
+    out->right = -sentido * CONFIG_BUMBLEBEE_SEARCH_SPEED_PCT;
 
     return true;
 }
