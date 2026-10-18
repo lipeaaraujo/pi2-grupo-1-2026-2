@@ -10,6 +10,9 @@ enum {
    DIST_RIGHT = 2
 };
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
+/* REPOSICIONA: valores iniciais, a calibrar na arena com o robô montado. */
+#define SIDE_RANGE_MM 500
+#define TURN_SPEED 50
 
 /* Borda: ordem dos índices = BOARD_BORDA_*_GPIO em board.h (frente, trás, esquerda, direita).
  * TODO confirmar com o time se os sensores laterais contam como frente ou trás. Valores provisórios. */
@@ -57,19 +60,20 @@ typedef bool (*behavior_fn)(strategy_t *s, const strategy_input_t *in, strategy_
 
 static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)        { return false; } // TODO ticket 07
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)      { return false; } // TODO ticket 09
-
-// Adapter do ticket 10: mantém o contrato da máquina de estratégias.
 static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
-    int left = 0;
-    int right = 0;
-    bool handled = reposicionamento_atualizar(&s->reposicionamento,
-                                              in->boundary, in->distance, in->now_ms,
-                                              &left, &right);
-    if (handled) {
-        *out = (strategy_cmd_t){ .left = left, .right = right };
+    (void)s;
+    uint16_t left = distance_mm(in, DIST_LEFT);
+    uint16_t right = distance_mm(in, DIST_RIGHT);
+
+    if (left >= SIDE_RANGE_MM && right >= SIDE_RANGE_MM) {
+        return false;
     }
-    return handled;
+
+    *out = left < right
+        ? (strategy_cmd_t){ -TURN_SPEED, TURN_SPEED }
+        : (strategy_cmd_t){ TURN_SPEED, -TURN_SPEED };
+    return true;
 }
 static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)       { return false; } // TODO ticket 08
 

@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 #include "events.h"
-#include "reposicionamento.h"
 
 typedef enum {
     ST_PARADO,
@@ -27,7 +26,6 @@ typedef struct {
 
 typedef struct {
     strategy_state_t state; /* comportamento que venceu no último passo */
-    reposicionamento_t reposicionamento; /* preserva confirmacoes, timers e bloqueio entre ciclos */
     /* Os demais comportamentos podem adicionar seu estado aqui. */
 } strategy_t;
 
