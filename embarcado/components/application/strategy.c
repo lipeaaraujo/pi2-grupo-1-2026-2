@@ -59,29 +59,45 @@ static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)      { return false; } // TODO ticket 09
 static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out) { return false; } // TODO ticket 10
 
-/* Busca (ticket 08): comportamento padrão da luta. Só chega aqui quando
- * fuga, ataque e reposiciona não reivindicaram o controle. Gira sobre o
- * próprio eixo e usa os sensores laterais pra girar na direção do
- * oponente quando ele aparece de lado. */
+/* BUSCA — valores iniciais, calibrar na arena */
+#define SEARCH_SPEED       40   /* giro no lugar */
+#define SEARCH_TIMEOUT_MS  2000 /* tempo girando antes de ir para o polígono */
+#define POLY_SPEED         50
+#define POLY_FORWARD_MS    400
+#define POLY_TURN_MS       250
+
+/* Busca (ticket 08): comportamento padrão da luta.
+ * 1. Giro no lugar varrendo a arena com os sensores de distância.
+ * 2. Busca em polígono: alterna avanço e giro, mudando de posição na arena. */
 static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
-    (void)s; /* v1 sem memória: sentido padrão fixo */
-
-    uint16_t d_esq = distance_mm(in, DIST_LEFT);
-    uint16_t d_dir = distance_mm(in, DIST_RIGHT);
-
-    /* Sentido do giro: oponente à esquerda -> gira pra esquerda;
-     * à direita -> pra direita; sem leitura válida -> sentido padrão. */
-    int sentido = +1;
-    if (d_esq != DISTANCE_SENSOR_NO_TARGET &&
-        (d_dir == DISTANCE_SENSOR_NO_TARGET || d_esq < d_dir)) {
-        sentido = -1;
+    /*A busca está começando */
+    if (s->state != ST_BUSCA) {
+        s->busca.started_ms = in->now_ms;
+        s->busca.poly_forward = false;
+        s->busca.phase_until_ms = 0; /* 1ª troca do polígono vira "avançar" */
     }
 
-    /* Giro sobre o eixo: um motor pra frente, outro pra trás.
-     * Velocidade configurável no menuconfig (BUMBLEBEE_SEARCH_SPEED_PCT, padrão 40%). */
-    out->left  =  sentido * CONFIG_BUMBLEBEE_SEARCH_SPEED_PCT;
-    out->right = -sentido * CONFIG_BUMBLEBEE_SEARCH_SPEED_PCT;
+    if (in->now_ms - s->busca.started_ms < SEARCH_TIMEOUT_MS) {
+        /* Fase 1: giro no lugar */
+        out->left  =  SEARCH_SPEED;
+        out->right = -SEARCH_SPEED;
+    } else {
+        /* Fase 2: busca em polígono */
+        if (in->now_ms >= s->busca.phase_until_ms) { /* troca de passo */
+            s->busca.poly_forward = !s->busca.poly_forward;
+            s->busca.phase_until_ms = in->now_ms +
+                (s->busca.poly_forward ? POLY_FORWARD_MS : POLY_TURN_MS);
+        }
+
+        if (s->busca.poly_forward) {
+            out->left  = POLY_SPEED;
+            out->right = POLY_SPEED;
+        } else {
+            out->left  =  POLY_SPEED;
+            out->right = -POLY_SPEED;
+        }
+    }
 
     return true;
 }
