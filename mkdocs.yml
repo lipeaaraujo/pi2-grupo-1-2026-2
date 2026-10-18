@@ -30,7 +30,9 @@ nav:
   - Relatorios:
     - PC1: relatorios/pc1.md
   - Entrega - PC2:   
-    - 2. Testes Componentes e Subsistemas:      
+    - 1. Modelagem:
+      - C. Software: pc2/relatorio-codigo-desenvolvido.md
+    - 2. Testes de Componentes e Subsistemas:      
         - Componentes:
           - Multiplexador: eletroenergia/componentes/multiplexador.md
           - Sensor de Distância: eletroenergia/componentes/sensor_distancia_laser.md
