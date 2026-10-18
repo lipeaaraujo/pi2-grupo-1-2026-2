@@ -33,6 +33,8 @@ Na primeira vez, instale o QEMU do ESP-IDF com `python $IDF_PATH/tools/idf_tools
 
 O resultado aparece no fim do log (`N Tests 0 Failures 0 Ignored` / `OK`).
 
+Os cenários e o resultado da validação do reposicionamento estão em [Testes do reposicionamento](../docs/testes/reposicionamento.md).
+
 ## Arquitetura
 
 ```text
