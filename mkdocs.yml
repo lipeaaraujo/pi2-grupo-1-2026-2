@@ -62,8 +62,6 @@ nav:
       - Atividade: diagramas/diagrama_atividades.md
       - Estados: diagramas/diagrama-estados.md
       - Sequência: diagramas/diagrama-sequencia.md
-    - Testes:
-      - Reposicionamento: testes/reposicionamento.md
     - Escolha de Linguagem:
       - Guia operacional: benchmark/Guia_Operacional_Medicoes_Benchmark_ESP32-S3.md
       - Ficha Benchmark C vs Rust: benchmark/Ficha_Benchmark_C_vs_Rust_ESP32-S3.md
