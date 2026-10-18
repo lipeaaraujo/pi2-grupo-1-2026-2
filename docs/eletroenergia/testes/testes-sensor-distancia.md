@@ -37,3 +37,7 @@ Entre os resultados:
 - A partir de 1.3m, os modos médio e longo retornam status 4, o que é válido em certas condições, mas menos milimetricamente preciso.
 
 Todos os resultados foram incorporados a implementação da abstração. 
+
+| Versão | Data | Descrição | Autor(es) | Revisor(es) |
+| ------ | ---- | --------- | --------- | ----------- |
+| 0.1 | 18/10/2026 | estrutura + conteudo  | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Felipe Amorim](https://gitlab.com/lipeaaraujo)  | 
