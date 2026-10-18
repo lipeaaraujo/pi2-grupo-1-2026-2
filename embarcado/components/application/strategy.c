@@ -61,6 +61,7 @@ static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_
 
 /* BUSCA — valores iniciais, calibrar na arena */
 #define SEARCH_SPEED       40   /* giro no lugar */
+#define SEARCH_DETECT_MM   600  /* alcance para orientar pelo sensor lateral */
 #define SEARCH_TIMEOUT_MS  2000 /* tempo girando antes de ir para o polígono */
 #define POLY_SPEED         50
 #define POLY_FORWARD_MS    400
@@ -68,37 +69,43 @@ static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_
 
 /* Busca (ticket 08): comportamento padrão da luta.
  * 1. Giro no lugar varrendo a arena com os sensores de distância.
- * 2. Busca em polígono: alterna avanço e giro, mudando de posição na arena. */
+ * 2. Busca em polígono: alterna avanço e giro, mudando de posição na arena.
+ * Alvo lateral interrompe qualquer fase e reinicia a varredura na direção dele.
+ * Sem delays: os comportamentos prioritários podem assumir a cada passo. */
 static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
-    /*A busca está começando */
     if (s->state != ST_BUSCA) {
-        s->busca.started_ms = in->now_ms;
-        s->busca.poly_forward = false;
-        s->busca.phase_until_ms = 0; /* 1ª troca do polígono vira "avançar" */
+        s->busca.phase = SEARCH_SCAN;
+        s->busca.phase_started_ms = in->now_ms;
     }
 
-    if (in->now_ms - s->busca.started_ms < SEARCH_TIMEOUT_MS) {
-        /* Fase 1: giro no lugar */
-        out->left  =  SEARCH_SPEED;
-        out->right = -SEARCH_SPEED;
+    uint16_t left = distance_mm(in, DIST_LEFT);
+    uint16_t right = distance_mm(in, DIST_RIGHT);
+    if (left < SEARCH_DETECT_MM || right < SEARCH_DETECT_MM) {
+        /* Se ambos detectam, escolhe o mais próximo; empate gira à direita. */
+        int direction = left < right ? -1 : +1;
+        s->busca.phase = SEARCH_SCAN;
+        s->busca.phase_started_ms = in->now_ms;
+        *out = (strategy_cmd_t){ direction * SEARCH_SPEED, -direction * SEARCH_SPEED };
+        return true;
+    }
+
+    /* Subtração sem sinal continua válida quando o contador de ms dá a volta.
+     * Cada fase começa ao emitir seu comando, mesmo se um ciclo atrasar. */
+    uint32_t elapsed = in->now_ms - s->busca.phase_started_ms;
+    uint32_t duration = s->busca.phase == SEARCH_SCAN ? SEARCH_TIMEOUT_MS :
+                        s->busca.phase == SEARCH_FORWARD ? POLY_FORWARD_MS : POLY_TURN_MS;
+    if (elapsed >= duration) {
+        s->busca.phase = s->busca.phase == SEARCH_FORWARD ? SEARCH_TURN : SEARCH_FORWARD;
+        s->busca.phase_started_ms = in->now_ms;
+    }
+
+    if (s->busca.phase == SEARCH_FORWARD) {
+        *out = (strategy_cmd_t){ POLY_SPEED, POLY_SPEED };
     } else {
-        /* Fase 2: busca em polígono */
-        if (in->now_ms >= s->busca.phase_until_ms) { /* troca de passo */
-            s->busca.poly_forward = !s->busca.poly_forward;
-            s->busca.phase_until_ms = in->now_ms +
-                (s->busca.poly_forward ? POLY_FORWARD_MS : POLY_TURN_MS);
-        }
-
-        if (s->busca.poly_forward) {
-            out->left  = POLY_SPEED;
-            out->right = POLY_SPEED;
-        } else {
-            out->left  =  POLY_SPEED;
-            out->right = -POLY_SPEED;
-        }
+        int speed = s->busca.phase == SEARCH_SCAN ? SEARCH_SPEED : POLY_SPEED;
+        *out = (strategy_cmd_t){ speed, -speed };
     }
-
     return true;
 }
 
