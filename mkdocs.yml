@@ -52,20 +52,20 @@ nav:
         - Dimensionamento do Chassi e da Rampa: estruturas/calculos-estruturais.md
         - Conclusões gerais: estruturas/conclusoes-gerais.md
       - Relatório técnico de modelagem CAD: estruturas/relatorio-cad.md
-      - Eletroenergia:
-        - Subsistema de Energia: eletroenergia/1subsistema_energia.md
-        - Justificativa Componentes: eletroenergia/2justificativa_componentes.md
-        - Mitigação Energética: eletroenergia/3mitigacao_dimensionamento_potencia.md
-        - Dimensionamento Energético: eletroenergia/4dimensionamento_energetico.md
-        - Cálculos de energia: eletroenergia/5calculos-de-energia.md
-      - Software:
-        - Elicitação de Requisitos:
-          - Brainstorming:
-            - Introdução: Elicitacao/brainstorm/README.md
-            - Brainstorming - 22/08: Elicitacao/brainstorm/brainstorming-2026-08-22.md
-            - Brainstorming - 26/08: Elicitacao/brainstorm/brainstorming-2026-08-26.md
-            - Brainstorming - 28/08: Elicitacao/brainstorm/brainstorming-2026-08-28.md
-          - Benchmarking: Elicitacao/benchmarking.md
+    - Eletroenergia:
+      - Subsistema de Energia: eletroenergia/1subsistema_energia.md
+      - Justificativa Componentes: eletroenergia/2justificativa_componentes.md
+      - Mitigação Energética: eletroenergia/3mitigacao_dimensionamento_potencia.md
+      - Dimensionamento Energético: eletroenergia/4dimensionamento_energetico.md
+      - Cálculos de energia: eletroenergia/5calculos-de-energia.md
+    - Software:
+      - Elicitação de Requisitos:
+        - Brainstorming:
+           - Introdução: Elicitacao/brainstorm/README.md
+           - Brainstorming - 22/08: Elicitacao/brainstorm/brainstorming-2026-08-22.md
+           - Brainstorming - 26/08: Elicitacao/brainstorm/brainstorming-2026-08-26.md
+           - Brainstorming - 28/08: Elicitacao/brainstorm/brainstorming-2026-08-28.md
+        - Benchmarking: Elicitacao/benchmarking.md
           - Análise de documentação: Elicitacao/analise-documentos.md
           - Análise de documentos e tarefas: Elicitacao/analise-documentos-e-tarefas.md
           - Junção de Requisitos: Elicitacao/juncao-requisitos.md
