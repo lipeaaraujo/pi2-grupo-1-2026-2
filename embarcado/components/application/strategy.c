@@ -3,6 +3,7 @@
 #include <stddef.h>
 
 #include "distance_sensor.h"
+#include "motor.h"
 
 enum {
    DIST_LEFT = 0,
@@ -11,36 +12,15 @@ enum {
 };
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
 
-/* Borda: ordem dos índices = BOARD_BORDA_*_GPIO em board.h (frente, trás, esquerda, direita).
- * TODO confirmar com o time se os sensores laterais contam como frente ou trás. Valores provisórios. */
-static const bool BOUNDARY_IS_FRONT[EVENTS_BOUNDARY_SENSOR_COUNT] = { true, false, false, false };
+/* Borda: ordem dos índices = BOARD_BORDA_*_GPIO em board.h. A ordem do enum também é a prioridade
+ * quando mais de um sensor vê a linha no mesmo passo. */
+enum { BORDA_FRENTE = 0, BORDA_TRAS = 1, BORDA_ESQUERDA = 2, BORDA_DIREITA = 3 };
 
-/* -1 = lado esquerdo, 0 = centro, +1 = lado direito */
-static const int BOUNDARY_SIDE[EVENTS_BOUNDARY_SENSOR_COUNT] = { 0, 0, -1, +1 };
+/* Constantes FUGA_* (velocidades, tempos, limiar de inimigo perto) ficam em strategy.h. */
 
 static bool boundary_hit(const strategy_input_t *in, int i)
 {
     return in->boundary->valid[i] && in->boundary->on_boundary[i]; /* falha ≠ "sem borda": ignora */
-}
-
-static bool boundary_front_hit(const strategy_input_t *in)
-{
-    for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
-        if (BOUNDARY_IS_FRONT[i] && boundary_hit(in, i)) {
-            return true;
-        }
-    }
-    return false;
-}
-
-static bool boundary_rear_hit(const strategy_input_t *in)
-{
-    for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
-        if (!BOUNDARY_IS_FRONT[i] && boundary_hit(in, i)) {
-            return true;
-        }
-    }
-    return false;
 }
 
 /* Distância do sensor idx, ou DISTANCE_SENSOR_NO_TARGET se: sem leitura, inválida ou velha. */
@@ -55,7 +35,58 @@ static uint16_t distance_mm(const strategy_input_t *in, int idx)
 
 typedef bool (*behavior_fn)(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out);
 
-static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)        { return false; } // TODO ticket 07
+/* Algum sensor de distância vê o inimigo muito perto (sendo empurrado)?
+ * Sensor sem leitura, inválido ou velho → distance_mm devolve NO_TARGET → conta como "longe" (fuga leve). */
+static bool inimigo_perto(const strategy_input_t *in)
+{
+    for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
+        if (distance_mm(in, i) < FUGA_INIMIGO_PERTO_MM) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/* FUGA: borda vista → executa uma manobra por um tempo, mesmo depois que a linha some.
+ * - Inimigo perto (desesperada): sempre (re)aplica, mesmo no meio de outra manobra.
+ * - Inimigo longe (leve): só inicia se não há manobra ativa; a borda vista durante o giro não reinicia,
+ *   senão o giro passaria do ângulo calibrado.
+ * Sem encoder/IMU: ângulo do giro = tempo (FUGA_GIRO_*_MS). Anti-horário = (-giro, +giro). */
+static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
+{
+    int borda = -1;
+    for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT && borda < 0; i++) {
+        if (boundary_hit(in, i)) {
+            borda = i;
+        }
+    }
+    bool ativa = in->now_ms < s->fuga.until_ms;
+    const int max = MOTOR_SPEED_MAX, giro = FUGA_GIRO_SPEED, avanco = FUGA_AVANCO_SPEED;
+
+    if (borda >= 0 && inimigo_perto(in)) {
+        switch (borda) {
+        case BORDA_FRENTE:   s->fuga.cmd = (strategy_cmd_t){ -max, -max };   break; /* ré total */
+        case BORDA_TRAS:     s->fuga.cmd = (strategy_cmd_t){ max, max };     break; /* frente total */
+        case BORDA_ESQUERDA: s->fuga.cmd = (strategy_cmd_t){ max, max / 2 }; break;
+        case BORDA_DIREITA:  s->fuga.cmd = (strategy_cmd_t){ max / 2, max }; break;
+        }
+        s->fuga.until_ms = in->now_ms + FUGA_DESESPERADA_MS;
+    } else if (borda >= 0 && !ativa) {
+        uint32_t ms = 0;
+        switch (borda) {
+        case BORDA_FRENTE:   s->fuga.cmd = (strategy_cmd_t){ -giro, giro };    ms = FUGA_GIRO_135_MS; break; /* anti-horário */
+        case BORDA_TRAS:     s->fuga.cmd = (strategy_cmd_t){ avanco, avanco }; ms = FUGA_AVANCO_MS;   break; /* reto */
+        case BORDA_ESQUERDA: s->fuga.cmd = (strategy_cmd_t){ giro, -giro };    ms = FUGA_GIRO_90_MS;  break; /* horário: para longe da borda */
+        case BORDA_DIREITA:  s->fuga.cmd = (strategy_cmd_t){ -giro, giro };    ms = FUGA_GIRO_90_MS;  break; /* anti-horário */
+        }
+        s->fuga.until_ms = in->now_ms + ms;
+    } else if (!ativa) {
+        return false;
+    }
+    *out = s->fuga.cmd;
+    return true;
+}
+
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)      { return false; } // TODO ticket 09
 static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out) { return false; } // TODO ticket 10
 static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)       { return false; } // TODO ticket 08
