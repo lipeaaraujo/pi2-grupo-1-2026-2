@@ -29,13 +29,13 @@ nav:
     - Modelo de estrutura: Modelos/estrutura.md
   - Relatorios:
     - PC1: relatorios/pc1.md
-  - Entrega - PC1:
-    - Organizacional: 
-      - Estrutura analítica do projeto: Modelo_EAP.md
-      - Cronograma: organizacao/Cronograma-de-Desenvolvimento.md
-      - Gerênciamento de Riscos: gerenciamento-de-riscos.md
-      - Análise Financeira: organizacao/financeiro.md
-    - Estruturas:
+  - Organizacional: 
+    - Estrutura analítica do projeto: Modelo_EAP.md
+    - Cronograma: organizacao/Cronograma-de-Desenvolvimento.md
+    - Gerênciamento de Riscos: gerenciamento-de-riscos.md
+    - Análise Financeira: organizacao/financeiro.md
+  - Estruturas:
+    - Entrega - PC1:
       - Dimensionamento:
         - Escolha do motor: estruturas/memorialmotor.md
         - Dimensionamento das Rodas: estruturas/relatorio-roda-pneu.md
@@ -51,6 +51,11 @@ nav:
       - Componentes:
         - Multiplexador: eletroenergia/componentes/multiplexador.md
         - Sensor de Distância: eletroenergia/componentes/sensor_distancia_laser.md
+        - Ponte H: eletroenergia/componentes/ponte-h-bts7960.md
+        - Sensor de Borda: eletroenergia/componentes/sensor-de-borda.md
+      - Testes dos componentes:
+        - Ponte H: eletroenergia/testes/docs-testes-ponte-h.md
+        - Sensor de Distância: eletroenergia/testes/testes-sensor-distancia.md
     - Software:
       - Elicitação de Requisitos:
         - Brainstorming:
@@ -82,6 +87,5 @@ nav:
       - 02/09: reunioes/ata-2026-09-02.md
       - 04/09: reunioes/ata-2026-09-04.md
       - 09/09: reunioes/ata-2026-09-09.md
-
 extra_css:
   - stylesheets/extra.css
