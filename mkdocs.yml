@@ -68,10 +68,10 @@ nav:
            - Brainstorming - 26/08: Elicitacao/brainstorm/brainstorming-2026-08-26.md
            - Brainstorming - 28/08: Elicitacao/brainstorm/brainstorming-2026-08-28.md
         - Benchmarking: Elicitacao/benchmarking.md
-          - Análise de documentação: Elicitacao/analise-documentos.md
-          - Análise de documentos e tarefas: Elicitacao/analise-documentos-e-tarefas.md
-          - Junção de Requisitos: Elicitacao/juncao-requisitos.md
-          - Priorização: Elicitacao/priorizacao.md
+        - Análise de documentação: Elicitacao/analise-documentos.md
+        - Análise de documentos e tarefas: Elicitacao/analise-documentos-e-tarefas.md
+        - Junção de Requisitos: Elicitacao/juncao-requisitos.md
+        - Priorização: Elicitacao/priorizacao.md
         - Diagramas:
           - Fluxo de Dados: diagramas/diagrama-fluxo-dados.md
           - Decisão: diagramas/diagrama-de-decisao.md
@@ -83,14 +83,6 @@ nav:
           - Guia operacional: benchmark/Guia_Operacional_Medicoes_Benchmark_ESP32-S3.md
           - Ficha Benchmark C vs Rust: benchmark/Ficha_Benchmark_C_vs_Rust_ESP32-S3.md
           - Relatório Preliminar: benchmark/relatorio_preliminar.md
-      - Atas de reunião:
-        - Primeira reunião após a aula (19/08): reunioes/ata-2026-08-19.md
-        - Reunião online sobre o robô (21/08): reunioes/ata-2026-08-21.md
-        - Segunda reunião (26/08): reunioes/ata-2026-08-26.md
-        - Terceira reunião geral (28/08): reunioes/ata-2026-08-28.md
-        - 02/09: reunioes/ata-2026-09-02.md
-        - 04/09: reunioes/ata-2026-09-04.md
-        - 09/09: reunioes/ata-2026-09-09.md
-   
+  
 extra_css:
   - stylesheets/extra.css
