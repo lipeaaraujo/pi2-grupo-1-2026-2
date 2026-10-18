@@ -49,6 +49,7 @@ nav:
     - Cálculos de energia: eletroenergia/5calculos-de-energia.md
     - Componentes:
       - Multiplexador: eletroenergia/componentes/multiplexador.md
+      - Sensor de Distância: eletroenergia/componentes/sensor_distancia_laser.md
   - Software:
     - Elicitação de Requisitos:
       - Brainstorming:
