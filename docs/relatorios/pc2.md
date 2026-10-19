@@ -57,17 +57,15 @@ toc_depth: 5
 
 	1. [Organização da equipe](#organização-da-equipe)
 
-	2. [Tabela de Contribuição](#tabela-de-contribuicao)
+	2. [Repositórios](#repositorios)
 
-	3. [Repositórios](#repositorios)
+	3. [EAP (Estrutura Analítica de Projeto) Geral do Projeto](#eap)
 
-	4. [EAP (Estrutura Analítica de Projeto) Geral do Projeto](#eap)
+	4. [Definição de atividades e cronograma de execução](#cronograma)
 
-	5. [Definição de atividades e cronograma de execução](#cronograma)
+	5. [Levantamento de riscos](#levantamento-de-riscos)
 
-	6. [Levantamento de riscos](#levantamento-de-riscos)
-
-	7. [Financeiro](#financeiro)
+	6. [Financeiro](#financeiro)
 		1. [Orçamento estimativo](#orcamento-estimativo)
 
 		2. [Gastos](#gastos)
@@ -94,7 +92,11 @@ toc_depth: 5
 
 	2. [Diagramas](#diagramas)
 
-8. [Apêndice 04 – Autoavaliação dos integrantes](#append-05)
+8. [Apêndice 04 – Autoavaliação dos integrantes](#append-04)
+
+	1. [PC1](#autoavaliacao-pc1)
+
+	2. [PC2](#autoavaliacao-pc2)
 
 09. [Referências Bibliográficas](#referencias-bibliograficas)
 
@@ -487,87 +489,12 @@ A figura a seguir ilustra os membros do grupo e seus cargos, divididos nas três
 Fonte: Autores
 ///
 
-   
-### 3.2 Tabela de contribuição {#tabela-de-contribuicao}
 
-As tabelas a seguir informam as contribuições de cada membro da equipe, por cada ponto de controle.  
-
-| Integrante | Contribuições |
-| :---: | ----- |
-| Rodrigo | Guiar reuniões e acompanhamento de membros; Priorização de requisitos; Riscos (Categorização); Resolução de dúvidas de membros; Elaborar relatório de entrega PC1; Gerenciamento do WhatApp;  Comunicação entre equipes; Alinhamentos na concepção do robô; |
-| Laís | Gestão de tesouraria, gastos, vaquinha; Revisão, correção e verificação cruzada de artefatos; Acompanhamento de membros Gerenciamento do WhatApp, Gitlab, GitPages; Elicitação de requisitos; Riscos (Categorização); Elaborar relatório de entrega PC1 |
-| Samuel | Liderança de Estruturas; Decisões executivas na concepção do robô; Definição de componentes; Elicitação de requisitos Priorização de requisitos; Riscos (Categorização); |
-| Davi | Liderança de Software; Divisão de tarefas, definição de prazos; Elicitação de requisitos; Elaboração de diagrama de estados; MD para diagrama; Cronograma |
-| Ian | Liderança de Eletroenergia; Definição de componentes e Orçamento; Diagrama unifilar Elicitação de requisitos |
-| Angelo | Definição de componentes Cálculos de energia Elicitação de requisitos |
-| Matheus Sales | Cálculos de energia Elicitação de requisitos |
-| Daniel | Decisões executivas na concepção do robô; Definição de componentes e orçamento; Elicitação de requisitos |
-| Katharina | Modelagem em CAD do robô Elicitação de requisitos |
-| Valentina | Lista de justificativas de escolhas dos componentes Cálculo de forças no CAD |
-| Maria Eduarda | Elicitação e compilação de requisitos; Priorização de requisitos; Levantamento de riscos; Riscos (Categorização) Vários MDs para requisitos e riscos Padronização de requisitos |
-| Raphael | Elicitação e compilação de requisitos; Priorização de requisitos; Levantamento de riscos; Riscos (Categorização); Vários MDs para requisitos e riscos Padronização de requisitos |
-| Pedro | Elaboração de diagrama de estados; MD para diagrama; TAP Elicitação de requisitos |
-| Brunna | TAP Elicitação de requisitos MDs para brainstorm e priorização |
-| Guilherme | Redigir atas de reuniões a partir de fotos; Elicitação de requisitos; Diagrama de Sequência; MD para diagrama |
-| Gabryel | Redigir atas de reuniões a partir de fotos; Diagrama de Fluxo de Dados; MD para diagrama |
-| Diego | Diagrama de Decisão; MD para diagrama; Elicitação de requisitos |
-| Marcos | Diagrama de Decisão; MD para diagrama |
-| Nathan | Diagrama de Atividades; MD para diagrama |
-| Larissa | Diagrama de Atividades; MD para diagrama; MD para benchmarking MD para análise de documentos TAP |
-| Felipe | Gerenciamento do GitLab, GitPages; Esqueleto e padronização de diversos artefatos no GitLab Elicitação de requisitos; Correção de requisitos priorizados; MD para documentos. |
-| Matheus Barros | Diagrama de Fluxo de Dados; MD para diagrama |
-| Igor | Diagrama de Pacotes; MD para diagrama |
-| Julio | Diagrama de Sequência; MD para diagrama |
-| André | Elicitação de requisitos; EAP; MD para EAP; MD para análise de documentos e tarefas |
-/// caption | <
-**Tabela 3**: Contribuições de cada membro, referente ao PC1.
-///
-/// caption
-Fonte: Autores
-///
-
-| Integrante | Contribuições |
-| :---: | ----- |
-| Rodrigo        | |
-| Laís           | |
-| Samuel         | |
-| Davi           | |
-| Ian            | |
-| Angelo         | |
-| Matheus Sales  | |
-| Daniel         | |
-| Katharina      | |
-| Valentina      | |
-| Maria Eduarda  | |
-| Raphael        | |
-| Pedro          | |
-| Brunna         | |
-| Guilherme      | |
-| Gabryel        | |
-| Diego          | |
-| Marcos         | |
-| Nathan         | |
-| Larissa        | |
-| Felipe         | |
-| Matheus Barros | |
-| Igor           | |
-| Julio          | |
-| André          | |
-/// caption | <
-**Tabela 4**: Contribuições de cada membro, referente ao PC2.
-///
-/// caption
-Fonte: Autores
-///
-
-
-
-
-### 3.3 Repositórios  {#repositorios}
+### 3.2 Repositórios  {#repositorios}
 
 Os repositórios do projeto podem ser encontrados em: [https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01](https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01). Até o ponto de controle 2 (PC2), só foi utilizado um único repositório (*Software*).
 
-### 3.4 EAP (Estrutura Analítica de Projeto) Geral do Projeto  {#eap}
+### 3.3 EAP (Estrutura Analítica de Projeto) Geral do Projeto  {#eap}
 
 Um modelo de EAP (Estrutura Analítica do Projeto), é uma representação gráfica/estruturada da decomposição hierárquica do trabalho total de um projeto. Ele é formado pela decomposição do objetivo final(nível 1), em fases principais (nível 2), que por sua vez continuam sendo decompostas até que são alcançados os entregáveis específicos (nível 3 em diante). Ele funciona como o **mapa visual do escopo**, garantindo que 100% do trabalho necessário para a entrega do projeto esteja devidamente mapeado e organizado. 
 
@@ -580,11 +507,11 @@ Um modelo de EAP (Estrutura Analítica do Projeto), é uma representação gráf
 
 #### 
 
-### 3.5 Definição de atividades e cronograma de execução {#cronograma}
+### 3.4 Definição de atividades e cronograma de execução {#cronograma}
 
 Por brevidade, o cronograma pode ser visto em [Cronograma](../organizacao/Cronograma-de-Desenvolvimento.md).
 
-### 3.6 Levantamento de riscos  {#levantamento-de-riscos}
+### 3.5 Levantamento de riscos  {#levantamento-de-riscos}
 
 > Página principal: [Organizacional > Gerenciamento de Riscos](../gerenciamento-de-riscos.md)
 
@@ -720,9 +647,9 @@ Fonte: Autores
 Fonte: Autores
 ///
 
-### 3.7 Financeiro {#orcamento}
+### 3.6 Financeiro {#orcamento}
 
-#### 3.7.1 Orçamento Estimativo {#orcamento-estimativo}
+#### 3.6.1 Orçamento Estimativo {#orcamento-estimativo}
 > Página principal: [Organizacional > Análise Financeira](../organizacao/financeiro.md)
 
 A partir do planejamento provisório feito pela equipe de Estruturas, foi montado um orçamento que inclui os maiores gastos previstos para o projeto, detalhados pela tabela 7, a seguir.
@@ -753,7 +680,7 @@ A partir do planejamento provisório feito pela equipe de Estruturas, foi montad
 Fonte: Autores
 ///
 
-#### 3.7.2 Gastos {#gastos}
+#### 3.6.2 Gastos {#gastos}
 
 [todo]
 
@@ -807,7 +734,7 @@ Fonte: Autores
 	O material escolhido para a fabricação da roda foi o poliacetal, sendo necessário um tarugo de ao menos 130 milímetros. Porém a única opção comercial cabível encontrada foi de 500 milímetros.
  
 
-#### 3.7.3 Plano de restituição {#restituicao}
+#### 3.6.3 Plano de restituição {#restituicao}
 
 [Seção em desenvolvimento. Estará completa para o PC3]
 
@@ -923,8 +850,67 @@ Fonte: Autores
 
 ## 8. Apêndice 04 – Autoavaliação dos integrantes  {#append-04}
 
-Em todos os pontos de controle, todos os integrantes de um grupo devem realizar uma autoavaliação e anexá-la ao relatório entregue pelo grupo. Esta autoavaliação consistirá em uma tabela com os nomes dos alunos do grupo e uma descrição de como cada um deles contribuiu individualmente para o projeto.   
- 
+### 8.1 PC1 {#autoavaliacao-pc1}
+
+Durante o PC1, não foi coletada a autoavaliação dos integrantes a tempo da entrega do relatório. Porém, a tabela a seguir, junta as contribuições individuais. Nenhum dos líderes fez queixa sobre os integrantes
+
+| Integrante | Contribuições |
+| :---: | ----- |
+| Rodrigo | Guiar reuniões e acompanhamento de membros; Priorização de requisitos; Riscos (Categorização); Resolução de dúvidas de membros; Elaborar relatório de entrega PC1; Gerenciamento do WhatApp;  Comunicação entre equipes; Alinhamentos na concepção do robô; |
+| Laís | Gestão de tesouraria, gastos, vaquinha; Revisão, correção e verificação cruzada de artefatos; Acompanhamento de membros Gerenciamento do WhatApp, Gitlab, GitPages; Elicitação de requisitos; Riscos (Categorização); Elaborar relatório de entrega PC1 |
+| Samuel | Liderança de Estruturas; Decisões executivas na concepção do robô; Definição de componentes; Elicitação de requisitos Priorização de requisitos; Riscos (Categorização); |
+| Davi | Liderança de Software; Divisão de tarefas, definição de prazos; Elicitação de requisitos; Elaboração de diagrama de estados; MD para diagrama; Cronograma |
+| Ian | Liderança de Eletroenergia; Definição de componentes e Orçamento; Diagrama unifilar Elicitação de requisitos |
+| Angelo | Definição de componentes Cálculos de energia Elicitação de requisitos |
+| Matheus Sales | Cálculos de energia Elicitação de requisitos |
+| Daniel | Decisões executivas na concepção do robô; Definição de componentes e orçamento; Elicitação de requisitos |
+| Katharina | Modelagem em CAD do robô Elicitação de requisitos |
+| Valentina | Lista de justificativas de escolhas dos componentes Cálculo de forças no CAD |
+| Maria Eduarda | Elicitação e compilação de requisitos; Priorização de requisitos; Levantamento de riscos; Riscos (Categorização) Vários MDs para requisitos e riscos Padronização de requisitos |
+| Raphael | Elicitação e compilação de requisitos; Priorização de requisitos; Levantamento de riscos; Riscos (Categorização); Vários MDs para requisitos e riscos Padronização de requisitos |
+| Pedro | Elaboração de diagrama de estados; MD para diagrama; TAP Elicitação de requisitos |
+| Brunna | TAP Elicitação de requisitos MDs para brainstorm e priorização |
+| Guilherme | Redigir atas de reuniões a partir de fotos; Elicitação de requisitos; Diagrama de Sequência; MD para diagrama |
+| Gabryel | Redigir atas de reuniões a partir de fotos; Diagrama de Fluxo de Dados; MD para diagrama |
+| Diego | Diagrama de Decisão; MD para diagrama; Elicitação de requisitos |
+| Marcos | Diagrama de Decisão; MD para diagrama |
+| Nathan | Diagrama de Atividades; MD para diagrama |
+| Larissa | Diagrama de Atividades; MD para diagrama; MD para benchmarking MD para análise de documentos TAP |
+| Felipe | Gerenciamento do GitLab, GitPages; Esqueleto e padronização de diversos artefatos no GitLab Elicitação de requisitos; Correção de requisitos priorizados; MD para documentos. |
+| Matheus Barros | Diagrama de Fluxo de Dados; MD para diagrama |
+| Igor | Diagrama de Pacotes; MD para diagrama |
+| Julio | Diagrama de Sequência; MD para diagrama |
+| André | Elicitação de requisitos; EAP; MD para EAP; MD para análise de documentos e tarefas |
+/// caption | <
+**Tabela NUM** — Contribuições ao PC1, por integrante
+///
+/// caption
+Fonte: Autores
+///
+
+### 8.2 PC2 {#autoavaliacao-pc2}
+
+Foram coletadas as autoavaliações e contribuições individuais - Como declaradas pelos próprios integrantes - por meio de formulário Google Forms. As submissões podem ser acessadas diretamente por [planilha Google Sheets](https://docs.google.com/spreadsheets/d/1DYCvJ67zLzvFla4HZBZ0Hp2c1kDefZV8IMOolO_wrCo/edit?resourcekey=&gid=1986634348#gid=1986634348), ou por meio da tabela a seguir.
+
+
+| Nome  | Score | Formas como contribuiu |
+| :------------------------------ | :---- | :------------------------------------------------------------------------|
+|Matheus barros do nascimento     | 8     | Participei no processo de teste e documenta o do comportamento de ataque |
+|Laís Soares                      | 7     | Divisão de tarefas, acompanhamento entre os grupos, gestão de tesouraria, elaboração do relatório, organização do gitPages, assistência ao líder |
+|André João Cordeiro Gomes        | 10    | Ajudei na parte da pesquisa e na parte de desenvolvimento do código, mais especificamente, na parte reposicionamento do carrinho quando ele visualizar um inimigo. |
+|Igor Justino                     | 8     | Colaborei na criação de um curso de Markdown para a equipe de estrutura e ajudei a esclarecer dúvidas durante a produção da documentação. Na parte de software, trabalhei na lógica de reposicionamento do robô, implementei e documentei seus testes automatizados e validei a execução no QEMU. |
+|Maria Eduarda Barbosa Santos     | 10    | Desenvolvi em dupla a pesquisa, os códigos da abstração do drive escolhido e os testes dele, além de correções no git pages. |
+|Diego Carlito Rodrigues de Souza | 9     | 1. Capacitação de Markdown e Git para os membros da equipe de Estrutura e Hardware; 2. Auxílio no desenvolvimento do código do driver da ponte H. Contribuí na revisão do código e na criação de testes unitários. |
+|Brunna Louise Martins Rocha      | 8     | No PC2, participei das discussões e das reuniões a respeito do projeto; pesquisei as especificações técnicas e bibliotecas / drivers para o multiplexador escolhido; e desenvolvi o código do driver da ponte h. |
+|PEDRO CABECEIRA DE FREITAS       | 8     | Ajudei no desenvolvimento da interface dos sensores e na construção do estado de ataque do robô. |
+|Raphael Mendes da Silva          | 10    | Participei da organização da pesquisa dos componentes e seus drivers. Realizei a pesquisa do driver do sensor de distância, compreendendo o datasheet e o código do driver e aplicando-os numa abstração mais simples para devs sem conhecimento de embarcados. Realizei testes práticos do sensor conectado a uma ESP, testando a abstração na prática e realizando o ajuste fino dos parâmetros. Também participei da integração da abstração ao código central. Por fim, realizei a revisão e correção de algumas seções do Pages, principalmente referente aos componentes eletrônicos e drivers e seus respectivos testes, e busquei a regularização do registro das informações de estrutura. Todas essas ações foram realizadas junto da Maria Eduarda Barbosa Santos. Sem ela, não conseguiria fazer tudo isso. |
+|Katharyna Lisboa                 | 10    | Todas possíveis |
+/// caption | <
+**Tabela NUM** — Autoavaliação e contribuições ao PC2, por integrante
+///
+/// caption
+Fonte: Autores
+///
 
 ## 09. Referências Bibliográficas {#referencias-bibliograficas}
 
