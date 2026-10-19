@@ -21,7 +21,7 @@ Foram testados:
 
 Logo abaixo é possível visualizar trechos do teste:
 
-![Imagem do sensor com a régua](/docs/assets/sensor-prototipo.jpeg){: .center}
+![Imagem do sensor com a régua](../../assets/sensor-prototipo.jpeg){: .center}
 
 /// caption
 **Figura 1** — Setup de testes de distância.
@@ -57,3 +57,4 @@ Todos os resultados foram incorporados a implementação da abstração.
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 0.1 | 18/10/2026 | estrutura + conteudo  | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Felipe Amorim](https://gitlab.com/lipeaaraujo)  | 
+| 0.2 | 19/10/2026 | Correção de Vídeo e imagens  | [Rodrigo Orlandi](https://gitlab.com/orlandirodrigo) | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva)   | 
