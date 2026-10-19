@@ -51,7 +51,7 @@ disciplina. Nesta etapa, foram definidos a geometria geral da carcaça e o forma
 básico da estrutura, servindo como referência para o desenvolvimento das etapas
 seguintes.
 
-![Vista frontal 1](../assets/cad/img10.jpg){: .center}
+![Vista frontal 1](../assets/cad/img9.jpg){: .center}
 /// caption | <
 **Figura 1** — Protótipo 1: Vista isométrica frontal
 ///
@@ -59,7 +59,7 @@ seguintes.
 Fonte: Elaborado pelos autores (2026).
 ///
 
-![Vista traseira 1](../assets/cad/img14.jpg){: .center}
+![Vista traseira 1](../assets/cad/img13.jpg){: .center}
 /// caption | <
 **Figura 2** — Protótipo 1: Vista isométrica traseira
 ///
@@ -88,7 +88,7 @@ protótipo.
 Fonte: Elaborado pelos autores (2026).
 ///
 
-![Vista traseira 2](../assets/cad/img18.jpg){: .center}
+![Vista traseira 2](../assets/cad/img17.jpg){: .center}
 /// caption | <
 **Figura 4** — Protótipo 2: Vista isométrica traseira
 ///
@@ -96,7 +96,7 @@ Fonte: Elaborado pelos autores (2026).
 Fonte: Elaborado pelos autores (2026).
 ///
 
-![Vista frontal 2 limpa](../assets/cad/img21.jpg){: .center}
+![Vista frontal 2 limpa](../assets/cad/img20.jpg){: .center}
 /// caption | <
 **Figura 5** — Protótipo 2: Vista isométrica frontal, sem as laterais e a capa protetora de eletrônica.
 ///
@@ -287,4 +287,5 @@ Tournament. [S. l.], 2026. Disponível em: https://www.fsi.co.jp/sumo/index.html
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.0 | 25/09/2026 | Porte do pdf para md | [Laís Cecília](https://gitlab.com/laisczt) | |
-| 1.1 | 19/10/2026 | Renomeado e add link pra versão atualizada| [Laís Cecília](https://gitlab.com/laisczt) |
+| 1.1 | 19/10/2026 | Renomeado e add link pra versão atualizada| [Laís Cecília](https://gitlab.com/laisczt) | |
+| 1.2 | 19/10/2026 | Mudados pointers das imagens | [Rodrigo Orlandi](https://gitlab.com/orlandirodrigo) | |
