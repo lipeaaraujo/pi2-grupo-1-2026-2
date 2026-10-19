@@ -171,6 +171,8 @@ Os objetivos específicos do projeto foram delineados da seguinte forma:
 
 ### 2.1 Requisitos funcionais e não funcionais {#requisitos}
 
+> Páginas principais: [Software > Elicitação de requisitos > Junção de Requisitos](../Elicitacao/juncao-requisitos.md) e <br> [Software > Priorização de Requisitos](../Elicitacao/priorizacao.md)
+
 Os requisitos foram desenvolvidos de forma que contemplassem o quê havia sido solicitado pelos professores da disciplina em termos de regras do robô\[[2](#referencias-bibliograficas)\], as decisões de projeto tomadas pelo grupo, a completude das perspectivas do robô (visão geral dos subsistemas) e o ciclo de vida de seu desenvolvimento, incluindo planejamento, consolidação, testes e integração. 
 
 Seguindo os princípios sugeridos pelo *Project Management Body of Knowledge* (PMBOK), os requisitos passaram por um ciclo de vida de\[[6](#referencias-bibliograficas)\]:
@@ -393,7 +395,7 @@ Fonte: Elaborado pelos autores em 18/10/2026.
 
 #### 2.2.2 Arquitetura do subsistema pneu-motor {#arquitetura-pneu-motor}
 
-> Página principal: [Estrutura > Dimensionamento > Escolha do motor](../estruturas/memorialmotor.md)
+> Páginas principais: [Estruturas > Dimensionamento > Escolha do motor](../estruturas/memorialmotor.md) e <br>[Estruturas > Dimensionamento > Dimensionamento das rodas](../estruturas/relatorio-roda-pneu.md)
 
 Para a definição do subsistema de motor, o ponto de partida não foi buscar o motor "mais potente" disponível, e sim entender qual exigência real o combate impõe sobre o motor e dimensionar a escolha em cima disso, evitando tanto o sobredimensionamento desnecessário quanto o risco de um motor subdimensionado.
 
@@ -419,6 +421,7 @@ Como o requisito mínimo de torque é amplamente atendido, o excedente disponív
 
 #### 2.2.3 Arquitetura do subsistema Chassi e rampa {#arquitetura-chassi-rampa}
 
+> Página principal: [Estruturas > Dimensionamento > Dimensionamento do Chassi e da Rampa ](../estruturas/calculos-estruturais.md)
 
 <br>
 
@@ -462,6 +465,8 @@ Uma das principais características é a redução da altura do robô, buscando 
 Além disso, o sistema de locomoção será dimensionado priorizando maior torque nas rodas, buscando aumentar a capacidade de tração e de aplicação de força durante os confrontos. A combinação entre menor altura, maior estabilidade, maior capacidade de torque e a utilização da rampa frontal constitui a base da estratégia de combate adotada para o projeto.
 
 #### 2.2.4 Arquitetura do subsistema de Eletroenergia  {#arquitetura-eletroenergia}
+
+> Página principal: [Eletroenergia > Subsistema de energia](../eletroenergia/1subsistema_energia.md)
 
 A arquitetura do subsistema de eletroenergia foi concebida para isolar a linha de alta potência da linha de controle lógico, garantindo a estabilidade do sistema durante os embates. A fonte primária de energia é a bateria de 12V (pack de íons de lítio) original da própria parafusadeira, que se divide em dois barramentos principais.
 
@@ -507,6 +512,8 @@ Fonte: Autores
 Os repositórios do projeto podem ser encontrados em: [https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01](https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01). Até o ponto de controle 2 (PC2), só foi utilizado um único repositório (*Software*).
 
 ### 3.3 EAP (Estrutura Analítica de Projeto) Geral do Projeto  {#eap}
+
+> Página principal: [Organizacional > Estrutura Analítica do Projeto](../Modelo_EAP.md)
 
 Um modelo de EAP (Estrutura Analítica do Projeto), é uma representação gráfica/estruturada da decomposição hierárquica do trabalho total de um projeto. Ele é formado pela decomposição do objetivo final(nível 1), em fases principais (nível 2), que por sua vez continuam sendo decompostas até que são alcançados os entregáveis específicos (nível 3 em diante). Ele funciona como o **mapa visual do escopo**, garantindo que 100% do trabalho necessário para a entrega do projeto esteja devidamente mapeado e organizado. 
 
@@ -662,6 +669,7 @@ Fonte: Autores
 ### 3.6 Financeiro {#orcamento}
 
 #### 3.6.1 Orçamento Estimativo {#orcamento-estimativo}
+
 > Página principal: [Organizacional > Análise Financeira](../organizacao/financeiro.md)
 
 A partir do planejamento provisório feito pela equipe de Estruturas, foi montado um orçamento que inclui os maiores gastos previstos para o projeto, detalhados pela tabela 5, a seguir.
@@ -694,7 +702,7 @@ Fonte: Autores
 
 #### 3.6.2 Gastos {#gastos}
 
-[todo]
+A tabela 6, a seguir, reune todos os gastos obtidos até o PC2
 
 | Componente | Valor |
 | ----- | :---- |
@@ -721,13 +729,15 @@ Fonte: Autores
 | Total | R$1,838.52 |
 | Total por pessoa (25 pessoas) | R$73.54 |
 /// caption | <
-**Tabela 6** — Custos obitidos até o PC2
+**Tabela 6** — Custos obtidos até o PC2
 ///
 /// caption 
 Fonte: Autores
 ///
 
-**Principais razões pela discrepância**
+<br>
+
+**Principais razões pela discrepância com o planejamento**
 
 * Incompatibilidade da bateria da furadeira
 
@@ -744,7 +754,8 @@ Fonte: Autores
 * Materia prima para as rodas finais
 
 	O material escolhido para a fabricação da roda foi o poliacetal, sendo necessário um tarugo de ao menos 130 milímetros. Porém a única opção comercial cabível encontrada foi de 500 milímetros.
- 
+
+Dado esse estouro no orçamento, se faz necessária maior preocupação com gastos futuros, e a implementação de um plano de restituição de custos a ser implementado seguindo o final da disciplina.
 
 #### 3.6.3 Plano de restituição {#restituicao}
 
@@ -1144,7 +1155,7 @@ Foram coletadas as autoavaliações e contribuições individuais - como declara
 | Igor Justino                    | 8     | Colaborei na criação de um curso de Markdown para a equipe de estrutura e ajudei a esclarecer dúvidas durante a produção da documentação. Na parte de software, trabalhei na lógica de reposicionamento do robô, implementei e documentei seus testes automatizados e validei a execução no QEMU. |
 | Julio Roberto da Silva Neto     | 9     | Desenvolvi a infra FreeRTOS; Implementação do comportamento de busca do robô |
 | Katharyna Lisboa                | 10    | Todas possíveis |
-| Laís Soares                     | 7     | Divisão de tarefas, acompanhamento entre os grupos, gestão de tesouraria, elaboração do relatório, organização do gitPages, assistência ao líder |
+| Laís Soares                     | 8     | Divisão de tarefas, acompanhamento entre os grupos, gestão de tesouraria, elaboração do relatório, organização do gitPages, assistência ao líder |
 | Marcos Castilhos                | 10    | Contribuí com os testes de ponte H e software da mesma. |
 | Maria Eduarda Barbosa Santos    | 10    | Desenvolvi em dupla a pesquisa, os códigos da abstração do drive escolhido e os testes dele, além de correções no git pages. |
 | Matheus barros do nascimento    | 8     | Participei no processo de teste e documenta o do comportamento de ataque |
