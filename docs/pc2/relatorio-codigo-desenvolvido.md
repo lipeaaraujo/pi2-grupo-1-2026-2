@@ -1,16 +1,16 @@
-# Relatório técnico de desenvolvimento do software — `dev` e branches relacionadas
+# Relatório técnico de desenvolvimento do software — PI2 2026.2
 
-**Projeto:** PI2 2026.2 — Grupo 01, firmware do robô de sumô *Bumblebee*  
-**Escopo:** firmware em `embarcado/`, interfaces e drivers, integração de componentes, estratégias, testes e documentação/integração que acompanha as branches.  
-**Natureza do documento:** análise do conteúdo versionado, **não** é um laudo de testes de hardware nem comprovação de que o código foi executado no ESP32.
+**Projeto:** PI2 2026.2 — Grupo 01, robô de sumô *Bumblebee*  
+**Escopo:** arquitetura de firmware, integração ESP-IDF, sensores, motores, comunicação, estratégias de luta, testes e documentação do software.  
+**Abrangência:** implementação das funcionalidades no código-fonte e seus contratos, com distinção entre os componentes incorporados à `dev` e os comportamentos desenvolvidos em branches próprias. Os resultados de testes citados correspondem aos registros de teste do próprio projeto.
 
 ## 1. Resumo executivo
 
-O desenvolvimento do software evoluiu de um projeto ESP-IDF inicial para uma arquitetura modular em C, orientada a interfaces e organizada em **aplicação**, **configuração da placa**, **drivers**, **infraestrutura FreeRTOS**, **mocks** e **testes**. Na `origin/dev` analisada já existem três tarefas de aquisição/controle, contratos de motores e sensores, drivers concretos para **BTS7960**, **TCRT5000** e **VL53L1X**, comunicação por filas/event groups/mutex, inicialização centralizada e o escalonador de estratégias. A estratégia geral, entretanto, ainda apresenta `TODO` para **fuga, ataque, reposicionamento e busca** na própria `origin/dev`.
+O firmware do *Bumblebee* foi estruturado em C com o framework ESP-IDF e FreeRTOS. Sua arquitetura reúne contratos de hardware, drivers especializados, configuração de placa, comunicação por filas e grupos de eventos, tarefas de aquisição de sensores, tarefa de controle, estratégias de luta e testes automatizados. A base de execução da `dev` dispõe de drivers concretos para BTS7960, TCRT5000 e VL53L1X, três tarefas principais e uma máquina de estratégias com prioridades definidas.
 
-Fora dessa linha consolidada há duas implementações relevantes: `feat/ataque` implementa o avanço contra o alvo frontal e testes de ataque; `feature/reposicionamento` implementa o giro orientado por detecção lateral com estado persistente, validações e limite de tempo. **Nenhuma dessas duas funcionalidades aparece implementada na `origin/dev`.**
+O desenvolvimento dos comportamentos de combate está distribuído em componentes de software especializados: **fuga**, para reagir à borda do dohyo; **ataque**, para avançar sobre alvos detectados à frente; **reposicionamento**, para girar em direção a alvos laterais; e **busca**, para explorar a arena quando as ações prioritárias não se aplicam. Essas implementações existem nas branches `feature/fuga`, `feat/ataque`, `feature/reposicionamento` e `feat/busca`, respectivamente. Na `dev`, a máquina de estratégias e a interface de comando já existem, mas os quatro callbacks ainda são estruturas reservadas para integração. Por isso, não se considera que as quatro estratégias operem simultaneamente na base principal.
 
-O firmware permanece com etapas em aberto, notadamente botão de largada, LEDs, descida da rampa, estratégias de fuga/busca, tratamento efetivo de falhas operacionais dos motores e validação de pinagem/detalhes físicos assinalados no código.
+O trabalho inclui mocks, testes Unity para comandos de motor, ataque, fuga e reposicionamento, documentação específica de ensaios e publicação de documentação com MkDocs. Permanecem pendentes a integração conjunta das estratégias, o acionamento do botão de largada, os LEDs, a descida da rampa, a recuperação de falhas de motor e determinadas verificações eletromecânicas de bancada.
 
 ## 2. Organização do firmware e responsabilidades
 
@@ -34,11 +34,11 @@ embarcado/
 └── CMakeLists.txt                    # descoberta e construção de componentes
 ```
 
-A proposta de desacoplamento aparece nas interfaces por **callbacks e contexto**: a lógica recebe estruturas genéricas, não acessa diretamente os periféricos. Os drivers convertem hardware real para esses contratos, e os mocks oferecem implementações com comportamento controlável. A camada `board` concentra os pinos, barramentos e o multiplexador; a camada `application` centraliza a injeção de dependências, a criação das tarefas e o ciclo de decisão. Essa divisão coincide com os comentários dos cabeçalhos e com o `embarcado/README.md` versionado.
+O desacoplamento aparece nas interfaces por **callbacks e contexto**: a lógica recebe estruturas genéricas, não acessa diretamente os periféricos. Os drivers convertem hardware real para esses contratos, e os mocks oferecem implementações com comportamento controlável. A camada `board` concentra os pinos, barramentos e o multiplexador; a camada `application` centraliza a injeção de dependências, a criação das tarefas e o ciclo de decisão. Essa divisão coincide com os comentários dos cabeçalhos e com o `embarcado/README.md` versionado.
 
 ### 2.1 Inicialização do programa
 
-**Trecho real:** `embarcado/main/main.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/main/main.c`.
 
 ```c
 void app_main(void)
@@ -52,11 +52,11 @@ void app_main(void)
 
 ## 3. Interfaces de hardware e contratos
 
-As interfaces descritas a seguir foram centralizadas em `embarcado/components/interfaces/include/`, e estão presentes na `origin/dev`.
+As interfaces descritas a seguir foram centralizadas em `embarcado/components/interfaces/include/`, e estão presentes na `dev`.
 
 ### 3.1 Interface de motores (`motor.h`)
 
-**Trecho real:** `embarcado/components/interfaces/include/motor.h` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/interfaces/include/motor.h`.
 
 ```c
 #define MOTOR_SPEED_MAX 100
@@ -96,7 +96,7 @@ typedef struct {
 
 ### 3.2 Interface de distância (`distance_sensor.h`)
 
-**Trecho real:** `embarcado/components/interfaces/include/distance_sensor.h` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/interfaces/include/distance_sensor.h`.
 
 ```c
 #define DISTANCE_SENSOR_NO_TARGET UINT16_MAX
@@ -121,7 +121,7 @@ typedef struct {
 
 ### 3.3 Interface de borda (`boundary_sensor.h`)
 
-**Trecho real:** `embarcado/components/interfaces/include/boundary_sensor.h` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/interfaces/include/boundary_sensor.h`.
 
 ```c
 typedef struct {
@@ -143,7 +143,7 @@ A interface `boundary_sensor_t` expõe `is_on_boundary`. O valor booleano indica
 
 A camada `board` reúne a pinagem e configura o barramento I2C compartilhado com o multiplexador **TCA9548A**, que permite endereçar três VL53L1X no mesmo endereço I2C (`0x29`) usando canais diferentes.
 
-**Trecho real:** `embarcado/components/board/include/board.h` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/board/include/board.h`.
 
 ```c
 /* Barramento I2C compartilhado entre ESP32 e TCA9548A. */
@@ -173,9 +173,9 @@ Constam GPIO **23/22** (SDA/SCL), comunicação configurada em **400 kHz**, ende
 | PWM LEDC esquerda | Canais 0 e 1 |
 | PWM LEDC direita | Canais 2 e 3 |
 
-Os comentários indicam quais pinos foram validados e quais ainda são provisórios; essa distinção não deve ser apagada na documentação.
+Os comentários do próprio arquivo indicam quais pinos foram validados e quais ainda são provisórios; essa distinção não deve ser apagada na documentação.
 
-**Trecho real:** `embarcado/components/board/board.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/board/board.c`.
 
 ```c
 esp_err_t board_mux_selecionar_canal(uint8_t canal)
@@ -201,7 +201,7 @@ esp_err_t board_mux_selecionar_canal(uint8_t canal)
 
 O TCRT5000 é utilizado por saída **digital DO**. A calibração preto/branco é realizada pelo potenciômetro do módulo; o firmware compara o GPIO observado com um `white_level` configurado. O código não aplica filtro temporal, priorizando resposta rápida.
 
-**Trecho real:** `embarcado/components/drivers/tcrt5000/tcrt5000.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/drivers/tcrt5000/tcrt5000.c`.
 
 ```c
 static esp_err_t tcrt5000_is_on_boundary(void *ctx, bool *on_boundary)
@@ -213,13 +213,13 @@ static esp_err_t tcrt5000_is_on_boundary(void *ctx, bool *on_boundary)
 }
 ```
 
-`tcrt5000_init()` configura o pino de entrada, desabilita pull-up/pull-down internos, valida `white_level` em `{0,1}` e armazena os parâmetros. `tcrt5000_create()` devolve um `boundary_sensor_t` com o callback acima e ponteiro para a instância. O projeto configura `BOARD_BORDA_WHITE_LEVEL` como `0` e cria quatro instâncias. Não existe acesso direto ao GPIO a partir da estratégia.
+`tcrt5000_init()` configura o pino de entrada, desabilita pull-up/pull-down internos, valida `white_level` em `{0,1}` e armazena os parâmetros. `tcrt5000_create()` devolve um `boundary_sensor_t` com o callback acima e ponteiro para a instância. A configuração do projeto define `BOARD_BORDA_WHITE_LEVEL` como `0` e cria quatro instâncias. Não existe acesso direto ao GPIO a partir da estratégia.
 
 ### 5.2 Driver de motores BTS7960 (`feature/driver_ponte_h`, integrado)
 
 O componente `bts7960` implementa `motor_t` para as duas pontes H; configura **LEDC a 20 kHz, resolução de 10 bits**, canais RPWM/LPWM e sinais de enable. A transformação de percentual de velocidade em ciclo de trabalho de PWM é feita por `abs(speed) * DUTY_MAX / MOTOR_SPEED_MAX`.
 
-**Trecho real:** `embarcado/components/drivers/bts7960/bts7960.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/drivers/bts7960/bts7960.c`.
 
 ```c
 static esp_err_t set_side(const bts7960_side_config_t *side, int speed)
@@ -262,7 +262,7 @@ Em `set_side()`, `invert` permite inverter o sentido lógico de um lado, quando 
 
 O software trata **três sensores ToF VL53L1X** por meio do TCA9548A. Cada instância armazena `configuracao`, `modo_de_distancia` e `canal_mux`. A ordem do vetor é **esquerda, frontal, direita**. O código usa a dependência externa declarada em `idf_component.yml` como `grrtzm/vl53l1x_library: ^0.3.1`; a lógica mostrada aqui pertence ao wrapper efetivamente versionado no repositório, não ao código interno da biblioteca externa.
 
-**Trecho real:** `embarcado/components/drivers/vl53l1x/include/sensor_distancia.h` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/drivers/vl53l1x/include/sensor_distancia.h`.
 
 ```c
 #define SENSOR_DISTANCIA_ESQUERDO 0
@@ -270,7 +270,7 @@ O software trata **três sensores ToF VL53L1X** por meio do TCA9548A. Cada inst�
 #define SENSOR_DISTANCIA_DIREITO 2
 ```
 
-**Trecho real:** `embarcado/components/drivers/vl53l1x/sensor_distancia.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/drivers/vl53l1x/sensor_distancia.c`.
 
 ```c
 sensor_distancia_t* sensor_distancia_iniciar_sensores(void) {
@@ -296,9 +296,9 @@ sensor_distancia_t* sensor_distancia_iniciar_sensores(void) {
 
 `sensor_distancia_iniciar_sensor()` seleciona o canal no mux, obtém o barramento já inicializado, aloca a configuração de cada sensor, inicializa a biblioteca VL53L1X e consulta o identificador do dispositivo. `sensor_distancia_iniciar_sensores()` cria o vetor de três instâncias com os canais definidos em `board.h` e bloqueia uma segunda inicialização com uma flag global. Em determinadas falhas de inicialização utiliza `ESP_ERROR_CHECK`/`abort()`, coerente com a opção do projeto de não continuar após falhas no boot.
 
-A seleção do modo de medição ajusta tempo de macro e intervalo entre medições: **curto** (16 e 20 ms), **médio** (130 e 33 ms) e **longo** (220 e 140 ms), conforme parâmetros passados às funções do driver externo. O cabeçalho descreve alcances nominais aproximados de 1,3 m, 2,9 m e 4 m; são declarações do código/documentação, não medições reproduzidas nesta análise.
+A seleção do modo de medição ajusta tempo de macro e intervalo entre medições: **curto** (16 e 20 ms), **médio** (130 e 33 ms) e **longo** (220 e 140 ms), conforme parâmetros passados às funções do driver externo. O cabeçalho descreve alcances nominais aproximados de 1,3 m, 2,9 m e 4 m; são valores nominais informados nos arquivos do projeto, distintos dos resultados de ensaio de bancada.
 
-**Trecho real:** `embarcado/components/drivers/vl53l1x/sensor_distancia.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/drivers/vl53l1x/sensor_distancia.c`.
 
 ```c
 esp_err_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostras, uint16_t* distancia_mm)  { // é importante manter os valores pre-definidos no modo de distancia
@@ -354,7 +354,7 @@ esp_err_t sensor_distancia_ler_filtrado(sensor_distancia_t *sensor, int n_amostr
 
 Pontos técnicos observáveis: a soma é armazenada em `uint16_t`, suscetível a transbordamento ao acumular várias distâncias; e a implementação não verifica ponteiro `distancia_mm == NULL` em todas as entradas. São características detectadas por inspeção, **não resultados de execução ou falhas reproduzidas**.
 
-**Trecho real:** `embarcado/components/drivers/vl53l1x/sensor_distancia.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/drivers/vl53l1x/sensor_distancia.c`.
 
 ```c
 distance_sensor_t sensor_distancia_como_interface(sensor_distancia_t *sensor)
@@ -374,7 +374,7 @@ O adaptador publica o wrapper como `distance_sensor_t`, permitindo à task utili
 
 A infraestrutura mantém **duas filas de capacidade 1** (borda e distância), um `EventGroup` para o sinal de largada e um mutex para sincronização I2C.
 
-**Trecho real:** `embarcado/components/infrastructure/events/include/events.h` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/infrastructure/events/include/events.h`.
 
 ```c
 #define EVENTS_DISTANCE_SENSOR_COUNT 3
@@ -383,7 +383,7 @@ A infraestrutura mantém **duas filas de capacidade 1** (borda e distância), um
 /* Estados da Luta (EventGroup) */
 ```
 
-**Trecho real:** `embarcado/components/infrastructure/events/events.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/infrastructure/events/events.c`.
 
 ```c
 esp_err_t events_publish_distance(const events_distance_data_t *data)
@@ -418,7 +418,7 @@ As publicações usam `xQueueOverwrite()`: uma leitura substitui a anterior e n�
 
 ### 6.2 Logging (`logging`)
 
-**Trecho real:** `embarcado/components/infrastructure/logging/logging.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/infrastructure/logging/logging.c`.
 
 ```c
 esp_err_t logging_init(void)
@@ -447,7 +447,7 @@ esp_err_t logging_init(void)
 
 ### 7.1 Inicialização e injeção de dependências
 
-**Trecho real:** `embarcado/components/application/application.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/application/application.c`.
 
 ```c
 esp_err_t application_init(void)
@@ -485,7 +485,7 @@ esp_err_t application_init(void)
 
 `application_init()` executa na sequência: inicialização de logging, eventos e placa; criação do driver BTS7960 e da interface `motor_t`; inicialização dos três VL53L1X e configuração do modo curto; início de leituras e conversão de cada sensor para `distance_sensor_t`; inicialização dos quatro TCRT5000 com pinagem e nível da borda; associação às interfaces `boundary_sensor_t`. O estado agregado fica em `app_deps_t`, com um motor, três distâncias e quatro sensores de borda. Assim, as tasks não precisam conhecer o tipo do driver concreto.
 
-**Trecho real:** `embarcado/components/application/application.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/application/application.c`.
 
 ```c
 esp_err_t application_start(void)
@@ -516,7 +516,7 @@ esp_err_t application_start(void)
 
 ### 7.2 Aquisição de borda (`boundary_task.c`)
 
-**Trecho real:** `embarcado/components/application/boundary_task.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/application/boundary_task.c`.
 
 ```c
 #define BOUNDARY_PERIOD_MS 10
@@ -542,7 +542,7 @@ A task lê periodicamente os quatro TCRT5000, registra `on_boundary[i]`, marca `
 
 ### 7.3 Aquisição de distância (`distance_task.c`)
 
-**Trecho real:** `embarcado/components/application/distance_task.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/application/distance_task.c`.
 
 ```c
 #define DISTANCE_MIN_PERIOD_MS 10
@@ -578,14 +578,14 @@ A task lê cada uma das três interfaces, define `valid[i]`, registra `distance_
 
 ### 7.4 Controle, largada e acionamento (`control_task.c`)
 
-**Trecho real:** `embarcado/components/application/control_task.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/application/control_task.c`.
 
 ```c
 #define START_DELAY_MS 5000
 #define CONTROL_WATCHDOG_MS 50
 ```
 
-**Trecho real:** `embarcado/components/application/control_task.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/application/control_task.c`.
 
 ```c
 void control_task(void *arg)
@@ -653,11 +653,11 @@ A configuração `Kconfig.projbuild` declara as opções abaixo:
 
 **Na implementação examinada de `control_task.c` o atraso de 5 s e o watchdog de 50 ms são macros locais**; as opções do Kconfig não aparecem consumidas nesse fluxo. Portanto, elas não devem ser apresentadas como ajustes operacionais já conectados à lógica.
 
-## 8. Máquina de estratégias na `origin/dev`
+## 8. Máquina de estratégias e política de decisão
 
-### 8.1 Tipos de estado, entrada e saída
+### 8.1 Estados, entradas e comandos
 
-**Trecho real:** `embarcado/components/application/include/strategy.h` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/application/include/strategy.h` (`dev`).
 
 ```c
 typedef enum {
@@ -668,45 +668,42 @@ typedef enum {
     ST_BUSCA
 } strategy_state_t;
 
-/* Velocidade de cada motor, -100..100 (ver motor.h). */
 typedef struct {
     int left, right;
 } strategy_cmd_t;
 
 typedef struct {
     const events_boundary_data_t *boundary;
-    const events_distance_data_t *distance; /* NULL = ainda não há leitura */
+    const events_distance_data_t *distance;
     uint32_t now_ms;
 } strategy_input_t;
 
 typedef struct {
-    strategy_state_t state; /* comportamento que venceu no último passo */
-    /* Os tickets 07–10 adicionam aqui o estado de cada comportamento (timers etc.). */
+    strategy_state_t state;
 } strategy_t;
-
-void strategy_init(strategy_t *s);
-strategy_cmd_t strategy_step(strategy_t *s, const strategy_input_t *in);
 ```
 
-Os estados possíveis são `ST_PARADO`, `ST_FUGA`, `ST_ATAQUE`, `ST_REPOSICIONA`, `ST_BUSCA`. A entrada reúne ponteiros para os dois snapshots de sensores e o tempo atual; a saída é o par de velocidades inteiras. A estrutura `strategy_t` conserva o estado vencedor do último ciclo. **Na `origin/dev` analisada, ela não possui ainda o estado persistente de reposicionamento**: esse campo é adicionado apenas na branch correspondente.
+A máquina representa o resultado da decisão por meio de `strategy_state_t` e produz um par de velocidades de motores em `strategy_cmd_t`, no intervalo de −100 a +100. A entrada de cada iteração reúne a leitura mais recente de borda, a leitura de distância (que pode ser `NULL`) e o instante corrente. O objeto `strategy_t` mantém informações entre iterações. Na versão-base, contém somente o estado vencedor; as branches de fuga e busca acrescentam campos de temporização próprios, sem que esses campos estejam unificados em uma única definição do tipo.
 
-### 8.2 Regras de prioridade e validação de distância
+### 8.2 Filtro de leituras e ordem de prioridade
 
-**Trecho real:** `embarcado/components/application/strategy.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/components/application/strategy.c` (`dev`).
 
 ```c
-/* Distância do sensor idx, ou DISTANCE_SENSOR_NO_TARGET se: sem leitura, inválida ou velha. */
 static uint16_t distance_mm(const strategy_input_t *in, int idx)
 {
     const events_distance_data_t *d = in->distance;
-    if (d == NULL || !d->valid[idx] || in->now_ms - d->timestamp_ms > DISTANCE_MAX_AGE_MS) {
+    if (d == NULL || !d->valid[idx] ||
+        in->now_ms - d->timestamp_ms > DISTANCE_MAX_AGE_MS) {
         return DISTANCE_SENSOR_NO_TARGET;
     }
     return d->distance_mm[idx];
 }
 ```
 
-**Trecho real:** `embarcado/components/application/strategy.c` — revisão `c1ccfa67`.
+A função centraliza o tratamento de entradas indisponíveis, inválidas ou com mais de **200 ms**. Em qualquer uma dessas situações, retorna `DISTANCE_SENSOR_NO_TARGET`, impedindo que uma medida antiga seja interpretada como adversário. O uso de subtração com `uint32_t` também acomoda a passagem do contador de tempo pelo seu valor máximo, dentro das hipóteses usuais de medição de duração.
+
+**Código-fonte:** `embarcado/components/application/strategy.c` (`dev`).
 
 ```c
 static const struct {
@@ -738,256 +735,288 @@ strategy_cmd_t strategy_step(strategy_t *s, const strategy_input_t *in)
 }
 ```
 
-`distance_mm()` converte leitura inexistente (`NULL`), inválida ou com mais de **200 ms** em `DISTANCE_SENSOR_NO_TARGET`. A tabela `BEHAVIORS` avalia comportamentos em ordem: **fuga → ataque → reposicionamento → busca**. O primeiro callback que retorna `true` escolhe o estado e os comandos do ciclo; se nenhum se aplica, a saída inicial `(0,0)` prevalece e o estado vira `ST_PARADO`.
+A ordem de avaliação é **fuga → ataque → reposicionamento → busca**. O primeiro comportamento que retorna `true` determina o comando e o estado do ciclo. Quando nenhum assume, o estado passa a `ST_PARADO` e a saída permanece `(0, 0)`. A prioridade é essencial: uma fuga corretamente integrada deve ser examinada antes de qualquer avanço contra o oponente. A configuração de prioridades existe na `dev`, mas seus callbacks de combate ainda retornam `false`; as implementações a seguir são funcionalidades de desenvolvimento em branches próprias, ainda não reunidas em uma única versão de `strategy.c`.
 
-**Situação na `origin/dev`:** os quatro callbacks `fuga()`, `ataque()`, `reposiciona()` e `busca()` ainda retornam `false` e são indicados como tickets 07–10. Existem funções auxiliares de borda e índices de sensores, mas isso não significa que a fuga e a busca já estejam implementadas. Do jeito que essa revisão está, a estratégia não produz movimento de combate.
+## 9. Estratégia de fuga da borda
 
-## 9. Branch `feat/ataque`: comportamento de ataque **não integrado**
+**Arquivos principais:** `embarcado/components/application/strategy.c` e `embarcado/components/application/include/strategy.h` (`feature/fuga`).
 
-A branch `origin/feat/ataque` (`6eb32a1`, 15/10/2026) altera `strategy.c` e acrescenta cenários em `test_strategy.c`. Sua lógica usa **apenas o sensor frontal**; leituras ausentes/antigas/inválidas são filtradas pelo helper `distance_mm()`.
+A fuga evita que o robô permaneça na região externa da arena ao detectar a faixa de borda. O comportamento possui duas modalidades: **fuga leve**, quando nenhuma leitura válida e recente indica adversário muito próximo; e **fuga desesperada**, quando algum sensor de distância detecta um objeto a menos de 150 mm enquanto há borda detectada. As manobras persistem por um intervalo determinado mesmo que a borda deixe de aparecer momentaneamente.
 
-**Trecho real:** `embarcado/components/application/strategy.c` — revisão `6eb32a10`.
+### 9.1 Parâmetros, posição dos sensores e memória da manobra
+
+**Código-fonte:** `embarcado/components/application/include/strategy.h` (`feature/fuga`).
 
 ```c
-/* ATAQUE — valores iniciais, calibrar na arena */
-#define ATTACK_RANGE_MM 600 /* abaixo disso, o que está na frente é tratado como oponente */
-#define PUSH_RANGE_MM   150 /* abaixo disso, empurra com tudo */
-#define ATTACK_SPEED    70
+#define FUGA_INIMIGO_PERTO_MM 150
+#define FUGA_GIRO_SPEED       60
+#define FUGA_AVANCO_SPEED     60
+#define FUGA_GIRO_135_MS      300
+#define FUGA_GIRO_90_MS       200
+#define FUGA_AVANCO_MS        300
+#define FUGA_DESESPERADA_MS   200
 ```
 
-**Trecho real:** `embarcado/components/application/strategy.c` — revisão `6eb32a10`.
+Os limites foram estabelecidos como valores iniciais para calibração em arena. O código associa 300 ms ao giro estimado em aproximadamente 135°, 200 ms ao giro aproximado de 90°, 300 ms ao avanço reto e 200 ms à persistência da fuga desesperada. **Esses ângulos são estimados pelo tempo, não medidos por encoder ou IMU**; a orientação real depende de velocidade, atrito e características mecânicas.
+
+**Código-fonte:** `embarcado/components/application/include/strategy.h` (`feature/fuga`).
 
 ```c
+struct {
+    uint32_t until_ms;
+    strategy_cmd_t cmd;
+} fuga;
+```
+
+O campo `until_ms` representa o instante final da manobra e `cmd` conserva o comando ativo entre chamadas de `strategy_step()`. Esse estado é parte de `strategy_t` nessa implementação, evitando que o temporizador seja reiniciado toda vez que a task de controle recebe uma nova leitura da mesma borda.
+
+**Código-fonte:** `embarcado/components/application/strategy.c` (`feature/fuga`).
+
+```c
+enum { BORDA_FRENTE = 0, BORDA_TRAS = 1, BORDA_ESQUERDA = 2, BORDA_DIREITA = 3 };
+
+static bool boundary_hit(const strategy_input_t *in, int i)
+{
+    return in->boundary->valid[i] && in->boundary->on_boundary[i];
+}
+```
+
+A ordem dos sensores é frente, trás, esquerda e direita. Uma detecção só é considerada quando `valid[i]` é verdadeira e `on_boundary[i]` indica borda. Quando duas posições estão ativas, a busca linear dos índices favorece a primeira, conferindo prioridade à borda frontal sobre as outras.
+
+### 9.2 Detecção de adversário próximo
+
+**Código-fonte:** `embarcado/components/application/strategy.c` (`feature/fuga`).
+
+```c
+static bool inimigo_perto(const strategy_input_t *in)
+{
+    for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
+        if (distance_mm(in, i) < FUGA_INIMIGO_PERTO_MM) {
+            return true;
+        }
+    }
+    return false;
+}
+```
+
+A decisão de proximidade considera os **três** sensores ToF. O limite usa comparação estrita (`< 150 mm`); uma distância exatamente igual a 150 mm não ativa a modalidade desesperada. Leitura inválida, antiga ou ausente equivale ao sentinela sem alvo e não conta como proximidade, razão pela qual a fuga leve ainda pode ser selecionada diante de uma borda mesmo com falha no sensor de distância.
+
+### 9.3 Decisão da fuga e comandos por direção
+
+**Código-fonte:** `embarcado/components/application/strategy.c` (`feature/fuga`).
+
+```c
+if (borda >= 0 && inimigo_perto(in)) {
+    switch (borda) {
+    case BORDA_FRENTE:   s->fuga.cmd = (strategy_cmd_t){ -max, -max };   break;
+    case BORDA_TRAS:     s->fuga.cmd = (strategy_cmd_t){ max, max };     break;
+    case BORDA_ESQUERDA: s->fuga.cmd = (strategy_cmd_t){ max, max / 2 }; break;
+    case BORDA_DIREITA:  s->fuga.cmd = (strategy_cmd_t){ max / 2, max }; break;
+    }
+    s->fuga.until_ms = in->now_ms + FUGA_DESESPERADA_MS;
+} else if (borda >= 0 && !ativa) {
+    uint32_t ms = 0;
+    switch (borda) {
+    case BORDA_FRENTE:   s->fuga.cmd = (strategy_cmd_t){ -giro, giro };    ms = FUGA_GIRO_135_MS; break;
+    case BORDA_TRAS:     s->fuga.cmd = (strategy_cmd_t){ avanco, avanco }; ms = FUGA_AVANCO_MS;   break;
+    case BORDA_ESQUERDA: s->fuga.cmd = (strategy_cmd_t){ giro, -giro };    ms = FUGA_GIRO_90_MS;  break;
+    case BORDA_DIREITA:  s->fuga.cmd = (strategy_cmd_t){ -giro, giro };    ms = FUGA_GIRO_90_MS;  break;
+    }
+    s->fuga.until_ms = in->now_ms + ms;
+} else if (!ativa) {
+    return false;
+}
+*out = s->fuga.cmd;
+return true;
+```
+
+As variáveis `max`, `giro` e `avanco` recebem, respectivamente, `MOTOR_SPEED_MAX` (=100), `FUGA_GIRO_SPEED` (=60) e `FUGA_AVANCO_SPEED` (=60). Os comandos resultantes são:
+
+| Sensor em borda | Fuga leve | Duração leve | Fuga desesperada | Persistência desesperada |
+|---|---|---:|---|---:|
+| Frente | `(-60, +60)` — giro anti-horário | 300 ms | `(-100, -100)` — ré total | 200 ms |
+| Trás | `(+60, +60)` — avanço | 300 ms | `(+100, +100)` — avanço total | 200 ms |
+| Esquerda | `(+60, -60)` — giro horário | 200 ms | `(+100, +50)` — curva | 200 ms |
+| Direita | `(-60, +60)` — giro anti-horário | 200 ms | `(+50, +100)` — curva | 200 ms |
+
+Uma nova leitura de borda **não reinicia** o tempo da fuga leve enquanto a manobra está ativa. A modalidade desesperada tem prioridade dentro do próprio comportamento: quando há borda e inimigo próximo, o comando é atualizado mesmo durante uma fuga leve. Se uma manobra permanece dentro de `until_ms`, o mesmo comando continua sendo emitido após a borda desaparecer; terminado o intervalo sem nova detecção, a estratégia deixa o controle para a próxima prioridade.
+
+**Limites observáveis:** borda inválida é ignorada pelo helper, não tratada globalmente como obrigação de parar; a lógica não mede o ângulo efetivamente girado; e uma borda ainda detectada ao término de uma manobra leve pode iniciar outra manobra. A recuperação do robô na arena exige validação física dos tempos e sentidos.
+
+## 10. Estratégia de ataque frontal
+
+**Arquivos principais:** `embarcado/components/application/strategy.c`, `embarcado/test_app/main/test_strategy.c` (`feat/ataque`).
+
+A estratégia de ataque utiliza a leitura frontal para ordenar avanço retilíneo quando existe um alvo dentro do alcance configurado. Seu comportamento inclui dois níveis de velocidade: aproximação e empurrão.
+
+**Código-fonte:** `embarcado/components/application/strategy.c` (`feat/ataque`).
+
+```c
+#define ATTACK_RANGE_MM 600
+#define PUSH_RANGE_MM   150
+#define ATTACK_SPEED    70
+
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
     uint16_t front = distance_mm(in, DIST_FRONT);
     if (front >= ATTACK_RANGE_MM) {
-        return false; 
+        return false;
     }
+
     int speed = front < PUSH_RANGE_MM ? MOTOR_SPEED_MAX : ATTACK_SPEED;
     *out = (strategy_cmd_t){ speed, speed };
     return true;
 }
 ```
 
-Se o objeto frontal estiver a **600 mm ou mais**, o comportamento retorna `false`; abaixo de **600 mm**, seleciona `ST_ATAQUE`. O operador usado no código é `front < PUSH_RANGE_MM`: a potência máxima ocorre apenas para distâncias **estritamente menores que 150 mm**. De **150 a 599 mm**, ambos os motores recebem `70`; abaixo de 150 mm, recebem `MOTOR_SPEED_MAX` (`100`). Ambos avançam na mesma direção. Os valores são descritos no código como parâmetros iniciais sujeitos a calibração.
+O sensor central ocupa o índice `DIST_FRONT = 1`. Quando sua leitura válida e recente está **abaixo de 600 mm**, o ataque assume o ciclo. Para distâncias de **150 a 599 mm**, os motores recebem `(70,70)`; para distâncias **inferiores a 150 mm**, recebem `(100,100)`. Medidas iguais a 600 mm, leituras inválidas e leituras antigas não iniciam o ataque, porque o helper `distance_mm()` retorna o sentinela ou o comparador exclui o limiar. O motor recebe o mesmo valor nos dois lados para avançar em linha reta. Não há correção proporcional de direção ou cálculo de velocidade relativa do adversário nessa rotina.
 
-Essa branch pressupõe vetores de borda com **cinco** entradas (`BOUNDARY_IS_FRONT` e `BOUNDARY_SIDE` têm cinco inicializadores), diferentemente dos **quatro** sensores declarados em `origin/dev`. A estratégia de ataque em si não consulta esses vetores, mas essa divergência revela uma hipótese de configuração antiga que exige revisão durante um merge futuro.
+O teste de ataque utiliza entradas sintéticas e verifica os comandos e o estado escolhido. Também cobre o limiar de 600 mm, o sentinela sem alvo, pacote ausente, leitura antiga e flag de validade falsa. A função de ataque pressupõe a prioridade `ST_ATAQUE` após `ST_FUGA`; contudo, nessa branch a fuga ainda é um callback provisório. Os vetores auxiliares de borda nessa linha utilizam cinco entradas, enquanto o contrato atual da `dev` utiliza quatro, ponto que precisa ser conciliado antes da integração conjunta.
 
-**Trecho real:** `embarcado/test_app/main/test_strategy.c` — revisão `6eb32a10`.
+## 11. Estratégia de reposicionamento lateral
+
+**Arquivos principais:** `embarcado/components/application/strategy.c`, `embarcado/test_app/main/test_strategy.c` (`feature/reposicionamento`).
+
+A rotina de reposicionamento converte a proximidade lateral do adversário em uma rotação do robô em torno do próprio eixo. A implementação está contida no callback `reposiciona()` da máquina de estados, sem necessidade de um componente `.c` separado e sem campo adicional de estado persistente.
+
+### 11.1 Limites e seleção do lado
+
+**Código-fonte:** `embarcado/components/application/strategy.c` (`feature/reposicionamento`).
 
 ```c
-static void test_attack_pushes_when_opponent_is_close(void)
+#define DISTANCE_MAX_AGE_MS 200
+#define SIDE_RANGE_MM 500
+#define TURN_SPEED 50
+
+static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
-    strategy_t s;
-    strategy_init(&s);
-    strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_FRONT] = 100;
+    (void)s;
+    uint16_t left = distance_mm(in, DIST_LEFT);
+    uint16_t right = distance_mm(in, DIST_RIGHT);
 
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.left);
-    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
-}
-
-static void test_attack_advances_when_opponent_is_in_range(void)
-{
-    strategy_t s;
-    strategy_init(&s);
-    strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_FRONT] = 400;
-
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.left);
-    TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
-}
-```
-
-Os dois casos adicionais verificam o ataque a **100 mm** (ambos os motores a 100 e estado `ST_ATAQUE`) e a **400 mm** (ambos a 70). A rotina `run_strategy_tests()` também mantém o caso básico do robô parado. Os testes estão **escritos na branch**, mas a inspeção dos arquivos não comprova que tenham sido executados com sucesso no hardware ou no QEMU.
-
-## 10. Branch `feature/reposicionamento`: manobra lateral **não integrada**
-
-A ponta local `a4076e3` (18/10/2026) incorpora a implementação de reposicionamento aos cinco arquivos da aplicação: cria `reposicionamento.c` e seu header, ajusta o contrato `strategy_t`, conecta a chamada pelo adaptador e registra a unidade de compilação em CMake. O branch inclui merges com `main` e `dev`, mas **não altera a ponta `origin/dev`** do bundle.
-
-### 10.1 Constantes e memória entre iterações
-
-**Trecho real:** `embarcado/components/application/include/reposicionamento.h` — revisão `a4076e34`.
-
-```c
-#define REPOSICIONAMENTO_PERTO_MM 300
-/* Distância além da qual o reposicionamento pode ser liberado, em mm. */
-#define REPOSICIONAMENTO_LIBERAR_MM 400
-/* Tempo máximo permitido para girar continuamente, em ms. */
-#define REPOSICIONAMENTO_MAXIMO_MS 600
-/* Idade máxima aceita para leituras de sensores, em ms. */
-#define REPOSICIONAMENTO_IDADE_MS 200
-/* Potência do giro: 35 corresponde a 35% do intervalo do driver (-100..100). */
-#define REPOSICIONAMENTO_POTENCIA 35
-```
-
-**Trecho real:** `embarcado/components/application/include/reposicionamento.h` — revisão `a4076e34`.
-
-```c
-typedef struct {
-    int lado; /* -1: girar para a esquerda; +1: para a direita; 0: sem giro. */
-    int candidato; /* Lado detectado aguardando a segunda amostra de confirmação. */
-    unsigned confirmacoes; /* Quantas amostras diferentes confirmam o candidato. */
-    bool possui_amostra; /* Indica se já existe um horário de amostra registrado. */
-    bool bloqueado; /* Impede repetir um giro até a condição de liberação ocorrer. */
-    uint32_t ultima_amostra_ms; /* Horário da última leitura de distância processada. */
-    uint32_t inicio_ms; /* Horário de início do giro atual, usado pelo limite de tempo. */
-} reposicionamento_t;
-```
-
-A detecção lateral considera proximidade em até **300 mm**, enquanto a condição de liberação exige lados acima de **400 mm**. O giro dura no máximo **600 ms**, aceita snapshots de até **200 ms** e comanda potência de **35%**. A diferença entre 300 e 400 mm evita que a lógica de liberação seja idêntica ao gatilho de proximidade. `reposicionamento_t` guarda lado atual, candidato, quantidade de confirmações, timestamp da última amostra, instante de início do giro e bloqueio após timeout.
-
-### 10.2 Validação antes do movimento
-
-**Trecho real:** `embarcado/components/application/reposicionamento.c` — revisão `a4076e34`.
-
-```c
-    bool seguro = borda && distancia;
-    if (seguro) {
-        // Descarta leituras antigas usando subtração sem sinal, segura no rollover. 
-        seguro = agora_ms - borda->timestamp_ms <= REPOSICIONAMENTO_IDADE_MS
-            && agora_ms - distancia->timestamp_ms <= REPOSICIONAMENTO_IDADE_MS;
-
-        // Uma borda inválida ou detectada torna a movimentação insegura. 
-        for (int indice = 0; indice < EVENTS_BOUNDARY_SENSOR_COUNT; ++indice)
-            seguro = seguro && borda->valid[indice] && !borda->on_boundary[indice];
-
-        // O reposicionamento só usa posição se todos os ToF estiverem válidos.
-        for (int indice = 0; indice < EVENTS_DISTANCE_SENSOR_COUNT; ++indice)
-            seguro = seguro && distancia->valid[indice];
-    }
-    if (!seguro) {
-        // Apaga confirmações e timers para não retomar usando histórico inválido.
-        *estado = (reposicionamento_t){0};
-        // true com os comandos zerados: assume o controle e mantém o robô parado. 
-        return true;
-    }
-```
-
-O algoritmo começa zerando comandos e verifica a presença de ambos os snapshots. Recusa leituras com idade superior a 200 ms, qualquer sensor de borda que esteja inválido ou sobre a linha e qualquer VL53L1X inválido. Se houver condição insegura, reinicializa o estado, mantém os motores zerados e retorna `true`, ou seja, **assume a decisão do ciclo para impedir que outro comportamento prevaleça dentro desse callback**. Para ponteiros de saída parcialmente nulos, o código zera a saída remanescente e evita movimentação.
-
-### 10.3 Escolha do lado, confirmação e timeout
-
-**Trecho real:** `embarcado/components/application/reposicionamento.c` — revisão `a4076e34`.
-
-```c
-    if (frente <= REPOSICIONAMENTO_PERTO_MM ||
-        (esquerda > REPOSICIONAMENTO_LIBERAR_MM &&
-         direita > REPOSICIONAMENTO_LIBERAR_MM)) {
-        // Zera lado, timer e filtro para começar limpo na próxima ocorrência.
-        *estado = (reposicionamento_t){0};
-        // false libera o próximo comportamento da máquina de estratégias.
+    if (left >= SIDE_RANGE_MM && right >= SIDE_RANGE_MM) {
         return false;
     }
 
-    // Depois de um timeout, não começar outro giro sem antes liberar o bloqueio.
-    if (estado->bloqueado) return true;
-
-    // Evita um giro contínuo caso o sensor continue apontando o mesmo lado. 
-    if (estado->lado && agora_ms - estado->inicio_ms >= REPOSICIONAMENTO_MAXIMO_MS) {
-        // Interrompe o comando de giro. As saídas já estão zeradas. 
-        estado->lado = 0;
-        estado->bloqueado = true;
-        // Continua sendo responsável pelo passo, mas não envia rotação. 
-        return true;
-    }
-```
-
-**Trecho real:** `embarcado/components/application/reposicionamento.c` — revisão `a4076e34`.
-
-```c
-        if (esquerda <= REPOSICIONAMENTO_PERTO_MM && esquerda <= direita)
-            candidato = -1;
-        else if (direita <= REPOSICIONAMENTO_PERTO_MM)
-            candidato = 1;
-
-        /*
-         * A fila de distância pode devolver a mesma leitura em vários ciclos.
-         * Só contar a amostra se o sensor publicou um timestamp diferente.
-         */
-        if (!estado->possui_amostra ||
-            distancia->timestamp_ms != estado->ultima_amostra_ms) {
-            // Guarda a amostra atual para não contá-la novamente.
-            estado->possui_amostra = true;
-            estado->ultima_amostra_ms = distancia->timestamp_ms;
-
-            // Incrementa amostras iguais consecutivas; lado diferente reinicia.
-            estado->confirmacoes = candidato && candidato == estado->candidato
-                ? estado->confirmacoes + 1 : (candidato ? 1U : 0U);
-
-            // Salva o lado desta leitura para comparar com a próxima.
-            estado->candidato = candidato;
-        }
-
-        // Uma leitura isolada não inicia giro: aguarda uma segunda amostra.
-        if (estado->confirmacoes < 2) {
-            /* Se há candidato, assume o passo parado enquanto confirma; senão,
-             * permite que outro comportamento cuide do alvo.
-             */
-            return candidato != 0;
-        }
-```
-
-**Trecho real:** `embarcado/components/application/reposicionamento.c` — revisão `a4076e34`.
-
-```c
-        // Duas amostras confirmaram: ativa o giro e inicia o cronômetro.
-        estado->lado = candidato;
-        estado->inicio_ms = agora_ms;
-    }
-
-    /*
-     * Aplica velocidades opostas para girar no lugar: lado -1 aponta à esquerda;
-     * lado +1 aponta à direita. A potência vem do parâmetro do cabeçalho.
-     */
-    *motor_esquerdo = estado->lado * REPOSICIONAMENTO_POTENCIA;
-    *motor_direito = -*motor_esquerdo;
-
-    // true indica que o reposicionamento forneceu o comando deste ciclo.
+    *out = left < right
+        ? (strategy_cmd_t){ -TURN_SPEED, TURN_SPEED }
+        : (strategy_cmd_t){ TURN_SPEED, -TURN_SPEED };
     return true;
 }
 ```
 
-A rotina libera o comportamento (`false`) e zera seu estado se detectar alvo **frontal a até 300 mm** ou se **ambos** os sensores laterais estiverem além de 400 mm. Caso contrário, escolhe o lado a girar: `-1` para esquerda quando a leitura esquerda for próxima e não maior que a direita (empate favorece esquerda); `+1` para direita quando ela for próxima e a esquerda não for a candidata escolhida. O giro só começa após **duas amostras diferentes** (comparadas pelo timestamp) confirmarem o mesmo candidato. Isso impede que vários ciclos consumindo um único `peek` contem como novas confirmações.
+A estratégia considera os índices **0** (esquerda) e **2** (direita) e escolhe o menor valor elegível. Caso ambos os sensores estejam a **500 mm ou mais**, o callback retorna `false`; se pelo menos um estiver abaixo de **500 mm**, o reposicionamento assume o controle. Um alvo mais próximo à esquerda produz `(-50,+50)`; à direita produz `(+50,-50)`. **O empate favorece o giro à direita**, pois a comparação é estrita (`left < right`). Os números são parâmetros iniciais, sujeitos à calibração.
 
-Iniciado o giro, a saída é `left = lado * 35`, `right = -left`: esquerda resulta em `(-35, +35)` e direita em `(+35, -35)`. Após 600 ms, bloqueia novas rotações e mantém `(0,0)` até que ocorra condição de liberação; o estado de bloqueio persiste entre chamadas. O código usa diferenças entre contadores `uint32_t` para lidar com transbordamento do contador de milissegundos. **Não mede velocidade de aproximação do alvo**: trabalha somente com distâncias instantâneas, flags e timestamps.
+O filtro de idade (200 ms) é compartilhado com a máquina de estratégias. Uma leitura lateral inválida, ausente ou vencida recebe `DISTANCE_SENSOR_NO_TARGET`: ela não aciona giro sozinha, mas a outra lateral, caso válida, ainda pode determinar a rotação. O sensor frontal não é consultado por essa função; em uma integração completa, o ataque, que tem prioridade superior, deve decidir se assume o ciclo primeiro.
 
-### 10.4 Integração com `strategy_step()`
+A implementação **não introduz confirmação por duas amostras, cronômetro de giro ou bloqueio após timeout**. O comando é recalculado a cada chamada a partir das últimas distâncias. Se o alvo lateral desaparecer, o reposicionamento deixa de assumir e a estratégia seguinte pode atuar; isoladamente, com os outros comportamentos provisórios dessa branch, o sistema volta a `ST_PARADO`.
 
-**Trecho real:** `embarcado/components/application/strategy.c` — revisão `a4076e34`.
+### 11.2 Testes e comportamento esperado
+
+**Código-fonte:** `embarcado/test_app/main/test_strategy.c` (`feature/reposicionamento`).
 
 ```c
-// Adapter do ticket 10: mantém o contrato da máquina de estratégias.
-static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
+static void test_equal_side_distances_turn_right(void)
 {
-    int left = 0;
-    int right = 0;
-    bool handled = reposicionamento_atualizar(&s->reposicionamento,
-                                              in->boundary, in->distance, in->now_ms,
-                                              &left, &right);
-    if (handled) {
-        *out = (strategy_cmd_t){ .left = left, .right = right };
-    }
-    return handled;
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[0] = 300;
+    s_distance.distance_mm[2] = 300;
+
+    strategy_cmd_t cmd = strategy_step(&s, &in);
+
+    TEST_ASSERT_EQUAL_INT(50, cmd.left);
+    TEST_ASSERT_EQUAL_INT(-50, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
 }
 ```
 
-O adaptador preserva o contrato `behavior_fn(strategy_t*, strategy_input_t*, strategy_cmd_t*)`: passa o estado persistente para `reposicionamento_atualizar()` e copia as velocidades calculadas quando a rotina assume a decisão (`true`). O campo `reposicionamento` é acrescentado a `strategy_t`; `application/CMakeLists.txt` inclui `reposicionamento.c`. A ordenação de prioridade **não muda**; apenas a implementação do terceiro comportamento deixa de ser um stub. Na ponta examinada, `fuga`, `ataque` e `busca` ainda são `TODO`. Não há novos testes de reposicionamento versionados nesta branch do bundle: `test_strategy.c` mantém apenas o cenário básico que já existia na `dev`.
+O caso reproduz o desempate entre as laterais, verificando explicitamente o comando e o estado escolhido. O conjunto de **13 testes de estratégia** cobre giro para cada lado, escolha do alvo mais próximo, empate, distância imediatamente abaixo de 500 mm, limite exato, leituras inválidas ou antigas, validade com 200 ms, desaparecimento do adversário e ausência de pacote de distância.
 
-**Observação de integração entre branches:** quando um ataque real for incorporado na posição prioritária anterior ao reposicionamento, ele poderá assumir o ciclo sempre que o alvo frontal estiver dentro de seu limiar. Isso decorre da ordem de `BEHAVIORS`, mas **não é comportamento conjunto já integrado e validado no snapshot**.
+A página `docs/testes/reposicionamento.md` registra execução em QEMU com ESP-IDF 6.0, totalizando **21 testes, 0 falhas e 0 ignorados** (13 de estratégia e 8 de motor), além de compilação do firmware principal. Esses são resultados **documentados pelo próprio projeto**; não equivalem a validação do movimento real no robô.
 
-## 11. Mocks e testes automatizados
+## 12. Estratégia de busca e movimentação em polígono
 
-### 11.1 Objetivo e funcionamento dos mocks
+**Arquivos principais:** `embarcado/components/application/strategy.c` e `embarcado/components/application/include/strategy.h` (`feat/busca`).
 
-**Trecho real:** `embarcado/components/mocks/mock_motor.c` — revisão `c1ccfa67`.
+A busca é o comportamento final da tabela de prioridades. A implementação executa uma fase inicial de varredura girando no lugar e, após um intervalo, alterna avanço e rotação para deslocar o robô pela arena em uma trajetória poligonal aproximada.
+
+### 12.1 Parâmetros da varredura e da trajetória
+
+**Código-fonte:** `embarcado/components/application/strategy.c` (`feat/busca`).
+
+```c
+#define SEARCH_SPEED       40
+#define SEARCH_TIMEOUT_MS  2000
+#define POLY_SPEED         50
+#define POLY_FORWARD_MS    400
+#define POLY_TURN_MS       250
+```
+
+A fase inicial usa velocidades `(40,-40)` por **2.000 ms**, formando um giro de varredura. Em seguida, os passos poligonais alternam **400 ms de avanço** com velocidades `(50,50)` e **250 ms de rotação** com `(50,-50)`. A forma geométrica resultante depende das condições físicas; o código não calcula vértices cartesianos, posição absoluta, odometria ou trajetória fechada.
+
+**Código-fonte:** `embarcado/components/application/include/strategy.h` (`feat/busca`).
+
+```c
+struct {
+    uint32_t started_ms;
+    uint32_t phase_until_ms;
+    bool poly_forward;
+} busca;
+```
+
+Esse estado mantém o início da busca, o momento de conclusão do passo atual e um sinalizador que diferencia avanço (`true`) de giro (`false`). Essas variáveis são necessárias porque a task de controle chama a estratégia repetidamente; sem armazenamento entre ciclos, o algoritmo reiniciaria o temporizador a cada nova leitura.
+
+### 12.2 Implementação da alternância de fases
+
+**Código-fonte:** `embarcado/components/application/strategy.c` (`feat/busca`).
+
+```c
+static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
+{
+    if (s->state != ST_BUSCA) {
+        s->busca.started_ms = in->now_ms;
+        s->busca.poly_forward = false;
+        s->busca.phase_until_ms = 0;
+    }
+
+    if (in->now_ms - s->busca.started_ms < SEARCH_TIMEOUT_MS) {
+        out->left  =  SEARCH_SPEED;
+        out->right = -SEARCH_SPEED;
+    } else {
+        if (in->now_ms >= s->busca.phase_until_ms) {
+            s->busca.poly_forward = !s->busca.poly_forward;
+            s->busca.phase_until_ms = in->now_ms +
+                (s->busca.poly_forward ? POLY_FORWARD_MS : POLY_TURN_MS);
+        }
+
+        if (s->busca.poly_forward) {
+            out->left  = POLY_SPEED;
+            out->right = POLY_SPEED;
+        } else {
+            out->left  =  POLY_SPEED;
+            out->right = -POLY_SPEED;
+        }
+    }
+
+    return true;
+}
+```
+
+Ao entrar em `ST_BUSCA` pela primeira vez, o código reinicializa os marcadores temporais. Durante os 2 segundos iniciais, gira no lugar. Depois, alterna avanço e giro quando o relógio ultrapassa o limite da etapa corrente. O retorno é sempre `true`: dentro dessa branch, quando nenhuma ação prioritária assume, a busca passa a ser o comportamento padrão da luta, em vez de retornar ao estado parado. Quando o sistema entra em outra estratégia e mais tarde volta à busca, `s->state != ST_BUSCA` reinicia a sequência.
+
+O código não testa explicitamente `valid[]` ou `on_boundary[]` dentro de `busca()` e não usa uma leitura de distância para calcular a direção do giro; ele depende de os comportamentos mais prioritários interceptarem as situações correspondentes. Como fuga, ataque e reposicionamento são callbacks provisórios nessa branch, esse controle de segurança ainda depende de integração.
+
+**Observação temporal:** a fase de busca utiliza tanto a diferença sem sinal para o limite de 2 s quanto uma comparação absoluta (`now_ms >= phase_until_ms`) na transição dos passos poligonais; esta última precisa de revisão para um eventual transbordamento do relógio de 32 bits. A branch contém apenas o teste básico de estratégia, e não uma suíte dedicada de testes da trajetória de busca.
+
+## 13. Mocks e testes automatizados
+
+### 13.1 Interfaces simuladas
+
+Os mocks reutilizam os contratos `motor_t`, `distance_sensor_t` e `boundary_sensor_t`, permitindo testar as decisões sem GPIO, I2C, PWM ou motores físicos. Cada mock armazena configurações de leitura e falhas injetáveis para reproduzir cenários controlados.
+
+**Código-fonte:** `embarcado/components/mocks/mock_motor.c` (`dev`).
 
 ```c
 static esp_err_t mock_motor_set_speed(void *ctx, int left, int right)
@@ -1008,29 +1037,13 @@ static esp_err_t mock_motor_set_speed(void *ctx, int left, int right)
     ESP_LOGD(TAG, "set_speed(esq=%d, dir=%d)", left, right);
     return ESP_OK;
 }
-
-static esp_err_t mock_motor_stop(void *ctx)
-{
-    mock_motor_t *mock = ctx;
-
-    mock->stop_calls++;
-    if (mock->error != ESP_OK) {
-        return mock->error;
-    }
-
-    mock->left = 0;
-    mock->right = 0;
-    mock->stopped = true;
-    ESP_LOGD(TAG, "stop()");
-    return ESP_OK;
-}
 ```
 
-O mock do motor mantém velocidades solicitadas, flag `stopped`, contadores `set_speed_calls/stop_calls` e erro injetável. Ele valida intervalos antes de aplicar comandos e conserva o estado anterior diante de erro. Existem equivalentes para distância (`mock_distance_sensor.c`: leitura configurada, erro injetável, contador de leituras, sentinela sem alvo por padrão) e para borda (`mock_boundary_sensor.c`: booleano configurável, contador e erro injetável). Os três publicam as mesmas interfaces que os drivers reais, permitindo escrever testes independentes do GPIO/I2C/PWM.
+A implementação incrementa `set_speed_calls`, recusa velocidades fora da faixa e pode retornar um erro previamente configurado. Apenas chamadas bem-sucedidas alteram o estado guardado. O mock de distância armazena a leitura e o contador de chamadas; o de borda mantém o estado booleano de detecção, ambos também com possibilidade de erro controlado.
 
-### 11.2 Projeto de testes ESP-IDF/Unity
+### 13.2 Organização da suíte Unity
 
-**Trecho real:** `embarcado/test_app/main/test_main.c` — revisão `c1ccfa67`.
+**Código-fonte:** `embarcado/test_app/main/test_main.c` (`dev`).
 
 ```c
 void app_main(void)
@@ -1042,41 +1055,67 @@ void app_main(void)
 }
 ```
 
-**Trecho real:** `embarcado/test_app/main/test_motor.c` — revisão `c1ccfa67`.
+`embarcado/test_app` é um projeto de testes ESP-IDF separado do firmware principal. A entrada chama os testes da máquina de estratégias e dos motores. O conjunto básico do motor contém **oito testes**, cobrindo comandos aceitos, parada, argumentos inválidos, precedência de erros, criação de interfaces e validações do driver BTS7960. A estrutura de estratégia da `dev` começa com um teste do estado parado; cada comportamento acrescentou testes próprios quando necessário.
+
+| Módulo desenvolvido | Cobertura presente no código | Quantidade de testes de estratégia na branch |
+|---|---|---:|
+| Base da máquina de estratégias (`dev`) | Sem ação aplicável, saída neutra e estado parado | 1 |
+| Ataque (`feat/ataque`) | Empurrão, aproximação, limiares e leituras inválidas/ausentes/antigas | 8 |
+| Reposicionamento (`feature/reposicionamento`) | Seleção de lado, empate, limiares, validade e desaparecimento | 13 |
+| Fuga (`feature/fuga`) | Fuga leve e desesperada, persistência, sensor lateral, prioridades e leituras inválidas | 19 |
+| Busca (`feat/busca`) | Mantém somente o teste básico; não verifica temporização do polígono | 1 |
+
+Essas quantidades representam **suítes alternativas**, não uma única bateria que executa todas as estratégias juntas. Na integração final, os testes deverão ser conciliados em `test_strategy.c` e executados novamente para verificar a interação entre os quatro callbacks.
+
+### 13.3 Exemplos de testes de comportamento
+
+**Código-fonte:** `embarcado/test_app/main/test_strategy.c` (`feature/fuga`).
 
 ```c
-static void test_mock_motor_invalid_arguments_rejected(void)
+static void test_fuga_desesperada_frente_re_total(void)
 {
-    mock_motor_t mock = { 0 };
-    motor_t motor = mock_motor_create(&mock);
+    check_fuga_desesperada(BORDA_FRENTE, -VEL_MAX, -VEL_MAX);
+}
 
-    TEST_ASSERT_EQUAL(ESP_OK, motor_set_speed(&motor, 30, 30));
+static void test_fuga_distancia_no_limiar_e_leve(void)
+{
+    strategy_t s;
+    strategy_init(&s);
 
-    /* Fora da faixa [-100, 100] deve devolver ESP_ERR_INVALID_ARG e preservar estado anterior */
-    TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, motor_set_speed(&motor, 101, 30));
-    TEST_ASSERT_EQUAL_INT(30, mock.left);
-    TEST_ASSERT_EQUAL_INT(30, mock.right);
-
-    TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, motor_set_speed(&motor, -101, 30));
-    TEST_ASSERT_EQUAL_INT(30, mock.left);
-
-    TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, motor_set_speed(&motor, 30, 101));
-    TEST_ASSERT_EQUAL_INT(30, mock.right);
-
-    TEST_ASSERT_EQUAL(ESP_ERR_INVALID_ARG, motor_set_speed(&motor, 30, -101));
-    TEST_ASSERT_EQUAL_INT(30, mock.right);
+    assert_fuga(-GIRO, GIRO, step(&s, T0, BORDA_FRENTE, FUGA_INIMIGO_PERTO_MM), &s);
 }
 ```
 
-O diretório `embarcado/test_app/` define um projeto ESP-IDF separado para Unity; `test_main.c` chama `run_strategy_tests()` e `run_motor_tests()`. `test_motor.c` contém **oito** funções de teste: inicialização do mock, comandos válidos, parada de um lado, rejeição de percentuais fora da faixa, precedência de argumento inválido sobre erro operacional, rejeição de ponteiros nulos na inicialização BTS7960, criação correta da tabela de callbacks e validação dos limites antes de acessar periféricos. `test_strategy.c` na `origin/dev` contém apenas o teste `test_skeleton_stays_stopped()`. A branch de ataque acrescenta dois testes, descritos no capítulo 10. A branch de reposicionamento presente no bundle **não acrescenta** casos de teste automatizados.
+O primeiro teste verifica que a fuga desesperada diante de borda frontal produz ré máxima e persiste pelo intervalo previsto. O segundo registra a regra estrita de proximidade: um objeto exatamente a 150 mm **não** exige fuga desesperada, e o giro de fuga leve deve prevalecer. Os demais testes verificam que um giro leve não é reiniciado ao detectar repetidamente a mesma borda e que a fuga desesperada pode interromper uma manobra leve já iniciada.
 
-O `embarcado/README.md` orienta o uso de `idf.py build qemu` em `test_app`, porém aqui foi feita **análise estática do repositório**, não execução do QEMU. Não se deve relatar os testes como aprovados sem uma execução independente.
+**Código-fonte:** `embarcado/test_app/main/test_strategy.c` (`feat/ataque`).
 
-## 12. Configuração de build e documentação
+```c
+static void test_attack_ignores_stale_reading(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = 100;
+    s_distance.timestamp_ms = 1000 - 201;
 
-### 12.1 Build por componentes
+    strategy_step(&s, &in);
 
-**Trecho real:** `embarcado/CMakeLists.txt` — revisão `c1ccfa67`.
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+```
+
+Esse caso simula adversário próximo no sensor frontal com timestamp de 201 ms, acima do máximo permitido. A condição de ataque não pode ser ativada com esse pacote. Como um comportamento de menor prioridade pode futuramente assumir o ciclo, o teste verifica apenas que o estado não é `ST_ATAQUE`.
+
+### 13.4 Ensaios e resultados registrados
+
+A documentação `docs/software/testes/testes-comportamento-ataque.md` descreve execução com Unity no QEMU do ESP32, usando ESP-IDF 6.0.0, com **8 testes e 0 falhas** na sessão apresentada. A documentação `docs/testes/reposicionamento.md` descreve execução com **21 testes e 0 falhas**, incluindo 13 de estratégia e 8 de motor, e build do firmware principal. O arquivo de testes da fuga contém os cenários automatizados, mas não se deve atribuir a eles resultado de QEMU sem registro correspondente. O teste de busca ainda precisa de cenários para duração de fases, reinício após interrupção e resposta à detecção de borda.
+
+## 14. Configuração de compilação e documentação
+
+### 14.1 Construção do firmware por componentes
+
+**Código-fonte:** `embarcado/CMakeLists.txt` (`dev`).
 
 ```cmake
 set(EXTRA_COMPONENT_DIRS components/infrastructure components/drivers)
@@ -1085,28 +1124,26 @@ set(EXTRA_COMPONENT_DIRS components/infrastructure components/drivers)
 idf_build_set_property(MINIMAL_BUILD ON)
 ```
 
-**Trecho real:** `embarcado/components/application/CMakeLists.txt` — revisão `a4076e34`.
+A estrutura ESP-IDF declara componentes separadamente por CMake, utilizando `MINIMAL_BUILD` para incluir somente o necessário. As dependências declaradas em `embarcado/components/application/CMakeLists.txt` relacionam a aplicação a `interfaces`, `events`, `board`, `logging`, `esp_timer` e drivers físicos. O wrapper de distância mantém a dependência da biblioteca `grrtzm/vl53l1x_library` declarada em `idf_component.yml`. Os parâmetros da placa e da aplicação são organizados entre `board.h`, `Kconfig.projbuild` e `sdkconfig.defaults`; nem toda configuração disponível no Kconfig já é consumida pela task de controle.
+
+**Código-fonte:** `embarcado/components/application/CMakeLists.txt` (`dev`).
 
 ```cmake
-idf_component_register(SRCS "application.c" "boundary_task.c" "distance_task.c" "control_task.c" "strategy.c" "reposicionamento.c"
+idf_component_register(SRCS "application.c" "boundary_task.c" "distance_task.c" "control_task.c" "strategy.c"
                        INCLUDE_DIRS "include"
                        REQUIRES interfaces events
                        PRIV_REQUIRES board logging esp_timer tcrt5000 bts7960 vl53l1x)
-
-# Esqueleto da estratégia ainda tem constantes sem uso; não quebrar o build por isso.
-target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-error=unused-const-variable)
 ```
 
-O projeto habilita `MINIMAL_BUILD`: cada componente declara explicitamente diretórios de includes, fontes e dependências públicas/privadas. `components/application/CMakeLists.txt` associa aplicação a `interfaces`, `events`, `board`, `logging`, `esp_timer`, `tcrt5000`, `bts7960` e `vl53l1x`, e só na branch de reposicionamento inclui `reposicionamento.c`. `idf_component.yml` do VL53L1X declara a dependência da biblioteca `grrtzm/vl53l1x_library`. `sdkconfig.defaults` habilita o nível máximo de debug para logs, mas não contém dados secretos. A configuração de plataforma em `main/Kconfig.projbuild` fornece parâmetros nomeados para futura calibração; nem todos são ligados ao código de controle atual.
+As quatro estratégias são desenvolvidas como adaptações do módulo `strategy.c`, e não como tarefas FreeRTOS independentes. Sua integração requer conciliar os trechos de código dessa unidade e os campos de `strategy_t`, não apenas unir diretórios.
 
-### 12.2 Documentação do projeto (`main` e branches documentais)
+### 14.2 Documentação técnica, ensaios e publicação
 
-Além do firmware, o repositório versiona um site MkDocs (`mkdocs.yml`) com artefatos de elicitação, diagramas, gerenciamento, benchmark C × Rust, documentação de energia/estrutura, descrições de componentes e relatórios. A CI em `.gitlab-ci.yml` instala dependências Python, executa `mkdocs build --strict --site-dir public` e publica `public/` como artefato **apenas na branch padrão**. Isso automatiza a entrega da documentação, não a compilação do firmware.
+O repositório inclui páginas MkDocs de arquitetura, diagramas de decisão e estados, sensoriamento, eletrônica, benchmark C × Rust, planejamento e relatórios. O arquivo `mkdocs.yml` organiza a navegação, enquanto `.gitlab-ci.yml` executa o build da documentação com `mkdocs build --strict --site-dir public` e disponibiliza o diretório `public/` na configuração de Pages. Esse pipeline documenta o sistema, mas **não** é equivalente ao build de produção do firmware.
 
-- `feature/doc/sensor-distancia-vl53l1x` acrescenta documentação do VL53L1X, imagem, descrição e registro de ensaio presencial em `docs/eletroenergia/componentes/sensor_distancia_laser.md`, incluindo navegação no MkDocs.
-- `docs/componentes` reúne documentação dos sensores, multiplexador e ponte H e adiciona `docs/eletroenergia/testes/docs-testes-ponte-h.md`, além de três programas C experimentais `01_acionamento_basico_bts7960.c`, `02_captura_transitorio_ris.c` e `03_detector_pico_ris_otimizado.c`. Esses programas constam na pasta **de documentação/ensaios**, não no build principal de `embarcado/`; não devem ser confundidos com o driver versionado em `components/drivers/bts7960/`. Seu conteúdo é distinto: o primeiro configura LEDC/GPIO e aciona o motor por duty; o segundo procura capturar o transiente do sinal `R_IS` após um degrau de PWM de 30% para 100%, usando ADC; o terceiro reorganiza a coleta em blocos para identificar picos de medição. São códigos de experimento, e não evidência de que cada etapa esteja compilada e validada: por exemplo, o arquivo `02_captura_transitorio_ris.c` referencia `CAPTURE_SAMPLES` embora a definição correspondente apareça comentada no trecho versionado.
+O registro experimental de ponte H em `docs/eletroenergia/testes/` contém três programas independentes do driver da aplicação: `01_acionamento_basico_bts7960.c`, `02_captura_transitorio_ris.c` e `03_detector_pico_ris_otimizado.c`. Eles contemplam acionamento PWM e avaliação do transiente de corrente por `R_IS`. Não entram na compilação de `embarcado/components/drivers/bts7960/` e não devem ser confundidos com seu driver orientado a interfaces.
 
-**Exemplo do código experimental, fora do firmware principal:** `docs/eletroenergia/testes/src/01_acionamento_basico_bts7960.c` na revisão `c22d403`:
+**Código-fonte experimental:** `docs/eletroenergia/testes/src/01_acionamento_basico_bts7960.c` (`docs/componentes`).
 
 ```c
 #define RPWM_GPIO 25
@@ -1118,72 +1155,90 @@ Além do firmware, o repositório versiona um site MkDocs (`mkdocs.yml`) com art
 #define PWM_RESOLUTION LEDC_TIMER_10_BIT
 ```
 
-Esse trecho define os pinos de um dos acionamentos ensaiados e a configuração de PWM para verificação básica da ponte H. Sua presença demonstra o registro de código de bancada, mas não substitui a implementação orientada a interfaces usada na `origin/dev`.
-- `fix/diagramas` altera a narrativa do diagrama de decisão para explicitar a descida da rampa **andando para trás** e atualiza o histórico da página de estados. É uma alteração **documental**, não implementação de movimentação da rampa no `control_task.c`.
-- `main`, `docs/atas` e as branches históricas de patches mantêm artefatos institucionais, referências, atas e evolução da navegação; seus arquivos não constituem por si só implementação funcional embarcada.
+A configuração representa o acionamento do lado experimental com PWM a 20 kHz e resolução de 10 bits. A documentação de ensaios do sensor de distância, em `docs/eletroenergia/testes/testes-sensor-distancia.md`, registra avaliações presenciais nos modos curto, médio e longo: alcance observado próximo de **1,25 m** no modo curto, **1,8 m** no médio e **acima de 2,2 m** no longo, além de dificuldades abaixo de 4 cm. São observações registradas pela equipe nessa página, e não garantias de repetibilidade para outro conjunto de dispositivos.
 
-**Atenção à sincronização documentação × código:** o `embarcado/README.md` da `origin/dev` ainda diz que o sensor de distância “usa fake”; isso está desatualizado em relação a `application.c`, que já inicializa VL53L1X concretos. O relatório privilegia a implementação compilável registrada nos fontes e sinaliza a divergência.
+Há ainda documentação de componentes e posicionamento físico em `docs/pc2/posicionamento-sensores.md`. Essa proposta de montagem descreve **cinco VL53L1X** (três frontais e dois laterais), necessidade de aberturas ópticas na tampa e limitações orçamentárias. **Isso não representa a configuração atual do firmware**, que instancia três sensores de distância. A diferença é uma questão de evolução de projeto entre planejamento mecânico e software e precisa ser harmonizada se a configuração de cinco sensores for adotada.
 
-## 13. Funcionamento ponta a ponta — o que o código realmente faz
+A página `docs/pc2/relatorio-codigo-desenvolvido.md` integra a seção de software da documentação da PC2. A documentação de ataque está em `docs/software/testes/testes-comportamento-ataque.md` na branch correspondente, e a do reposicionamento em `docs/testes/reposicionamento.md`. As mudanças documentais relativas à descida da rampa descrevem intenção de recuo, mas ainda não significam existência desse acionamento no `control_task.c`.
+
+### 14.3 Coerência entre documentação e implementação
+
+O `embarcado/README.md` da `dev` ainda se refere à distância simulada, embora `application.c` inicialize VL53L1X concretos. A documentação de posicionamento prevê cinco sensores, enquanto `EVENTS_DISTANCE_SENSOR_COUNT` define três. Essas divergências devem ser tratadas como diferenças entre os artefatos técnicos e não usadas para atribuir ao firmware recursos de hardware que ele ainda não instancia.
+
+## 15. Encadeamento do funcionamento do software
 
 ```text
 app_main()
-  ├─ application_init()
-  │    ├─ logging_init() + events_init() + board_init()
-  │    ├─ BTS7960 -> motor_t
-  │    ├─ VL53L1X [esq., frente, dir.] -> distance_sensor_t[3]
-  │    └─ TCRT5000 [frente, trás, esq., dir.] -> boundary_sensor_t[4]
-  └─ application_start() -> cria 3 tasks no núcleo 1
-       ├─ boundary_task() -> fila de borda (sobrescreve)
-       ├─ distance_task() -> fila de distância (sobrescreve)
-       └─ control_task()
-            ├─ stop + aguarda bit de largada + espera 5 s
-            ├─ recebe nova borda (timeout 50 ms)
-            ├─ espia última distância
-            ├─ strategy_step() -> cmd[left,right]
-            └─ motor_set_speed() -> BTS7960 -> PWM
+  ├── application_init()
+  │    ├── logging_init(), events_init(), board_init()
+  │    ├── BTS7960 -> interface motor_t
+  │    ├── VL53L1X esquerdo, frontal, direito -> distance_sensor_t[3]
+  │    └── TCRT5000 frente, trás, esquerda, direita -> boundary_sensor_t[4]
+  └── application_start()
+       ├── boundary_task() -> leitura digital e fila de borda
+       ├── distance_task() -> leitura ToF e fila de distância
+       └── control_task()
+            ├── motor_stop(); aguarda sinal de largada
+            ├── espera inicial de 5 segundos
+            ├── recebe uma nova leitura de borda (timeout de 50 ms)
+            ├── consulta última leitura de distância
+            ├── strategy_step() -> avalia comportamentos por prioridade
+            │    ├── fuga da borda
+            │    ├── ataque frontal
+            │    ├── reposicionamento lateral
+            │    └── busca por varredura/polígono
+            └── motor_set_speed(left, right) -> BTS7960 -> PWM
 ```
 
-No código consolidado da **`origin/dev`**, o encadeamento técnico existe, mas os comportamentos de combate retornam `false`; portanto, os motores recebem `(0,0)` depois que a luta começa, salvo outras intervenções não mostradas nesse código. Se o conjunto fosse montado manualmente com as **branches separadas**, o ataque adicionaria avanço frontal e o reposicionamento adicionaria giro lateral; isso exigiria reconciliação das alterações em `strategy.c` e novos testes de interação e prioridade. 
+O esquema mostra a arquitetura pretendida para a integração dos comportamentos. O encadeamento de inicialização, tarefas, interfaces e comandos está implementado na `dev`. As quatro estratégias estão presentes em branches de desenvolvimento distintas; **o diagrama de prioridades não comprova que todas elas já estejam ativas em uma mesma compilação**. Enquanto os callbacks da `dev` permanecerem provisórios, a saída normal da máquina de estratégias após a largada será `(0,0)`.
 
-## 14. Pendências, riscos e limites verificáveis
+## 16. Limitações técnicas e atividades pendentes
 
-| Tema | Evidência no repositório | Consequência técnica |
+| Área | Situação do código | Implicação para o sistema |
 |---|---|---|
-| Fuga e busca | Stubs `return false` em `strategy.c` | Sem manobras automáticas de fuga ou busca na `origin/dev` e também na ponta de reposicionamento. |
-| Ataque e reposicionamento | Implementados em branches distintas | Necessário merge/revisão antes de coexistirem na `dev`. |
-| Borda inválida no esqueleto | `boundary_hit()` ignora `valid[i] == false` | A validação rigorosa só está explícita dentro da rotina separada de reposicionamento; falta política global de fail-safe. |
-| Largada | Espera por bit de início, mas criação do botão está `TODO` | A ligação entre botão físico e publicação do bit não está implementada na aplicação analisada. |
-| Rampa e LEDs | `TODO` em `application.c` e `control_task.c` | Diagramas documentam intenção, não movimentação automática de rampa já codificada. |
-| Erros de motor | `control_task` conta/loga falhas | Sem rotina definida de recuperação após `motor_set_speed()` falhar. |
-| Configuração elétrica | Comentários `TODO` em `board.h`/driver BTS7960 | Pinos e frenagem indicados como provisórios pedem confirmação na bancada. |
-| Concorrência I2C | Infra de mutex disponível, mas não observada no wrapper de VL53L1X | É necessário revisar sincronização antes de acessos concorrentes ao mux, se houver. |
-| Sensores de distância | Wrapper com soma `uint16_t` de várias amostras | Risco de overflow da média para certos valores de leitura. |
-| Leitura de distância | Médias em lote e vários sensores serializados | Taxa efetiva não se deduz apenas da pausa de 10 ms. |
-| Kconfig | Parâmetros expostos, macros fixas na task | Configuração declarada não implica que o runtime já a utilize. |
-| Divergência de branches | Ataque supõe cinco sensores; `events.h` define quatro | Reconciliar definições antes de integração. |
-| Documentação | README diz “distância fake”, fontes instanciam VL53L1X | Atualizar descrição para refletir a versão consolidada. |
-| Evidência de execução | Testes e instruções são arquivos versionados | Não há, neste exame de bundle, comprovação de build/ensaio de hardware ou resultado de QEMU. |
+| Integração dos comportamentos | Fuga, ataque, reposicionamento e busca modificam `strategy.c` em branches distintas | É necessário unificar implementações, resolver conflitos e validar a prioridade conjunta. |
+| Estado persistente de estratégias | `feature/fuga` usa `s->fuga`; `feat/busca` usa `s->busca` | `strategy_t` precisa conter simultaneamente os campos necessários após a integração. |
+| Segurança de borda | `boundary_hit()` ignora leituras inválidas | Falta política sistêmica explícita para tratar falhas de leitura de borda, além das reações baseadas em detecção válida. |
+| Busca | Retorna `true` mesmo sem avaliação própria de bordas ou distâncias | Depende de fuga, ataque e reposicionamento de maior prioridade para evitar comportamento inadequado. |
+| Busca e temporização | Etapa poligonal usa comparação absoluta com `phase_until_ms` | Precisa de testes de borda temporal e tratamento do rollover. |
+| Reposicionamento | Giro direto a 50%, recalculado por leitura | Precisa de validação dos sentidos de giro e de eventual limitação temporal no conjunto integrado. |
+| Fuga | Ângulos aproximados por duração de PWM | Exige calibração física e teste de recuperação de borda em diferentes condições. |
+| Ataque | Regras de limiar frontal de 600 mm e 150 mm | Exige calibração na arena e verificação de detecções falsas. |
+| Modelo de sensores | Firmware com 3 ToF e documento mecânico propondo 5 | Revisar o contrato de eventos e a interface física caso a configuração planejada seja incorporada. |
+| Configuração de borda | Ataque mantém hipótese antiga de 5 posições | Ajustar vetores auxiliares à contagem real de 4 antes do merge. |
+| Largada | Espera bit `EVENTS_FIGHT_BIT_START_TRIGGER`, botão físico como `TODO` | Não há publicação de largada por botão implementada nesse fluxo. |
+| LEDs e rampa | `TODO` em controle/aplicação | Recursos documentados ainda não estão automatizados pelo firmware principal. |
+| Erros de motor | `motor_set_speed()` pode falhar; controle apenas conta e registra erros | Falta rotina de recuperação ou transição segura para erro operacional. |
+| I2C e multiplexador | Mutex criado na infraestrutura, sem uso explícito observado no wrapper VL53L1X | Revisar exclusão mútua se houver mais de uma origem de acesso simultâneo. |
+| Filtro de distância | Média de várias leituras somadas em `uint16_t` | Pode transbordar para determinados valores, requer revisão de tipo acumulador. |
+| Taxa de aquisição | Várias leituras ToF serializadas e atraso mínimo ao final do lote | O período efetivo precisa ser medido; o atraso de 10 ms não significa 100 Hz. |
+| Testes | Suítes de cada estratégia estão separadas | Executar conjunto integrado e validar comportamento real no robô, além das evidências registradas em QEMU. |
 
-## 15. Síntese das entregas por área
+## 17. Síntese do desenvolvimento por subsistema
 
-| Área | Entrega implementada no código | Situação no bundle |
+| Subsistema | Funcionalidades desenvolvidas | Localização principal |
 |---|---|---|
-| Infraestrutura de firmware | Projeto ESP-IDF, organização em componentes, CMake, configurações | Presente em `origin/dev` |
-| Portabilidade/testabilidade | Contratos de sensores e motor, mocks e testes Unity | Presente em `origin/dev` |
-| Board | Pinagem, I2C e TCA9548A | Presente em `origin/dev` |
-| Sensores de borda | Driver TCRT5000 e task de leitura | Presente em `origin/dev` |
-| Sensores de distância | Wrapper VL53L1X, modos, leitura filtrada e task | Presente em `origin/dev` |
-| Motores | Driver BTS7960, PWM, controle por interface | Presente em `origin/dev` |
-| Execução | Três tasks FreeRTOS, eventos, sincronização e logging | Presente em `origin/dev` |
-| Estratégia básica | Interface, estados e prioridade de comportamentos | Presente em `origin/dev`; comportamento ainda incompleto |
-| Ataque | Avanço com velocidade 70% ou 100% conforme leitura frontal | Somente `feat/ataque` |
-| Reposicionamento | Giro lateral com duas confirmações, timeout e bloqueio | Somente `feature/reposicionamento` |
-| Fuga e busca | Assinaturas/esqueleto | Não implementadas nas revisões analisadas |
-| Documentação | MkDocs, CI Pages, diagramas, componentes, experimentos | Presente em `main` e branches documentais |
+| Base ESP-IDF | Inicialização, CMake modular, configuração e pontos de entrada | `embarcado/`, `embarcado/main/` |
+| Contratos de hardware | API de motores, distância e borda com contexto e callbacks | `embarcado/components/interfaces/include/` |
+| Board | GPIO, I2C, multiplexação TCA9548A, configuração de canais | `embarcado/components/board/` |
+| Borda | Driver TCRT5000 e task de leitura periódica | `drivers/tcrt5000/`, `application/boundary_task.c` |
+| Distância | Três VL53L1X, modos de medição, leitura em lote e publicação | `drivers/vl53l1x/`, `application/distance_task.c` |
+| Motores | BTS7960, PWM LEDC, validação de limites, parada | `drivers/bts7960/` |
+| Controle e comunicação | Filas, eventos de largada, mutex, logs e tasks FreeRTOS | `infrastructure/`, `application/` |
+| Máquina de estados | Comandos `(left,right)`, estados e ordem de prioridade | `application/strategy.c`, `include/strategy.h` |
+| Fuga | Fuga leve/desesperada, manobras por borda, temporizadores | `feature/fuga` |
+| Ataque | Aproximação frontal a 70% e empurrão a 100% | `feat/ataque` |
+| Reposicionamento | Seleção do sensor lateral mais próximo, giro a 50% | `feature/reposicionamento` |
+| Busca | Varredura inicial e alternância de avanço/giro em polígono | `feat/busca` |
+| Testabilidade | Mocks e testes Unity para motor e estratégias | `embarcado/components/mocks/`, `embarcado/test_app/` |
+| Documentação | MkDocs/Pages, relatórios, esquemas, registros de ensaios e testes | `docs/`, `mkdocs.yml`, `.gitlab-ci.yml` |
+
+As interfaces, tarefas e drivers fornecem a base do firmware embarcado. O desenvolvimento das estratégias amplia as capacidades de decisão do robô, mas a execução coordenada de fuga, ataque, reposicionamento e busca depende de sua consolidação na máquina de estados, da validação de segurança e da calibração em condições reais de arena.
 
 ## Histórico de Versões
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 18/10/2026 | Elaboração e ajustes iniciais | [Davi Pierre](https://gitlab.com/DaviPierre) | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo)  |
+| 1.1 | 18/10/2026 | Elaboração e ajustes iniciais | [Davi Pierre](https://gitlab.com/DaviPierre) | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo)  |
+| 1.2 | 18/10/2026 | Atualização do documento com os estados e suas localizações dentro do projeto | [Davi Pierre](https://gitlab.com/DaviPierre) | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo)  |
+
