@@ -29,7 +29,7 @@ A frente do robô é o lado da lâmina curva. A lâmina fica embaixo e os sensor
 
 Sempre que o texto falar em esquerda ou direita, é do ponto de vista do robô olhando para a frente.
 
-![Vista diagonal do robô](imagens_posi_sensores/image1.jpg){: .center}
+![Vista diagonal do robô](imagens_pc2/image1.jpg){: .center}
 
 /// caption
 **Figura 1** — Vista diagonal do robô. A frente é o lado da lâmina.
@@ -43,7 +43,7 @@ Fonte: elaborado por Matheus Sales. CAD por Katharina Rocha.
 
 Nas figuras abaixo, cada sensor está marcado com um quadrado e o cone mostra a área que ele enxerga. Em vermelho estão os frontais e em azul os laterais.
 
-![Posição e ângulo dos sensores vistos de cima](imagens_posi_sensores/image2.png){: .center}
+![Posição e ângulo dos sensores vistos de cima](imagens_pc2/image2.png){: .center}
 
 /// caption
 **Figura 2** — Posição e ângulo de cada sensor visto de cima. A imagem é a vista de baixo do CAD espelhada, para a esquerda do robô ficar à esquerda da figura.
@@ -53,7 +53,7 @@ Nas figuras abaixo, cada sensor está marcado com um quadrado e o cone mostra a 
 Fonte: elaborado por Matheus Sales. CAD por Katharina Rocha.
 ///
 
-![Vista frontal do robô com os sensores](imagens_posi_sensores/image3.png){: .center}
+![Vista frontal do robô com os sensores](imagens_pc2/image3.png){: .center}
 
 /// caption
 **Figura 3** — Vista da frente. Olhando o robô de frente, a esquerda dele aparece do lado direito da imagem.
@@ -63,7 +63,7 @@ Fonte: elaborado por Matheus Sales. CAD por Katharina Rocha.
 Fonte: elaborado por Matheus Sales. CAD por Katharina Rocha.
 ///
 
-![Vista diagonal com a posição e orientação dos sensores](imagens_posi_sensores/image4.png){: .center}
+![Vista diagonal com a posição e orientação dos sensores](imagens_pc2/image4.png){: .center}
 
 /// caption
 **Figura 4** — Vista diagonal com a posição dos sensores e o sentido para onde cada um aponta. O S4 está tracejado porque fica no lado esquerdo, que não aparece nesta vista.
