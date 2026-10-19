@@ -463,7 +463,7 @@ O primeiro barramento alimenta diretamente a seção de potência, enviando 12V 
 
 Por fim, o ESP32 fornece 3.3V para o sistema de sensoriamento. Para gerenciar a comunicação I2C dos sensores de distância (ToF VL53L1X), que possuem o mesmo endereço físico de fábrica, a arquitetura utiliza um multiplexador TCA9548A para evitar conflitos no barramento de dados.
 
-![Quadro_3](../assets/imagens_relatorio/image10.png){: .center}
+![Quadro_3](../assets/imagens_relatorio/image10.jpg){: .center}
 /// caption | <
 **Figura 5** — Diagrama de Blocos.
 /// 
