@@ -51,7 +51,7 @@ disciplina. Nesta etapa, foram definidos a geometria geral da carcaça e o forma
 básico da estrutura, servindo como referência para o desenvolvimento das etapas
 seguintes.
 
-![Vista frontal 1](../assets/cad/img9.jpg){: .center}
+![Vista frontal 1](../assets/cad/img10.jpg){: .center}
 /// caption | <
 **Figura 1** — Protótipo 1: Vista isométrica frontal
 ///
@@ -59,7 +59,7 @@ seguintes.
 Fonte: Elaborado pelos autores (2026).
 ///
 
-![Vista traseira 1](../assets/cad/img13.jpg){: .center}
+![Vista traseira 1](../assets/cad/img14.jpg){: .center}
 /// caption | <
 **Figura 2** — Protótipo 1: Vista isométrica traseira
 ///
@@ -80,7 +80,7 @@ serviram como base para definir as alterações que serão incorporadas ao próx
 protótipo.
 
 
-![Vista frontal 2](../assets/cad/img17.jpg){: .center}
+![Vista frontal 2](../assets/cad/img18.jpg){: .center}
 /// caption | <
 **Figura 3** — Protótipo 2: Vista isométrica frontal
 ///
@@ -96,7 +96,7 @@ Fonte: Elaborado pelos autores (2026).
 Fonte: Elaborado pelos autores (2026).
 ///
 
-![Vista frontal 2 limpa](../assets/cad/img20.jpg){: .center}
+![Vista frontal 2 limpa](../assets/cad/img21.jpg){: .center}
 /// caption | <
 **Figura 5** — Protótipo 2: Vista isométrica frontal, sem as laterais e a capa protetora de eletrônica.
 ///
