@@ -30,9 +30,11 @@ nav:
     - Modelo de estrutura: Modelos/estrutura.md
   - Relatorios:
     - PC1: relatorios/pc1.md
+    - PC2: relatorios/pc2.md
   - Entrega - PC2:   
     - 1. Modelagem:
       - A. Estrutura:
+        - Relatório CAD Completo: estruturas/relatorio-cad-2.md
         - Rampa Articulada: pc2/rampa-articulada.md 
         - Sistema de Transmissão: pc2/sistema-transmissao.md 
         - Posição de Sensores: pc2/posicionamento-sensores.md
