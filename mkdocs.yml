@@ -10,7 +10,8 @@ markdown_extensions:
   - attr_list
   - tables
   - fenced_code
-  - toc
+  - toc:
+      permalink: true
   - md_in_html
   - pymdownx.blocks.caption
   - pymdownx.tilde
