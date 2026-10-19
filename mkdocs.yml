@@ -42,6 +42,7 @@ nav:
           - Sensor de Borda: eletroenergia/componentes/sensor-de-borda.md
         - Testes dos componentes:
           - Ponte H: eletroenergia/testes/docs-testes-ponte-h.md
+          - Motor e Ponte H (BTS7960): testes/motor-bts7960.md
           - Sensor de Distância: eletroenergia/testes/testes-sensor-distancia.md     
         - Testes de subsistemas:
           - Sensores: pc2/integracao_sensores.md
