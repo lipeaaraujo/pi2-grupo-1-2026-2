@@ -78,7 +78,7 @@ toc_depth: 5
 
 		1. [Bateria, Motores e Drivers (Pontes H)](#bateria-motores-e-drivers)
 
-		2. [Capacitores e Fusível](#capacitores-e-fusívei)
+		2. [Capacitores e Fusível](#capacitores-e-fusivel)
 
 		3. [Mapeamento de pinos do microcontrolador](#mapeamento-de-pinos-do-microcontrolador)
 
@@ -666,7 +666,7 @@ Fonte: Autores
 Fonte: Autores
 ///
 
-### 3.6 Financeiro {#orcamento}
+### 3.6 Financeiro {#financeiro}
 
 #### 3.6.1 Orçamento Estimativo {#orcamento-estimativo}
 

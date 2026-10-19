@@ -2,7 +2,7 @@
 
 # 1\. Objetivo
 
-Este documento detalha as justificativas técnicas para a seleção de componentes e a arquitetura do subsistema de eletroenergia do robô Zangão. O projeto prioriza a confiabilidade operacional, a eficiência térmica e a proteção da integridade lógica em um ambiente de alta demanda de corrente, operando sob uma estratégia de redução de tensão para 6.0V [(50% da tensão nominal padrão de 12V)](./1subsistema_energia.md#21-explicação-de-50-da-potência).
+Este documento detalha as justificativas técnicas para a seleção de componentes e a arquitetura do subsistema de eletroenergia do robô Zangão. O projeto prioriza a confiabilidade operacional, a eficiência térmica e a proteção da integridade lógica em um ambiente de alta demanda de corrente, operando sob uma estratégia de redução de tensão para 6.0V [(50% da tensão nominal padrão de 12V)](./1subsistema_energia.md#21-explicacao-de-50-da-potencia).
 
 # 2\. Motores e Acionamento
 

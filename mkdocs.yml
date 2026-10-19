@@ -35,6 +35,7 @@ nav:
     - 1. Modelagem:
       - A. Estrutura: 
         - Posição de Sensores: pc2/posicionamento-sensores.md
+        - Relatório Técnico de modelagem CAD: estruturas/relatorio-cad-2.md
       - C. Software: pc2/relatorio-codigo-desenvolvido.md
     - 2. Testes:      
         - Componentes:
