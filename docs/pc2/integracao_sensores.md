@@ -1,8 +1,4 @@
-# Estudo de integração dos sensores do robô Zangão
-
-**Alimentação, reset da ESP32 e proteção dos GPIOs — Ponto de Controle 2 (PC2)**
-
-Ian Lima da Costa · Engenharia Eletrônica · UnB/FCTE · Outubro de 2026
+# Integração dos Sensores -- Alimentação, reset da ESP32 e proteção dos GPIOs
 
 ## 1. Objetivo
 

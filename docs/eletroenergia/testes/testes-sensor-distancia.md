@@ -21,9 +21,25 @@ Foram testados:
 
 Logo abaixo é possível visualizar trechos do teste:
 
-![Imagem do sensor com a régua](/docs/assets/sensor-prototipo.jpeg)
+![Imagem do sensor com a régua](/docs/assets/sensor-prototipo.jpeg){: .center}
 
-- [Vídeo do Teste mais detalhado](https://youtube.com/shorts/Fw9Tx78Fzpg?feature=share)
+/// caption
+**Figura 1** — Setup de testes de distância.
+///
+
+/// caption
+Fonte: Maria Barbosa e Raphael Mendes.
+///
+
+<iframe 
+  width="560" 
+  height="315" 
+  src="https://www.youtube.com/embed/Fw9Tx78Fzpg?" 
+  title="YouTube video player" 
+  frameborder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+  allowfullscreen>
+</iframe>
 
 Este vídeo mostra os resultados do sensor em mm com delay proposital para conseguirmos visualizar melhor as distâncias e os cálculos.
 
