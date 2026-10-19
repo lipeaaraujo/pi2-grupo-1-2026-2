@@ -23,28 +23,9 @@ toc_depth: 5
  
 </div>
 
-## Sumário {#sumário}
+## Sumário {#sumario}
 
-- [1. Atualizações da contextualização](#introducao)
-    - [1.1 Referência comercial](#solucoes-comerciais)
-- [2. Atualizações da concepção da solução](#concepcao-e-detalhamento)
-    - [2.1 Documentação da elicitação de requisitos](#requisitos)
-    - [2.2 Atualizações da arquitetura geral](#arquitetura-geral)
-    - [2.3 Representações atualizadas da transmissão](#arquitetura-transmissao)
-    - [2.4 Dimensionamento do conjunto pneu-motor](#arquitetura-pneu-motor)
-- [3. Atualizações da organização e do financeiro](#tap)
-    - [3.1 Repositórios](#repositorios)
-    - [3.2 Documentos de acompanhamento](#acompanhamento)
-    - [3.3 Gastos](#gastos)
-    - [3.4 Plano de restituição](#restituicao)
-- [4. Apêndice 01 – Desenhos técnicos](#append-01)
-    - [4.1 Relatório técnico](#relatorio-cad)
-    - [4.2 Vista ortografica](#vista-ortografica)
-    - [4.3 Vista planificada](#vista-planificada)
-- [5. Apêndice 02 – Diagramas unifilares](#append-02)
-- [6. Complementos da documentação de software](#append-03)
-- [7. Autoavaliação dos integrantes no PC2](#autoavaliacao-pc2)
-- [8. Referências bibliográficas](#referencias-bibliograficas)
+[TOC]
 
 ## 1. Atualizações da contextualização {#introducao}
 
@@ -428,20 +409,25 @@ Foram coletadas as autoavaliações e contribuições individuais - como declara
 | Angelo Gabriel                  | 8     | Participei dos testes dos componentes do nosso robô e principalmente na parte da escolha da bateria ideal e seu carregador, realizando os cálculos necessários para sabermos se ela dará conta do que precisamos |
 | Brunna Louise Martins Rocha     | 8     | No PC2, participei das discussões e das reuniões a respeito do projeto; pesquisei as especificações técnicas e bibliotecas / drivers para o multiplexador escolhido; e desenvolvi o código do driver da ponte h. |
 | Daniel Ribeiro Gonçalves        | 8     | Eu sou o responsável pela montagem estrutural do robô, fui atrás de ferramentas, peças e serviços que seriam necessários para a montagem. Fiz o desenho CAD 3D das peças de transmissão, rodas e moldes para confecção dos pneus. Fiz um chassi para montagem de um protótipo e fazer os testes do robô. O tempo utilizado no projeto foi de pelo menos umas 2h diárias, fora os horários de aula. |
+| Davi Gonçalves Akegawa Pierre   | 10    | Eu como líder de software eu participei em todas as decisões da equipe e coordenei a equipe de software para um bom desempenho, também tive em minha responsabilidade a preparação dos slides da apresentação do trabalho, elaboração do relatório de software e integração do estado de reposicionamento do robô dentro da interface de comunicação. |
 | Diego Carlito Rodrigues de Souza| 9     | 1. Capacitação de Markdown e Git para os membros da equipe de Estrutura e Hardware; 2. Auxílio no desenvolvimento do código do driver da ponte H. Contribuí na revisão do código e na criação de testes unitários. |
 | Felipe Amorim                   | 9     | 1. Setup do projeto embarcado ESP/IDF no repositório; 2. Definição da arquitetura base e padrões de código do projeto embarcado; 3. Criação e distribuição de issues e tarefas de acordo com as features e módulos que deveriam ser implementados; 4. Revisão e validação dos pull requests de implementação dos demais colegas; 5. Implementação da camada de aplicação, controle de estado e das tasks de controle, sensor de distância e sensor de borda; 6. Implementação do comportamento de FUGA do robô; 7. Breves correções no tema da documentação no pages.|
 | Gabryel Nicolas Soares de Sousa | 9     | Contribui com o desenvolvimento do módulo de fuga, testes, decisões de projeto e estratégias, capacitação de git e markdown para os alunos de Estruturas! |
+| Guilherme Silva Dutra           | 7     | Criação do arquivo board, criação do driver de borda e estado de fuga do robô| 
 | Ian Lima da Costa               | 9     | 1.Teste e integração dos sensores de distância e de borda no protótipo; 2. Teste dos motores para métrica do RPM|
 | Igor Justino                    | 8     | Colaborei na criação de um curso de Markdown para a equipe de estrutura e ajudei a esclarecer dúvidas durante a produção da documentação. Na parte de software, trabalhei na lógica de reposicionamento do robô, implementei e documentei seus testes automatizados e validei a execução no QEMU. |
 | Julio Roberto da Silva Neto     | 9     | Desenvolvi a infra FreeRTOS; Implementação do comportamento de busca do robô |
 | Katharyna Lisboa                | 10    | Todas possíveis |
-| Laís Soares                     | 7     | Divisão de tarefas, acompanhamento entre os grupos, gestão de tesouraria, elaboração do relatório, organização do gitPages, assistência ao líder |
+| Laís Soares                     | 8     | Divisão de tarefas, acompanhamento entre os grupos, gestão de tesouraria, elaboração do relatório, organização do gitPages, assistência ao líder |
+| Larissa Stéfane Barboza Santos  | 9     | Análise e relatório para eletrônica sobre potência e capacitores. Também fiz a branch e os códigos de software em relação à busca de oponente. Documentação do TAP. Também implementei a parte de software de logging e tratamento de erros.|
 | Marcos Castilhos                | 10    | Contribuí com os testes de ponte H e software da mesma. |
 | Maria Eduarda Barbosa Santos    | 10    | Desenvolvi em dupla a pesquisa, os códigos da abstração do drive escolhido e os testes dele, além de correções no git pages. |
-| Matheus barros do nascimento    | 8     | Participei no processo de teste e documenta o do comportamento de ataque |
+| Matheus Antônio Ferreira Sales  | 6     | Atribui com presença nas aulas e trazendo informações de estrutura com destaque ao posicionamento dos sensores do robô sumo|
+| Matheus Barros do Nascimento    | 8     | Participei no processo de teste e documenta o do comportamento de ataque |
 | Nathan Abreu                    | 9     | Ajudei a deixar o código escalável e na integração do mesmo com o hardware físico e na interface de apoio.|
 | Pedro Cabeceira de Freitas      | 8     | Ajudei no desenvolvimento da interface dos sensores e na construção do estado de ataque do robô. |
-| Raphael Mendes da Silva         | 10    | Participei da organização da pesquisa dos componentes e seus drivers. Realizei a pesquisa do driver do sensor de distância, compreendendo o datasheet e o código do driver e aplicando-os numa abstração mais simples para devs sem conhecimento de embarcados. Realizei testes práticos do sensor conectado a uma ESP, testando a abstração na prática e realizando o ajuste fino dos parâmetros. Também participei da integração da abstração ao código central. Por fim, realizei a revisão e correção de algumas seções do Pages, principalmente referente aos componentes eletrônicos e drivers e seus respectivos testes, e busquei a regularização do registro das informações de estrutura. Todas essas ações foram realizadas junto da Maria Eduarda Barbosa Santos. Sem ela, não conseguiria fazer tudo isso. |
+| Raphael Mendes da Silva         | 10    | Participei da organização da pesquisa dos componentes e seus drivers. Realizei a pesquisa do driver do sensor de distância, compreendendo o datasheet e o código do driver e aplicando-os numa abstração mais simples para devs sem conhecimento de embarcados. Realizei testes práticos do sensor conectado a uma ESP, testando a abstração na prática e realizando o ajuste fino dos parâmetros. Também participei da integração da abstração ao código central. Por fim, realizei a revisão e correção de algumas seções do Pages, principalmente referente aos componentes eletrônicos e drivers e seus respectivos testes, e busquei a regularização do registro das informações de estrutura. Todas essas ações foram realizadas junto da Maria Eduarda Barbosa Santos. Sem ela, não conseguiria fazer tudo isso. 
+| Rodrigo Orlandi                 | 7     | Supervisão; Integração de subgrupos por meio de reuniões e mensagens; Revisão de documentos; Parte da organização e garantia de qualidade do repositório/GitPages; Cobrança de membros individual e coletiva; Parte do relatório; Resolução de dúvidas quanto ao projeto |
 | Samuel Campos Rocha             | 7     | Documentei as decisões do chassi, rampa e conjunto de transmissão. |
 | Valentina Brigido Gibson        | 7     | Contribui na tentativa de simulação das forças de reação do robô, contudo, devido ao alto nível de detalhamento da estrutura, apresentou um desafio em gerar uma malha suficientemente pequena afim de fazer as avaliações necessárias. Seguimos buscando um método eficiente. |
 /// caption | <
@@ -464,3 +450,5 @@ Fonte: Autores
 |0.1| 17/10/2026| Versão Inicial | Laís Soares | | 
 |0.2| 18/10/2026| Alterações de formato | Laís Soares | | 
 |0.3| 19/10/2026| Add relatório CAD | Laís Soares | |
+|0.4| 19/10/2026| Reestruturação | Rodrigo Orlandi | |
+|0.5| 19/10/2026| Autoavaliação dos integrantes e TOC | Laís Soares | |
