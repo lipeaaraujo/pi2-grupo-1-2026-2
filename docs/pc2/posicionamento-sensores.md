@@ -36,7 +36,7 @@ Sempre que o texto falar em esquerda ou direita, é do ponto de vista do robô o
 ///
 
 /// caption
-Fonte: elaborado por Marcos Antonio.
+Fonte: elaborado por Matheus Sales. CAD por Katharina Rocha.
 ///
 
 ## 5. Posição de cada sensor
@@ -50,7 +50,7 @@ Nas figuras abaixo, cada sensor está marcado com um quadrado e o cone mostra a 
 ///
 
 /// caption
-Fonte: elaborado por Marcos Antonio.
+Fonte: elaborado por Matheus Sales. CAD por Katharina Rocha.
 ///
 
 ![Vista frontal do robô com os sensores](imagens_posi_sensores/image3.png){: .center}
@@ -60,7 +60,7 @@ Fonte: elaborado por Marcos Antonio.
 ///
 
 /// caption
-Fonte: elaborado por Marcos Antonio.
+Fonte: elaborado por Matheus Sales. CAD por Katharina Rocha.
 ///
 
 ![Vista diagonal com a posição e orientação dos sensores](imagens_posi_sensores/image4.png){: .center}
@@ -70,7 +70,7 @@ Fonte: elaborado por Marcos Antonio.
 ///
 
 /// caption
-Fonte: elaborado por Marcos Antonio.
+Fonte: elaborado por Matheus Sales. CAD por Katharina Rocha.
 ///
 
 ### 5.1 Sensores da frente (S1, S2 e S3)
@@ -109,3 +109,4 @@ Como a solução atual requer furos extras a serem feitos no chassi, a equipe ai
 | ------ | ---- | --------- | --------- | ----------- |
 | 0.1 | 18/10/2026 | Elaboração | Matheus Sales | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo)  |
 | 0.2 | 18/10/2026 | Adição de parágrafo de conclusão quanto à implementação | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) |  |
+| 1.0 | 18/10/2026 | Corrigir autores | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) |  |
