@@ -43,15 +43,15 @@ toc_depth: 5
 
     2. [Arquitetura geral da solução](#arquitetura-geral)
 
-        1. [Arquitetura do subsistema 01 - Transmissão](#arquitetura-transmissao)
+        1. [Arquitetura do subsistema de Transmissão](#arquitetura-transmissao)
 
-        2. [Arquitetura do subsistema 02: Motor e pneus](#arquitetura-pneu-motor)
+        2. [Arquitetura do subsistema pneu-motor](#arquitetura-pneu-motor)
 
-        3. [Arquitetura do subsistema 02 - Chassi, Rampa e estratégia de combate.](#arquitetura-chassi-rampa)
+        3. [Arquitetura do subsistema Chassi e rampa.](#arquitetura-chassi-rampa)
 
-		4. [Arquitetura do subsistema 03 - Eletroenergia](#arquitetura-eletroenergia)
+		4. [Arquitetura do subsistema de Eletroenergia](#arquitetura-eletroenergia)
 
-		5. [Arquitetura do software](#arquitetura-do-software)
+		5. [Arquitetura do *Software*](#arquitetura-do-software)
 
 3. [Termo de abertura do projeto](#tap)
 
@@ -74,7 +74,7 @@ toc_depth: 5
 
 4. [Projeto e construção de subsistemas da solução proposta](#projeto-e-construcao)
 
-	1. [Projeto do subsistema 03 \- Eletroenergia](#subsistema-03)
+	1. [Projeto do subsistema de Eletroenergia](#projeto-eletroenergia)
 
 		1. [Bateria, Motores e Drivers (Pontes H)](#bateria-motores-e-drivers)
 
@@ -82,7 +82,13 @@ toc_depth: 5
 
 		3. [Mapeamento de pinos do microcontrolador](#mapeamento-de-pinos-do-microcontrolador)
 
-5. [Apêndice 01 – Relatório de Desenhos Técnicos](#append-01)
+5. [Apêndice 01 – Desenhos Técnicos](#append-01)
+
+	1. [Relatório técnico](#relatorio-cad)
+
+	2. [Vista ortográfica](#vista-ortografica)
+
+	3. [Vista planificada](#vista-planificada)
 
 6. [Apêndice 02 – Diagramas elétricos e eletrônicos](#append-02)
 
@@ -465,7 +471,7 @@ Por fim, o ESP32 fornece 3.3V para o sistema de sensoriamento. Para gerenciar a 
 
 ![Quadro_3](../assets/imagens_relatorio/image10.jpg){: .center}
 /// caption | <
-**Figura 5** — Diagrama de Blocos.
+**Figura 6** — Diagrama de Blocos.
 /// 
 /// caption
 Fonte: Autores
@@ -489,7 +495,7 @@ A figura a seguir ilustra os membros do grupo e seus cargos, divididos nas três
 
 ![Estrutura_grupo](../assets/imagens_relatorio/image8.png){: .center}
 /// caption | <
-**Figura 6** — Estrutura do grupo 1 da disciplina Projeto Integrador 2 \- 2026/2. Elaborado em Draw.IO
+**Figura 7** — Estrutura do grupo 1 da disciplina Projeto Integrador 2 \- 2026/2. Elaborado em Draw.IO
 ///  
 /// caption
 Fonte: Autores
@@ -508,7 +514,7 @@ Um modelo de EAP (Estrutura Analítica do Projeto), é uma representação gráf
 
 [![7](../assets/imagens_relatorio/image9.png)](https://canva.link/vh9fqozukoxmvcs){: .center}
 /// caption | <
-**Figura 7** — Estrutura analítica do projeto.
+**Figura 8** — Estrutura analítica do projeto.
 ///  
 
 #### 
@@ -525,7 +531,7 @@ Foram identificadas 10 categorias de riscos relevantes ao projeto, separadas em 
 
 ![Esrutura_grupo](../assets/imagens_relatorio/image13.png){: .center}
 /// caption | <
-**Figura 8** — Classificação de categorias de risco.
+**Figura 9** — Classificação de categorias de risco.
 ///  
 /// caption
 Fonte: Autores
@@ -533,7 +539,7 @@ Fonte: Autores
 
 
 
-A Tabela 5 apresenta o registro dos riscos identificados para a execução deste projeto de pesquisa.  
+A Tabela 3 apresenta o registro dos riscos identificados para a execução deste projeto de pesquisa.  
 
 
 | Nº  | Risco  | Categoria  |
@@ -580,7 +586,7 @@ A Tabela 5 apresenta o registro dos riscos identificados para a execução deste
 | 40 | Risco na fabricação do pneu | Tolerância a falhas |
 | 41 | Risco do material escolhido ser indevido para a impressão 3D da peça. | Fornecedores |
 /// caption | <
-**Tabela 5** — Registro de riscos 
+**Tabela 3** — Registro de riscos 
 ///
 /// caption
 Fonte: Autores
@@ -590,7 +596,7 @@ Fonte: Autores
 
  
 
-Nesse contexto, a Tabela 6 apresenta a classificação dos riscos desta proposta, juntamente com as medidas mitigatórias. 
+Nesse contexto, a Tabela 4 apresenta a classificação dos riscos desta proposta, juntamente com as medidas mitigatórias. 
 
 
 
@@ -638,7 +644,7 @@ Nesse contexto, a Tabela 6 apresenta a classificação dos riscos desta proposta
 | 40 | Média | Média | Realização da capacitação dos integrantes responsáveis. |
 | 41 | Baixa | Alta | Capacitação preventiva para a escolha de materiais. Caso ocorra, aceitamos o risco. |
 /// caption | <
-**Tabela 6** — Análise qualitativa dos riscos e medidas mitigatórias 
+**Tabela 4** — Análise qualitativa dos riscos e medidas mitigatórias 
 ///
 /// caption
 Fonte: Autores
@@ -647,7 +653,7 @@ Fonte: Autores
 
 ![7](../assets/imagens_relatorio/image15.png){: .center}
 /// caption | <
-**Figura 9** — Diagrama Ishikawa de riscos.
+**Figura 10** — Diagrama Ishikawa de riscos.
 ///  
 /// caption
 Fonte: Autores
@@ -658,7 +664,7 @@ Fonte: Autores
 #### 3.6.1 Orçamento Estimativo {#orcamento-estimativo}
 > Página principal: [Organizacional > Análise Financeira](../organizacao/financeiro.md)
 
-A partir do planejamento provisório feito pela equipe de Estruturas, foi montado um orçamento que inclui os maiores gastos previstos para o projeto, detalhados pela tabela 7, a seguir.
+A partir do planejamento provisório feito pela equipe de Estruturas, foi montado um orçamento que inclui os maiores gastos previstos para o projeto, detalhados pela tabela 5, a seguir.
 
 | Componente | Valor estimado |
 | ----- | :---- |
@@ -680,7 +686,7 @@ A partir do planejamento provisório feito pela equipe de Estruturas, foi montad
 | Total | ~R$1,367.75 |
 | Total por pessoa (25 pessoas) | ~R$54.71 |
 /// caption | <
-**Tabela 7** — Orçamento e peças levantadas pela equipe.
+**Tabela 5** — Orçamento e peças levantadas pela equipe.
 ///
 /// caption 
 Fonte: Autores
@@ -715,7 +721,7 @@ Fonte: Autores
 | Total | R$1,838.52 |
 | Total por pessoa (25 pessoas) | R$73.54 |
 /// caption | <
-**Tabela 7** — Custos obitidos até o PC2
+**Tabela 6** — Custos obitidos até o PC2
 ///
 /// caption 
 Fonte: Autores
@@ -789,7 +795,7 @@ Valores de frete e componentes destruídos devem ser considerados como irrecuper
 | Ponte-H| R$42,22|
 | Total  | R$86,98|
 /// caption | <
-**Tabela NUM** — Perdas irrecuperáveis
+**Tabela 7** — Perdas irrecuperáveis
 ///
 /// caption
 Fonte: Autores
@@ -825,7 +831,7 @@ $$\Rightarrow \text{R\$} 1300,00 \times 0.8 + \text{R\$}80,00 \times 0.5 + \text
 
 ## 4. Projeto e construção de subsistemas da solução proposta  {#projeto-e-construcao}
 
-### 4.1 Projeto do subsistema 03 - Eletroenergia {#subsistema-03}
+### 4.1 Projeto do subsistema de Eletroenergia {#projeto-eletroenergia}
 
 Este tópico detalha o projeto dos elementos que compõem o subsistema de Eletroenergia do robô sumô. A seguir, são apresentadas e justificadas as especificações técnicas e as escolhas de componentes voltadas para o fornecimento de energia, acionamento mecânico de potência, proteção do circuito e controle lógico do sistema.
 
@@ -854,43 +860,136 @@ Para otimizar a arquitetura, os sensores IR foram alocados em pinos que funciona
 > GitPages: [Relatório técnico de Modelagem CAD](../estruturas/relatorio-cad-2.md)
 
 
-### 5.2 Vista Ortografica {#vista-ortografica}
+### 5.2 Vista ortografica {#vista-ortografica}
 
 > PDF: [Cad Orto](../assets/cad-orto.pdf)
 
 ![1](../assets/imagens_relatorio/cad_orto/1.jpg){: .center}
+/// caption | <
+**Figura 10** — Robô completo em vista ortográfica
+///
+/// caption
+Fonte: Autores
+///
 
 ![2](../assets/imagens_relatorio/cad_orto/2.jpg){: .center}
+/// caption | <
+**Figura 11** — Parte superior (eletrônica) em vista ortográfica
+///
+/// caption
+Fonte: Autores
+///
 
 ![3](../assets/imagens_relatorio/cad_orto/3.jpg){: .center}
+/// caption | <
+**Figura 12** — Capa em vista ortográfica
+///
+/// caption
+Fonte: Autores
+///
 
 ![4](../assets/imagens_relatorio/cad_orto/4.jpg){: .center}
+/// caption | <
+**Figura 13** — Chassi em vista ortográfica
+///
+/// caption
+Fonte: Autores
+///
 
-![5](../assets/imagens_relatorio/cad_orto/5.jpg){: .center}
+![5](../assets/imagens_relatorio/cad_orto/6.jpg){: .center}
+/// caption | <
+**Figura 14** — Lateral esquerda em vista ortográfica
+///
+/// caption
+Fonte: Autores
+///
 
-![6](../assets/imagens_relatorio/cad_orto/6.jpg){: .center}
+![6](../assets/imagens_relatorio/cad_orto/5.jpg){: .center}
+/// caption | <
+**Figura 15** — Lateral direita em vista ortográfica
+///
+/// caption
+Fonte: Autores
+///
 
 ![7](../assets/imagens_relatorio/cad_orto/7.jpg){: .center}
+/// caption | <
+**Figura 16** — Rampa em vista ortográfica
+///
+/// caption
+Fonte: Autores
+///
 
 ![8](../assets/imagens_relatorio/cad_orto/8.jpg){: .center}
+/// caption | <
+**Figura 17** — Compartimento para sensor em vista ortográfica
+///
+/// caption
+Fonte: Autores
+///
 
-### 5.3 Vista Planificada {#vista-planificada}
+### 5.3 Vista planificada {#vista-planificada}
 
 > PDF: [Cad Plan](../assets/cad-plan.pdf)
 
-![1](../assets/imagens_relatorio/cad_plan/1.jpg){: .center}
+![1](../assets/imagens_relatorio/cad_plan/2.jpg){: .center}
+/// caption | <
+**Figura 18** — Parte superior (eletrônica) em vista planificada
+///
+/// caption
+Fonte: Autores
+///
 
-![2](../assets/imagens_relatorio/cad_plan/2.jpg){: .center}
+![2](../assets/imagens_relatorio/cad_plan/3.jpg){: .center}
+/// caption | <
+**Figura 19** — Capa em vista planificada
+///
+/// caption
+Fonte: Autores
+///
 
-![3](../assets/imagens_relatorio/cad_plan/3.jpg){: .center}
+![3](../assets/imagens_relatorio/cad_plan/4.jpg){: .center}
+/// caption | <
+**Figura 20** — Chassi em vista planificada
+///
+/// caption
+Fonte: Autores
+///
 
-![4](../assets/imagens_relatorio/cad_plan/4.jpg){: .center}
+![4](../assets/imagens_relatorio/cad_plan/5.jpg){: .center}
+/// caption | <
+**Figura 21** — Lateral esquerda em vista planificada
+///
+/// caption
+Fonte: Autores
+///
 
-![5](../assets/imagens_relatorio/cad_plan/5.jpg){: .center}
+![5](../assets/imagens_relatorio/cad_plan/6.jpg){: .center}
+/// caption | <
+**Figura 22** — Lateral direita em vista planificada
+///
+/// caption
+Fonte: Autores
+///
 
-![6](../assets/imagens_relatorio/cad_plan/6.jpg){: .center}
+![6](../assets/imagens_relatorio/cad_plan/1.jpg){: .center}
+/// caption | <
+**Figura 23** — Rampa em vista planificada
+///
+/// caption
+Fonte: Autores
+///
 
 ![7](../assets/imagens_relatorio/cad_plan/7.jpg){: .center}
+/// caption | <
+**Figura 24** — Compartimento para sensor em vista ortográfica
+///
+/// caption
+Fonte: Autores
+///
+
+
+
 
 
 
@@ -900,7 +999,7 @@ Para otimizar a arquitetura, os sensores IR foram alocados em pinos que funciona
 
 ![10](../assets/imagens_relatorio/alilog.png){: .center}
 /// caption | <
-**Figura 10** — Alimentação lógica do circuito
+**Figura 25** — Alimentação lógica do circuito
 ///
 /// caption
 Fonte: Autores
@@ -909,7 +1008,7 @@ Fonte: Autores
 
 ![11](../assets/imagens_relatorio/potcirc.png){: .center}
 /// caption | <
-**Figura 11** — Alimentação de potência do circuito
+**Figura 26** — Alimentação de potência do circuito
 ///  
 /// caption
 Fonte: Autores
@@ -917,7 +1016,7 @@ Fonte: Autores
 
 ![12](../assets/imagens_relatorio/act.png){: .center}
 /// caption | <
-**Figura 11** — Estrutura dos atuadores no circuito. 
+**Figura 27** — Estrutura dos atuadores no circuito. 
 ///  
 /// caption
 Fonte: Autores
@@ -925,7 +1024,7 @@ Fonte: Autores
 
 ![12](../assets/imagens_relatorio/sens.png){: .center}
 /// caption | <
-**Figura 11** — Estrutura dos sensores no circuito. 
+**Figura 28** — Estrutura dos sensores no circuito. 
 ///  
 /// caption
 Fonte: Autores
@@ -943,46 +1042,55 @@ No âmbito de Software, além da utilização de IA como possível auxílio a de
 
 ### 7.2 Diagramas {#diagramas}
 
-> A partir da elicitação de requisitos, a equipe de *Software* desenvolveu 6 diagramas: Estado, Atividade, Decisão, Pacotes, Fluxo de dados e Sequência. Os diagramas de pacote e atividades não puderam ser incluídos neste relatório por seu tamanho. Eles podem ser visualizados em [Diagrama de Pacotes](../diagramas/diagrama-pacotes.md) e [Diagrama de Atividades](../diagramas/diagrama_atividades.md) respectivamente. Os outros diagramas (Figuras 12-15) estão dispostos a seguir:
+A partir da elicitação de requisitos, a equipe de *Software* desenvolveu 6 diagramas: Estado, Atividade, Decisão, Pacotes, Fluxo de dados e Sequência. Os diagramas de pacote e atividades não puderam ser incluídos neste relatório por seu tamanho. Eles podem ser visualizados em [Diagrama de Pacotes](../diagramas/diagrama-pacotes.md) e [Diagrama de Atividades](../diagramas/diagrama_atividades.md) respectivamente. Os outros diagramas (Figuras 12-15) estão dispostos a seguir:
 
 [![12](../assets/imagens_relatorio/image12.png){: .center}](../diagramas/diagrama-estados.md)
 /// caption | <
-**Figura 12** — Diagrama de Estados.
-///  
+**Figura 29** — Diagrama de Estados.
+/// 
 /// caption
 Fonte: Autores
-///
+/// 
+
+> Página principal: [Diagrama de Estados](../diagramas/diagrama-estados.md)
 
 [![13](../assets/imagens_relatorio/image5.png){: .center}](../diagramas/diagrama-de-decisao.md)
 /// caption | <
-**Figura 13** — Diagrama de Decisão.
-///  
+**Figura 30** — Diagrama de Decisão.
+/// 
 /// caption
 Fonte: Autores
-///
+/// 
+
+> Página principal: [Diagrama de Decisão](../diagramas/diagrama-de-decisao.md)
+
 
 [![14](../assets/imagens_relatorio/image14.png){: .center}](../diagramas/diagrama-sequencia.md)
 /// caption | <
-**Figura 14** —  Diagrama de Sequência.
+**Figura 31** —  Diagrama de Sequência.
 ///  
 /// caption
 Fonte: Autores
 ///
 
+> Página principal: [Diagrama de Sequência](../diagramas/diagrama-sequencia.md)
+
 [![15](../assets/imagens_relatorio/image3.png){: .center}](../diagramas/diagrama-fluxo-dados.md)
 /// caption | <
-**Figura 15** — Diagrama de Fluxo de dados.
+**Figura 32** — Diagrama de Fluxo de dados.
 ///
 /// caption
 Fonte: Autores
-///  
+///
+
+> Página principal: [Diagrama de Fluxo de Dados](../diagramas/diagrama-fluxo-dados.md)
 
 
 ## 8. Apêndice 04 – Autoavaliação dos integrantes  {#append-04}
 
 ### 8.1 PC1 {#autoavaliacao-pc1}
 
-Durante o PC1, não foi coletada a autoavaliação dos integrantes a tempo da entrega do relatório. Porém, a tabela a seguir, junta as contribuições individuais. Nenhum dos líderes fez queixa sobre os integrantes
+Durante o PC1, não foi coletada a autoavaliação dos integrantes a tempo da entrega do relatório. Porém, a tabela 8, a seguir, junta as contribuições individuais. Nenhum dos líderes fez queixa sobre os integrantes
 
 | Integrante | Contribuições |
 | :---: | ----- |
@@ -1012,7 +1120,7 @@ Durante o PC1, não foi coletada a autoavaliação dos integrantes a tempo da en
 | Julio | Diagrama de Sequência; MD para diagrama |
 | André | Elicitação de requisitos; EAP; MD para EAP; MD para análise de documentos e tarefas |
 /// caption | <
-**Tabela NUM** — Contribuições ao PC1, por integrante
+**Tabela 8** — Contribuições ao PC1, por integrante
 ///
 /// caption
 Fonte: Autores
@@ -1020,29 +1128,39 @@ Fonte: Autores
 
 ### 8.2 PC2 {#autoavaliacao-pc2}
 
-Foram coletadas as autoavaliações e contribuições individuais - Como declaradas pelos próprios integrantes - por meio de formulário Google Forms. As submissões podem ser acessadas diretamente por [planilha Google Sheets](https://docs.google.com/spreadsheets/d/1DYCvJ67zLzvFla4HZBZ0Hp2c1kDefZV8IMOolO_wrCo/edit?resourcekey=&gid=1986634348#gid=1986634348), ou por meio da tabela a seguir.
+Foram coletadas as autoavaliações e contribuições individuais - como declaradas pelos próprios integrantes - por meio de formulário Google Forms. As submissões podem ser acessadas diretamente por [planilha Google Sheets](https://docs.google.com/spreadsheets/d/1DYCvJ67zLzvFla4HZBZ0Hp2c1kDefZV8IMOolO_wrCo/edit?resourcekey=&gid=1986634348#gid=1986634348), ou por meio da tabela 9, a seguir.
 
 
 | Nome  | Score | Formas como contribuiu |
 | :------------------------------ | :---- | :------------------------------------------------------------------------|
-|Matheus barros do nascimento     | 8     | Participei no processo de teste e documenta o do comportamento de ataque |
-|Laís Soares                      | 7     | Divisão de tarefas, acompanhamento entre os grupos, gestão de tesouraria, elaboração do relatório, organização do gitPages, assistência ao líder |
-|André João Cordeiro Gomes        | 10    | Ajudei na parte da pesquisa e na parte de desenvolvimento do código, mais especificamente, na parte reposicionamento do carrinho quando ele visualizar um inimigo. |
-|Igor Justino                     | 8     | Colaborei na criação de um curso de Markdown para a equipe de estrutura e ajudei a esclarecer dúvidas durante a produção da documentação. Na parte de software, trabalhei na lógica de reposicionamento do robô, implementei e documentei seus testes automatizados e validei a execução no QEMU. |
-|Maria Eduarda Barbosa Santos     | 10    | Desenvolvi em dupla a pesquisa, os códigos da abstração do drive escolhido e os testes dele, além de correções no git pages. |
-|Diego Carlito Rodrigues de Souza | 9     | 1. Capacitação de Markdown e Git para os membros da equipe de Estrutura e Hardware; 2. Auxílio no desenvolvimento do código do driver da ponte H. Contribuí na revisão do código e na criação de testes unitários. |
-|Brunna Louise Martins Rocha      | 8     | No PC2, participei das discussões e das reuniões a respeito do projeto; pesquisei as especificações técnicas e bibliotecas / drivers para o multiplexador escolhido; e desenvolvi o código do driver da ponte h. |
-|PEDRO CABECEIRA DE FREITAS       | 8     | Ajudei no desenvolvimento da interface dos sensores e na construção do estado de ataque do robô. |
-|Raphael Mendes da Silva          | 10    | Participei da organização da pesquisa dos componentes e seus drivers. Realizei a pesquisa do driver do sensor de distância, compreendendo o datasheet e o código do driver e aplicando-os numa abstração mais simples para devs sem conhecimento de embarcados. Realizei testes práticos do sensor conectado a uma ESP, testando a abstração na prática e realizando o ajuste fino dos parâmetros. Também participei da integração da abstração ao código central. Por fim, realizei a revisão e correção de algumas seções do Pages, principalmente referente aos componentes eletrônicos e drivers e seus respectivos testes, e busquei a regularização do registro das informações de estrutura. Todas essas ações foram realizadas junto da Maria Eduarda Barbosa Santos. Sem ela, não conseguiria fazer tudo isso. |
-|Katharyna Lisboa                 | 10    | Todas possíveis |
+| André João Cordeiro Gomes       | 10    | Ajudei na parte da pesquisa e na parte de desenvolvimento do código, mais especificamente, na parte reposicionamento do carrinho quando ele visualizar um inimigo. |
+| Angelo Gabriel                  | 8     | Participei dos testes dos componentes do nosso robô e principalmente na parte da escolha da bateria ideal e seu carregador, realizando os cálculos necessários para sabermos se ela dará conta do que precisamos |
+| Brunna Louise Martins Rocha     | 8     | No PC2, participei das discussões e das reuniões a respeito do projeto; pesquisei as especificações técnicas e bibliotecas / drivers para o multiplexador escolhido; e desenvolvi o código do driver da ponte h. |
+| Daniel Ribeiro Gonçalves        | 8     | Eu sou o responsável pela montagem estrutural do robô, fui atrás de ferramentas, peças e serviços que seriam necessários para a montagem. Fiz o desenho CAD 3D das peças de transmissão, rodas e moldes para confecção dos pneus. Fiz um chassi para montagem de um protótipo e fazer os testes do robô. O tempo utilizado no projeto foi de pelo menos umas 2h diárias, fora os horários de aula. |
+| Diego Carlito Rodrigues de Souza| 9     | 1. Capacitação de Markdown e Git para os membros da equipe de Estrutura e Hardware; 2. Auxílio no desenvolvimento do código do driver da ponte H. Contribuí na revisão do código e na criação de testes unitários. |
+| Felipe Amorim                   | 9     | 1. Setup do projeto embarcado ESP/IDF no repositório; 2. Definição da arquitetura base e padrões de código do projeto embarcado; 3. Criação e distribuição de issues e tarefas de acordo com as features e módulos que deveriam ser implementados; 4. Revisão e validação dos pull requests de implementação dos demais colegas; 5. Implementação da camada de aplicação, controle de estado e das tasks de controle, sensor de distância e sensor de borda; 6. Implementação do comportamento de FUGA do robô; 7. Breves correções no tema da documentação no pages.|
+| Gabryel Nicolas Soares de Sousa | 9     | Contribui com o desenvolvimento do módulo de fuga, testes, decisões de projeto e estratégias, capacitação de git e markdown para os alunos de Estruturas! |
+| Ian Lima da Costa               | 9     | 1.Teste e integração dos sensores de distância e de borda no protótipo; 2. Teste dos motores para métrica do RPM|
+| Igor Justino                    | 8     | Colaborei na criação de um curso de Markdown para a equipe de estrutura e ajudei a esclarecer dúvidas durante a produção da documentação. Na parte de software, trabalhei na lógica de reposicionamento do robô, implementei e documentei seus testes automatizados e validei a execução no QEMU. |
+| Julio Roberto da Silva Neto     | 9     | Desenvolvi a infra FreeRTOS; Implementação do comportamento de busca do robô |
+| Katharyna Lisboa                | 10    | Todas possíveis |
+| Laís Soares                     | 7     | Divisão de tarefas, acompanhamento entre os grupos, gestão de tesouraria, elaboração do relatório, organização do gitPages, assistência ao líder |
+| Marcos Castilhos                | 10    | Contribuí com os testes de ponte H e software da mesma. |
+| Maria Eduarda Barbosa Santos    | 10    | Desenvolvi em dupla a pesquisa, os códigos da abstração do drive escolhido e os testes dele, além de correções no git pages. |
+| Matheus barros do nascimento    | 8     | Participei no processo de teste e documenta o do comportamento de ataque |
+| Nathan Abreu                    | 9     | Ajudei a deixar o código escalável e na integração do mesmo com o hardware físico e na interface de apoio.|
+| Pedro Cabeceira de Freitas      | 8     | Ajudei no desenvolvimento da interface dos sensores e na construção do estado de ataque do robô. |
+| Raphael Mendes da Silva         | 10    | Participei da organização da pesquisa dos componentes e seus drivers. Realizei a pesquisa do driver do sensor de distância, compreendendo o datasheet e o código do driver e aplicando-os numa abstração mais simples para devs sem conhecimento de embarcados. Realizei testes práticos do sensor conectado a uma ESP, testando a abstração na prática e realizando o ajuste fino dos parâmetros. Também participei da integração da abstração ao código central. Por fim, realizei a revisão e correção de algumas seções do Pages, principalmente referente aos componentes eletrônicos e drivers e seus respectivos testes, e busquei a regularização do registro das informações de estrutura. Todas essas ações foram realizadas junto da Maria Eduarda Barbosa Santos. Sem ela, não conseguiria fazer tudo isso. 
+| Samuel Campos Rocha             | 7     | Documentei as decisões do chassi, rampa e conjunto de transmissão. |
+| Valentina Brigido Gibson        | 7     | Contribui na tentativa de simulação das forças de reação do robô, contudo, devido ao alto nível de detalhamento da estrutura, apresentou um desafio em gerar uma malha suficientemente pequena afim de fazer as avaliações necessárias. Seguimos buscando um método eficiente. |
 /// caption | <
-**Tabela NUM** — Autoavaliação e contribuições ao PC2, por integrante
+**Tabela 9** — Score de autoavaliação e formas de contribuição de cada integrante ao PC2
 ///
 /// caption
 Fonte: Autores
 ///
 
-## 09. Referências Bibliográficas {#referencias-bibliograficas}
+## 9. Referências Bibliográficas {#referencias-bibliograficas}
 
 1. VIANA, Rhander. **Plano de Ensino PI2 \- 2026-2**. FCTE, 2026\. Disponível em: [https://unbbr.sharepoint.com/:b:/s/ProjetoIntegrador2-Salageral/IQAZWf2\_6XH6TJGFnHFauCH6ATWbov0j45KAtork21tP\_PE?e=09KuGM](https://unbbr.sharepoint.com/:b:/s/ProjetoIntegrador2-Salageral/IQAZWf2_6XH6TJGFnHFauCH6ATWbov0j45KAtork21tP_PE?e=09KuGM). Acesso em: 13/09/2026;
 2. VIANA, Rhander. **Regras \- Desafio Sumô de Robôs**. FCTE, 2026\. Disponível em: [https://unbbr.sharepoint.com/:b:/s/ProjetoIntegrador2-Salageral/IQCM5vm6i1sqSZDh1P1DKil\_ARNyFTtkjvivY4gxDaWDni0?e=HChp5i](https://unbbr.sharepoint.com/:b:/s/ProjetoIntegrador2-Salageral/IQCM5vm6i1sqSZDh1P1DKil_ARNyFTtkjvivY4gxDaWDni0?e=HChp5i). Acesso em: 13/09/2026; 
