@@ -94,9 +94,9 @@ toc_depth: 5
 
 8. [Apêndice 04 – Autoavaliação dos integrantes](#append-04)
 
-	1. [PC-1](#autoavaliacao-pc-1)
+	1. [PC1](#autoavaliacao-pc1)
 
-	2. [PC-2](#autoavaliacao-pc-2)
+	2. [PC2](#autoavaliacao-pc2)
 
 09. [Referências Bibliográficas](#referencias-bibliograficas)
 
@@ -353,7 +353,7 @@ Esse fluxo pode ser descrito em cinco etapas, que correspondem diretamente aos s
 4. **Atuação mecânica**: os motores - extraídos de parafusadeiras comerciais de 12V - entregam torque à transmissão por engrenagens e corrente, que multiplica a rotação priorizando velocidade angular na roda, conforme a estratégia de combate adotada pelo grupo.  
 5. **Resultado físico**:  a força é finalmente transferida ao piso pelas rodas, limitadas pelo atrito pneu-solo, e sustentada pelo chassi de dois níveis (locomoção no nível inferior, eletrônica no nível superior) e pela rampa frontal, que juntos definem a capacidade real de empurrar o adversário.
 
-Essa arquitetura reflete diretamente os requisitos levantados na etapa de problematização: o limite de massa de 3,0 kg e a proibição de comunicação sem fio (regra de autonomia total) exigem que todo o processamento e a energia estejam embarcados e otimizados; o critério de derrota ao cair do tablado torna a etapa de percepção tão crítica quanto a de potência; e a exigência de demonstração de funcionamento integrado (PC-2) reforça a necessidade de que os subsistemas sejam projetados desde o início para se comunicarem por interfaces bem definidas: elétricas (barramentos de tensão), mecânicas (encaixe motor-transmissão-roda) e lógicas (pinagem do ESP32) em vez de como blocos isolados que serão "encaixados" apenas no fim do projeto.
+Essa arquitetura reflete diretamente os requisitos levantados na etapa de problematização: o limite de massa de 3,0 kg e a proibição de comunicação sem fio (regra de autonomia total) exigem que todo o processamento e a energia estejam embarcados e otimizados; o critério de derrota ao cair do tablado torna a etapa de percepção tão crítica quanto a de potência; e a exigência de demonstração de funcionamento integrado (PC2) reforça a necessidade de que os subsistemas sejam projetados desde o início para se comunicarem por interfaces bem definidas: elétricas (barramentos de tensão), mecânicas (encaixe motor-transmissão-roda) e lógicas (pinagem do ESP32) em vez de como blocos isolados que serão "encaixados" apenas no fim do projeto.
 
 A integração entre áreas fica evidente no isolamento físico do chassi (mecânica separando calor e vibração da eletrônica) e no isolamento elétrico da fonte de energia (eletroenergia protegendo o processamento lógico), ambos concebidos em conjunto com a lógica de controle do software de modo que nenhum subsistema foi dimensionado de forma isolada das exigências dos demais.
 
@@ -498,7 +498,7 @@ Fonte: Autores
 
 ### 3.2 Repositórios  {#repositorios}
 
-Os repositórios do projeto podem ser encontrados em: [https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01](https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01). Até o ponto de controle 2 (PC-2), só foi utilizado um único repositório (*Software*).
+Os repositórios do projeto podem ser encontrados em: [https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01](https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01). Até o ponto de controle 2 (PC2), só foi utilizado um único repositório (*Software*).
 
 ### 3.3 EAP (Estrutura Analítica de Projeto) Geral do Projeto  {#eap}
 
@@ -715,7 +715,7 @@ Fonte: Autores
 | Total | R$1,838.52 |
 | Total por pessoa (25 pessoas) | R$73.54 |
 /// caption | <
-**Tabela 7** — Custos obitidos até o PC-2
+**Tabela 7** — Custos obitidos até o PC2
 ///
 /// caption 
 Fonte: Autores
@@ -760,7 +760,7 @@ Há também a possibilidade de remontar as furadeiras e vendê-las à terceiros,
 
 A viabilidade de recuperação de custo de componentes danificados, **mas não destruidos**, deve ser feita caso a caso. 
 
-Até o PC-2, não foram observados danos à componentes.
+Até o PC2, não foram observados danos à componentes.
 
 <br>
 
@@ -772,7 +772,7 @@ As rodas finais, chassi, rampa e capa são específicos ao projeto do robô e, p
 
 ##### **Matéria prima**
 
-Essa categoria refere-se a material não processado. Até o PC-2, somente o poliacetal utilizado para a fabricação das rodas foi identificado como matéria prima.
+Essa categoria refere-se a material não processado. Até o PC2, somente o poliacetal utilizado para a fabricação das rodas foi identificado como matéria prima.
 
 Cerca de 75% do tarugo de poliacetal comprado não será utilizado, sendo um claro alvo à revenda. Porém por ser um material que precisa ser usinado para uso, e com dimensões específicas, encontrar um comprador pode se provar difícil.
 
@@ -845,9 +845,54 @@ O mapeamento dos pinos (GPIOs) do ESP32 seguiu critérios rígidos de segurança
 
 Para otimizar a arquitetura, os sensores IR foram alocados em pinos que funcionam exclusivamente como entrada (como o IO34 e IO35), deixando os pinos de propósito geral totalmente livres e seguros para a geração de sinais PWM (LEDC) destinados ao controle das pontes H.
 
-## 5. Apêndice 01 –  Relatório de Desenhos Técnicos  {#append-01}
+## 5. Apêndice 01 –  Desenhos Técnicos  {#append-01}
 
-Disponível em: [GitPages](../estruturas/relatorio-cad.md) ou [Google Drive](https://drive.google.com/file/d/1QB5PSuXGtVEj9l9CABcEDqCzvjWU7vmg/view?usp=sharing).
+### 5.1 Relatório técnico {#relatorio-cad}
+
+> PDF: [Relatório CAD](../assets/relatorio-cad.pdf)
+
+> GitPages: [Relatório técnico de Modelagem CAD](../estruturas/relatorio-cad-2.md)
+
+
+### 5.2 Vista Ortografica {#vista-ortografica}
+
+> PDF: [Cad Orto](../assets/cad-orto.pdf)
+
+![1](../assets/imagens_relatorio/cad_orto/1.jpg){: .center}
+
+![2](../assets/imagens_relatorio/cad_orto/2.jpg){: .center}
+
+![3](../assets/imagens_relatorio/cad_orto/3.jpg){: .center}
+
+![4](../assets/imagens_relatorio/cad_orto/4.jpg){: .center}
+
+![5](../assets/imagens_relatorio/cad_orto/5.jpg){: .center}
+
+![6](../assets/imagens_relatorio/cad_orto/6.jpg){: .center}
+
+![7](../assets/imagens_relatorio/cad_orto/7.jpg){: .center}
+
+![8](../assets/imagens_relatorio/cad_orto/8.jpg){: .center}
+
+### 5.3 Vista Planificada {#vista-planificada}
+
+> PDF: [Cad Plan](../assets/cad-plan.pdf)
+
+![1](../assets/imagens_relatorio/cad_plan/1.jpg){: .center}
+
+![2](../assets/imagens_relatorio/cad_plan/2.jpg){: .center}
+
+![3](../assets/imagens_relatorio/cad_plan/3.jpg){: .center}
+
+![4](../assets/imagens_relatorio/cad_plan/4.jpg){: .center}
+
+![5](../assets/imagens_relatorio/cad_plan/5.jpg){: .center}
+
+![6](../assets/imagens_relatorio/cad_plan/6.jpg){: .center}
+
+![7](../assets/imagens_relatorio/cad_plan/7.jpg){: .center}
+
+
 
 ## 6. Apêndice 02 – Diagramas unifilares {#append-02}
 
@@ -935,14 +980,14 @@ Fonte: Autores
 
 ## 8. Apêndice 04 – Autoavaliação dos integrantes  {#append-04}
 
-### 8.1 PC-1 {#autoavaliacao-pc-1}
+### 8.1 PC1 {#autoavaliacao-pc1}
 
-Durante o PC-1, não foi coletada a autoavaliação dos integrantes a tempo da entrega do relatório. Porém, a tabela a seguir, junta as contribuições individuais. Nenhum dos líderes fez queixa sobre os integrantes
+Durante o PC1, não foi coletada a autoavaliação dos integrantes a tempo da entrega do relatório. Porém, a tabela a seguir, junta as contribuições individuais. Nenhum dos líderes fez queixa sobre os integrantes
 
 | Integrante | Contribuições |
 | :---: | ----- |
-| Rodrigo | Guiar reuniões e acompanhamento de membros; Priorização de requisitos; Riscos (Categorização); Resolução de dúvidas de membros; Elaborar relatório de entrega PC-1; Gerenciamento do WhatApp;  Comunicação entre equipes; Alinhamentos na concepção do robô; |
-| Laís | Gestão de tesouraria, gastos, vaquinha; Revisão, correção e verificação cruzada de artefatos; Acompanhamento de membros Gerenciamento do WhatApp, Gitlab, GitPages; Elicitação de requisitos; Riscos (Categorização); Elaborar relatório de entrega PC-1 |
+| Rodrigo | Guiar reuniões e acompanhamento de membros; Priorização de requisitos; Riscos (Categorização); Resolução de dúvidas de membros; Elaborar relatório de entrega PC1; Gerenciamento do WhatApp;  Comunicação entre equipes; Alinhamentos na concepção do robô; |
+| Laís | Gestão de tesouraria, gastos, vaquinha; Revisão, correção e verificação cruzada de artefatos; Acompanhamento de membros Gerenciamento do WhatApp, Gitlab, GitPages; Elicitação de requisitos; Riscos (Categorização); Elaborar relatório de entrega PC1 |
 | Samuel | Liderança de Estruturas; Decisões executivas na concepção do robô; Definição de componentes; Elicitação de requisitos Priorização de requisitos; Riscos (Categorização); |
 | Davi | Liderança de Software; Divisão de tarefas, definição de prazos; Elicitação de requisitos; Elaboração de diagrama de estados; MD para diagrama; Cronograma |
 | Ian | Liderança de Eletroenergia; Definição de componentes e Orçamento; Diagrama unifilar Elicitação de requisitos |
@@ -967,13 +1012,13 @@ Durante o PC-1, não foi coletada a autoavaliação dos integrantes a tempo da e
 | Julio | Diagrama de Sequência; MD para diagrama |
 | André | Elicitação de requisitos; EAP; MD para EAP; MD para análise de documentos e tarefas |
 /// caption | <
-**Tabela NUM** — Contribuições ao PC-1, por integrante
+**Tabela NUM** — Contribuições ao PC1, por integrante
 ///
 /// caption
 Fonte: Autores
 ///
 
-### 8.2 PC-2 {#autoavaliacao-pc-2}
+### 8.2 PC2 {#autoavaliacao-pc2}
 
 Foram coletadas as autoavaliações e contribuições individuais - Como declaradas pelos próprios integrantes - por meio de formulário Google Forms. As submissões podem ser acessadas diretamente por [planilha Google Sheets](https://docs.google.com/spreadsheets/d/1DYCvJ67zLzvFla4HZBZ0Hp2c1kDefZV8IMOolO_wrCo/edit?resourcekey=&gid=1986634348#gid=1986634348), ou por meio da tabela a seguir.
 
@@ -986,12 +1031,12 @@ Foram coletadas as autoavaliações e contribuições individuais - Como declara
 |Igor Justino                     | 8     | Colaborei na criação de um curso de Markdown para a equipe de estrutura e ajudei a esclarecer dúvidas durante a produção da documentação. Na parte de software, trabalhei na lógica de reposicionamento do robô, implementei e documentei seus testes automatizados e validei a execução no QEMU. |
 |Maria Eduarda Barbosa Santos     | 10    | Desenvolvi em dupla a pesquisa, os códigos da abstração do drive escolhido e os testes dele, além de correções no git pages. |
 |Diego Carlito Rodrigues de Souza | 9     | 1. Capacitação de Markdown e Git para os membros da equipe de Estrutura e Hardware; 2. Auxílio no desenvolvimento do código do driver da ponte H. Contribuí na revisão do código e na criação de testes unitários. |
-|Brunna Louise Martins Rocha      | 8     | No PC-2, participei das discussões e das reuniões a respeito do projeto; pesquisei as especificações técnicas e bibliotecas / drivers para o multiplexador escolhido; e desenvolvi o código do driver da ponte h. |
+|Brunna Louise Martins Rocha      | 8     | No PC2, participei das discussões e das reuniões a respeito do projeto; pesquisei as especificações técnicas e bibliotecas / drivers para o multiplexador escolhido; e desenvolvi o código do driver da ponte h. |
 |PEDRO CABECEIRA DE FREITAS       | 8     | Ajudei no desenvolvimento da interface dos sensores e na construção do estado de ataque do robô. |
 |Raphael Mendes da Silva          | 10    | Participei da organização da pesquisa dos componentes e seus drivers. Realizei a pesquisa do driver do sensor de distância, compreendendo o datasheet e o código do driver e aplicando-os numa abstração mais simples para devs sem conhecimento de embarcados. Realizei testes práticos do sensor conectado a uma ESP, testando a abstração na prática e realizando o ajuste fino dos parâmetros. Também participei da integração da abstração ao código central. Por fim, realizei a revisão e correção de algumas seções do Pages, principalmente referente aos componentes eletrônicos e drivers e seus respectivos testes, e busquei a regularização do registro das informações de estrutura. Todas essas ações foram realizadas junto da Maria Eduarda Barbosa Santos. Sem ela, não conseguiria fazer tudo isso. |
 |Katharyna Lisboa                 | 10    | Todas possíveis |
 /// caption | <
-**Tabela NUM** — Autoavaliação e contribuições ao PC-2, por integrante
+**Tabela NUM** — Autoavaliação e contribuições ao PC2, por integrante
 ///
 /// caption
 Fonte: Autores
@@ -1036,3 +1081,4 @@ A tabela a seguir detalha os componentes e quantitativos do projeto inicial do r
 | ------ | ---- | --------- | --------- | ----------- |
 |0.1| 17/10/2026| Versão Inicial | Laís Soares | | 
 |0.2| 18/10/2026| Alterações de formato | Laís Soares | | 
+|0.3| 19/10/2026| Add relatório CAD | Laís Soares | | 

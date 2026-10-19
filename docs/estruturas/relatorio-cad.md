@@ -1,6 +1,8 @@
 ---
-title: Relatório técnico de Modelagem CAD
+title: Relatório técnico de Modelagem CAD (PC1)
 ---
+
+> Para a versão atualizada do PC-2, veja [Relatório técnico de Modelagem CAD (PC-2)](./relatorio-cad-2.md)
 
 **Dados do Projeto**
 
@@ -285,3 +287,4 @@ Tournament. [S. l.], 2026. Disponível em: https://www.fsi.co.jp/sumo/index.html
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 1.0 | 25/09/2026 | Porte do pdf para md | [Laís Cecília](https://gitlab.com/laisczt) | |
+| 1.1 | 19/10/2026 | Renomeado e add link pra versão atualizada| [Laís Cecília](https://gitlab.com/laisczt) |
