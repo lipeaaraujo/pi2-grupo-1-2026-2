@@ -43,6 +43,8 @@ nav:
         - Testes dos componentes:
           - Ponte H: eletroenergia/testes/docs-testes-ponte-h.md
           - Sensor de Distância: eletroenergia/testes/testes-sensor-distancia.md     
+        - Testes de subsistemas:
+          - Sensores: pc2/integracao_sensores.md
   - Entrega - PC1:
     - Organizacional: 
       - Estrutura analítica do projeto: Modelo_EAP.md
