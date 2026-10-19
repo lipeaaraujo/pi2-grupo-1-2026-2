@@ -32,7 +32,9 @@ nav:
     - PC1: relatorios/pc1.md
   - Entrega - PC2:   
     - 1. Modelagem:
-      - A. Estrutura: 
+      - A. Estrutura:
+        - Rampa Articulada: pc2/rampa-articulada.md 
+        - Sistema de Transmissão: pc2/sistema-transmissao.md 
         - Posição de Sensores: pc2/posicionamento-sensores.md
       - C. Software: pc2/relatorio-codigo-desenvolvido.md
     - 2. Testes:      
