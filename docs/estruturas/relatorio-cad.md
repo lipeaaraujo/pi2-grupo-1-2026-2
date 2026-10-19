@@ -80,7 +80,7 @@ serviram como base para definir as alterações que serão incorporadas ao próx
 protótipo.
 
 
-![Vista frontal 2](../assets/cad/img17.jpg){: .center}
+![Vista frontal 2](../assets/cad/img16.jpg){: .center}
 /// caption | <
 **Figura 3** — Protótipo 2: Vista isométrica frontal
 ///
@@ -96,7 +96,7 @@ Fonte: Elaborado pelos autores (2026).
 Fonte: Elaborado pelos autores (2026).
 ///
 
-![Vista frontal 2 limpa](../assets/cad/img20.jpg){: .center}
+![Vista frontal 2 limpa](../assets/cad/img21.jpg){: .center}
 /// caption | <
 **Figura 5** — Protótipo 2: Vista isométrica frontal, sem as laterais e a capa protetora de eletrônica.
 ///
