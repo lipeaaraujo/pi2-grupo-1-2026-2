@@ -1,10 +1,29 @@
 # Firmware do robô de sumô
 
-Firmware em ESP-IDF (v6.0) para o robô de sumô do grupo 01 — PI2 / FGA-UnB.
+Firmware em ESP-IDF (v6.0.3) para o robô de sumô do grupo 01 — PI2 / FGA-UnB.
 
 Drivers reais: ponte H BTS7960 (`drivers/bts7960`) e sensores de borda TCRT5000 (`drivers/tcrt5000`). Os sensores de distância ainda usam o fake. A pinagem fica em `components/board/include/board.h`; o que ainda não foi validado com o time de eletroenergia está marcado com `TODO`.
 
 ## Como compilar e executar
+
+O alvo usado pelos arquivos de dependências e pela pinagem atual é `esp32`
+(ESP32 clássico). As referências a ESP32-S3 no relatório precisam ser conciliadas
+com a placa física antes de mudar o alvo e a pinagem.
+
+No ambiente WSL desta máquina, o ESP-IDF 6.0.3 foi instalado em
+`~/esp/esp-idf-v6.0.3`, com compilador e QEMU em `~/.espressif`.
+Para ativar as ferramentas em um novo terminal:
+
+```bash
+source ~/esp/activate-bumblebee.sh
+idf.py --version
+```
+
+Esse atalho local também disponibiliza CMake, Ninja e a biblioteca `libslirp`
+instalados na pasta do usuário, sem depender de `sudo`. Ele fica fora do
+repositório. Em outras máquinas, siga a
+[instalação oficial do ESP-IDF 6.0.3](https://docs.espressif.com/projects/esp-idf/en/v6.0.3/esp32/get-started/)
+e ative o respectivo `export.sh`.
 
 Com o ambiente do ESP-IDF ativado (`export.sh` ou o `activate_idf_*.sh` do EIM):
 
@@ -29,9 +48,69 @@ idf.py set-target esp32   # só na primeira vez
 idf.py build qemu         # compila e roda os testes (sair: Ctrl+A e depois X)
 ```
 
-Na primeira vez, instale o QEMU do ESP-IDF com `python $IDF_PATH/tools/idf_tools.py install qemu-xtensa` (no Linux ele depende da biblioteca `libslirp`, ex.: `sudo dnf install libslirp` / `sudo apt install libslirp0`). Se o `idf.py qemu` disser que o QEMU não está instalado mesmo assim (o `activate_idf_*.sh` do EIM não o coloca no PATH): `export PATH=$(echo ~/.espressif/tools/tools/qemu-xtensa/*/qemu/bin):$PATH`.
+Na primeira vez, instale o QEMU do ESP-IDF com `python $IDF_PATH/tools/idf_tools.py install qemu-xtensa` (no Linux ele depende da biblioteca `libslirp`, ex.: `sudo dnf install libslirp` / `sudo apt install libslirp0`) e reative o `export.sh`. Consulte as [instruções oficiais do QEMU](https://docs.espressif.com/projects/esp-idf/en/v6.0.3/esp32/api-guides/tools/qemu.html) para as demais dependências. O atalho local acima já disponibiliza o QEMU e a `libslirp` nesta máquina.
 
 O resultado aparece no fim do log (`N Tests 0 Failures 0 Ignored` / `OK`).
+
+Validação em 18/10/2026, com ESP-IDF 6.0.3 e alvo `esp32`:
+
+- Firmware completo: `idf.py -DIDF_TARGET=esp32 build` concluído.
+- Projeto `test_app`: compilado e executado com `idf.py qemu`.
+- Resultado no emulador: **26 testes, 0 falhas, 0 ignorados** — 18 de
+  estratégia/busca e 8 de contrato do motor/validações do BTS7960.
+- Log local: `test_app/build/qemu-test.log` (arquivo gerado, não versionado).
+
+Os testes do motor verificam o contrato e os argumentos antes de acessar os
+periféricos; não medem PWM, força ou movimento físico. O firmware completo foi
+compilado; o programa executado no emulador foi o `test_app`.
+
+### Testar a estratégia no computador, sem ESP-IDF
+
+Com Git e um compilador C (`cc`/GCC ou Clang), a partir de `embarcado/`:
+
+```bash
+git clone --depth 1 --branch v2.6.1 https://github.com/ThrowTheSwitch/Unity.git /tmp/bumblebee-unity
+sh test_app/host/run_strategy_tests.sh /tmp/bumblebee-unity
+```
+
+O runner compila o `strategy.c` real e os mesmos testes Unity de estratégia e busca
+usados no projeto ESP-IDF. O único substituto é o tipo `esp_err_t`, necessário aos
+cabeçalhos dos contratos. Não compila nem simula os drivers, as tasks ou o motor.
+O binário fica em `test_app/build/host/strategy_tests`; falhas retornam código
+diferente de zero. Não é necessário baixar o Unity novamente para repetir o teste.
+
+### Busca — ticket 08
+
+A busca combina orientação pelos sensores laterais com o deslocamento em
+polígono. A cada passo, fuga, ataque e reposicionamento têm a chance de assumir
+antes dela. Nesta branch, esses três comportamentos ainda são TODOs; sua integração
+precisa ser feita com as branches responsáveis antes do ensaio completo do robô.
+
+Sem alvo lateral, gira sobre o eixo por 2.000 ms, depois alterna avanço de 400 ms
+e giro de 250 ms. Uma leitura lateral válida, com até 200 ms de idade e distância
+menor que 600 mm, interrompe qualquer fase e orienta o giro para esse lado.
+Se ambos detectam, escolhe o mais próximo; no empate, gira à direita.
+Após perder o alvo, espera uma nova varredura de 2.000 ms antes do polígono.
+Ao retomar o controle após outro comportamento, também começa uma nova varredura.
+Todos os tempos são verificados sem bloquear o loop de controle.
+
+Os valores iniciais estão nas constantes `SEARCH_*` e `POLY_*` de
+`components/application/strategy.c`: giro de busca a 40% e avanço/giro do polígono
+a 50%. Essa rotina usa as constantes diretamente; a opção de velocidade de busca
+existente no `menuconfig` ainda não está ligada a elas.
+Os tempos não garantem um ângulo ou distância físicos: precisam ser calibrados
+com os motores, rodas e piso reais.
+
+Os 18 testes locais cobrem inicialização, orientação lateral, escolha do alvo,
+leituras inválidas/ausentes/vencidas, limite de alcance, transições do polígono,
+ciclos atrasados, detecção durante o polígono, retomada de controle e a virada do
+contador `uint32_t`. A retomada é simulada alterando o estado anterior, pois os
+demais comportamentos ainda não foram implementados nesta branch.
+
+Validação restante na bancada/arena: confirmar o sentido real dos motores e a
+ordem dos sensores, integrar a prioridade de fuga ao detectar borda e calibrar
+velocidades/tempos. A compilação com ESP-IDF e os testes no emulador foram
+concluídos; eles não validam a resposta física do robô.
 
 ## Arquitetura
 

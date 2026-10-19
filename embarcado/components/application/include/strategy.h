@@ -24,9 +24,19 @@ typedef struct {
     uint32_t now_ms;
 } strategy_input_t;
 
+typedef enum {
+    SEARCH_SCAN,
+    SEARCH_FORWARD,
+    SEARCH_TURN
+} strategy_search_phase_t;
+
 typedef struct {
     strategy_state_t state; /* comportamento que venceu no último passo */
     /* Os tickets 07–10 adicionam aqui o estado de cada comportamento (timers etc.). */
+    struct {
+        uint32_t phase_started_ms;
+        strategy_search_phase_t phase;
+    } busca;
 } strategy_t;
 
 void strategy_init(strategy_t *s);
