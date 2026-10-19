@@ -14,3 +14,22 @@
 .large {
     font-size: 16px;
 }
+
+pre {
+  position: static;
+  height: auto;
+  max-height: none;
+  overflow: auto;
+  white-space: pre;
+  line-height: 1.5;
+  margin: 1rem 0;
+}
+
+pre code {
+  position: static;
+  display: block;
+  height: auto;
+  max-height: none;
+  white-space: inherit;
+  line-height: inherit;
+}

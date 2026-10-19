@@ -21,9 +21,25 @@ Foram testados:
 
 Logo abaixo é possível visualizar trechos do teste:
 
-![Imagem do sensor com a régua](/docs/assets/sensor-prototipo.jpeg)
+![Imagem do sensor com a régua](../../assets/sensor-prototipo.jpeg){: .center}
 
-- [Vídeo do Teste mais detalhado](https://youtube.com/shorts/Fw9Tx78Fzpg?feature=share)
+/// caption
+**Figura 1** — Setup de testes de distância.
+///
+
+/// caption
+Fonte: Maria Barbosa e Raphael Mendes.
+///
+
+<iframe 
+  width="560" 
+  height="315" 
+  src="https://www.youtube.com/embed/Fw9Tx78Fzpg?" 
+  title="YouTube video player" 
+  frameborder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+  allowfullscreen>
+</iframe>
 
 Este vídeo mostra os resultados do sensor em mm com delay proposital para conseguirmos visualizar melhor as distâncias e os cálculos.
 
@@ -41,3 +57,4 @@ Todos os resultados foram incorporados a implementação da abstração.
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 0.1 | 18/10/2026 | estrutura + conteudo  | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva) | [Felipe Amorim](https://gitlab.com/lipeaaraujo)  | 
+| 0.2 | 19/10/2026 | Correção de Vídeo e imagens  | [Rodrigo Orlandi](https://gitlab.com/orlandirodrigo) | [Maria Barbosa](https://gitlab.com/m4dud01) e [Raphael Mendes](https://gitlab.com/raphaelmendesdasilva)   | 
