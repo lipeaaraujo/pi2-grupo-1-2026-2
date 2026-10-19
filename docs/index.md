@@ -8,10 +8,12 @@ O projeto trata-se na elaboração de uma plataforma autônoma para uma competi�
 - [Regras da competição](./assets/Regras - Desafio Sumô de Robôs.pdf)
 - [Gitlab - Projeto Integrador II](https://gitlab.com/unb-esw/fga-pi2)
 - [Gitlab - Grupo 01](https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01)
+- [Termo de abertura do projeto](termo-abertura-projeto.md)
 
 ## Relatórios
 
 - [Ponto de Controle 1](relatorios/pc1.md)
+- [Ponto de Controle 2](relatorios/pc2.md)
 
 ## Integrantes
 
@@ -167,3 +169,4 @@ O projeto trata-se na elaboração de uma plataforma autônoma para uma competi�
 | --- | --- | --- | --- | --- |
 | 01/09/2026 | 1.0 | Criação da introdução e da lista de integrantes | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | Laís Soares
 | 23/09/2026 | 1.1 | Adição de integrantes sem GitLab e link pro relatório | Laís Soares |
+| 19/10/2026 | 1.2 | Adição do PC2 | Laís Soares |

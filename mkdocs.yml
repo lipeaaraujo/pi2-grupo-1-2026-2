@@ -38,6 +38,7 @@ nav:
         - Rampa Articulada: pc2/rampa-articulada.md 
         - Sistema de Transmissão: pc2/sistema-transmissao.md 
         - Posição de Sensores: pc2/posicionamento-sensores.md
+        - Relatório Técnico de modelagem CAD: estruturas/relatorio-cad-2.md
       - C. Software: pc2/relatorio-codigo-desenvolvido.md
     - 2. Testes:      
         - Componentes:
@@ -81,18 +82,18 @@ nav:
         - Análise de documentação: Elicitacao/analise-documentos.md
         - Análise de documentos e tarefas: Elicitacao/analise-documentos-e-tarefas.md
         - Junção de Requisitos: Elicitacao/juncao-requisitos.md
-        - Priorização: Elicitacao/priorizacao.md
-        - Diagramas:
-          - Fluxo de Dados: diagramas/diagrama-fluxo-dados.md
-          - Decisão: diagramas/diagrama-de-decisao.md
-          - Pacotes: diagramas/diagrama-pacotes.md
-          - Atividade: diagramas/diagrama_atividades.md
-          - Estados: diagramas/diagrama-estados.md
-          - Sequência: diagramas/diagrama-sequencia.md
-        - Escolha de Linguagem:
-          - Guia operacional: benchmark/Guia_Operacional_Medicoes_Benchmark_ESP32-S3.md
-          - Ficha Benchmark C vs Rust: benchmark/Ficha_Benchmark_C_vs_Rust_ESP32-S3.md
-          - Relatório Preliminar: benchmark/relatorio_preliminar.md
+      - Priorização de Requisitos: Elicitacao/priorizacao.md
+      - Diagramas:
+        - Fluxo de Dados: diagramas/diagrama-fluxo-dados.md
+        - Decisão: diagramas/diagrama-de-decisao.md
+        - Pacotes: diagramas/diagrama-pacotes.md
+        - Atividade: diagramas/diagrama_atividades.md
+        - Estados: diagramas/diagrama-estados.md
+        - Sequência: diagramas/diagrama-sequencia.md
+      - Escolha de Linguagem:
+        - Guia operacional: benchmark/Guia_Operacional_Medicoes_Benchmark_ESP32-S3.md
+        - Ficha Benchmark C vs Rust: benchmark/Ficha_Benchmark_C_vs_Rust_ESP32-S3.md
+        - Relatório Preliminar: benchmark/relatorio_preliminar.md
   
 extra_css:
   - stylesheets/extra.css

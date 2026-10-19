@@ -108,7 +108,7 @@ Foram levantadas seis alternativas de motorização, cobrindo as soluções usua
 | Alternativa | Qtd. | Rotação sem carga (rpm) | Torque de travamento | Corrente de travamento | Massa unit. | Preço unit. | Origem |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | A – Parafusadeira TB12A (RS550 + caixa planetária) [[4]](#referencias)[[5]](#referencias) | 2 | 350 | 19 N·m | ≈ 77 A (estimada) | a medir | ≈ R$$ 65 (com bateria) | Nacional, varejo |
-| B – RoboCore 25GA370 12 V 500 rpm [[6]](#referências) | 4 | 500 | 0,73 N·m | 7,5 A | 90 g | R$$ 56,90 | Nacional |
+| B – RoboCore 25GA370 12 V 500 rpm [[6]](#referencias) | 4 | 500 | 0,73 N·m | 7,5 A | 90 g | R$$ 56,90 | Nacional |
 | C – JGB37-520 12 V 319 rpm [[7]](#referencias)[[8]](#referencias) | 4 | 319 | 0,11 a 0,19 N·m | 1,2 A | 144 g | n/d | Importado |
 | D – Pololu 37D 30:1 12 V [[3]](#referencias) | 4 | 330 | 1,37 N·m | 5,5 A | 185 g | US$$ 44,95 | Importado |
 | E – JSumo Titan 12 V 500 rpm SP [[9]](#referencias) | 4 | 500 | 0,51 N·m | 1,6 A | n/d | US$$ 27,00 | Importado |
@@ -120,7 +120,7 @@ Foram levantadas seis alternativas de motorização, cobrindo as soluções usua
 Fonte: Elaborado pelos autores (2026).
 ///
 
-Observações sobre os dados: a alternativa C é comercializada em marketplaces por diversos vendedores, e seu torque de travamento varia entre fornecedores para o mesmo modelo (1,1 kgf·cm [[8]](#referencias) a 1,9 kgf·cm [[7]](#referencias)); a alternativa B é indicada pelo próprio fabricante para robôs de 1,36 kg, com a advertência de não operar próximo do travamento [[6]](#referências); a alternativa D constava sem estoque no fabricante na data da consulta [[3]](#referencias); e a corrente de travamento da alternativa A é estimada a partir dos dados da parafusadeira ([Seção 8](#estimativa-de-correntes)).
+Observações sobre os dados: a alternativa C é comercializada em marketplaces por diversos vendedores, e seu torque de travamento varia entre fornecedores para o mesmo modelo (1,1 kgf·cm [[8]](#referencias) a 1,9 kgf·cm [[7]](#referencias)); a alternativa B é indicada pelo próprio fabricante para robôs de 1,36 kg, com a advertência de não operar próximo do travamento [[6]](#referencias); a alternativa D constava sem estoque no fabricante na data da consulta [[3]](#referencias); e a corrente de travamento da alternativa A é estimada a partir dos dados da parafusadeira ([Seção 8](#estimativa-de-correntes)).
 
 ## 4. Triagem técnica {#triagem}
 
@@ -331,7 +331,7 @@ $$i = \frac{n_{m0}}{n_{0}} = \frac{21500}{350} \approx 61,4,\ T_{s,m} = \frac{T_
 
 $$K_{t} \approx \frac{V}{2251} \approx 0,0053 N \cdot m/A,\ I_{s} = \frac{T_{s,m}}{K_{t}} \approx 77A,\ R \approx 0,155\Omega$$
 
-A corrente em qualquer ponto de operação é I = I~0~ + T~m~/K~t~, em que I~0~ é a corrente sem carga (estimada em 1,5 A) e Tm o torque no eixo do motor. Esses valores devem ser confirmados experimentalmente ([Seção 11](#pontos-de-atencao)).
+A corrente em qualquer ponto de operação é I = I~0~ + T~m~/K~t~, em que I~0~ é a corrente sem carga (estimada em 1,5 A) e Tm o torque no eixo do motor. Esses valores devem ser confirmados experimentalmente ([Seção 11](#atencao)).
 
 ### 8.2 Correntes por situação de combate {#correntes-por-situacao}
 
@@ -419,17 +419,17 @@ Do ponto de vista elétrico, cabe uma ressalva quanto ao acionamento. O módulo 
 
 Essas soluções são possíveis alternativas a serem implementadas no acionamento do motor do ponto de vista de eletroenergia, mas ainda requerem validação experimental, em conjunto com os ensaios de corrente previstos na Tabela 11.
 
-## Referências
+## Referências {#referencias}
 
 - [1] ROBOTSHOP. FingerTech Mini-Sumo Wheel Pair (Red): especificações do pneu e coeficientes de atrito sobre MDF. Disponível em: https://uk.robotshop.com/products/fingertech-mini-sumo-wheels-pair-in-red. Acesso em: 22 set. 2026.
 
-- [2](#referencias) VIANA, Rhander. Regras – Desafio Sumô de Robôs. FCTE/UnB, 2026.
+- [2] VIANA, Rhander. Regras – Desafio Sumô de Robôs. FCTE/UnB, 2026.
 
-- [3](#referencias) POLOLU. 12V 37D Metal Gearmotors. Disponível em: https://www.pololu.com/category/271/12v-37d-metal-gearmotors. Acesso em: 22 set. 2026.
+- [3] POLOLU. 12V 37D Metal Gearmotors. Disponível em: https://www.pololu.com/category/271/12v-37d-metal-gearmotors. Acesso em: 22 set. 2026.
 
-- [4](#referencias) Anúncio do fornecedor: motor RS550 para parafusadeira. Captura de tela das especificações técnicas, 21 set. 2026.
+- [4] Anúncio do fornecedor: motor RS550 para parafusadeira. Captura de tela das especificações técnicas, 21 set. 2026.
 
-- [5](#referencias) GRUPO 1 – PI2 2026/2. Relatório de entrega PC1. FCTE/UnB, 2026.
+- [5] GRUPO 1 – PI2 2026/2. Relatório de entrega PC1. FCTE/UnB, 2026.
 
 - [6] ROBOCORE. Motor com Caixa de Redução 12V 500RPM (25GA370). Disponível em: https://www.robocore.net/motor-caixas-de-reducao/motor-com-caixa-de-reducao-12v- 500rpm. Acesso em: 22 set. 2026.
 
@@ -450,3 +450,4 @@ Essas soluções são possíveis alternativas a serem implementadas no acionamen
 | 1.0 | 24/09/2026 | Porte do pdf para md | [Laís Cecília](https://gitlab.com/laisczt) | |
 | 1.1 | 24/09/2026 | Cálculos LaTeX arrumados | [Laís Cecília](https://gitlab.com/laisczt) | |
 | 1.2 | 25/09/2026 | Mudança do diâmetro da roda e addendums a conclusão | [Laís Cecília](https://gitlab.com/laisczt) | |
+| 1.3 | 19/10/2026 | Correções de hyperlinks | [Laís Cecília](https://gitlab.com/laisczt) | |
