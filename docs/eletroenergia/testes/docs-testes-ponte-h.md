@@ -2,9 +2,9 @@
 
 **Projeto:** robô de sumô (motor DC de parafusadeira, ponte H BTS7960 e ESP32)
 
-**Período:** 2 a 7 de outubro de 2026
+**Período:** 2 a 19 de outubro de 2026
 
-**Objetivo:** validar o acionamento do motor, caracterizar seu consumo em vazio e investigar o uso de R_IS para acompanhar a corrente.
+**Objetivo:** validar o acionamento do motor, caracterizar seu consumo e avaliar uma proteção contra sobrecorrente a partir de R_IS e de um sensor externo.
 
 ## Contexto dos ensaios
 
@@ -28,6 +28,8 @@ O trabalho não seguiu uma linha contínua: falhas de hardware interromperam a p
 | 5 de outubro | Migração para ESP32 DevKit V1 e nova ponte | Criou uma nova configuração de referência e levou à revisão da energização |
 | 5 a 7 de outubro | Caracterização em regime e desenvolvimento da captura transitória | Produziu as medições de PWM, calibração de R_IS e ensaios 30% → 100% |
 | 7 de outubro | Pausa para consolidação | Registrou resultados, limitações e próximos passos |
+| 8 a 19 de outubro | Filtro RC, máquina de estados e ensaios com carga | Avaliou R_IS como entrada de uma possível proteção |
+| 19 de outubro | Revisão da estratégia de medição | Motivou a aquisição de um ACS712 de 30 A; o módulo ainda não foi instalado nem validado |
 
 ---
 
@@ -317,6 +319,200 @@ Esses resultados caracterizam a bancada e o comportamento de R_IS; eles ainda n�
 - desenvolver e validar uma estratégia de limitação de corrente por software ou hardware;
 - verificar a robustez elétrica e o comportamento sob carga real no robô.
 
+Esses eram os próximos passos registrados em 7 de outubro. A fase seguinte avançou na aplicação de carga e na lógica de desligamento, mas também expôs limitações de R_IS que levaram à revisão da estratégia.
+
+---
+
+## Nova fase: monitoramento e proteção — 8 a 19 de outubro
+
+O motor de aproximadamente 12 V, retirado de uma furadeira/parafusadeira e mantido com sua redução mecânica, foi confirmado para uso no robô definitivo. A prioridade passou a ser detectar esforço excessivo e desligar o acionamento antes que uma sobrecorrente danifique motor, ponte ou alimentação. A bancada continuou com o ESP32 DevKit V1 (ESP32-WROOM-32), ESP-IDF 6.0.2 e firmware em C.
+
+Nesta fase, três grandezas foram tratadas separadamente:
+
+- corrente fornecida pela bateria à ponte, medida pelo multímetro em série com B+;
+- corrente instantânea nos enrolamentos, afetada pela comutação e pela recirculação durante o PWM;
+- tensão de diagnóstico R_IS, relacionada ao canal ativo da BTS7960, mas ainda não calibrada como corrente do motor.
+
+O multímetro não mede diretamente a corrente dos enrolamentos em todos os estados do PWM. Da mesma forma, R_IS não pode ser convertido em amperes por uma constante única sem validação.
+
+### Bancada e filtro de R_IS
+
+O pinout permaneceu RPWM no GPIO25, LPWM no GPIO26, R_EN no GPIO27, L_EN no GPIO14 e R_IS no GPIO34/ADC1_CH6; L_IS não foi conectado. A ponte recebeu cerca de 12 V na potência e 5 V na lógica, o ESP32 foi alimentado por USB e os três circuitos compartilharam o GND. O multímetro continuou em série com a entrada positiva da ponte, e a chave de potência permaneceu acessível para corte manual.
+
+Ao divisor de 22 kΩ e 8,2 kΩ foi acrescentado um capacitor entre o GPIO34 e o GND, em paralelo com o resistor de 8,2 kΩ. A resistência equivalente de Thévenin é:
+
+$$R_{eq}=22\,k\Omega\parallel8{,}2\,k\Omega\approx5{,}97\,k\Omega$$
+
+Como $\tau=R_{eq}C$, as duas configurações ensaiadas foram:
+
+| Capacitor | Constante de tempo aproximada | Finalidade na evolução |
+|---:|---:|---|
+| 10 µF / 400 V | 59,7 ms | Primeira filtragem do sinal PWM |
+| 2,2 µF / 50 V | 13,1 ms | Resposta mais rápida, mantendo alguma atenuação |
+
+Esses valores descrevem apenas o filtro RC. Não correspondem à latência total do detector, que também depende da amostragem, da média móvel e da persistência configurada no firmware.
+
+### Máquina de estados e desligamento seguro
+
+Foi implementada uma máquina de estados para separar o comando normal do tratamento de falhas:
+
+| Estado | Comportamento |
+|---|---|
+| `STATE_OFF` | Motor desligado; permite iniciar um teste |
+| `STATE_RUNNING` | PWM ativo e ADC monitorado |
+| `STATE_FAULT` | PWM zerado, habilitações desligadas e novo acionamento bloqueado |
+
+Ao entrar em `STATE_FAULT`, `motor_fault()` desabilita R_EN e L_EN, zera RPWM e LPWM, registra a causa e impede religamento automático. `motor_start()` só aceita uma partida a partir de `STATE_OFF`.
+
+O desligamento e o bloqueio foram verificados com falha simulada por temporizador, inicialmente após cerca de 2 s e depois com *timeout* de 5 s. Portanto, a lógica de estados foi validada, mas não a proteção elétrica: nesses testes, a entrada em `FAULT` ocorreu pelo temporizador, não por sobrecorrente detectada no ADC. O monitoramento apenas registrava cruzamentos de limiar e alertas sustentados.
+
+### Aquisição usada nos novos ensaios
+
+| Parâmetro | Configuração |
+|---|---|
+| PWM | 20 kHz, 10 bits |
+| ADC | ADC1_CH6 / GPIO34, 12 dB |
+| API | `adc_oneshot_read()` |
+| Amostragem nominal | 10 ms / 100 Hz |
+| Média móvel | 10 amostras |
+| Limiar experimental | 350 RAW |
+| Persistência do alerta | 200 ms |
+| *Timeout* padrão | 5000 ms |
+
+O limiar de 350 RAW era apenas experimental e não representava uma corrente calibrada. Para reduzir a influência da partida, o firmware passou a calcular separadamente, após 300 ms, quantidade de leituras, erros, RAW médio, mínimo e máximo e extremos da média móvel. Também manteve a média geral, que inclui o transitório inicial.
+
+### Dependência do sinal com o PWM
+
+Com o filtro de 2,2 µF e o motor sem carga mecânica relevante, foram comparados dois pontos:
+
+| Duty | Corrente da bateria | RAW médio geral |
+|---:|---:|---:|
+| 20% | 0,28 A | 34,4 |
+| 30% | 0,52 A | 144,6 |
+
+A corrente da bateria cresceu cerca de 86%, enquanto o RAW médio aumentou aproximadamente 320%. A diferença mostrou que uma única constante RAW → corrente da bateria não seria válida para valores distintos de PWM; o sinal também depende das condições de chaveamento da ponte.
+
+### Referência sem carga a 30%
+
+Foi então fixada uma condição de referência: 30% de PWM, filtro de 2,2 µF, motor sem carga relevante e janela de 5 s.
+
+| Grandeza | Resultado |
+|---|---:|
+| Corrente da bateria | 0,51 A |
+| RAW médio geral | 143,1 |
+| RAW médio após 300 ms | 133,3 |
+| RAW mínimo / máximo em regime | 75 / 201 |
+| Média móvel mínima / máxima em regime | 123,1 / 156,9 |
+| Leituras em regime | 470 |
+| Erros do ADC | 0 |
+
+Na partida, a média móvel cruzou 350 RAW aos 89 ms, com 506,6 RAW, e voltou abaixo do limiar aos 159 ms. Não houve novo cruzamento depois do transitório. Esse resultado confirmou a necessidade de separar partida e regime ao avaliar uma possível sobrecarga.
+
+### Carga mecânica controlada
+
+Para variar o esforço mantendo o PWM, foi montado um mecanismo de levantamento de pesos com o motor, sua redução e o mandril. Antes de padronizar o filtro e a aquisição, foram obtidas referências exploratórias:
+
+| Carga aproximada | Corrente da bateria |
+|---:|---:|
+| Sem carga | 0,53–0,65 A |
+| 255 g | 0,64 A |
+| 495 g | 0,76 A |
+| 695 g | 0,81 A |
+| 1065 g | 0,95 A |
+
+Como as condições ainda não estavam completamente controladas, essa série mostra uma tendência, mas não constitui calibração.
+
+Com o procedimento já padronizado — 30% de PWM, 255 g, filtro de 2,2 µF e 5 s de aquisição — foram feitas três repetições:
+
+| Grandeza | Ensaio 1 | Ensaio 2 | Ensaio 3 |
+|---|---:|---:|---:|
+| Corrente da bateria | 0,61 A | 0,61 A | 0,61 A |
+| RAW médio geral | 182,2 | 158,5 | 178,9 |
+| RAW médio em regime | 174,7 | 148,6 | 171,1 |
+| RAW mínimo | 112 | 0 | 0 |
+| RAW máximo | 238 | 221 | 212 |
+| Média móvel mínima | 141,3 | 0,0 | 0,0 |
+| Média móvel máxima | 192,2 | 199,9 | 194,0 |
+| Erros do ADC | 0 | 0 | 0 |
+
+A média dos três valores em regime foi 164,8 RAW. Em relação à referência sem carga, a corrente subiu de 0,51 A para 0,61 A (19,6%) e o RAW médio de 133,3 para 164,8 (23,6%). Considerando somente o primeiro ensaio, o aumento de RAW foi 31,1%. R_IS respondeu ao esforço, mas a dispersão entre repetições impede tratá-lo como medição estável sem investigação adicional.
+
+#### Sequências de zero
+
+Nos ensaios 2 e 3, tanto o RAW mínimo quanto a menor média móvel foram zero. Como a janela móvel contém dez amostras, uma média nula exige dez leituras consecutivas iguais a zero. O motor, entretanto, levantou os 255 g continuamente, sem hesitação perceptível, e a API não informou erros.
+
+A causa permanece desconhecida. Entre as hipóteses estão estados de condução ou recirculação da BTS7960, falha de aquisição, intermitência elétrica e comportamento específico do módulo comercial. Não há evidência para atribuir os zeros definitivamente ao PWM. Foi proposta uma versão diagnóstica para contar amostras nulas e a maior sequência consecutiva, mas ainda não há resultados que validem essa abordagem.
+
+### Uso exploratório como furadeira a 100%
+
+O motor foi temporariamente usado, com sua função original, para perfurar madeira. O PWM foi mantido em 100% e, apenas nesse ensaio, o *timeout* foi elevado de 5000 ms para 500000 ms. O multímetro indicou cerca de 2,2 A em rotação livre e 2,4 A durante a perfuração.
+
+Trecho relevante do registro:
+
+```text
+[TESTE] Iniciando motor a 100.0%
+[ESTADO] OFF -> RUNNING
+[LIMIAR] t=3759 ms | media=473.7
+[ALERTA SUSTENTADO] t=3959 ms | media=2180.8
+[NORMAL] t=106929 ms
+```
+
+O primeiro cruzamento pode ter coincidido com o início da perfuração, mas não houve marcação temporal independente. O alerta sustentado veio 200 ms depois, conforme configurado, e o retorno abaixo do limiar ocorreu por volta de 106,9 s. Esse intervalo não prova sobrecarga mecânica contínua. A pequena variação indicada pelo multímetro, diante da grande variação de RAW, reforça que as grandezas não são diretamente proporcionais; também não se pode descartar a função de diagnóstico de falhas de R_IS.
+
+### Referência sem carga a 100%
+
+Para separar o efeito do *duty* daquele da perfuração, foi feito um ensaio controlado de 5 s, a 100% e sem carga mecânica relevante:
+
+| Grandeza | Resultado |
+|---|---:|
+| Corrente da bateria | 2,23 A |
+| RAW médio geral / em regime | 994,6 / 934,9 |
+| RAW mínimo / máximo em regime | 855 / 1327 |
+| Média móvel mínima / máxima em regime | 894,6 / 1576,9 |
+| Leituras totais / em regime | 501 / 470 |
+| Erros do ADC | 0 |
+
+Na partida, o limiar foi cruzado aos 89 ms, com média de 1509,0 RAW; aos 299 ms, o alerta sustentado registrou 1644,7 RAW. O mínimo de 855 mostra que não houve leitura nula na janela de regime. A máxima média móvel após 300 ms pode ainda incluir amostras próximas da partida, pois a janela contém valores anteriores ao instante em que é avaliada.
+
+O alerta apareceu mesmo sem carga porque 350 RAW fica muito abaixo do nível normal observado a 100%. Portanto, um único limiar RAW não distingue sobrecarga em toda a faixa de PWM.
+
+### Resultado desta fase
+
+Os testes mostraram que R_IS reage à carga, mas também varia fortemente com o *duty* e apresentou sequências nulas ainda sem explicação. A aquisição a cada 10 ms, a média de dez amostras, a persistência de 200 ms e o filtro RC de 13,1 ms ainda introduzem resposta temporal que pode ser excessiva para eventos rápidos. Esses tempos não devem ser somados como se representassem uma latência medida; a resposta total precisa de caracterização própria.
+
+A máquina `OFF/RUNNING/FAULT`, o desligamento lógico e o bloqueio de religamento funcionaram com falhas simuladas. A entrada em `FAULT` comandada pelo ADC, porém, não foi ativada nem validada. R_IS, no estado atual, não demonstrou confiabilidade para ser a proteção primária, e a corrente de *stall* continua desconhecida.
+
+### Decisão por um sensor externo
+
+Foi decidida a compra de um módulo ACS712 de 30 A, considerando disponibilidade, prazo, custo e integração simples. A compra não significa que o sensor já tenha sido recebido, instalado ou validado.
+
+| Característica nominal do ACS712-30A | Valor |
+|---|---:|
+| Princípio | Hall, bidirecional |
+| Faixa | ±30 A |
+| Alimentação | 5 V |
+| Saída sem corrente | VCC/2, aproximadamente 2,5 V |
+| Sensibilidade | 66 mV/A |
+| Largura de banda do CI | Até 80 kHz |
+
+O desempenho dependerá do módulo adquirido, inclusive bornes, trilhas, filtro e capacidade real de condução. A saída pode exceder a faixa do ADC do ESP32 e deverá ser condicionada antes da conexão. A faixa de ±30 A também precisará ser confrontada com a partida e com a corrente de travamento ainda desconhecida do motor definitivo.
+
+Quando o módulo estiver disponível, a sequência prevista é conferir sua pinagem e alimentação, calibrar o *offset* sem corrente, adequar a saída ao ADC e instalá-lo em série com um condutor do motor. Depois, suas leituras serão comparadas com o multímetro e R_IS nas condições já ensaiadas; também serão avaliados o ruído sob PWM e a resposta temporal. Só então poderão ser definidos limites, integrado o disparo à máquina de estados e validado o desligamento em situações controladas. A proteção física deve permanecer independente do firmware.
+
+## Estado consolidado em 19 de outubro
+
+Além do acionamento e da caracterização inicial concluídos até 7 de outubro, esta fase entregou o filtro RC, a máquina de estados, o desligamento lógico com bloqueio, medições sob diferentes PWM e cargas e uma avaliação das limitações de R_IS.
+
+Ainda precisam ser realizados:
+
+- medição calibrada da corrente real do motor, inclusive partida e *stall*;
+- investigação das sequências de RAW igual a zero;
+- caracterização do tempo total de resposta da proteção;
+- determinação de limites seguros para motor, ponte e alimentação;
+- recebimento, inspeção, condicionamento e calibração do ACS712;
+- integração do desligamento automático por corrente;
+- ensaios térmicos e testes seguros de robustez sob carga.
+
 ## Arquivos de firmware associados
 
 | Arquivo | Papel na evolução | Estado observado no repositório |
@@ -325,7 +521,7 @@ Esses resultados caracterizam a bancada e o comportamento de R_IS; eles ainda n�
 | [`src/02_captura_transitorio_ris.c`](src/02_captura_transitorio_ris.c) | Revelar as primeiras 500 amostras e resumir a janela completa por blocos | Registro intermediário; requer revisão antes de compilar |
 | [`src/03_detector_pico_ris_otimizado.c`](src/03_detector_pico_ris_otimizado.c) | Detectar o máximo global sem armazenar todas as amostras | Implementação que melhor representa o procedimento final |
 
-Os cabeçalhos dos arquivos registram ESP-IDF 6.0.2. Não há, junto deles, um projeto ESP-IDF completo, configuração de compilação ou logs brutos. Foi possível inspecionar estaticamente a implementação, mas não recompilar o firmware nem reprocessar os nove ensaios.
+Os cabeçalhos dos arquivos registram ESP-IDF 6.0.2. Não há, junto deles, um projeto ESP-IDF completo, configuração de compilação ou logs brutos. Também não foi localizado em `src/` o firmware mais recente da máquina de estados e do filtro por média móvel. Assim, foi possível inspecionar estaticamente as três versões anteriores, mas não recompilar o firmware, reprocessar os ensaios nem conferir no código a implementação posterior a 7 de outubro.
 
 ## Revisões de interpretação aplicadas ao histórico
 
@@ -345,3 +541,4 @@ Os cabeçalhos dos arquivos registram ESP-IDF 6.0.2. Não há, junto deles, um p
 | 1.1 | 07/10/2026 | Inclusão dos ensaios com o ESP32 DevKit V1, medições de R_IS, integração com o ADC e capturas transitórias. | Marcos Castilhos |  |
 | 1.2 | 07/10/2026 | Inclusão e organização das referências aos códigos-fonte usados nas diferentes etapas dos testes. | Marcos Castilhos |  |
 | 2.0 | 07/10/2026 | Reorganização do conteúdo como narrativa experimental, preservando medições, cronologia, limitações e revisões técnicas. | Marcos Castilhos |  |
+| 2.1 | 19/10/2026 | Inclusão do filtro RC, máquina de estados, ensaios sob carga, limitações de R_IS e decisão de adquirir o ACS712-30A. | Marcos Castilhos |  |
