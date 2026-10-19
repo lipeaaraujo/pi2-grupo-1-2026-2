@@ -32,7 +32,7 @@ nav:
   - Entrega - PC2:   
     - 1. Modelagem:
       - A. Estrutura: 
-        - Posicionamento dos Sensores: pc2/posicionamento-sensores.md
+        - Posição de Sensores: pc2/posicionamento-sensores.md
       - C. Software: pc2/relatorio-codigo-desenvolvido.md
     - 2. Testes:      
         - Componentes:
