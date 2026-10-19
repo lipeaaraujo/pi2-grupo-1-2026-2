@@ -6,6 +6,20 @@
 
 **Objetivo:** validar o acionamento do motor, caracterizar seu consumo e avaliar uma proteção contra sobrecorrente a partir de R_IS e de um sensor externo.
 
+O vídeo a seguir apresenta um teste de carga realizado no dia 16/10/2026, com os resultados descritos a seguir. 
+
+<iframe 
+  width="560" 
+  height="315" 
+  src="https://youtube.com/embed/orDieEtjdjA" 
+  title="YouTube video player" 
+  frameborder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+  allowfullscreen>
+</iframe>
+
+
+
 ## Contexto dos ensaios
 
 O sistema de tração precisa acionar um motor DC com correntes e transitórios maiores do que o ESP32 pode fornecer ou medir diretamente. A BTS7960 cumpre a função de estágio de potência: recebe comandos PWM do microcontrolador e comuta a alimentação de 12 V do motor. Além de verificar se esse acionamento funcionava, os ensaios buscaram responder três perguntas:
@@ -542,3 +556,4 @@ Os cabeçalhos dos arquivos registram ESP-IDF 6.0.2. Não há, junto deles, um p
 | 1.2 | 07/10/2026 | Inclusão e organização das referências aos códigos-fonte usados nas diferentes etapas dos testes. | Marcos Castilhos |  |
 | 2.0 | 07/10/2026 | Reorganização do conteúdo como narrativa experimental, preservando medições, cronologia, limitações e revisões técnicas. | Marcos Castilhos |  |
 | 2.1 | 19/10/2026 | Inclusão do filtro RC, máquina de estados, ensaios sob carga, limitações de R_IS e decisão de adquirir o ACS712-30A. | Marcos Castilhos |  |
+| 2.2 | 19/10/2026 | Adição de Vídeo de teste de carga | [Rodrigo Orlandi](https://gitlab.com/orlandirodrigo) |  |
