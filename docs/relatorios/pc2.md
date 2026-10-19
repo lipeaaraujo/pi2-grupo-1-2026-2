@@ -94,9 +94,9 @@ toc_depth: 5
 
 8. [Apêndice 04 – Autoavaliação dos integrantes](#append-04)
 
-	1. [PC1](#autoavaliacao-pc1)
+	1. [PC-1](#autoavaliacao-pc-1)
 
-	2. [PC2](#autoavaliacao-pc2)
+	2. [PC-2](#autoavaliacao-pc-2)
 
 09. [Referências Bibliográficas](#referencias-bibliograficas)
 
@@ -353,7 +353,7 @@ Esse fluxo pode ser descrito em cinco etapas, que correspondem diretamente aos s
 4. **Atuação mecânica**: os motores - extraídos de parafusadeiras comerciais de 12V - entregam torque à transmissão por engrenagens e corrente, que multiplica a rotação priorizando velocidade angular na roda, conforme a estratégia de combate adotada pelo grupo.  
 5. **Resultado físico**:  a força é finalmente transferida ao piso pelas rodas, limitadas pelo atrito pneu-solo, e sustentada pelo chassi de dois níveis (locomoção no nível inferior, eletrônica no nível superior) e pela rampa frontal, que juntos definem a capacidade real de empurrar o adversário.
 
-Essa arquitetura reflete diretamente os requisitos levantados na etapa de problematização: o limite de massa de 3,0 kg e a proibição de comunicação sem fio (regra de autonomia total) exigem que todo o processamento e a energia estejam embarcados e otimizados; o critério de derrota ao cair do tablado torna a etapa de percepção tão crítica quanto a de potência; e a exigência de demonstração de funcionamento integrado (PC2) reforça a necessidade de que os subsistemas sejam projetados desde o início para se comunicarem por interfaces bem definidas: elétricas (barramentos de tensão), mecânicas (encaixe motor-transmissão-roda) e lógicas (pinagem do ESP32) em vez de como blocos isolados que serão "encaixados" apenas no fim do projeto.
+Essa arquitetura reflete diretamente os requisitos levantados na etapa de problematização: o limite de massa de 3,0 kg e a proibição de comunicação sem fio (regra de autonomia total) exigem que todo o processamento e a energia estejam embarcados e otimizados; o critério de derrota ao cair do tablado torna a etapa de percepção tão crítica quanto a de potência; e a exigência de demonstração de funcionamento integrado (PC-2) reforça a necessidade de que os subsistemas sejam projetados desde o início para se comunicarem por interfaces bem definidas: elétricas (barramentos de tensão), mecânicas (encaixe motor-transmissão-roda) e lógicas (pinagem do ESP32) em vez de como blocos isolados que serão "encaixados" apenas no fim do projeto.
 
 A integração entre áreas fica evidente no isolamento físico do chassi (mecânica separando calor e vibração da eletrônica) e no isolamento elétrico da fonte de energia (eletroenergia protegendo o processamento lógico), ambos concebidos em conjunto com a lógica de controle do software de modo que nenhum subsistema foi dimensionado de forma isolada das exigências dos demais.
 
@@ -392,6 +392,7 @@ Fonte: Elaborado pelos autores em 18/10/2026.
 Para a definição do subsistema de motor, o ponto de partida não foi buscar o motor "mais potente" disponível, e sim entender qual exigência real o combate impõe sobre o motor e dimensionar a escolha em cima disso, evitando tanto o sobredimensionamento desnecessário quanto o risco de um motor subdimensionado.
 
 <br>
+
 ##### **Análise com base na observação de lutas de robôs da mesma categoria**
 
 Em uma luta de sumô de robôs, a capacidade de empurrar o adversário não é limitada pelo torque que o motor consegue produzir, mas sim pelo atrito entre o pneu e o piso do dohyo. Por mais torque que um motor entregue, a partir do momento em que a força nas rodas ultrapassa o limite de aderência, a roda simplesmente patina e nenhuma força adicional é transferida ao chão. Esse limite pode ser calculado a partir da segunda lei de Newton aplicada ao contato roda-piso:
@@ -399,11 +400,13 @@ Em uma luta de sumô de robôs, a capacidade de empurrar o adversário não é l
 Considerando a massa do robô no limite regulamentar (3,0 kg, conforme especificação do desafio) e um coeficiente de atrito estimado de μ ≈ 0,8 entre o pneu de silicone e o piso do dohyo, a força normal é $N = m·g = 3,0 × 9,81 ≈ 29,4 N$, e a força máxima de tração antes de patinar é $F = μ·N ≈ 23,5 N$. Com rodas de 60 mm de diâmetro (raio de 0,03 m), isso corresponde a um torque total necessário de aproximadamente 0,71 N·m distribuído entre as rodas — ou cerca de 0,35 N·m por motor, considerando uma configuração skid-steer com dois motores, cada um acionando as rodas de um lado.
 
 <br>
+
 ##### **Por que o motor escolhido atende e sobra torque**
 
 O motor selecionado, extraído de uma parafusadeira/furadeira The Black Tools TB12A (12 V, bateria Li-ion 1,3 Ah), entrega torque máximo de 19 N·m mesmo sem qualquer redução adicional. Comparado aos 0,35 N·m necessários por motor, isso representa uma margem de aproximadamente 54 vezes o mínimo exigido pela física do contato roda-piso. Essa folga não é desperdício: ela existe porque o motor já vem de fábrica com uma caixa de redução planetária embutida, característica típica de motores de parafusadeira, que os torna uma opção de baixo custo (aproximadamente R$65 por unidade) para obter alto torque sem a necessidade de projetar ou adquirir separadamente um redutor.
 
 <br>
+
 ##### **Convertendo o excesso de torque em velocidade**
 
 Como o requisito mínimo de torque é amplamente atendido, o excedente disponível pode ser deliberadamente "trocado" por velocidade angular na etapa de definição da transmissão (engrenagens e corrente), configurando uma relação de overdrive em vez de uma redução. Essa decisão é sustentada por uma análise histórica de competições de sumô de robôs realizada previamente pelo grupo, na qual se observou que os robôs vencedores tendiam a utilizar motores com maior velocidade de rotação, garantindo resposta mais rápida no combate, enquanto a baixa velocidade figurou entre os motivos mais frequentes de derrota. Dessa forma, a escolha do motor não apenas satisfaz o requisito de tração, como também deixa margem estrutural para priorizar agilidade, um fator identificado como mais decisivo para o desempenho competitivo do que força bruta isolada.
@@ -412,6 +415,7 @@ Como o requisito mínimo de torque é amplamente atendido, o excedente disponív
 
 
 <br>
+
 ##### **Chassi**
 
    
@@ -425,6 +429,7 @@ A ventilação também foi considerada desde a concepção do chassi. Para isso,
 Durante o desenvolvimento do CAD preliminar, estão previstas novas modificações no chassi, incluindo a redução de sua altura, a otimização da disposição e quantidade dos furos de ventilação e alterações na geometria da região frontal, de modo a facilitar o processo de fabricação.
 
 <br>
+
 ##### **Rampa**
 
 A rampa frontal foi projetada buscando manter a menor distância possível em relação ao piso do dohyo. Para isso, foi adotado um ângulo de aproximadamente 15° e uma espessura de 1,5 mm.
@@ -440,7 +445,8 @@ Fonte: Elaborado pelos autores em 26/08/2026.
 ///
 
 
-<br>      
+<br>  
+
 ##### **Estratégia de Combate**
 
 A estratégia de combate adotada parte do conceito convencional de robôs de sumô, priorizando o contato frontal e a capacidade de empurrar o adversário para fora do dohyo. Entretanto, foram previstas algumas adaptações na configuração tradicional, principalmente relacionadas às dimensões, ao centro de gravidade e ao sistema de tração.
@@ -492,7 +498,7 @@ Fonte: Autores
 
 ### 3.2 Repositórios  {#repositorios}
 
-Os repositórios do projeto podem ser encontrados em: [https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01](https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01). Até o ponto de controle 2 (PC2), só foi utilizado um único repositório (*Software*).
+Os repositórios do projeto podem ser encontrados em: [https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01](https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01). Até o ponto de controle 2 (PC-2), só foi utilizado um único repositório (*Software*).
 
 ### 3.3 EAP (Estrutura Analítica de Projeto) Geral do Projeto  {#eap}
 
@@ -709,7 +715,7 @@ Fonte: Autores
 | Total | R$1,838.52 |
 | Total por pessoa (25 pessoas) | R$73.54 |
 /// caption | <
-**Tabela 7** — Custos obitidos até o PC2
+**Tabela 7** — Custos obitidos até o PC-2
 ///
 /// caption 
 Fonte: Autores
@@ -737,6 +743,85 @@ Fonte: Autores
 #### 3.6.3 Plano de restituição {#restituicao}
 
 [Seção em desenvolvimento. Estará completa para o PC3]
+
+Após a entrega final do projeto, e externamente ao escopo da disciplina, daremos início a fase de restituição de custo, onde o robô será desmontado, e os componentes do robô e materiais não utilizados serão vendidos, o valor obtido sendo distribuido aos integrantes.
+
+<br>
+
+##### **Componentes íntegros**
+
+Componentes como a ESP-32, bateria, motores, rolamentos não usados, engrenagens, ponte-H, sensores e componentes eletrônicos são de alta demanda aos cursos de engenharia. Tornando possível a venda à integrantes da equipe, colegas, ou professores.
+
+Há também a possibilidade de remontar as furadeiras e vendê-las à terceiros, com pequeno desconto.
+
+<br>
+
+##### **Componentes danificados**
+
+A viabilidade de recuperação de custo de componentes danificados, **mas não destruidos**, deve ser feita caso a caso. 
+
+Até o PC-2, não foram observados danos à componentes.
+
+<br>
+
+##### **Componentes modificados ou feitos sob medida**
+
+As rodas finais, chassi, rampa e capa são específicos ao projeto do robô e, por isso, alunos de PI2 de próximos semestres são o público com maior chance de ter interesse em comprá-los.
+
+<br>
+
+##### **Matéria prima**
+
+Essa categoria refere-se a material não processado. Até o PC-2, somente o poliacetal utilizado para a fabricação das rodas foi identificado como matéria prima.
+
+Cerca de 75% do tarugo de poliacetal comprado não será utilizado, sendo um claro alvo à revenda. Porém por ser um material que precisa ser usinado para uso, e com dimensões específicas, encontrar um comprador pode se provar difícil.
+
+
+<br>
+
+##### **Perdas irrecuperáveis**
+
+Valores de frete e componentes destruídos devem ser considerados como irrecuperáveis. 
+
+|Nome | Valor  |
+|--------|--------|
+| Fretes | R$44,76|
+| Ponte-H| R$42,22|
+| Total  | R$86,98|
+/// caption | <
+**Tabela NUM** — Perdas irrecuperáveis
+///
+/// caption
+Fonte: Autores
+///
+
+<br>
+
+##### **Estimativas de restituição**
+
+Utilizando valores aproximados e atribuindo um percentual de restituição para cada categoria, obtemos os cenários a seguir
+
+**Cenário pessimista**
+
+Assumindo que somente são recuperados 60% do valor dos componentes integros, temos:
+
+$$C_{\text{íntegros}} \cdot 0.6 \Rightarrow \text{R\$}1300,00 \times 0.6 = \text{R\$}780,00$$
+
+**Cenário médio**
+
+Assumindo que são recuperados 70% do valor dos componentes integros, 50% da matéria prima e 40% dos componentes modificados temos:
+
+$$C_{\text{íntegros}} \cdot 0.7 + C_{\text{matéria\_prima}} \cdot 0.5 + C_{\text{modificados}} \cdot 0.4$$
+
+$$\Rightarrow \text{R\$} 1300,00 \times 0.7 + \text{R\$}80,00 \times 0.5 + \text{R\$}340 \times 0.4 = \text{R\$}1086,00$$
+
+**Cenário Otimista**
+
+Assumindo que são recuperados 80% do valor dos componentes integros, 50% da matéria prima e 100% dos componentes modificados temos:
+
+$$C_{\text{íntegros}} \cdot 0.8 + C_{\text{matéria\_prima}} \cdot 0.5 + C_{\text{modificados}} \cdot 1.0$$
+
+$$\Rightarrow \text{R\$} 1300,00 \times 0.8 + \text{R\$}80,00 \times 0.5 + \text{R\$}340 \times 1 = \text{R\$}1420,00$$
 
 ## 4. Projeto e construção de subsistemas da solução proposta  {#projeto-e-construcao}
 
@@ -850,14 +935,14 @@ Fonte: Autores
 
 ## 8. Apêndice 04 – Autoavaliação dos integrantes  {#append-04}
 
-### 8.1 PC1 {#autoavaliacao-pc1}
+### 8.1 PC-1 {#autoavaliacao-pc-1}
 
-Durante o PC1, não foi coletada a autoavaliação dos integrantes a tempo da entrega do relatório. Porém, a tabela a seguir, junta as contribuições individuais. Nenhum dos líderes fez queixa sobre os integrantes
+Durante o PC-1, não foi coletada a autoavaliação dos integrantes a tempo da entrega do relatório. Porém, a tabela a seguir, junta as contribuições individuais. Nenhum dos líderes fez queixa sobre os integrantes
 
 | Integrante | Contribuições |
 | :---: | ----- |
-| Rodrigo | Guiar reuniões e acompanhamento de membros; Priorização de requisitos; Riscos (Categorização); Resolução de dúvidas de membros; Elaborar relatório de entrega PC1; Gerenciamento do WhatApp;  Comunicação entre equipes; Alinhamentos na concepção do robô; |
-| Laís | Gestão de tesouraria, gastos, vaquinha; Revisão, correção e verificação cruzada de artefatos; Acompanhamento de membros Gerenciamento do WhatApp, Gitlab, GitPages; Elicitação de requisitos; Riscos (Categorização); Elaborar relatório de entrega PC1 |
+| Rodrigo | Guiar reuniões e acompanhamento de membros; Priorização de requisitos; Riscos (Categorização); Resolução de dúvidas de membros; Elaborar relatório de entrega PC-1; Gerenciamento do WhatApp;  Comunicação entre equipes; Alinhamentos na concepção do robô; |
+| Laís | Gestão de tesouraria, gastos, vaquinha; Revisão, correção e verificação cruzada de artefatos; Acompanhamento de membros Gerenciamento do WhatApp, Gitlab, GitPages; Elicitação de requisitos; Riscos (Categorização); Elaborar relatório de entrega PC-1 |
 | Samuel | Liderança de Estruturas; Decisões executivas na concepção do robô; Definição de componentes; Elicitação de requisitos Priorização de requisitos; Riscos (Categorização); |
 | Davi | Liderança de Software; Divisão de tarefas, definição de prazos; Elicitação de requisitos; Elaboração de diagrama de estados; MD para diagrama; Cronograma |
 | Ian | Liderança de Eletroenergia; Definição de componentes e Orçamento; Diagrama unifilar Elicitação de requisitos |
@@ -882,13 +967,13 @@ Durante o PC1, não foi coletada a autoavaliação dos integrantes a tempo da en
 | Julio | Diagrama de Sequência; MD para diagrama |
 | André | Elicitação de requisitos; EAP; MD para EAP; MD para análise de documentos e tarefas |
 /// caption | <
-**Tabela NUM** — Contribuições ao PC1, por integrante
+**Tabela NUM** — Contribuições ao PC-1, por integrante
 ///
 /// caption
 Fonte: Autores
 ///
 
-### 8.2 PC2 {#autoavaliacao-pc2}
+### 8.2 PC-2 {#autoavaliacao-pc-2}
 
 Foram coletadas as autoavaliações e contribuições individuais - Como declaradas pelos próprios integrantes - por meio de formulário Google Forms. As submissões podem ser acessadas diretamente por [planilha Google Sheets](https://docs.google.com/spreadsheets/d/1DYCvJ67zLzvFla4HZBZ0Hp2c1kDefZV8IMOolO_wrCo/edit?resourcekey=&gid=1986634348#gid=1986634348), ou por meio da tabela a seguir.
 
@@ -901,12 +986,12 @@ Foram coletadas as autoavaliações e contribuições individuais - Como declara
 |Igor Justino                     | 8     | Colaborei na criação de um curso de Markdown para a equipe de estrutura e ajudei a esclarecer dúvidas durante a produção da documentação. Na parte de software, trabalhei na lógica de reposicionamento do robô, implementei e documentei seus testes automatizados e validei a execução no QEMU. |
 |Maria Eduarda Barbosa Santos     | 10    | Desenvolvi em dupla a pesquisa, os códigos da abstração do drive escolhido e os testes dele, além de correções no git pages. |
 |Diego Carlito Rodrigues de Souza | 9     | 1. Capacitação de Markdown e Git para os membros da equipe de Estrutura e Hardware; 2. Auxílio no desenvolvimento do código do driver da ponte H. Contribuí na revisão do código e na criação de testes unitários. |
-|Brunna Louise Martins Rocha      | 8     | No PC2, participei das discussões e das reuniões a respeito do projeto; pesquisei as especificações técnicas e bibliotecas / drivers para o multiplexador escolhido; e desenvolvi o código do driver da ponte h. |
+|Brunna Louise Martins Rocha      | 8     | No PC-2, participei das discussões e das reuniões a respeito do projeto; pesquisei as especificações técnicas e bibliotecas / drivers para o multiplexador escolhido; e desenvolvi o código do driver da ponte h. |
 |PEDRO CABECEIRA DE FREITAS       | 8     | Ajudei no desenvolvimento da interface dos sensores e na construção do estado de ataque do robô. |
 |Raphael Mendes da Silva          | 10    | Participei da organização da pesquisa dos componentes e seus drivers. Realizei a pesquisa do driver do sensor de distância, compreendendo o datasheet e o código do driver e aplicando-os numa abstração mais simples para devs sem conhecimento de embarcados. Realizei testes práticos do sensor conectado a uma ESP, testando a abstração na prática e realizando o ajuste fino dos parâmetros. Também participei da integração da abstração ao código central. Por fim, realizei a revisão e correção de algumas seções do Pages, principalmente referente aos componentes eletrônicos e drivers e seus respectivos testes, e busquei a regularização do registro das informações de estrutura. Todas essas ações foram realizadas junto da Maria Eduarda Barbosa Santos. Sem ela, não conseguiria fazer tudo isso. |
 |Katharyna Lisboa                 | 10    | Todas possíveis |
 /// caption | <
-**Tabela NUM** — Autoavaliação e contribuições ao PC2, por integrante
+**Tabela NUM** — Autoavaliação e contribuições ao PC-2, por integrante
 ///
 /// caption
 Fonte: Autores
