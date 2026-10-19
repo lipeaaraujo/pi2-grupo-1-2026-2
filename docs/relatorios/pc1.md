@@ -1,5 +1,5 @@
 ---
-title: Relatório - PC 1
+title: Relatório - PC1
 ---
 
 # Relatório - Ponto de Controle 1
