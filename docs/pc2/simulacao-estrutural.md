@@ -2,17 +2,19 @@
 
 ## Resumo
 
-Com 150 N empurrando o fio da rampa, as hastes L chegam a 93,8 MPa (coeficiente de segurança \~2,9 em 6061-T6), as dobradiças a 38,6 MPa (\~7,1) e as chapas a 17,6 MPa (\~15). O pico geral de 257 MPa (coeficiente 1,07) e a descida de 9 mm do fio aparecem na rampa porque o modelo ainda não tem piso, então a rampa trabalha como uma viga em balanço. Só com o peso dos componentes, os furos dos eixos se movem menos de 0,002 mm.
+Com 150 N empurrando o fio da rampa, as hastes L chegam a 93,8 MPa (coeficiente de segurança ~2,9 em 6061-T6), as dobradiças a 38,6 MPa (~7,1) e as chapas a 17,6 MPa (~15). O pico geral de 257 MPa (coeficiente 1,07) e a descida de 9 mm do fio aparecem na rampa porque o modelo ainda não tem piso, então a rampa trabalha como uma viga em balanço. Só com o peso dos componentes, os furos dos eixos se movem menos de 0,002 mm.
 
 | Caso | Hastes L | Dobradiças | Chapas | Rampa (pico) | Fio da rampa |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| Só pesos | \< 0,9 MPa | \< 0,9 MPa | \< 0,9 MPa | 0,9 MPa | 0,03 mm para baixo |
-| 30 N no fio (150 N ÷ 5\) | \~19 MPa | \~8 MPa | \~3,5 MPa | \~51 MPa | \~1,8 mm para baixo |
+| Só pesos | < 0,9 MPa | < 0,9 MPa | < 0,9 MPa | 0,9 MPa | 0,03 mm para baixo |
+| 30 N no fio (150 N ÷ 5) | ~19 MPa | ~8 MPa | ~3,5 MPa | ~51 MPa | ~1,8 mm para baixo |
 | 150 N no fio | 93,8 MPa | 38,6 MPa | 17,6 MPa | 257 MPa | 9,0 mm para baixo |
+
+
 
 &nbsp;
 
-Coeficiente de segurança \= 276 MPa / tensão equivalente máxima (escoamento do 6061-T6).
+Coeficiente de segurança = 276 MPa / tensão equivalente máxima (escoamento do 6061-T6).
 
 ## Modelo
 
@@ -24,8 +26,8 @@ O projeto foi montado no Ansys Mechanical 2026 R1 (licença estudantil)
 | :---- | :---- |
 | Corpos | 9 cascas: chassi, lateral esquerda e direita, capa, rampa, 2 hastes L, 2 dobradiças |
 | Espessuras | Chassi, laterais e capa 3,0 mm; hastes 3,175 mm; rampa 1,5 mm; dobradiças 1,0 mm |
-| Material | Alumínio 6061-T6: E \= 68,9 GPa, ν \= 0,33, ρ \= 2700 kg/m³, Sy \= 276 MPa, Su \= 310 MPa |
-| Contatos | 37 colados (Bonded), tolerância de 3 mm, Face/Edge e Edge/Edge ligados, Shell Thickness Effect \= Yes |
+| Material | Alumínio 6061-T6: E = 68,9 GPa, ν = 0,33, ρ = 2700 kg/m³, Sy = 276 MPa, Su = 310 MPa |
+| Contatos | 37 colados (Bonded), tolerância de 3 mm, Face/Edge e Edge/Edge ligados, Shell Thickness Effect = Yes |
 | Malha | Elementos de 3 mm, 19.545 nós e 18.575 elementos (limite estudantil: 128 mil) |
 | Análise | Estática linear, Large Deflection desligado, 2 load steps |
 
@@ -52,7 +54,7 @@ O apoio é um Fixed Support nas 12 bordas dos recortes dos eixos no chassi, porq
 
 &nbsp;
 
-Como a análise é linear, o caso de 30 N é o step 2 dividido por 5\.
+Como a análise é linear, o caso de 30 N é o step 2 dividido por 5.
 
 ![Força no fio da rampa](imagens_pc2/imagens/05_forca_fio.png)
 
@@ -60,7 +62,7 @@ Como a análise é linear, o caso de 30 N é o step 2 dividido por 5\.
 
 **Conferência pelas reações no apoio:** no step 1 o apoio segura 41,4 N na vertical (os dois pesos de 15 N mais o peso da estrutura). No step 2 segura 149,9 N na horizontal, dos 150 N aplicados, e 43,1 N na vertical.
 
-## Resultados com os pesos (step 1\)
+## Resultados com os pesos (step 1)
 
 A deformação máxima é de 0,04 mm, na rampa. A tensão máxima é de 0,9 MPa. Os furos dos eixos praticamente não se movem, então o peso não desalinha corrente nem engrenagens.
 
@@ -68,7 +70,7 @@ A deformação máxima é de 0,04 mm, na rampa. A tensão máxima é de 0,9 MPa.
 
 ![Tensão equivalente com os pesos](imagens_pc2/imagens/11_tensao_pesos.png)
 
-## Resultados com 150 N no fio (step 2\)
+## Resultados com 150 N no fio (step 2)
 
 ### Deformação
 
@@ -114,7 +116,7 @@ O mínimo é 1,07, no mesmo ponto do pico da rampa.
 
 Os deslocamentos convergiram, mas os picos de tensão não. Entre as malhas de 3 mm e de 2 mm, o fio da rampa muda só 2,1%. Já os picos de tensão continuam subindo, porque ficam em pontos singulares: bordas de contato colado e cantos.
 
-Rodei o mesmo caso de 150 N com elementos de 6, 4, 3 e 2 mm, numa cópia do projeto ("Convergencia de malha.wbpj", em Downloads\\simulação casca). A rodada de 1,5 mm (73 mil nós) não chegou a resolver em lote, então a malha mais fina avaliada é a de 2 mm. Em todas, a reação horizontal no apoio fechou em 150 N.
+Rodei o mesmo caso de 150 N com elementos de 6, 4, 3 e 2 mm, numa cópia do projeto ("Convergencia de malha.wbpj", em Downloadssimulação casca). A rodada de 1,5 mm (73 mil nós) não chegou a resolver em lote, então a malha mais fina avaliada é a de 2 mm. Em todas, a reação horizontal no apoio fechou em 150 N.
 
 | Elemento | Nós | Pico na rampa | Hastes L | Dobradiças | Chapas | Fio da rampa | Deformação total |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -122,7 +124,7 @@ Rodei o mesmo caso de 150 N com elementos de 6, 4, 3 e 2 mm, numa cópia do proj
 | 4 mm | 11.509 | 231,2 MPa | 102,8 MPa | 47,3 MPa | 14,7 MPa | −9,08 mm | 10,62 mm |
 | 3 mm (relatório) | 19.548 | 257,2 MPa | 93,8 MPa | 38,7 MPa | 17,6 MPa | −9,00 mm | 10,53 mm |
 | 2 mm | 42.152 | 288,2 MPa | 100,1 MPa | 61,1 MPa | 25,8 MPa | −9,19 mm | 10,76 mm |
-| Variação 3 → 2 mm |  | \+12% | \+7% | \+58% | \+46% | \+2,1% | \+2,2% |
+| Variação 3 → 2 mm |  | +12% | +7% | +58% | +46% | +2,1% | +2,2% |
 
 &nbsp;
 
@@ -136,12 +138,12 @@ Rodei o mesmo caso de 150 N com elementos de 6, 4, 3 e 2 mm, numa cópia do proj
 
 ## Conclusões
 
-1. **Rampa:** o pico de 257 MPa (coeficiente 1,07) e a descida de 9 mm vêm da falta de piso no modelo. O próximo passo é apoiar a ponta da rampa com um Displacement de vertical \= 0 e horizontal livre (ou um apoio Compression Only) e rodar de novo. Também vale conferir se o pico é um ponto isolado numa aresta de contato, o que seria concentração numérica.  
-2. **Hastes L:** o coeficiente \~2,9 confirma a conta à mão (\~2,7 em 6061-T6). Em 6063-T5 (Sy \~145 MPa) ele cairia para \~1,5. Então a barra de 1/8" serve se for 6061-T6; se for 6063, é melhor usar 3/16".  
-3. **Chapas:** 17,6 MPa no pior caso (coeficiente \~15) e furos dos eixos se movendo menos de 0,002 mm. O peso não desalinha corrente nem engrenagens, e há sobra de material para aliviar peso.
+1. **Rampa:** o pico de 257 MPa (coeficiente 1,07) e a descida de 9 mm vêm da falta de piso no modelo. O próximo passo é apoiar a ponta da rampa com um Displacement de vertical = 0 e horizontal livre (ou um apoio Compression Only) e rodar de novo. Também vale conferir se o pico é um ponto isolado numa aresta de contato, o que seria concentração numérica.  
+2. **Hastes L:** o coeficiente ~2,9 confirma a conta à mão (~2,7 em 6061-T6). Em 6063-T5 (Sy ~145 MPa) ele cairia para ~1,5. Então a barra de 1/8" serve se for 6061-T6; se for 6063, é melhor usar 3/16".  
+3. **Chapas:** 17,6 MPa no pior caso (coeficiente ~15) e furos dos eixos se movendo menos de 0,002 mm. O peso não desalinha corrente nem engrenagens, e há sobra de material para aliviar peso.
 
 ## Histórico de Versões
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
-| 0.1 | 19/10/2026 | Elaboração  | [Samuel Campos](https://gitlab.com/samuelcamposrocha5) | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo)  |
+| 0.1 | 19/10/2026 | Elaboração  | [Samuel Campos](https://gitlab.com/samuelcamposrocha5) | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo), [Laís Soares](https://gitlab.com/Laisczt)  |
