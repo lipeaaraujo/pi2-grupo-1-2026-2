@@ -128,6 +128,7 @@ Fonte: Elaborado pelos autores (2026).
 
 ![Vista traseira 3](../assets/cad/img24.jpg){: .center}
 /// caption | <
+
 **Figura 7** — Detalhado 1: Vista isométrica traseira.
 ///
 /// caption
