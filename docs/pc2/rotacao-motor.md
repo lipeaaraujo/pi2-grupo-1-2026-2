@@ -4,7 +4,7 @@
 
 A rotação medida sobe em linha reta com a tensão, cerca de 67 rpm por volt, e chega a **714 rpm a 11 V**, com 2,10 A de corrente. O ajuste linear explica 99,96% dos pontos (R² = 0,9996), então o motor se comporta como esperado para um motor CC sem carga.
 
-O teste foi feito entre as áreas de Estrutura e Eletroenergia, no motor RS550 com caixa de redução planetária. Este documento traz só os valores que interessam à estrutura e à transmissão.
+O teste foi feito entre as áreas de Estruturas e Eletroenergia, no motor RS550 com caixa de redução planetária. Este documento traz só os valores que interessam à estrutura e à transmissão.
 
 ## Como foi o teste
 
