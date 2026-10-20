@@ -227,7 +227,6 @@ Fonte: Autores
     O material escolhido para a fabricação da roda foi o poliacetal, sendo necessário um tarugo de ao menos 130 milímetros. Porém a única opção comercial cabível encontrada foi de 500 milímetros.
 
 ### 3.4 Plano de restituição {#restituicao}
-[Seção em desenvolvimento. Estará completa para o PC3]
 
 Após a entrega final do projeto, e externamente ao escopo da disciplina, daremos início a fase de restituição de custo, onde o robô será desmontado, e os componentes do robô e materiais não utilizados serão vendidos, o valor obtido sendo distribuido aos integrantes.
 
