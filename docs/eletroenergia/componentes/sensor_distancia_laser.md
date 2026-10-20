@@ -104,7 +104,7 @@ int sensor_distancia_parar_leitura(sensor_distancia_t *sensores, unsigned int n)
 void sensor_distancia_liberar(sensor_distancia_t *sensores, unsigned int n)
 ```
 
-Os script completo dessas funções podem ser observadas em [Script_Driver_Sensor_Distancia](colocarcaminho).
+Os script completo dessas funções podem ser observadas em [Script_Driver_Sensor_Distancia](https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01/software/-/blob/feature/driver_sensor_borda/embarcado/components/drivers/vl53l1x/sensor_distancia.c?ref_type=heads).
 
 
 
