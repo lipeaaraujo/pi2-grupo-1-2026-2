@@ -2,7 +2,7 @@
 
 ## Visão geral
 
-Cada lado do robô tem um motor RS550 de 12 V com caixa de redução planetária, que gira uma roda diretamente e a outra roda do mesmo lado por uma corrente ASA 25. As engrenagens da corrente têm 16 dentes nos dois eixos, então a relação da corrente é 1:1 e as duas rodas de cada lado giram na mesma velocidade. O motor tem velocidade nominal de 19000 RPM, e com a redução da caixa planetária fica com 350 RPM
+Cada lado do robô tem um motor RS550 de 12 V com caixa de redução planetária, que gira uma roda diretamente e a outra roda do mesmo lado por uma corrente ASA 25. As engrenagens da corrente têm 16 dentes nos dois eixos, então a relação da corrente é 1:1 e as duas rodas de cada lado giram na mesma velocidade. O motor tem velocidade nominal de 19000 RPM, e com a redução da caixa planetária fica com 350 RPM.
 
 O robô tem tração nas 4 rodas e vira por diferença de velocidade entre os lados (skid steer). Os motores ficam cruzados: o do lado esquerdo aciona a roda traseira esquerda, e o do lado direito aciona a roda dianteira direita.
 
