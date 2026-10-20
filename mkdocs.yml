@@ -51,6 +51,7 @@ nav:
         - Testes de subsistemas:
           - Sensores Integrados: pc2/integracao_sensores.md
           - Ponte H e Motor: eletroenergia/testes/docs-testes-ponte-h.md
+          - Rotação do Motor: pc2/rotacao-motor.md
     - 3. Simulações: 
         - Simulação Estrutural: pc2/simulacao-estrutural.md
   - Entrega - PC1:
