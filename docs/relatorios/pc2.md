@@ -46,13 +46,15 @@ toc_depth: 5
 
 - [3. Atualizações da organização e do financeiro](#tap)
 
-    - [3.1 Repositórios](#repositorios)
+    - [3.1 Planeajmento de Montagem](#montagem)
 
-    - [3.2 Documentos de acompanhamento](#acompanhamento)
+    - [3.2 Repositórios](#repositorios)
 
-    - [3.3 Gastos](#gastos)
+    - [3.3 Documentos de acompanhamento](#acompanhamento)
 
-    - [3.4 Plano de restituição](#restituicao)
+    - [3.4 Gastos](#gastos)
+
+    - [3.5 Plano de restituição](#restituicao)
 
 - [4. Apêndice 01 – Desenhos técnicos](#append-01)
 
@@ -164,17 +166,29 @@ O estudo de posicionamento propõe cinco sensores VL53L1X: um frontal central, d
 A tampa necessita de aberturas diante dos sensores para não bloquear os feixes, e ainda falta confirmar se a visão lateral passa acima das rodas. A adoção dos dois sensores laterais permanece em discussão devido às alterações no chassi e ao orçamento; portanto, a proposta de cinco sensores não substitui a configuração de três ToF já usada na bancada e no firmware. Consulte [Posicionamento dos sensores](../pc2/posicionamento-sensores.md).
 
 ## 3. Atualizações da organização e do financeiro {#tap}
-### 3.1 Repositórios {#repositorios}
+
+### 3.1 Planejamento de Montagem {#montagem}
+
+A montagem estaria mais avançada se não fosse por alguns imprevistos que o grupo passou. Com uma data mais realista em mente, os seguintes dias estão servindo como referência para a montagem:
+
+1. **Dia 19/10**: Envio do DXF para fabricação da estrutura completa definitiva do robô incluindo rampa, chassi, capa e etc. Previsão de entrega na quinta-feira 22/10.
+2. **Dia 19/10**: Início da fabricação da roda motora e usinagem das 4 engrenagens. Previsão de entrega na quinta-feira 22/10.
+3. **Dia 22/10**: Previsão de entrega do kit extrator de corrente e bateria.
+4. **Dia 23/10**: Montagem direta do sistema de transmissão no chassi definitivo. Alinhamento com Eletroenergia.
+
+A fabricação das rodas foi concluída, e o chassi está em produção. A compra do material dos pneus foi realizada, ainda sob discussão para fabricação.
+
+### 3.2 Repositórios {#repositorios}
 Os repositórios do projeto podem ser encontrados em: [https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01](https://gitlab.com/groups/unb-esw/fga-pi2/semestre-2026-02/grupo-01). Até o ponto de controle 2 (PC2), só foi utilizado um único repositório (*Software*).
 
-### 3.2 Documentos de acompanhamento {#acompanhamento}
+### 3.3 Documentos de acompanhamento {#acompanhamento}
 - [Cronograma de desenvolvimento](../organizacao/Cronograma-de-Desenvolvimento.md)
 
 - [Gerenciamento de riscos](../gerenciamento-de-riscos.md)
 
 - [Análise financeira e orçamento estimativo](../organizacao/financeiro.md)
 
-### 3.3 Gastos {#gastos}
+### 3.4 Gastos {#gastos}
 [todo]
 
 | Componente | Valor |
@@ -228,7 +242,7 @@ Fonte: Autores
 
     O material escolhido para a fabricação da roda foi o poliacetal, sendo necessário um tarugo de ao menos 130 milímetros. Porém a única opção comercial cabível encontrada foi de 500 milímetros.
 
-### 3.4 Plano de restituição {#restituicao}
+### 3.5 Plano de restituição {#restituicao}
 
 Após a entrega final do projeto, e externamente ao escopo da disciplina, daremos início a fase de restituição de custo, onde o robô será desmontado, e os componentes do robô e materiais não utilizados serão vendidos, o valor obtido sendo distribuido aos integrantes.
 
