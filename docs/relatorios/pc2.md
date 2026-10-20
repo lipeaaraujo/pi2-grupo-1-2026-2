@@ -172,7 +172,7 @@ A tampa necessita de aberturas diante dos sensores para não bloquear os feixes,
 A montagem estaria mais avançada se não fosse por alguns imprevistos que o grupo passou. Com uma data mais realista em mente, os seguintes dias estão servindo como referência para a montagem:
 
 1. **Dia 19/10**: Envio do DXF para fabricação da estrutura completa definitiva do robô incluindo rampa, chassi, capa e etc. Previsão de entrega na quinta-feira 22/10.
-2. **Dia 19/10**: Início da fabricação da roda motora e usinagem das 4 engrenagens. Previsão de entrega na quinta-feira 22/10.
+2. **Dia 20/10**: Início da fabricação da roda motora e usinagem das 4 engrenagens. Previsão de entrega na quinta-feira 22/10.
 3. **Dia 22/10**: Previsão de entrega do kit extrator de corrente e bateria.
 4. **Dia 23/10**: Montagem direta do sistema de transmissão no chassi definitivo. Alinhamento com Eletroenergia.
 
@@ -566,6 +566,17 @@ Os testes da abstração avaliaram objetos próximos, dentro e além do alcance 
 A integração em um ESP32 DevKit reuniu três VL53L1X, um TCA9548A e quatro módulos TCRT5000. Com todos alimentados pelo pino 3V3, a placa reiniciava e a tensão caía até aproximadamente 2,85 V, enquanto a linha de 5 V permanecia em 5,08 V. Ao transferir os quatro módulos de borda para 5 V e manter MUX e ToF no ramo de 3,3 V, a tensão voltou a 3,29 V e os resets cessaram.
 
 O divisor de 1 kΩ e 2 kΩ testado nas saídas digitais das bordas reduziu o nível alto a 1,7 V, inviabilizando a leitura. Para a placa final, o documento propõe conversores de nível ou modificação dos módulos, alimentação dedicada e revisão dos GPIOs. O firmware unificado usa tarefas separadas: borda a cada 10 ms e ToF em torno de 110 ms. Medições e conclusões estão em [Integração dos sensores](../pc2/integracao_sensores.md).
+
+Pinagem: 
+1. gpio 4: sensor de borda 1
+2. gpio 5: sensor de borda 2
+3. gpio 6: sensor de borda 3
+4. gpio 7: sensor de borda 4
+5. gpio 8: SDA MUX
+6. gpio 9: SCL MUX
+7. 3V3: VCC do MUX e ToFs
+8. 5V: VCC dos sensores de borda
+9. GND: gnd de todos
 
 ![Bancada de integração dos sensores na ESP32.](../pc2/imagens_pc2/sensores_integrados1.jpeg){: .center}
 

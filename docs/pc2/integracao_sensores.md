@@ -26,6 +26,17 @@ Fonte: Ian Lima.
 | **VL53L1X (ToF)** | 3 | Distância frontal (mesmo endereço 0x29, separados pelo MUX) | Canais 7, 3 e 5 do MUX |
 | **TCRT5000** *(módulo com comparador LM393)* | 4 | Detecção de borda (faixa branca) | Saída digital (DO) nos GPIO 14, 32, 33 e 34 |
 
+Pinagem trabalhada: 
+1. gpio 4: sensor de borda 1
+2. gpio 5: sensor de borda 2
+3. gpio 6: sensor de borda 3
+4. gpio 7: sensor de borda 4
+5. gpio 8: SDA MUX
+6. gpio 9: SCL MUX
+7. 3V3: VCC do MUX e ToFs
+8. 5V: VCC dos sensores de borda
+9. GND: gnd de todos
+
 ## 3. Sintoma observado
 
 Com todos os sensores alimentados pelo pino 3V3 do devkit, a ESP reiniciava: o monitor serial perdia a porta COM (erro *"GetOverlappedResult failed"*) e o log recomeçava.
