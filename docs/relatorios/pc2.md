@@ -82,6 +82,8 @@ toc_depth: 5
 
     - [7.7 Ensaios da ponte H e do motor](#testes-ponte-motor)
 
+    - [7.8 Teste de Rotação do Motor](#testes-rotacao-motor)
+
 - [8. Simulação estrutural](#simulacao-estrutural)
 
 - [9. Autoavaliação dos integrantes no PC2](#autoavaliacao-pc2)
@@ -533,6 +535,17 @@ O módulo BTS7960 utiliza dois circuitos de meia ponte para controlar um motor D
 O sinal R_IS não representa diretamente corrente em amperes e chegou a aproximadamente 4,45 V sem carga adicional. Para leitura pelo ADC, foi usado divisor de 22 kΩ e 8,2 kΩ; como esse circuito também carrega a saída, a calibração deve considerar a montagem completa. Pinagem, alimentação e limitações estão em [Ponte H BTS7960](../eletroenergia/componentes/ponte-h-bts7960.md).
 
 ### 7.5 Testes do sensor de distância {#testes-distancia}
+
+<iframe 
+  width="560" 
+  height="315" 
+  src="https://www.youtube.com/embed/Fw9Tx78Fzpg?" 
+  title="YouTube video player" 
+  frameborder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+  allowfullscreen>
+</iframe>
+
 Os testes da abstração avaliaram objetos próximos, dentro e além do alcance nos modos curto, médio e longo. O modo curto alcançou aproximadamente 1,25 m, com dificuldade perto de 1,3 m; o médio foi testado até 1,8 m e o longo ultrapassou 2,2 m, sem avaliação além desse ponto por falta de espaço. Todos apresentaram dificuldade abaixo de 4 cm. Os parâmetros de temporização e o tratamento de status foram ajustados na abstração a partir dos resultados. Procedimento e vídeo estão em [Testes do sensor de distância](../eletroenergia/testes/testes-sensor-distancia.md).
 
 ### 7.6 Integração dos sensores {#integracao-sensores}
@@ -551,9 +564,34 @@ Fonte: Ian Lima.
 ///
 
 ### 7.7 Ensaios da ponte H e do motor {#testes-ponte-motor}
+
+<iframe 
+  width="560" 
+  height="315" 
+  src="https://youtube.com/embed/orDieEtjdjA" 
+  title="YouTube video player" 
+  frameborder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+  allowfullscreen>
+</iframe>
+
 Os ensaios validaram acionamento PWM, captura de transitórios e monitoramento de R_IS, com filtro RC e máquina de estados OFF/RUNNING/FAULT. A 30% de PWM, a referência sem carga apresentou 0,51 A na bateria e média de 133,3 RAW em regime; com carga de 255 g, três repetições indicaram 0,61 A e média de 164,8 RAW. Entretanto, ocorreram sequências de leituras nulas e forte dependência do sinal com o PWM, impedindo uma conversão única e confiável de RAW para corrente.
 
 O desligamento e o bloqueio de religamento foram verificados com falhas simuladas por temporizador; o disparo por sobrecorrente no ADC não foi validado, e a corrente de travamento continua desconhecida. Foi decidida a compra de um ACS712 de 30 A, ainda sem instalação ou validação. O histórico de falhas, as medições e as próximas etapas estão no [Diário de bordo dos ensaios da ponte H BTS7960](../eletroenergia/testes/docs-testes-ponte-h.md).
+
+### 7.8 Teste de Rotação do Motor {#testes-rotacao-motor}
+
+<iframe 
+  width="560" 
+  height="315" 
+  src="https://youtube.com/embed/TnHbJM4eclk" 
+  title="YouTube video player" 
+  frameborder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+  allowfullscreen>
+</iframe>
+
+O motor só começa a girar acima de cerca de 0,4 V. Já a corrente cresceu quase que linearmente, de 0,98 A a 2,10 A, porque o atrito interno do motor e da caixa aumenta com a rotação. Medidas e tabelas resultado estão presentes em [Testes de Rotação do Motor](../pc2/rotacao-motor.md)
 
 ## 8. Simulação estrutural {#simulacao-estrutural}
 A análise estática linear em Ansys Mechanical utilizou nove corpos de casca e propriedades do alumínio 6061-T6, com apoios nos recortes dos eixos e força horizontal de 150 N no fio da rampa. Nessa condição, as hastes em L atingiram 93,8 MPa, as dobradiças 38,6 MPa e as chapas 17,6 MPa, com coeficientes de segurança aproximados de 2,9, 7,1 e 15. Apenas com os pesos, os deslocamentos dos furos dos eixos ficaram abaixo de 0,002 mm.
@@ -623,3 +661,4 @@ Fonte: Autores
 |0.4| 19/10/2026| Reestruturação | Rodrigo Orlandi | |
 |0.5| 19/10/2026| Autoavaliação dos integrantes e TOC | Laís Soares | |
 |1.0| 19/10/2026| Deletando base, adicionando referências a documentos elaborados | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) | [Laís Soares](https://gitlab.com/Laisczt) |
+|1.1| 19/10/2026| Add rotação do motor e vídeos com embed | [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) | [Laís Soares](https://gitlab.com/Laisczt) |
