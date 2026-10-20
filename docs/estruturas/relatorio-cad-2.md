@@ -128,6 +128,7 @@ Fonte: Elaborado pelos autores (2026).
 
 ![Vista traseira 3](../assets/cad/img24.jpg){: .center}
 /// caption | <
+
 **Figura 7** — Detalhado 1: Vista isométrica traseira.
 ///
 /// caption
@@ -310,7 +311,7 @@ sólido convencional para a ferramenta Chapa Metálica (Sheet Metal) do SolidWor
 |**5. Material do chassi**| Alumínio comercial, pela
 combinação de resistência, massa, disponibilidade e facilidade de fabricação. A liga e a espessura serão confirmadas após a definição do fornecedor.| Boa relação resistência/massa; facilidade de obtenção e de fabricação; resistência adequada; possibilidade de diferentes espessuras e perfis. Definição no próximo ponto de controle (PC3).|
 |**6. Sensores**| O posicionamento dos sensores superiores e inferiores será definido a partir dos testes práticos.|Detecção do adversário e da borda do dojô; campo de visão livre; fixação adequada.|
-|**7. Critérios de projeto **|A configuração final considera:
+|**7. Critérios de projeto**|A configuração final considera:
 CG baixo, tração, dimensões compactas, rigidez estrutural e facilidade de manutenção.|Estabilidade; carga adequada sobre as rodas motrizes; resistência a impactos e empurrões; acesso aos componentes.|
 |**8. Configuração escolhida**|Após comparar chassi de um
 nível, de dois níveis, retangular, com frente em cunha e compacto com rampa frontal, adotou-se o chassi compacto de dois níveis com rampa frontal.|Combinar organização interna, compactação e função de ataque frontal.|
