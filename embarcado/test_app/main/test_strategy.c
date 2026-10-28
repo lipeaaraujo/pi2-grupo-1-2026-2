@@ -269,6 +269,49 @@ static void test_attack_advances_when_opponent_is_in_range(void)
     TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
 }
 
+static void test_attack_uses_front_left_sensor(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT_LEFT] = 400;
+
+    strategy_cmd_t cmd = strategy_step(&s, &in);
+
+    TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.left);
+    TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_uses_front_right_sensor(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT_RIGHT] = 400;
+
+    strategy_cmd_t cmd = strategy_step(&s, &in);
+
+    TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.left);
+    TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_nearest_front_sensor_wins(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = 400;
+    s_distance.distance_mm[DIST_FRONT_RIGHT] = 100; /* abaixo de PUSH_RANGE_MM */
+
+    strategy_cmd_t cmd = strategy_step(&s, &in);
+
+    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.left);
+    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
 /* Nos casos abaixo só se verifica que o ATAQUE não assumiu: outro comportamento
  * (ex.: BUSCA) pode assumir quando for implementado. */
 
@@ -555,6 +598,9 @@ void run_strategy_tests(void)
 
     RUN_TEST(test_attack_pushes_when_opponent_is_close);
     RUN_TEST(test_attack_advances_when_opponent_is_in_range);
+    RUN_TEST(test_attack_uses_front_left_sensor);
+    RUN_TEST(test_attack_uses_front_right_sensor);
+    RUN_TEST(test_attack_nearest_front_sensor_wins);
     RUN_TEST(test_attack_ignores_opponent_at_exact_range);
     RUN_TEST(test_attack_ignores_no_target);
     RUN_TEST(test_attack_ignores_invalid_reading);

@@ -1,6 +1,6 @@
 ## Testes do comportamento ATAQUE
 
-O ATAQUE é o comportamento da estratégia (`embarcado/components/application/strategy.c`) que leva o robô para cima do oponente quando o sensor de distância frontal vê algo perto:
+O ATAQUE é o comportamento da estratégia (`embarcado/components/application/strategy.c`) que leva o robô para cima do oponente quando um dos três sensores de distância da frente (S1 frente, S2 frente-esquerda, S3 frente-direita) vê algo perto. Vale a menor das três leituras:
 
 - abaixo de `ATTACK_RANGE_MM` (600 mm): avança com `ATTACK_SPEED` (70%);
 - abaixo de `PUSH_RANGE_MM` (150 mm): potência máxima (100, 100) para empurrar;
@@ -47,3 +47,13 @@ Pendências:
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | ------ | ---- | --------- | --------- | ----------- |
 | 0.1 | 18/10/2026 | Criação do documento | [Matheus Barros do Nascimento](https://gitlab.com/ninjahaiyai), [Pedro Cabeceira](https://gitlab.com/Kbceira_03) | |
+
+### Segunda sessão
+
+Em 28/10/2026, com a troca para 5 sensores de distância, o ATAQUE passou a considerar S1, S2 e S3 como frontais e a usar a menor leitura entre eles. Foram adicionados:
+
+- Alvo só no S2 (frente-esquerda) a 400 mm: avança com (`ATTACK_SPEED`, `ATTACK_SPEED`), estado `ST_ATAQUE`
+- Alvo só no S3 (frente-direita) a 400 mm: idem
+- S1 a 400 mm e S3 a 100 mm: vale a menor, empurra com (100, 100)
+
+Rodando no host (`sh embarcado/test_app/host/run_strategy_tests.sh <caminho da Unity>`), a suíte da estratégia terminou com `46 Tests 0 Failures 0 Ignored`.
