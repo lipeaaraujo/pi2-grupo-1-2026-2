@@ -16,7 +16,16 @@
 
 #include "esp_err.h"
 
-#define EVENTS_DISTANCE_SENSOR_COUNT 3
+/* Índices dos sensores de distância. Canais do mux: ver BOARD_DIST_*_MUX_CANAL em board.h. */
+typedef enum {
+    DIST_FRONT,       /* S1, frente */
+    DIST_FRONT_LEFT,  /* S2, frente-esquerda */
+    DIST_FRONT_RIGHT, /* S3, frente-direita */
+    DIST_LEFT,        /* S4, lateral esquerda (90°) */
+    DIST_RIGHT,       /* S5, lateral direita (90°) */
+    EVENTS_DISTANCE_SENSOR_COUNT
+} events_distance_idx_t;
+
 #define EVENTS_BOUNDARY_SENSOR_COUNT 4
 
 /* Estados da Luta (EventGroup) */

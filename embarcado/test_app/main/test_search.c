@@ -6,8 +6,6 @@
 /* Parâmetros iniciais de strategy.c: atualizar ao recalibrar na arena. */
 #define SEARCH_SPEED 40
 #define POLY_SPEED 50
-#define DIST_LEFT 0
-#define DIST_RIGHT 2
 
 static events_boundary_data_t boundary;
 static events_distance_data_t distance;

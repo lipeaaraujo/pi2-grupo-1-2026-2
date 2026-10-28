@@ -1,7 +1,7 @@
 dependencies:
   idf:
     version: '>=5.2'
-  # Público porque sensor_distancia.h expõe vl53l1x_t.
+  # Público porque vl53l1x_dist.h expõe vl53l1x_t.
   grrtzm/vl53l1x_library:
     version: ^0.3.1
     public: true

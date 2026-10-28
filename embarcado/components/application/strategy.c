@@ -5,11 +5,6 @@
 #include "distance_sensor.h"
 #include "motor.h"
 
-enum {
-    DIST_LEFT = 0,
-    DIST_FRONT = 1,
-    DIST_RIGHT = 2
-};
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
 
 /* ATAQUE — valores iniciais, calibrar na arena */

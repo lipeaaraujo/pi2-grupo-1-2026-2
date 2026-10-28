@@ -28,10 +28,16 @@
 #define BOARD_TCA9548A_ADDR 0x70
 #define BOARD_VL53L1X_ADDR 0x29
 
-/* Canais do TCA9548A onde cada VL53L1X está ligado. */
-#define BOARD_MUX_CANAL_SENSOR_ESQUERDO 0
-#define BOARD_MUX_CANAL_SENSOR_FRONTAL 1
-#define BOARD_MUX_CANAL_SENSOR_DIREITO 2
+/*
+ * Canais do TCA9548A onde cada VL53L1X está ligado. A ordem segue
+ * events_distance_idx_t (events.h).
+ * TODO placeholders: definir na montagem.
+ */
+#define BOARD_DIST_0_MUX_CANAL 0 /* S1 frente */
+#define BOARD_DIST_1_MUX_CANAL 1 /* S2 frente-esquerda */
+#define BOARD_DIST_2_MUX_CANAL 2 /* S3 frente-direita */
+#define BOARD_DIST_3_MUX_CANAL 3 /* S4 esquerda */
+#define BOARD_DIST_4_MUX_CANAL 4 /* S5 direita */
 
 /*
  * Sensores de borda (TCRT5000, saída digital DO). A ordem define o índice
