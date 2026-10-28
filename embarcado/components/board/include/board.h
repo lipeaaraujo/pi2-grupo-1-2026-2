@@ -18,6 +18,12 @@
 #include "driver/ledc.h"
 #include "esp_err.h"
 
+/* TODO: consertar/verificar os pinos definidos*/
+
+/* Leds de status. TODO:verificar pinos */
+#define BOARD_LED_RED_GPIO       GPIO_NUM_xx1
+#define BOARD_LED_GREEN_GPIO     GPIO_NUM_xx2
+
 /* Barramento I2C compartilhado entre ESP32 e TCA9548A. */
 #define BOARD_I2C_PORT I2C_NUM_0
 #define BOARD_I2C_SDA_GPIO GPIO_NUM_23
