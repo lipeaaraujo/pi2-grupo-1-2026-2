@@ -88,6 +88,28 @@ static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 }
 
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)      { return false; } // TODO ticket 09
+/* REPOSICIONA desativado: a orientação pelo sensor lateral já é feita pela busca, e o diagrama de estados
+ * descreve o reposicionamento como Recuo durante o ataque. Implementação anterior mantida para referência. */
+#if 0
+#define SIDE_RANGE_MM 500 /* valores iniciais, a calibrar na arena com o robô montado */
+#define TURN_SPEED 50
+
+static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
+{
+    (void)s;
+    uint16_t left = distance_mm(in, DIST_LEFT);
+    uint16_t right = distance_mm(in, DIST_RIGHT);
+
+    if (left >= SIDE_RANGE_MM && right >= SIDE_RANGE_MM) {
+        return false;
+    }
+
+    *out = left < right
+        ? (strategy_cmd_t){ -TURN_SPEED, TURN_SPEED }
+        : (strategy_cmd_t){ TURN_SPEED, -TURN_SPEED };
+    return true;
+}
+#endif
 static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out) { return false; } // TODO ticket 10
 
 /* BUSCA — valores iniciais, calibrar na arena */

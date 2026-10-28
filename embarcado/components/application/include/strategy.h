@@ -42,7 +42,7 @@ typedef enum {
 
 typedef struct {
     strategy_state_t state; /* comportamento que venceu no último passo */
-    /* Os tickets 09–10 adicionam aqui o estado de cada comportamento (timers etc.). */
+    /* O ticket 09 adiciona aqui o estado de cada comportamento (timers etc.). */
     struct {
         uint32_t until_ms;  /* manobra atual fica no controle até este instante */
         strategy_cmd_t cmd; /* comando da manobra atual */
