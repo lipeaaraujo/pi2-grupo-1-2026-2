@@ -4,11 +4,6 @@
 
 #include "distance_sensor.h"
 
-enum {
-    DIST_LEFT = 0,
-    DIST_FRONT = 1,
-    DIST_RIGHT = 2
-};
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
 
 /* Borda: ordem dos índices = BOARD_BORDA_*_GPIO em board.h (frente, trás, esquerda, direita).

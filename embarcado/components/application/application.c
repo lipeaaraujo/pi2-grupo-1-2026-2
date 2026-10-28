@@ -8,8 +8,8 @@
 #include "freertos/idf_additions.h"
 #include "freertos/projdefs.h"
 #include "logging.h"
-#include "sensor_distancia.h"
 #include "tcrt5000.h"
+#include "vl53l1x_dist.h"
 
 static const char *TAG = "application";
 
@@ -48,6 +48,16 @@ static const gpio_num_t s_borda_gpio[EVENTS_BOUNDARY_SENSOR_COUNT] = {
     BOARD_BORDA_3_GPIO,
 };
 
+/* Ordem dos índices: ver events_distance_idx_t em events.h. */
+static vl53l1x_dist_t s_dist[EVENTS_DISTANCE_SENSOR_COUNT];
+static const uint8_t s_dist_canal[EVENTS_DISTANCE_SENSOR_COUNT] = {
+    BOARD_DIST_0_MUX_CANAL,
+    BOARD_DIST_1_MUX_CANAL,
+    BOARD_DIST_2_MUX_CANAL,
+    BOARD_DIST_3_MUX_CANAL,
+    BOARD_DIST_4_MUX_CANAL,
+};
+
 esp_err_t application_init(void)
 {
     ESP_RETURN_ON_ERROR(logging_init(), TAG, "Falha ao inicializar o logging");
@@ -57,17 +67,10 @@ esp_err_t application_init(void)
     ESP_RETURN_ON_ERROR(bts7960_init(&s_motor, &s_motor_cfg), TAG, "Falha ao inicializar as pontes H");
     s_deps.motor = bts7960_motor_create(&s_motor);
 
-    sensor_distancia_t *sensores = sensor_distancia_iniciar_sensores();
-    ESP_RETURN_ON_FALSE(sensores != NULL, ESP_ERR_INVALID_STATE, TAG, "Sensores de distância já inicializados");
     for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
-        /* modo curto: ~1,3 m, 100 ms filtrado */
-        ESP_RETURN_ON_FALSE(sensor_distancia_definir_modo_de_distancia(&sensores[i], 0), ESP_FAIL, TAG,
-                            "Falha ao definir o modo do sensor de distância %d", i);
-    }
-    ESP_RETURN_ON_FALSE(sensor_distancia_iniciar_leitura(sensores, EVENTS_DISTANCE_SENSOR_COUNT), ESP_FAIL, TAG,
-                        "Falha ao iniciar a leitura dos sensores de distância"); /* modo contínuo */
-    for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
-        s_deps.distance[i] = sensor_distancia_como_interface(&sensores[i]);
+        ESP_RETURN_ON_ERROR(vl53l1x_dist_init(&s_dist[i], board_i2c_bus(), s_dist_canal[i]), TAG,
+                            "Falha ao inicializar o sensor de distância %d (canal %u)", i, s_dist_canal[i]);
+        s_deps.distance[i] = vl53l1x_dist_create(&s_dist[i]);
     }
 
     for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {

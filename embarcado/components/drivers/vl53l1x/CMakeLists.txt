@@ -1,4 +1,4 @@
-idf_component_register(SRCS "sensor_distancia.c"
+idf_component_register(SRCS "vl53l1x_dist.c"
                        INCLUDE_DIRS "include"
-                       REQUIRES interfaces
-                       PRIV_REQUIRES esp_driver_i2c logging freertos board)
+                       REQUIRES interfaces esp_driver_i2c
+                       PRIV_REQUIRES logging board)
