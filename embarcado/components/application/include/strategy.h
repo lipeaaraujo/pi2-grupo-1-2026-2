@@ -5,6 +5,16 @@
 
 #include "events.h"
 
+/* FUGA — valores iniciais, calibrar na arena. Ficam aqui (e não em strategy.c) para os testes usarem os mesmos
+ * valores. */
+#define FUGA_INIMIGO_PERTO_MM 150 /* algum sensor de distância abaixo disso = sendo empurrado */
+#define FUGA_GIRO_SPEED       60  /* % de potência nos giros da fuga leve */
+#define FUGA_AVANCO_SPEED     60  /* % de potência no avanço da fuga leve */
+#define FUGA_GIRO_135_MS      300 /* tempo de giro ≈ 135° */
+#define FUGA_GIRO_90_MS       200 /* tempo de giro ≈ 90° */
+#define FUGA_AVANCO_MS        300 /* tempo de avanço da fuga leve */
+#define FUGA_DESESPERADA_MS   200 /* fuga desesperada continua isto depois que a borda some */
+
 typedef enum {
     ST_PARADO,
     ST_FUGA,
@@ -32,7 +42,11 @@ typedef enum {
 
 typedef struct {
     strategy_state_t state; /* comportamento que venceu no último passo */
-    /* Os tickets 07–10 adicionam aqui o estado de cada comportamento (timers etc.). */
+    /* Os tickets 09–10 adicionam aqui o estado de cada comportamento (timers etc.). */
+    struct {
+        uint32_t until_ms;  /* manobra atual fica no controle até este instante */
+        strategy_cmd_t cmd; /* comando da manobra atual */
+    } fuga;
     struct {
         uint32_t phase_started_ms;
         strategy_search_phase_t phase;
