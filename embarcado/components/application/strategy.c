@@ -12,6 +12,11 @@ enum {
 };
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
 
+/* ATAQUE — valores iniciais, calibrar na arena */
+#define ATTACK_RANGE_MM 600 /* abaixo disso, o que está na frente é tratado como oponente */
+#define PUSH_RANGE_MM   150 /* abaixo disso, empurra com tudo */
+#define ATTACK_SPEED    70
+
 /* Borda: ordem dos índices = BOARD_BORDA_*_GPIO em board.h. A ordem do enum também é a prioridade
  * quando mais de um sensor vê a linha no mesmo passo. */
 enum { BORDA_FRENTE = 0, BORDA_TRAS = 1, BORDA_ESQUERDA = 2, BORDA_DIREITA = 3 };
@@ -87,7 +92,7 @@ static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
     return true;
 }
 
-static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)      { return false; } // TODO ticket 09
+
 /* REPOSICIONA desativado: a orientação pelo sensor lateral já é feita pela busca, e o diagrama de estados
  * descreve o reposicionamento como Recuo durante o ataque. Implementação anterior mantida para referência. */
 #if 0
@@ -159,6 +164,17 @@ static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out
         int speed = s->busca.phase == SEARCH_SCAN ? SEARCH_SPEED : POLY_SPEED;
         *out = (strategy_cmd_t){ speed, -speed };
     }
+    return true;
+}
+
+static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
+{
+    uint16_t front = distance_mm(in, DIST_FRONT);
+    if (front >= ATTACK_RANGE_MM) {
+        return false;
+    }
+    int speed = front < PUSH_RANGE_MM ? MOTOR_SPEED_MAX : ATTACK_SPEED;
+    *out = (strategy_cmd_t){ speed, speed };
     return true;
 }
 

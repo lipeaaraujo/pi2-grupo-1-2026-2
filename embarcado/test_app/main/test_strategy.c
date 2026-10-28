@@ -1,6 +1,11 @@
 #include "distance_sensor.h"
+#include "motor.h"
 #include "strategy.h"
 #include "unity.h"
+
+/* Cópias dos valores privados de strategy.c; atualizar junto se forem recalibrados. */
+#define ATTACK_RANGE_MM 600
+#define ATTACK_SPEED    70
 
 static events_boundary_data_t s_boundary;
 static events_distance_data_t s_distance;
@@ -235,6 +240,103 @@ static void test_fuga_sem_borda_nao_assume(void)
     TEST_ASSERT_NOT_EQUAL(ST_FUGA, s.state);
 }
 
+/* ---------- ATAQUE ---------- */
+
+static void test_attack_pushes_when_opponent_is_close(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = 100;
+
+    strategy_cmd_t cmd = strategy_step(&s, &in);
+
+    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.left);
+    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_advances_when_opponent_is_in_range(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = 400;
+
+    strategy_cmd_t cmd = strategy_step(&s, &in);
+
+    TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.left);
+    TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+/* Nos casos abaixo só se verifica que o ATAQUE não assumiu: outro comportamento
+ * (ex.: BUSCA) pode assumir quando for implementado. */
+
+static void test_attack_ignores_opponent_at_exact_range(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = ATTACK_RANGE_MM;
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_ignores_no_target(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = DISTANCE_SENSOR_NO_TARGET;
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_ignores_invalid_reading(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = 100;
+    s_distance.valid[DIST_FRONT] = false;
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_ignores_stale_reading(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_FRONT] = 100;
+    s_distance.timestamp_ms = 1000 - 201; /* 201 ms de idade: passa do limite de 200 ms */
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+static void test_attack_ignores_missing_distance_data(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    in.distance = NULL;
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_NOT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+// TODO: borda dianteira + oponente na frente → FUGA vence (quando a FUGA estiver implementada).
+
 /* ---------- REPOSICIONA ---------- */
 
 /* Desativados junto com reposiciona() em strategy.c. */
@@ -451,6 +553,14 @@ void run_strategy_tests(void)
     RUN_TEST(test_fuga_borda_invalida_ignorada);
     RUN_TEST(test_fuga_duas_bordas_vence_frente);
     RUN_TEST(test_fuga_sem_borda_nao_assume);
+
+    RUN_TEST(test_attack_pushes_when_opponent_is_close);
+    RUN_TEST(test_attack_advances_when_opponent_is_in_range);
+    RUN_TEST(test_attack_ignores_opponent_at_exact_range);
+    RUN_TEST(test_attack_ignores_no_target);
+    RUN_TEST(test_attack_ignores_invalid_reading);
+    RUN_TEST(test_attack_ignores_stale_reading);
+    RUN_TEST(test_attack_ignores_missing_distance_data);
 
 #if 0
     RUN_TEST(test_left_target_turns_left);
