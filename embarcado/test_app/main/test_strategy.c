@@ -36,7 +36,6 @@ static void test_init_starts_stopped(void)
 
 /* Índices na ordem de board.h (mesma ordem do enum em strategy.c). */
 enum { BORDA_FRENTE = 0, BORDA_TRAS = 1, BORDA_ESQUERDA = 2, BORDA_DIREITA = 3, SEM_BORDA = -1 };
-enum { DIST_LEFT = 0, DIST_FRONT = 1, DIST_RIGHT = 2 };
 
 #define T0      10000 /* longe de 0 para os testes de leitura velha */
 #define PERTO   (FUGA_INIMIGO_PERTO_MM - 50)
@@ -346,7 +345,7 @@ static void test_left_target_turns_left(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[0] = 300;
+    s_distance.distance_mm[DIST_LEFT] = 300;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
 
@@ -360,7 +359,7 @@ static void test_right_target_turns_right(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[2] = 300;
+    s_distance.distance_mm[DIST_RIGHT] = 300;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
 
@@ -374,8 +373,8 @@ static void test_two_targets_turns_to_nearest(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[0] = 200;
-    s_distance.distance_mm[2] = 400;
+    s_distance.distance_mm[DIST_LEFT] = 200;
+    s_distance.distance_mm[DIST_RIGHT] = 400;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
 
@@ -389,8 +388,8 @@ static void test_two_targets_turns_right_when_right_is_nearer(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[0] = 400;
-    s_distance.distance_mm[2] = 200;
+    s_distance.distance_mm[DIST_LEFT] = 400;
+    s_distance.distance_mm[DIST_RIGHT] = 200;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
 
@@ -404,8 +403,8 @@ static void test_equal_side_distances_turn_right(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[0] = 300;
-    s_distance.distance_mm[2] = 300;
+    s_distance.distance_mm[DIST_LEFT] = 300;
+    s_distance.distance_mm[DIST_RIGHT] = 300;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
 
@@ -419,7 +418,7 @@ static void test_target_just_inside_range_triggers(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[0] = 499;
+    s_distance.distance_mm[DIST_LEFT] = 499;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
 
@@ -433,8 +432,8 @@ static void test_targets_at_or_beyond_range_do_not_trigger(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[0] = 500;
-    s_distance.distance_mm[2] = 600;
+    s_distance.distance_mm[DIST_LEFT] = 500;
+    s_distance.distance_mm[DIST_RIGHT] = 600;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
 
@@ -448,15 +447,15 @@ static void test_invalid_or_old_side_reading_is_ignored(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[0] = 300;
-    s_distance.valid[0] = false;
+    s_distance.distance_mm[DIST_LEFT] = 300;
+    s_distance.valid[DIST_LEFT] = false;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
     TEST_ASSERT_EQUAL_INT(0, cmd.left);
     TEST_ASSERT_EQUAL_INT(0, cmd.right);
     TEST_ASSERT_EQUAL_INT(ST_PARADO, s.state);
 
-    s_distance.valid[0] = true;
+    s_distance.valid[DIST_LEFT] = true;
     in.now_ms = 1201; /* limite de idade: 200 ms */
     cmd = strategy_step(&s, &in);
     TEST_ASSERT_EQUAL_INT(0, cmd.left);
@@ -469,9 +468,9 @@ static void test_valid_side_wins_when_other_side_is_invalid(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[0] = 200;
-    s_distance.valid[0] = false;
-    s_distance.distance_mm[2] = 300;
+    s_distance.distance_mm[DIST_LEFT] = 200;
+    s_distance.valid[DIST_LEFT] = false;
+    s_distance.distance_mm[DIST_RIGHT] = 300;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
 
@@ -485,7 +484,7 @@ static void test_reading_at_max_age_is_accepted(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[2] = 300;
+    s_distance.distance_mm[DIST_RIGHT] = 300;
     in.now_ms = 1200;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
@@ -500,13 +499,13 @@ static void test_repositioning_stops_when_target_disappears(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[0] = 300;
+    s_distance.distance_mm[DIST_LEFT] = 300;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
     TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
     TEST_ASSERT_EQUAL_INT(-50, cmd.left);
 
-    s_distance.distance_mm[0] = DISTANCE_SENSOR_NO_TARGET;
+    s_distance.distance_mm[DIST_LEFT] = DISTANCE_SENSOR_NO_TARGET;
     cmd = strategy_step(&s, &in);
 
     TEST_ASSERT_EQUAL_INT(0, cmd.left);
