@@ -31,7 +31,9 @@ nav:
   - Relatorios:
     - PC1: relatorios/pc1.md
     - PC2: relatorios/pc2.md
-  - Entrega - PC2:   
+  - Qualidade e Documentação:
+    - Modelo de acompanhamento semanal: qualidade/modelo-acompanhamento-semanal.md
+  - Entrega - PC2:
     - 1. Modelagem:
       - A. Estrutura:
         - Relatório CAD Completo: estruturas/relatorio-cad-2.md
