@@ -17,9 +17,67 @@ Cada caso de teste segue o padrão:
 
 ## 1. Testes dos sensores
 
-1. Sensor de distância
-2. Sensor de borda
-3. Ponte H
+### TS-01: Sensores de distância
+
+- **ID**: `TS-01`
+- **Título**: Leitura dos sensores de distância
+- **Objetivo**: Confirmar que os 5 sensores de distância (frente, frente-esquerda, frente-direita, lateral esquerda e lateral direita) detectam a aproximação de obstáculos e reportam leituras válidas sem falhas de comunicação.
+- **Pré-requisitos**:
+  - Robô alimentado e firmware gravado.
+  - Monitor serial aberto (`idf.py monitor`) para acompanhamento das leituras.
+- **Passos**:
+  1. Manter a área ao redor do robô livre de obstáculos.
+  2. Posicionar o objeto de teste a ~15 cm e depois a ~40 cm na frente de cada um dos 5 sensores individualmente (Frente, Frente-Esquerda, Frente-Direita, Lateral Esquerda e Lateral Direita).
+  3. Remover o objeto de testo do campo de visão de cada sensor.
+  4. Observar a resposta no monitor serial.
+- **Resultado esperado**:
+  - Cada sensor indica detecção apenas quando o obstáculo está dentro do seu respectivo campo de visão.
+  - Leituras consistentes com a distância real do objeto.
+  - Nenhum aviso de falha de leitura I2C no console.
+  - Com a área livre, nenhum sensor acusa falso positivo.
+
+---
+
+### TS-02: Sensores de borda
+
+- **ID**: `TS-02`
+- **Título**: Detecção da linha de borda
+- **Objetivo**: Validar que os 4 sensores ópticos de borda (frente, trás, esquerda e direita) diferenciam corretamente a área preta da linha branca do dojô.
+- **Pré-requisitos**:
+  - Robô ligado.
+  - Superfície de teste com contraste (área preta e fita/linha branca do dojô).
+  - Sensores calibrados.
+- **Passos**:
+  1. Posicionar o robô com todos os 4 sensores sobre a área preta.
+  2. Mover manualmente o robô para posicionar cada sensor individualmente sobre a linha branca (Frente, Traseiro, Esquerdo, Direito).
+  3. Retornar o sensor para a área preta.
+  4. Observar os LEDs indicadores nos módulos e/ou o status do firmware.
+- **Resultado esperado**:
+  - Sobre a superfície preta: nenhum sensor acusa borda (LEDs indicadores apagados).
+  - Sobre a linha branca: apenas o sensor posicionado sobre a linha acusa detecção (LED indicador aceso).
+  - Retorno imediato ao estado inativo ao sair da linha branca.
+
+---
+
+### TS-03: Motores e Ponte H
+
+- **ID**: `TS-03`
+- **Título**: Sentido de rotação e acionamento dos motores
+- **Objetivo**: Confirmar que a ponte H aciona ambos os motores e que os comandos de avanço, recuo e rotação correspondem ao sentido físico correto das rodas (sem inversão de polaridade).
+- **Pré-requisitos**:
+  - Robô apoiado em bancada com as rodas suspensas (livres para girar).
+  - Bateria de potência conectada à ponte H.
+- **Passos**:
+  1. Com as rodas suspensas, acionar comando de avanço em velocidade moderada.
+  2. Observar o sentido de rotação das rodas esquerda e direita.
+  3. Acionar comando de recuo e verificar a rotação reversa.
+  4. Acionar comandos de giro sobre o eixo (horário e anti-horário).
+  5. Acionar comando de parada.
+- **Resultado esperado**:
+  - Comando de avanço: ambas as rodas giram para frente.
+  - Comando de recuo: ambas as rodas giram para trás.
+  - Comando de giro: rodas giram em sentidos opostos correspondentes.
+  - Comando de parada: rotação cessa imediatamente sem travamentos ou ruídos anormais.
 
 ---
 
@@ -125,3 +183,4 @@ Cada caso de teste segue o padrão:
 | :---: | :---: | :--- | :--- | :--- |
 | 1.0 | 31/10/2026 | Criação do esboço inicial |[Felipe Amorim](https://gitlab.com/lipeaaraujo), [Julio Roberto](https://gitlab.com/JulioR2022) | |
 | 1.1 | 31/10/2026 | Detalhamento dos testes iniciais sem inimigo | [Julio Roberto](https://gitlab.com/JulioR2022) | |
+| 1.2 | 31/10/2026 | Detalhamento dos testes dos sensores e ponte H | [Julio Roberto](https://gitlab.com/JulioR2022) | |
