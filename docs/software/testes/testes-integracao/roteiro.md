@@ -171,9 +171,108 @@ Cada caso de teste segue o padrão:
 
 ## 3. Testes (com inimigo)
 
-1. Atacar
-2. Reposicionar
-3. Buscar e encontrar
+<!--> Para acompanhar as transições de estado no monitor serial, habilitar o log de debug da task de controle (`esp_log_level_set("control", ESP_LOG_DEBUG)` em `logging_init`). O log `estado X -> Y` usa a numeração: `0` PARADO, `1` FUGA, `2` ATAQUE, `3` REPOSICIONA, `4` BUSCA.-->
+
+### TC-01: Ataque
+
+- **ID**: `TC-01`
+- **Título**: Investida contra oponente à frente
+- **Objetivo**: Confirmar que, ao detectar o oponente com qualquer um dos 3 sensores frontais (S1 frente, S2 frente-esquerda, S3 frente-direita) a menos de 600 mm, o robô avança contra ele, aumentando para potência máxima abaixo de 150 mm, e que a fuga de borda tem prioridade sobre o ataque.
+- **Pré-requisitos**:
+  - `TI-01`, `TI-02` e `TI-03` aprovados.
+  - Oponente de teste (robô inerte ou bloco com dimensões/massa de um robô de sumô) posicionado na arena.
+  - Log de debug da task `control` habilitado.
+- **Passos**:
+  **Cenário A - Oponente à frente, longe:**
+  1. Posicionar o oponente a ~50 cm, alinhado com o sensor S1.
+  2. Iniciar o combate e aguardar os 5 s de espera.
+  3. Observar o log `estado ... -> 2` e o avanço do robô.
+
+  **Cenário B - Oponente nas diagonais frontais:**
+  1. Repetir o Cenário A com o oponente alinhado ao sensor S2 (frente-esquerda) e depois ao S3 (frente-direita).
+
+  **Cenário C - Empurrão:**
+  1. Deixar o robô avançar até ficar a menos de ~15 cm do oponente.
+  2. Observar o aumento de potência e o empurrão até o oponente sair da arena.
+
+  **Cenário D - Oponente fora do alcance:**
+  1. Posicionar o oponente à frente a mais de ~70 cm.
+  2. Iniciar o combate.
+
+  **Cenário E - Oponente empurrando o robô contra a borda:**
+  1. Posicionar o robô com o sensor de borda traseiro próximo à linha e o oponente à frente, a menos de 15 cm.
+  2. Empurrar manualmente o oponente contra o robô até o sensor traseiro tocar a linha.
+- **Resultado esperado**:
+  - Cenários A e B: transição para ATAQUE (`2`) assim que o oponente entra a menos de 600 mm; avanço reto a ~70% de potência.
+  - Cenário C: abaixo de 150 mm, avanço em potência máxima (100%) até empurrar o oponente para fora.
+  - Cenário D: robô permanece em BUSCA (`4`) até o oponente entrar no alcance.
+  - Cenário E: FUGA (`1`) assume imediatamente com avanço em potência máxima (fuga desesperada), mantido por ~200 ms após a linha sumir; o robô não sai da arena.
+  - Ao perder o oponente (saída da arena ou fora do alcance), o robô volta à BUSCA.
+
+---
+
+### TC-02: Reposicionamento
+
+- **ID**: `TC-02`
+- **Título**: Orientação para oponente detectado nas laterais
+- **Objetivo**: Confirmar que, ao detectar o oponente com um sensor lateral (S4 esquerda ou S5 direita) a menos de 600 mm, o robô gira no próprio eixo em direção a ele até alinhá-lo com os sensores frontais e então ataca.
+- **Observação**: o comportamento `REPOSICIONA` está desativado no firmware atual. A orientação pelos sensores laterais é feita dentro da BUSCA, portanto o log permanece em `4` durante o giro.
+- **Pré-requisitos**:
+  - `TC-01` aprovado.
+  - Oponente de teste disponível.
+  - Log de debug da task `control` habilitado.
+- **Passos**:
+  **Cenário A - Oponente à esquerda:**
+  1. Posicionar o oponente a ~40 cm, alinhado com o sensor S4 (esquerda).
+  2. Iniciar o combate e aguardar os 5 s de espera.
+  3. Observar o sentido do giro e o momento em que o robô passa a avançar.
+
+  **Cenário B - Oponente à direita:**
+  1. Repetir o Cenário A com o oponente alinhado ao sensor S5 (direita).
+
+  **Cenário C - Oponente nas duas laterais:**
+  1. Posicionar dois obstáculos, um a ~30 cm de S4 e outro a ~50 cm de S5.
+  2. Iniciar o combate.
+
+  **Cenário D - Oponente lateral durante o polígono:**
+  1. Iniciar o combate com a arena livre e aguardar a Fase 2 da busca (polígono).
+  2. Aproximar o oponente pela lateral a menos de 60 cm.
+- **Resultado esperado**:
+  - Cenário A: giro anti-horário (para a esquerda) a ~40% de potência.
+  - Cenário B: giro horário (para a direita) a ~40% de potência.
+  - Cenário C: giro em direção ao obstáculo mais próximo (esquerda).
+  - Cenário D: o polígono é interrompido imediatamente e o robô gira em direção ao oponente.
+  - Em todos os cenários: assim que o oponente entra no campo de um sensor frontal, transição para ATAQUE (`4 -> 2`) e avanço.
+
+---
+
+### TC-03: Buscar e encontrar
+
+- **ID**: `TC-03`
+- **Título**: Localização do oponente fora do alcance inicial e transição para ataque
+- **Objetivo**: Validar o ciclo completo da luta -> busca, detecção, ataque e retorno à busca -> com o oponente posicionado onde nenhum sensor o detecta no início.
+- **Pré-requisitos**:
+  - `TC-01` e `TC-02` aprovados.
+  - Oponente de teste disponível.
+  - Log de debug da task `control` habilitado.
+- **Passos**:
+  **Cenário A - Oponente atrás do robô:**
+  1. Posicionar o robô no centro da arena e o oponente atrás dele, a ~40 cm (fora do campo de todos os sensores).
+  2. Iniciar o combate e cronometrar a partir do log `LUTA`.
+  3. Observar o giro de varredura até a detecção do oponente.
+
+  **Cenário B - Oponente distante:**
+  1. Posicionar o robô próximo a uma borda e o oponente na borda oposta (a mais de 60 cm).
+  2. Iniciar o combate e observar a passagem da varredura para o polígono até a detecção.
+
+  **Cenário C - Oponente reposicionado durante a luta:**
+  1. Com o robô atacando, retirar o oponente do campo de visão e recolocá-lo em outro ponto da arena.
+  2. Repetir 3 vezes.
+- **Resultado esperado**:
+  - Cenário A: oponente encontrado ainda na Fase 1 (varredura, < 2 s) e atacado.
+  - Cenário B: após 2 s sem detecção, o robô passa ao polígono, desloca-se pela arena e encontra o oponente; ao detectá-lo, gira/avança em sua direção.
+  - Cenário C: ao perder o oponente, volta à BUSCA (`2 -> 4`) reiniciando a varredura; reencontra o oponente em todas as repetições.
+  - Em nenhum cenário o robô sai da arena; ao tocar a linha durante a busca, executa a fuga (`TI-03`) e retoma a busca.
 
 ---
 
@@ -184,3 +283,4 @@ Cada caso de teste segue o padrão:
 | 1.0 | 31/10/2026 | Criação do esboço inicial |[Felipe Amorim](https://gitlab.com/lipeaaraujo), [Julio Roberto](https://gitlab.com/JulioR2022) | |
 | 1.1 | 31/10/2026 | Detalhamento dos testes iniciais sem inimigo | [Julio Roberto](https://gitlab.com/JulioR2022) | |
 | 1.2 | 31/10/2026 | Detalhamento dos testes dos sensores e ponte H | [Julio Roberto](https://gitlab.com/JulioR2022) | |
+| 1.3 | 31/10/2026 | Detalhamento dos testes com inimigo | [Felipe Amorim](https://gitlab.com/lipeaaraujo) | |
