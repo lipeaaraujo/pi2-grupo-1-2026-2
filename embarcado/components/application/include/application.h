@@ -16,10 +16,12 @@
 #include "esp_err.h"
 #include "events.h"
 #include "motor.h"
+#include "servo.h"
 
 /* Tudo que as tasks precisam para funcionar. Preenchido em application_init(). */
 typedef struct {
     motor_t motor;
+    servo_t ramp_servo; /* trava da rampa */
     distance_sensor_t distance[EVENTS_DISTANCE_SENSOR_COUNT];
     boundary_sensor_t boundary[EVENTS_BOUNDARY_SENSOR_COUNT];
 } app_deps_t;

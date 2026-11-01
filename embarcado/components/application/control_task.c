@@ -52,6 +52,11 @@ void control_task(void *arg)
     vTaskDelay(pdMS_TO_TICKS(RAMPA_RE_MS));
     motor_stop(&deps->motor);
 
+    // Trava a rampa embaixo para ela não subir durante a luta.
+    if (servo_set_angle(&deps->ramp_servo, BOARD_RAMP_SERVO_LOCKED_DEG) != ESP_OK) {
+        ESP_LOGW(TAG, "Falha ao travar a rampa");
+    }
+
     strategy_t strategy;
     strategy_init(&strategy);
     events_boundary_data_t boundary;

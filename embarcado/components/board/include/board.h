@@ -76,6 +76,21 @@
 /* Timer LEDC compartilhado pelos 4 canais PWM das pontes H. */
 #define BOARD_MOTOR_LEDC_TIMER LEDC_TIMER_0
 
+/*
+ * Servo SG-90 da trava da rampa. TODO: pino provisório (GPIO13 livre e sem
+ * strapping); validar com eletroenergia. Alimentar com 5 V separado, GND comum.
+ * Timer próprio: 50 Hz não é compatível com o timer das pontes H.
+ */
+#define BOARD_RAMP_SERVO_GPIO GPIO_NUM_13
+#define BOARD_RAMP_SERVO_CHANNEL LEDC_CHANNEL_4
+#define BOARD_RAMP_SERVO_LEDC_TIMER LEDC_TIMER_1
+
+/* Calibração do servo e posições da trava. TODO: calibrar em bancada. */
+#define BOARD_RAMP_SERVO_MIN_US 500
+#define BOARD_RAMP_SERVO_MAX_US 2400
+#define BOARD_RAMP_SERVO_RELEASED_DEG 0 /* fora do caminho: rampa livre para descer */
+#define BOARD_RAMP_SERVO_LOCKED_DEG 90  /* segura a rampa embaixo */
+
 /* Inicializa o hardware compartilhado da placa (I2C + TCA9548A + LEDs apagados). */
 esp_err_t board_init(void);
 

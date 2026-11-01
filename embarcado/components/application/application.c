@@ -8,6 +8,7 @@
 #include "freertos/idf_additions.h"
 #include "freertos/projdefs.h"
 #include "logging.h"
+#include "sg90.h"
 #include "tcrt5000.h"
 #include "vl53l1x_dist.h"
 
@@ -39,6 +40,17 @@ static const bts7960_config_t s_motor_cfg = {
     .timer = BOARD_MOTOR_LEDC_TIMER,
 };
 
+/* Começa liberado para não atrapalhar a descida da rampa. */
+static sg90_t s_ramp_servo;
+static const sg90_config_t s_ramp_servo_cfg = {
+    .gpio = BOARD_RAMP_SERVO_GPIO,
+    .channel = BOARD_RAMP_SERVO_CHANNEL,
+    .timer = BOARD_RAMP_SERVO_LEDC_TIMER,
+    .min_us = BOARD_RAMP_SERVO_MIN_US,
+    .max_us = BOARD_RAMP_SERVO_MAX_US,
+    .initial_deg = BOARD_RAMP_SERVO_RELEASED_DEG,
+};
+
 /* Ordem dos índices: ver BOARD_BORDA_*_GPIO em board.h. */
 static tcrt5000_t s_borda[EVENTS_BOUNDARY_SENSOR_COUNT];
 static const gpio_num_t s_borda_gpio[EVENTS_BOUNDARY_SENSOR_COUNT] = {
@@ -66,6 +78,9 @@ esp_err_t application_init(void)
 
     ESP_RETURN_ON_ERROR(bts7960_init(&s_motor, &s_motor_cfg), TAG, "Falha ao inicializar as pontes H");
     s_deps.motor = bts7960_motor_create(&s_motor);
+
+    ESP_RETURN_ON_ERROR(sg90_init(&s_ramp_servo, &s_ramp_servo_cfg), TAG, "Falha ao inicializar o servo da rampa");
+    s_deps.ramp_servo = sg90_servo_create(&s_ramp_servo);
 
     for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
         ESP_RETURN_ON_ERROR(vl53l1x_dist_init(&s_dist[i], board_i2c_bus(), s_dist_canal[i]), TAG,
