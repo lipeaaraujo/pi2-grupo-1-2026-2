@@ -14,6 +14,9 @@
 #define START_DELAY_MS 5000
 #define CONTROL_WATCHDOG_MS 50
 #define ERROR_LOG_PERIOD_MS 1000
+/* Ré curta logo após a espera para jogar a rampa para frente por inércia — calibrar na arena. */
+#define RAMPA_RE_SPEED 100
+#define RAMPA_RE_MS    150
 
 static const char *TAG = "control";
 
@@ -44,7 +47,10 @@ void control_task(void *arg)
 
     gpio_set_level(BOARD_LED_GREEN_GPIO, 1);
 
-    // TODO: acionar descida da rampa (RF21). Ainda não se sabe se a rampa é acionada por software.
+    // Descida da rampa (RF21): tranco de ré joga a rampa para frente. Bloqueante, mas é curto e o robô está longe da borda.
+    motor_set_speed(&deps->motor, -RAMPA_RE_SPEED, -RAMPA_RE_SPEED);
+    vTaskDelay(pdMS_TO_TICKS(RAMPA_RE_MS));
+    motor_stop(&deps->motor);
 
     strategy_t strategy;
     strategy_init(&strategy);
