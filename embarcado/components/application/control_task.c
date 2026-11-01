@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "strategy.h"
 #include "esp_timer.h"
+#include "board.h"
 
 #define START_DELAY_MS 5000
 #define CONTROL_WATCHDOG_MS 50
@@ -20,22 +21,43 @@ static uint32_t now_ms(void) {
     return (uint32_t)(esp_timer_get_time() / 1000);
 }
 
+void init_leds(void) {
+    gpio_pad_select_gpio(BOARD_LED_RED_GPIO);
+    gpio_set_direction(BOARD_LED_RED_GPIO, GPIO_MODE_OUTPUT);
+
+    gpio_pad_select_gpio(BOARD_LED_GREEN_GPIO);
+    gpio_set_direction(BOARD_LED_GREEN_GPIO, GPIO_MODE_OUTPUT);
+}
+
 void control_task(void *arg)
 {
     app_deps_t *deps = arg;
 
     motor_stop(&deps->motor);
-    // TODO: apagar LEDs
+
+    // realiza a configuracao dos pinos para os leds
+    init_leds();
+
+    // apagar LEDs
+    gpio_set_level(BOARD_LED_GREEN_GPIO, 0);
+    gpio_set_level(BOARD_LED_RED_GPIO, 0);
+
     ESP_LOGI(TAG, "STANDBY: aguardando botão de largada");
     events_wait_fight_bits(EVENTS_FIGHT_BIT_START_TRIGGER, true, true, UINT32_MAX, NULL);
-
+    
+    // acende o LED vermelho
+    gpio_set_level(BOARD_LED_RED_GPIO, 1);
     ESP_LOGI(TAG, "ESPERA: 5s");
-    // TODO: acender o LED vermelho
+
     vTaskDelay(pdMS_TO_TICKS(START_DELAY_MS));
     // TODO(DD3): checar saúde dos sensores
 
     ESP_LOGI(TAG, "LUTA");
-    // TODO: apagar o LED vermelho e acender o verde
+    // apagar o LED vermelho e acender o verde
+    gpio_set_level(BOARD_LED_RED_GPIO, 0);
+
+    gpio_set_level(BOARD_LED_GREEN_GPIO, 1);
+
     // TODO: acionar descida da rampa (RF21). Ainda não se sabe se a rampa é acionada por software.
 
     strategy_t strategy;
