@@ -18,11 +18,9 @@
 #include "driver/ledc.h"
 #include "esp_err.h"
 
-/* TODO: consertar/verificar os pinos definidos*/
-
-/* Leds de status. TODO:verificar pinos */
-#define BOARD_LED_RED_GPIO       GPIO_NUM_xx1
-#define BOARD_LED_GREEN_GPIO     GPIO_NUM_xx2
+/* LEDs de status. TODO: confirmar pinos na montagem. */
+#define BOARD_LED_RED_GPIO GPIO_NUM_18
+#define BOARD_LED_GREEN_GPIO GPIO_NUM_21
 
 /* Barramento I2C compartilhado entre ESP32 e TCA9548A. */
 #define BOARD_I2C_PORT I2C_NUM_0
@@ -78,7 +76,7 @@
 /* Timer LEDC compartilhado pelos 4 canais PWM das pontes H. */
 #define BOARD_MOTOR_LEDC_TIMER LEDC_TIMER_0
 
-/* Inicializa o hardware compartilhado da placa (barramento I2C + TCA9548A). */
+/* Inicializa o hardware compartilhado da placa (I2C + TCA9548A + LEDs apagados). */
 esp_err_t board_init(void);
 
 /* Retorna o barramento I2C compartilhado, já criado por board_init(). */

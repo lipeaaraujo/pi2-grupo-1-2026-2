@@ -21,26 +21,12 @@ static uint32_t now_ms(void) {
     return (uint32_t)(esp_timer_get_time() / 1000);
 }
 
-void init_leds(void) {
-    gpio_pad_select_gpio(BOARD_LED_RED_GPIO);
-    gpio_set_direction(BOARD_LED_RED_GPIO, GPIO_MODE_OUTPUT);
-
-    gpio_pad_select_gpio(BOARD_LED_GREEN_GPIO);
-    gpio_set_direction(BOARD_LED_GREEN_GPIO, GPIO_MODE_OUTPUT);
-}
-
 void control_task(void *arg)
 {
     app_deps_t *deps = arg;
 
     motor_stop(&deps->motor);
-
-    // realiza a configuracao dos pinos para os leds
-    init_leds();
-
-    // apagar LEDs
-    gpio_set_level(BOARD_LED_GREEN_GPIO, 0);
-    gpio_set_level(BOARD_LED_RED_GPIO, 0);
+    // LEDs já começam apagados (board_init)
 
     ESP_LOGI(TAG, "STANDBY: aguardando botão de largada");
     events_wait_fight_bits(EVENTS_FIGHT_BIT_START_TRIGGER, true, true, UINT32_MAX, NULL);
