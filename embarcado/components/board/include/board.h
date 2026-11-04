@@ -24,8 +24,8 @@
 
 /* Barramento I2C compartilhado entre ESP32 e TCA9548A. */
 #define BOARD_I2C_PORT I2C_NUM_0
-#define BOARD_I2C_SDA_GPIO GPIO_NUM_23
-#define BOARD_I2C_SCL_GPIO GPIO_NUM_22
+#define BOARD_I2C_SDA_GPIO GPIO_NUM_8
+#define BOARD_I2C_SCL_GPIO GPIO_NUM_9
 #define BOARD_I2C_SPEED_HZ 400000
 
 /* Endereço do multiplexador (A0..A2 em GND) e dos sensores. */
@@ -49,27 +49,27 @@
  * Atenção: GPIO2 e GPIO15 são pinos de strapping. GPIO2 precisa estar em
  * nível baixo (ou flutuando) no reset para entrar em modo de gravação.
  */
-#define BOARD_BORDA_0_GPIO GPIO_NUM_19 /* posição: frente */
-#define BOARD_BORDA_1_GPIO GPIO_NUM_4  /* posição: trás */
-#define BOARD_BORDA_2_GPIO GPIO_NUM_2  /* posição: esquerda */
-#define BOARD_BORDA_3_GPIO GPIO_NUM_15 /* posição: direita */
+#define BOARD_BORDA_0_GPIO GPIO_NUM_4 /* posição: frente */
+#define BOARD_BORDA_1_GPIO GPIO_NUM_5  /* posição: trás */
+#define BOARD_BORDA_2_GPIO GPIO_NUM_6  /* posição: esquerda */
+#define BOARD_BORDA_3_GPIO GPIO_NUM_7 /* posição: direita */
 
 /* Nível (0 ou 1) que o DO dos módulos entrega sobre o branco (confirmado em bancada). */
 #define BOARD_BORDA_WHITE_LEVEL 0
 
 /* Ponte H do motor esquerdo (BTS7960). Pinos validados na bancada. */
-#define BOARD_MOTOR_LEFT_RPWM_GPIO GPIO_NUM_25
-#define BOARD_MOTOR_LEFT_LPWM_GPIO GPIO_NUM_26
-#define BOARD_MOTOR_LEFT_R_EN_GPIO GPIO_NUM_27
-#define BOARD_MOTOR_LEFT_L_EN_GPIO GPIO_NUM_14
+#define BOARD_MOTOR_LEFT_RPWM_GPIO GPIO_NUM_10
+#define BOARD_MOTOR_LEFT_LPWM_GPIO GPIO_NUM_11
+#define BOARD_MOTOR_LEFT_R_EN_GPIO GPIO_NUM_12
+#define BOARD_MOTOR_LEFT_L_EN_GPIO GPIO_NUM_12
 #define BOARD_MOTOR_LEFT_RPWM_CHANNEL LEDC_CHANNEL_0
 #define BOARD_MOTOR_LEFT_LPWM_CHANNEL LEDC_CHANNEL_1
 
 /* Ponte H do motor direito (BTS7960). TODO validar com eletroenergia. Valores provisórios. */
-#define BOARD_MOTOR_RIGHT_RPWM_GPIO GPIO_NUM_32
-#define BOARD_MOTOR_RIGHT_LPWM_GPIO GPIO_NUM_33
-#define BOARD_MOTOR_RIGHT_R_EN_GPIO GPIO_NUM_16
-#define BOARD_MOTOR_RIGHT_L_EN_GPIO GPIO_NUM_17
+#define BOARD_MOTOR_RIGHT_RPWM_GPIO GPIO_NUM_13
+#define BOARD_MOTOR_RIGHT_LPWM_GPIO GPIO_NUM_14
+#define BOARD_MOTOR_RIGHT_R_EN_GPIO GPIO_NUM_15
+#define BOARD_MOTOR_RIGHT_L_EN_GPIO GPIO_NUM_15
 #define BOARD_MOTOR_RIGHT_RPWM_CHANNEL LEDC_CHANNEL_2
 #define BOARD_MOTOR_RIGHT_LPWM_CHANNEL LEDC_CHANNEL_3
 
