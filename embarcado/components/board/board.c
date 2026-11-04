@@ -32,7 +32,15 @@ esp_err_t board_init(void)
     ESP_RETURN_ON_ERROR(i2c_master_bus_add_device(s_bus, &mux_cfg, &s_mux), TAG,
                         "Falha ao adicionar o TCA9548A (0x%02X)", BOARD_TCA9548A_ADDR);
 
-    // TODO: Configurar o botão de início e o LED de status
+    gpio_config_t led_cfg = {
+        .pin_bit_mask = (1ULL << BOARD_LED_RED_GPIO) | (1ULL << BOARD_LED_GREEN_GPIO),
+        .mode = GPIO_MODE_OUTPUT,
+    };
+    ESP_RETURN_ON_ERROR(gpio_config(&led_cfg), TAG, "Falha ao configurar os LEDs");
+    ESP_RETURN_ON_ERROR(gpio_set_level(BOARD_LED_RED_GPIO, 0), TAG, "Falha ao apagar LED vermelho");
+    ESP_RETURN_ON_ERROR(gpio_set_level(BOARD_LED_GREEN_GPIO, 0), TAG, "Falha ao apagar LED verde");
+
+    // TODO: Configurar o botão de início
 
     s_inicializado = true;
     ESP_LOGI(TAG, "Placa inicializada (I2C SDA=%d SCL=%d, TCA 0x%02X)", (int)BOARD_I2C_SDA_GPIO,

@@ -9,10 +9,14 @@
 #include <stdint.h>
 #include "strategy.h"
 #include "esp_timer.h"
+#include "board.h"
 
 #define START_DELAY_MS 5000
 #define CONTROL_WATCHDOG_MS 50
 #define ERROR_LOG_PERIOD_MS 1000
+/* Ré curta logo após a espera para jogar a rampa para frente por inércia — calibrar na arena. */
+#define RAMPA_RE_SPEED 100
+#define RAMPA_RE_MS    150
 
 static const char *TAG = "control";
 
@@ -25,18 +29,33 @@ void control_task(void *arg)
     app_deps_t *deps = arg;
 
     motor_stop(&deps->motor);
-    // TODO: apagar LEDs
+    // LEDs já começam apagados (board_init)
+
     ESP_LOGI(TAG, "STANDBY: aguardando botão de largada");
     events_wait_fight_bits(EVENTS_FIGHT_BIT_START_TRIGGER, true, true, UINT32_MAX, NULL);
-
+    
+    // acende o LED vermelho
+    gpio_set_level(BOARD_LED_RED_GPIO, 1);
     ESP_LOGI(TAG, "ESPERA: 5s");
-    // TODO: acender o LED vermelho
+
     vTaskDelay(pdMS_TO_TICKS(START_DELAY_MS));
     // TODO(DD3): checar saúde dos sensores
 
     ESP_LOGI(TAG, "LUTA");
-    // TODO: apagar o LED vermelho e acender o verde
-    // TODO: acionar descida da rampa (RF21). Ainda não se sabe se a rampa é acionada por software.
+    // apagar o LED vermelho e acender o verde
+    gpio_set_level(BOARD_LED_RED_GPIO, 0);
+
+    gpio_set_level(BOARD_LED_GREEN_GPIO, 1);
+
+    // Descida da rampa (RF21): tranco de ré joga a rampa para frente. Bloqueante, mas é curto e o robô está longe da borda.
+    motor_set_speed(&deps->motor, -RAMPA_RE_SPEED, -RAMPA_RE_SPEED);
+    vTaskDelay(pdMS_TO_TICKS(RAMPA_RE_MS));
+    motor_stop(&deps->motor);
+
+    // Trava a rampa embaixo para ela não subir durante a luta.
+    if (servo_set_angle(&deps->ramp_servo, BOARD_RAMP_SERVO_LOCKED_DEG) != ESP_OK) {
+        ESP_LOGW(TAG, "Falha ao travar a rampa");
+    }
 
     strategy_t strategy;
     strategy_init(&strategy);
