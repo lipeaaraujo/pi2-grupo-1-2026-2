@@ -5,7 +5,6 @@
  * para troca de mensagens entre tasks:
  * - mailboxes (filas de tamanho 1, sobrescritas a cada publicação): última leitura
  *   de borda e última leitura de distância, consumidas pela task de controle;
- * - event groups: estados globais (largada);
  * - mutex: sincronização de acesso a periféricos compartilhados (ex.: I2C / multiplexador).
  *
  */
@@ -25,9 +24,6 @@ typedef enum {
 } events_distance_idx_t;
 
 #define EVENTS_BOUNDARY_SENSOR_COUNT 4
-
-/* Estados da Luta (EventGroup) */
-#define EVENTS_FIGHT_BIT_START_TRIGGER    (1 << 0) /* Largada*/
 
 /* Leitura dos sensores de borda, publicada pela task de borda. */
 typedef struct {
@@ -58,22 +54,6 @@ esp_err_t events_publish_distance(const events_distance_data_t *data);
 /* Copia a última leitura de distância SEM consumir e SEM esperar.
  * ESP_ERR_NOT_FOUND se nada foi publicado ainda. */
 esp_err_t events_peek_distance(events_distance_data_t *data);
-
-/* Sinaliza bits de estado da luta no EventGroup. */
-esp_err_t events_set_fight_bits(uint32_t bits);
-
-/* Limpa bits de estado da luta no EventGroup. */
-esp_err_t events_clear_fight_bits(uint32_t bits);
-
-/* Lê o valor atual dos bits de estado da luta. */
-uint32_t events_get_fight_bits(void);
-
-/* Aguarda bits específicos do EventGroup. Retorna os bits ativos em bits_out. */
-esp_err_t events_wait_fight_bits(uint32_t bits_to_wait_for,
-                                bool clear_on_exit,
-                                bool wait_for_all,
-                                uint32_t timeout_ms,
-                                uint32_t *bits_out);
 
 /* Proteção de exclusão mútua para recursos compartilhados como o multiplexador I2C. */
 esp_err_t events_i2c_mutex_take(uint32_t timeout_ms);

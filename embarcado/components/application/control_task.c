@@ -14,6 +14,7 @@
 #define START_DELAY_MS 5000
 #define CONTROL_WATCHDOG_MS 50
 #define ERROR_LOG_PERIOD_MS 1000
+#define STATUS_LOG_PERIOD_MS 1000
 /* Ré curta logo após a espera para jogar a rampa para frente por inércia — calibrar na arena. */
 #define RAMPA_RE_SPEED 100
 #define RAMPA_RE_MS    150
@@ -24,6 +25,12 @@ static uint32_t now_ms(void) {
     return (uint32_t)(esp_timer_get_time() / 1000);
 }
 
+static const char *state_name(strategy_state_t st)
+{
+    static const char *const names[] = {"PARADO", "FUGA", "ATAQUE", "REPOSICIONA", "BUSCA"};
+    return (unsigned)st < sizeof(names) / sizeof(names[0]) ? names[st] : "?";
+}
+
 void control_task(void *arg)
 {
     app_deps_t *deps = arg;
@@ -31,9 +38,6 @@ void control_task(void *arg)
     motor_stop(&deps->motor);
     // LEDs já começam apagados (board_init)
 
-    ESP_LOGI(TAG, "STANDBY: aguardando botão de largada");
-    events_wait_fight_bits(EVENTS_FIGHT_BIT_START_TRIGGER, true, true, UINT32_MAX, NULL);
-    
     // acende o LED vermelho
     gpio_set_level(BOARD_LED_RED_GPIO, 1);
     ESP_LOGI(TAG, "ESPERA: 5s");
@@ -63,6 +67,7 @@ void control_task(void *arg)
     events_distance_data_t distance;
     uint32_t motor_errors = 0;
     uint32_t last_error_log_ms = 0;
+    uint32_t last_status_log_ms = 0;
 
     for (;;) {
         if (events_wait_boundary(&boundary, CONTROL_WATCHDOG_MS) != ESP_OK) {
@@ -75,6 +80,10 @@ void control_task(void *arg)
         strategy_cmd_t cmd = strategy_step(&strategy, &in);
         if (strategy.state != before) {
             ESP_LOGD(TAG, "estado %d -> %d", before, strategy.state);
+        }
+        if (in.now_ms - last_status_log_ms >= STATUS_LOG_PERIOD_MS) {
+            ESP_LOGD(TAG, "estado=%s motor=(%d,%d)", state_name(strategy.state), cmd.left, cmd.right);
+            last_status_log_ms = in.now_ms;
         }
         if (motor_set_speed(&deps->motor, cmd.left, cmd.right) != ESP_OK) {
             motor_errors++;

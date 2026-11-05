@@ -111,7 +111,7 @@ Cada caso de teste segue o padrão:
 
 **ID**: `TI-01`
 
-**Título**: Espera de 5 segundos após largada
+**Título**: Espera de 5 segundos após ligar
 
 **Objetivo**: Confirmar que o robô, após ser inicializado, aguarda por exatos 5 segundos antes de iniciar o combate.
 
@@ -120,23 +120,20 @@ Cada caso de teste segue o padrão:
 - Robô montado com bateria carregada.
 - Firmware gravado na ESP32.
 - Monitor serial aberto (`idf.py monitor`) para acompanhar os logs.
-- Botão de largada conectado e funcional.
+- Robô desligado pela chave de energia (a largada é ligar a chave, que inicia a ESP32).
 
 **Passos**:
 
-1. Ligar o robô e aguardar o log `STANDBY: aguardando botão de largada`.
-2. Confirmar que os motores estão parados e o robô não se move.
-3. Pressionar o botão de largada e iniciar um cronômetro externo.
-4. Verificar o log `ESPERA: 5s` imediatamente após o acionamento.
-5. Observar o robô durante os 5 segundos: não deve haver qualquer movimento.
-6. Ao atingir 5 segundos, verificar o log `LUTA` e o início do movimento autônomo.
+1. Ligar a chave de energia e iniciar um cronômetro externo.
+2. Verificar o log `ESPERA: 5s` logo após a inicialização.
+3. Observar o robô durante os 5 segundos: não deve haver qualquer movimento.
+4. Ao atingir 5 segundos, verificar o log `LUTA` e o início do movimento autônomo.
 
 **Resultado esperado**:
 
-- Robô parado indefinidamente antes do botão.
 - Imobilidade total durante os 5 segundos de espera.
 - Início do movimento após os 5 segundos.
-- Logs na ordem: `STANDBY` → `ESPERA: 5s` → `LUTA`.
+- Logs na ordem: `ESPERA: 5s` → `LUTA`.
 
 ---
 
