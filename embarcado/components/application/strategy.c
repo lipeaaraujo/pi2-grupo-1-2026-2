@@ -162,18 +162,10 @@ static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out
     return true;
 }
 
-/* ATAQUE: os três sensores da frente (S1–S3) contam como frontais; vale o mais próximo. */
+/* ATAQUE: sensor frontal. */
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
     uint16_t front = distance_mm(in, DIST_FRONT);
-    uint16_t front_left = distance_mm(in, DIST_FRONT_LEFT);
-    uint16_t front_right = distance_mm(in, DIST_FRONT_RIGHT);
-    if (front_left < front) {
-        front = front_left;
-    }
-    if (front_right < front) {
-        front = front_right;
-    }
     if (front >= ATTACK_RANGE_MM) {
         return false;
     }
