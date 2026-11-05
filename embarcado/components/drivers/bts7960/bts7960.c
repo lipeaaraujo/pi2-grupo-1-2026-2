@@ -29,11 +29,13 @@
 static const char *TAG = "bts7960";
 
 /*
- * Sem log: chamada pelo loop de controle. Os erros são devolvidos e
- * a control_task já limita a frequência dos avisos.
+ * Sem log de erro: chamada pelo loop de controle. Os erros são devolvidos e
+ * a control_task já limita a frequência dos avisos. Só LOGD (desligado por
+ * padrão; ativar com esp_log_level_set("bts7960", ESP_LOG_DEBUG)).
  */
 static esp_err_t set_duty(ledc_channel_t channel, uint32_t duty)
 {
+    ESP_LOGD(TAG, "ch %d duty=%lu/%u", (int)channel, (unsigned long)duty, DUTY_MAX);
     esp_err_t err = ledc_set_duty(PWM_SPEED_MODE, channel, duty);
     if (err != ESP_OK) {
         return err;
@@ -44,6 +46,7 @@ static esp_err_t set_duty(ledc_channel_t channel, uint32_t duty)
 /* speed já validado em -MOTOR_SPEED_MAX..MOTOR_SPEED_MAX */
 static esp_err_t set_side(const bts7960_side_config_t *side, int speed)
 {
+    int requested = speed;
     if (side->invert) {
         speed = -speed;
     }
@@ -53,6 +56,8 @@ static esp_err_t set_side(const bts7960_side_config_t *side, int speed)
      * RPWM e LPWM nunca podem ficar ligados ao mesmo tempo. */
     ledc_channel_t on = speed >= 0 ? side->rpwm_channel : side->lpwm_channel;
     ledc_channel_t off = speed >= 0 ? side->lpwm_channel : side->rpwm_channel;
+    ESP_LOGD(TAG, "lado RPWM=%d: speed=%d%s -> %s ch %d duty=%lu", (int)side->rpwm_gpio, requested,
+             side->invert ? " (invertido)" : "", speed >= 0 ? "frente" : "trás", (int)on, (unsigned long)duty);
     esp_err_t err = set_duty(off, 0);
     if (err != ESP_OK) {
         return err;
@@ -64,6 +69,7 @@ static esp_err_t bts7960_set_speed(void *ctx, int left, int right)
 {
     bts7960_t *dev = ctx;
 
+    ESP_LOGD(TAG, "set_speed(%d, %d)", left, right);
     if (!motor_speed_in_range(left) || !motor_speed_in_range(right)) {
         return ESP_ERR_INVALID_ARG;
     }
@@ -95,6 +101,9 @@ static esp_err_t init_channel(ledc_channel_t channel, gpio_num_t gpio, ledc_time
 
 static esp_err_t init_side(const bts7960_side_config_t *side, ledc_timer_t timer)
 {
+    ESP_LOGD(TAG, "init lado: RPWM=%d(ch %d) LPWM=%d(ch %d) R_EN=%d L_EN=%d invert=%d", (int)side->rpwm_gpio,
+             (int)side->rpwm_channel, (int)side->lpwm_gpio, (int)side->lpwm_channel, (int)side->r_en_gpio,
+             (int)side->l_en_gpio, (int)side->invert);
     /* PWM em 0 antes de habilitar a ponte: o motor nunca gira na inicialização. */
     ESP_RETURN_ON_ERROR(init_channel(side->rpwm_channel, side->rpwm_gpio, timer), TAG,
                         "Falha ao configurar o RPWM (GPIO %d)", (int)side->rpwm_gpio);
