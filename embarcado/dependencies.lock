@@ -23,5 +23,5 @@ direct_dependencies:
 - grrtzm/vl53l1x_library
 - idf
 manifest_hash: e3a3499c997072ce4d075e558f0f90bc394e1212adcf1190ccdcd4cf00cf78b8
-target: esp32
+target: esp32s3
 version: 3.0.0

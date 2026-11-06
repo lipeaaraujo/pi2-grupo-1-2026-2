@@ -8,9 +8,9 @@
 #include "freertos/idf_additions.h"
 #include "freertos/projdefs.h"
 #include "logging.h"
+#include "vl53l1x_dist.h"
 #include "sg90.h"
 #include "tcrt5000.h"
-#include "vl53l1x_dist.h"
 
 static const char *TAG = "application";
 
@@ -66,8 +66,6 @@ static const uint8_t s_dist_canal[EVENTS_DISTANCE_SENSOR_COUNT] = {
     BOARD_DIST_0_MUX_CANAL,
     BOARD_DIST_1_MUX_CANAL,
     BOARD_DIST_2_MUX_CANAL,
-    BOARD_DIST_3_MUX_CANAL,
-    BOARD_DIST_4_MUX_CANAL,
 };
 
 esp_err_t application_init(void)
@@ -76,6 +74,18 @@ esp_err_t application_init(void)
     ESP_RETURN_ON_ERROR(events_init(), TAG, "Falha ao inicializar infra de eventos");
     ESP_RETURN_ON_ERROR(board_init(), TAG, "Falha ao inicializar a placa");
 
+    /* Logs de debug por módulo: descomente para ativar (precisa de CONFIG_LOG_MAXIMUM_LEVEL >= Debug). */
+    // esp_log_level_set("application", ESP_LOG_DEBUG);
+    // esp_log_level_set("board", ESP_LOG_DEBUG);
+    // esp_log_level_set("events", ESP_LOG_DEBUG);
+    // esp_log_level_set("logging", ESP_LOG_DEBUG);
+    // esp_log_level_set("control", ESP_LOG_DEBUG);       /* estado + motores a cada 1 s */
+    // esp_log_level_set("boundary_task", ESP_LOG_DEBUG);    /* leituras dos sensores de borda */
+    // esp_log_level_set("distance_task", ESP_LOG_DEBUG);    /* leituras dos sensores de distância */
+    // esp_log_level_set("bts7960", ESP_LOG_DEBUG);       /* ponte H */
+    // esp_log_level_set("sg90", ESP_LOG_DEBUG);
+    // esp_log_level_set("tcrt5000", ESP_LOG_DEBUG);
+    // esp_log_level_set("vl53l1x_dist", ESP_LOG_DEBUG);
     ESP_RETURN_ON_ERROR(bts7960_init(&s_motor, &s_motor_cfg), TAG, "Falha ao inicializar as pontes H");
     s_deps.motor = bts7960_motor_create(&s_motor);
 
@@ -87,7 +97,6 @@ esp_err_t application_init(void)
                             "Falha ao inicializar o sensor de distância %d (canal %u)", i, s_dist_canal[i]);
         s_deps.distance[i] = vl53l1x_dist_create(&s_dist[i]);
     }
-
     for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
         ESP_RETURN_ON_ERROR(tcrt5000_init(&s_borda[i], s_borda_gpio[i], BOARD_BORDA_WHITE_LEVEL), TAG,
                             "Falha ao inicializar o sensor de borda %d (GPIO %d)", i, (int)s_borda_gpio[i]);
@@ -114,8 +123,6 @@ esp_err_t application_start(void)
         ESP_LOGE(TAG, "Falha ao iniciar a task de distância");
         return ESP_FAIL;
     }
-
-    // TODO: instalar o botão de largada
 
     ESP_LOGI(TAG, "Aplicação iniciada");
     return ESP_OK;
