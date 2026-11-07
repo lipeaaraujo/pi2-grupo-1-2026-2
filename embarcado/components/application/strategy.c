@@ -87,30 +87,23 @@ static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
     return true;
 }
 
-
-/* REPOSICIONA desativado: a orientação pelo sensor lateral já é feita pela busca, e o diagrama de estados
- * descreve o reposicionamento como Recuo durante o ataque. Implementação anterior mantida para referência. */
-#if 0
-#define SIDE_RANGE_MM 500 /* valores iniciais, a calibrar na arena com o robô montado */
-#define TURN_SPEED 50
-
+/* REPOSICIONA: inimigo colado em uma lateral (≤ REPOSICIONA_EMPURRADO_MM) = robô sendo empurrado de lado.
+ * Gira no lugar para o lado do inimigo, contra o empurrão; quando ele entra no sensor da frente, o ATAQUE
+ * (prioridade maior) assume e empurra. Os dois lados colados: gira para o mais próximo; empate gira à direita,
+ * como a busca. Constantes REPOSICIONA_* em strategy.h. */
 static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
     (void)s;
     uint16_t left = distance_mm(in, DIST_LEFT);
     uint16_t right = distance_mm(in, DIST_RIGHT);
-
-    if (left >= SIDE_RANGE_MM && right >= SIDE_RANGE_MM) {
+    if (left > REPOSICIONA_EMPURRADO_MM && right > REPOSICIONA_EMPURRADO_MM) {
         return false;
     }
 
-    *out = left < right
-        ? (strategy_cmd_t){ -TURN_SPEED, TURN_SPEED }
-        : (strategy_cmd_t){ TURN_SPEED, -TURN_SPEED };
+    int direction = left < right ? -1 : +1; /* -1 = anti-horário (esquerda) */
+    *out = (strategy_cmd_t){ direction * REPOSICIONA_GIRO_SPEED, -direction * REPOSICIONA_GIRO_SPEED };
     return true;
 }
-#endif
-static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out) { return false; } // TODO ticket 10
 
 /* BUSCA — valores iniciais, calibrar na arena */
 #define SEARCH_SPEED       40   /* giro no lugar */
