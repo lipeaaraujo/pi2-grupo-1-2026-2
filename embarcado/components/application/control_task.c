@@ -54,7 +54,15 @@ void control_task(void *arg)
     // Descida da rampa (RF21): tranco de ré joga a rampa para frente. Bloqueante, mas é curto e o robô está longe da borda.
     motor_set_speed(&deps->motor, -RAMPA_RE_SPEED, -RAMPA_RE_SPEED);
     vTaskDelay(pdMS_TO_TICKS(RAMPA_RE_MS));
-    motor_stop(&deps->motor);
+
+    // Teste de transição motor
+//     for (int i=0; i<10; i++) {
+//         motor_set_speed(&deps->motor, 100, 100);
+//         vTaskDelay(pdMS_TO_TICKS(2000));
+//
+//         motor_set_speed(&deps->motor, -100, -100);
+//         vTaskDelay(pdMS_TO_TICKS(2000));
+//     }
 
     // Trava a rampa embaixo para ela não subir durante a luta.
     if (servo_set_angle(&deps->ramp_servo, BOARD_RAMP_SERVO_LOCKED_DEG) != ESP_OK) {

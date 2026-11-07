@@ -47,9 +47,9 @@
  * nível baixo (ou flutuando) no reset para entrar em modo de gravação.
  */
 #define BOARD_BORDA_0_GPIO GPIO_NUM_4 /* posição: frente */
-#define BOARD_BORDA_1_GPIO GPIO_NUM_5  /* posição: trás */
-#define BOARD_BORDA_2_GPIO GPIO_NUM_6  /* posição: esquerda */
-#define BOARD_BORDA_3_GPIO GPIO_NUM_7 /* posição: direita */
+#define BOARD_BORDA_1_GPIO GPIO_NUM_6  /* posição: direita */
+#define BOARD_BORDA_2_GPIO GPIO_NUM_7  /* posição: trás */
+#define BOARD_BORDA_3_GPIO GPIO_NUM_5 /* posição: esquerda */
 
 /* Nível (0 ou 1) que o DO dos módulos entrega sobre o branco (confirmado em bancada). */
 #define BOARD_BORDA_WHITE_LEVEL 0
