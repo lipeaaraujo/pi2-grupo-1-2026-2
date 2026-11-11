@@ -27,12 +27,12 @@ from scenarios import SCENARIOS
 HERE = pathlib.Path(__file__).resolve().parent
 SCENARIO_DIR = HERE / "cenarios"
 
-# --- Arena: tablado quadrado de 154 cm de lado, linha branca de 5 cm na borda ---
-ARENA_HALF = 770  # meio lado
-LINE_W = 50
+# --- Arena (medidas fixas): tablado 2,20 x 2,20 m, parte preta interna 1,80 x 1,80 m ---
+ARENA_HALF = 1100                  # meio lado do tablado completo
+LINE_W = ARENA_HALF - 900          # faixa branca de 20 cm (até a parte preta de meio lado 900)
 
 # --- Robô: calibrar com medidas de bancada ---
-ROBOT_HALF = 100        # 20 x 20 cm
+ROBOT_HALF = 100        # 20 x 20 cm (fixo)
 WHEELBASE = 170         # distância entre rodas
 V_MAX = 1000            # mm/s a 100 %
 MOTOR_TAU_MS = 80       # constante de tempo do motor (rampa de velocidade)
@@ -370,7 +370,7 @@ def run_window(lib, scs):
 
     pygame.init()
     W, PANEL_W, HUD_H = 820, 360, 110
-    S = (W - 40) / (2 * ARENA_HALF + 2 * LINE_W)
+    S = (W - 40) / (2 * ARENA_HALF)
     screen = pygame.display.set_mode((W + PANEL_W, W + HUD_H))
     pygame.display.set_caption("Simulador sumô")
     ui = pygame_gui.UIManager(screen.get_size())
