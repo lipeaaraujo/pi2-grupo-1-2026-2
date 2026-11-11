@@ -8,6 +8,9 @@ expect: vence (oponente sai) | sobrevive (robô não sai até duration_ms; vence
 from math import pi
 
 SCENARIOS = [
+    # Padrão (primeiro = abre na janela): frente a frente, oponente perseguindo.
+    {"name": "oponente_persegue", "robot": (-300, 0, 0), "opp": (300, 0, pi), "opp_behavior": "persegue",
+     "expect": "sobrevive", "duration_ms": 20000},
     {"name": "sozinho_nao_sai", "robot": (0, 0, 0), "duration_ms": 30000, "expect": "sobrevive"},
     {"name": "sozinho_de_frente_pra_borda", "robot": (550, 0, 0), "duration_ms": 30000, "expect": "sobrevive"},
     {"name": "sozinho_de_costas_pra_borda", "robot": (-550, 0, 0), "duration_ms": 30000, "expect": "sobrevive"},
@@ -20,8 +23,6 @@ SCENARIOS = [
     {"name": "oponente_atras", "robot": (300, 0, 0), "opp": (-300, 0, 0), "expect": "vence", "duration_ms": 15000},
     {"name": "oponente_girando", "robot": (-300, 0, 0), "opp": (300, 200, 0), "opp_behavior": "gira",
      "expect": "vence", "duration_ms": 15000},
-    {"name": "oponente_persegue", "robot": (-300, 0, 0), "opp": (300, 0, pi), "opp_behavior": "persegue",
-     "expect": "sobrevive", "duration_ms": 20000},
     {"name": "empurrado_por_tras", "robot": (300, 0, 0), "opp": (0, 0, 0), "opp_behavior": "avanca",
      "expect": "sobrevive", "duration_ms": 10000},
 ]
