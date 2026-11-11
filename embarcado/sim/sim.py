@@ -181,19 +181,40 @@ OPPONENTS = {"parado": opp_parado, "avanca": opp_avanca, "gira": opp_gira, "pers
 
 
 # ---------------------------------------------------------------- simulação
-class Sim:
-    def __init__(self, lib, sc):
-        self.lib, self.sc = lib, sc
+class Brain:
+    """Uma instância de strategy.c com seus próprios sensores (o mesmo código pode rodar nos dois robôs)."""
+
+    def __init__(self, lib):
+        self.lib = lib
         self.buf = ctypes.create_string_buffer(lib.sim_strategy_size())
         lib.strategy_init(self.buf)
-        self.robot = Body(*sc["robot"])
-        self.opp = Body(*sc["opp"], sc.get("opp_strength", 1.0)) if sc.get("opp") else None
-        self.opp_fn = OPPONENTS[sc.get("opp_behavior", "parado")]
-        self.t = 0
         self.state = 0
         self.dist = [NO_TARGET] * 3
         self.dist_ts, self.has_dist = 0, 0
         self.boundary = [False] * 4
+
+    def tick(self, me, other, t):
+        if t % DIST_PERIOD_MS == 0:
+            self.dist = read_distance(me, other)
+            self.dist_ts, self.has_dist = t, 1
+        if t % BOUNDARY_PERIOD_MS == 0:
+            self.boundary = read_boundary(me)
+            out = (ctypes.c_int * 2)()
+            self.state = self.lib.sim_step(self.buf, (ctypes.c_bool * 4)(*self.boundary),
+                                           (ctypes.c_uint16 * 3)(*self.dist), self.dist_ts, self.has_dist, t, out)
+            me.cmd = (out[0], out[1])
+
+
+class Sim:
+    def __init__(self, lib, sc):
+        self.sc = sc
+        self.robot = Body(*sc["robot"])
+        self.opp = Body(*sc["opp"], sc.get("opp_strength", 1.0)) if sc.get("opp") else None
+        behavior = sc.get("opp_behavior", "parado")
+        self.brain = Brain(lib)
+        self.opp_brain = Brain(lib) if behavior == "espelho" else None
+        self.opp_fn = None if self.opp_brain else OPPONENTS[behavior]
+        self.t = 0
         self.result = None  # "vence" | "perde" | "sobrevive"
 
     def tick(self):
@@ -201,17 +222,11 @@ class Sim:
         if self.result:
             return
         t = self.t
-        if t % DIST_PERIOD_MS == 0:
-            self.dist = read_distance(self.robot, self.opp)
-            self.dist_ts, self.has_dist = t, 1
-        if t % BOUNDARY_PERIOD_MS == 0:
-            self.boundary = read_boundary(self.robot)
-            out = (ctypes.c_int * 2)()
-            self.state = self.lib.sim_step(self.buf, (ctypes.c_bool * 4)(*self.boundary),
-                                           (ctypes.c_uint16 * 3)(*self.dist), self.dist_ts, self.has_dist, t, out)
-            self.robot.cmd = (out[0], out[1])
-            if self.opp:
-                self.opp.cmd = self.opp_fn(self.opp, self.robot, t)
+        self.brain.tick(self.robot, self.opp, t)
+        if self.opp_brain:
+            self.opp_brain.tick(self.opp, self.robot, t)
+        elif self.opp and t % BOUNDARY_PERIOD_MS == 0:
+            self.opp.cmd = self.opp_fn(self.opp, self.robot, t)
         self.robot.step(1)
         if self.opp:
             self.opp.step(1)
@@ -251,7 +266,7 @@ def run_window(lib, scs):
     pygame.init()
     W = 820
     S = (W - 40) / (2 * ARENA_HALF + 2 * LINE_W)
-    screen = pygame.display.set_mode((W, W + 60))
+    screen = pygame.display.set_mode((W, W + 80))
     pygame.display.set_caption("Simulador sumô")
     font = pygame.font.SysFont("monospace", 15)
     clock = pygame.time.Clock()
@@ -304,21 +319,24 @@ def run_window(lib, scs):
         if sim.opp:
             draw_body(sim.opp, (200, 60, 60))
         draw_body(sim.robot, (50, 110, 220))
-        for (lx, ly, la), d in zip(DIST_POS, sim.dist):
+        for (lx, ly, la), d in zip(DIST_POS, sim.brain.dist):
             o = sim.robot.to_world(lx, ly)
             L = DIST_RANGE if d == NO_TARGET else d
             a = sim.robot.th + la
             end = (o[0] + L * math.cos(a), o[1] + L * math.sin(a))
             pygame.draw.line(screen, (0, 220, 120) if d != NO_TARGET else (90, 90, 110), px(*o), px(*end), 1)
-        for p, on in zip(BORDA_POS, sim.boundary):
+        for p, on in zip(BORDA_POS, sim.brain.boundary):
             pygame.draw.circle(screen, (255, 40, 40) if on else (40, 255, 40), px(*sim.robot.to_world(*p)), 5)
 
-        dist_txt = " ".join("--" if d == NO_TARGET else str(d) for d in sim.dist)
+        dist_txt = " ".join("--" if d == NO_TARGET else str(d) for d in sim.brain.dist)
         lines = [
             f"[{idx + 1}/{len(scs)}] {sim.sc['name']}  t={sim.t / 1000:5.2f}s  x{speed:g}{'  PAUSA' if paused else ''}",
-            f"estado={STATE_NAMES[sim.state]:<11} motor=({sim.robot.cmd[0]:4d},{sim.robot.cmd[1]:4d})  "
+            f"estado={STATE_NAMES[sim.brain.state]:<11} motor=({sim.robot.cmd[0]:4d},{sim.robot.cmd[1]:4d})  "
             f"dist[F E D]={dist_txt}",
         ]
+        if sim.opp_brain:
+            lines.append(f"oponente: estado={STATE_NAMES[sim.opp_brain.state]:<11} "
+                         f"motor=({sim.opp.cmd[0]:4d},{sim.opp.cmd[1]:4d})")
         if sim.result:
             lines[0] += f"  -> {sim.result.upper()} ({'ok' if sim.passed() else 'esperado ' + sim.sc['expect']})"
         for i, s in enumerate(lines):
