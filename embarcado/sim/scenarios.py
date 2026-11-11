@@ -3,6 +3,7 @@
 robot / opp: (x_mm, y_mm, ângulo_rad). Centro do tablado = (0, 0); ângulo 0 = olhando para +x.
 opp ausente = robô sozinho.
 opp_behavior: parado | avanca | gira | persegue (ver OPPONENTS em sim.py).
+opp_strength: força do oponente relativa à nossa (padrão 1; 2 = empurra o dobro).
 expect: vence (oponente sai) | sobrevive (robô não sai até duration_ms; vencer também conta).
 """
 from math import pi
@@ -11,6 +12,8 @@ SCENARIOS = [
     # Padrão (primeiro = abre na janela): frente a frente, oponente perseguindo.
     {"name": "oponente_persegue", "robot": (-300, 0, 0), "opp": (300, 0, pi), "opp_behavior": "persegue",
      "expect": "sobrevive", "duration_ms": 20000},
+    {"name": "oponente_mais_forte", "robot": (-300, 0, 0), "opp": (300, 0, pi), "opp_behavior": "persegue",
+     "opp_strength": 2.0, "expect": "sobrevive", "duration_ms": 20000},
     {"name": "sozinho_nao_sai", "robot": (0, 0, 0), "duration_ms": 30000, "expect": "sobrevive"},
     {"name": "sozinho_de_frente_pra_borda", "robot": (550, 0, 0), "duration_ms": 30000, "expect": "sobrevive"},
     {"name": "sozinho_de_costas_pra_borda", "robot": (-550, 0, 0), "duration_ms": 30000, "expect": "sobrevive"},

@@ -60,8 +60,9 @@ def load_strategy():
 
 # ---------------------------------------------------------------- física
 class Body:
-    def __init__(self, x, y, th):
+    def __init__(self, x, y, th, strength=1.0):
         self.x, self.y, self.th = x, y, th
+        self.strength = strength  # força relativa no empurrão (2 = empurra o dobro)
         self.vl = self.vr = 0.0   # velocidade real de cada roda (mm/s)
         self.cmd = (0, 0)         # comando em %
 
@@ -108,9 +109,11 @@ def collide(a, b):
     overlap, ax, ay = best
     if (b.x - a.x) * ax + (b.y - a.y) * ay < 0:
         ax, ay = -ax, -ay
-    # massas iguais: cada um recua metade
-    a.x -= ax * overlap / 2; a.y -= ay * overlap / 2
-    b.x += ax * overlap / 2; b.y += ay * overlap / 2
+    # cada um recua proporcional à força do outro: o mais forte cede menos
+    ka = b.strength / (a.strength + b.strength)
+    kb = 1 - ka
+    a.x -= ax * overlap * ka; a.y -= ay * overlap * ka
+    b.x += ax * overlap * kb; b.y += ay * overlap * kb
 
 
 def ray_square(ox, oy, ang, body):
@@ -184,7 +187,7 @@ class Sim:
         self.buf = ctypes.create_string_buffer(lib.sim_strategy_size())
         lib.strategy_init(self.buf)
         self.robot = Body(*sc["robot"])
-        self.opp = Body(*sc["opp"]) if sc.get("opp") else None
+        self.opp = Body(*sc["opp"], sc.get("opp_strength", 1.0)) if sc.get("opp") else None
         self.opp_fn = OPPONENTS[sc.get("opp_behavior", "parado")]
         self.t = 0
         self.state = 0
