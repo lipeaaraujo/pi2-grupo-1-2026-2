@@ -2,19 +2,16 @@
 """Simulador top-down da estratégia (components/application/strategy.c, compilada para o PC).
 
 Uso:
-  python3 sim.py                 # janela, todos os cenários (n/p trocam)
+  python3 sim.py                 # janela, todos os cenários
   python3 sim.py persegue        # janela, só cenários cujo nome contém "persegue"
   python3 sim.py meu.json        # janela com um cenário JSON
   python3 sim.py --headless      # roda tudo sem janela e mostra PASSOU/FALHOU
 
 Cenários JSON em sim/cenarios/ entram automaticamente na lista.
 
-Teclas: espaço pausa · r reinicia · n/p próximo/anterior · +/- velocidade · e editor
-Mouse: arrastar move o robô/oponente sob o cursor.
-
-Editor (tecla e): clique seleciona e arrasta · roda do mouse gira 5° (shift: 45°) · [ ] força do selecionado
-  · b comportamento do oponente · o liga/desliga oponente · s exporta JSON em sim/cenarios/
-  · arrastar um .json para a janela importa.
+Janela: painel à direita edita o cenário (posições, ângulos, forças, comportamento, importar/exportar JSON).
+No tablado: arrastar move o robô/oponente, roda do mouse gira o selecionado (shift: 45°).
+Atalhos: espaço roda/pausa · r reinicia · n/p próximo/anterior cenário.
 
 Unidades: mm, ms, rad. Frame do robô: +x = frente, +y = esquerda. Ângulo anti-horário positivo.
 """
@@ -291,12 +288,17 @@ def load_json(path):
     return from_json(json.loads(pathlib.Path(path).read_text()))
 
 
-def save_json(sc):
-    """Salva em sim/cenarios/<nome>.json. Cenário embutido ganha sufixo _editado para não duplicar o nome."""
-    if any(s["name"] == sc["name"] for s in SCENARIOS):
-        sc["name"] += "_editado"
-    SCENARIO_DIR.mkdir(exist_ok=True)
-    path = SCENARIO_DIR / f"{sc['name']}.json"
+def default_export_path(sc):
+    """sim/cenarios/<nome>.json; cenário embutido ganha sufixo _editado para não duplicar o nome."""
+    name = sc["name"] + ("_editado" if any(s["name"] == sc["name"] for s in SCENARIOS) else "")
+    return SCENARIO_DIR / f"{name}.json"
+
+
+def save_json(sc, path):
+    """Salva o cenário; o nome passa a ser o do arquivo."""
+    path = pathlib.Path(path).with_suffix(".json")
+    sc["name"] = path.stem
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(to_json(sc), indent=2, ensure_ascii=False) + "\n")
     return path
 
@@ -317,14 +319,61 @@ def run_headless(lib, scs):
 
 
 # ---------------------------------------------------------------- janela
+SPEEDS = ["0.25x", "0.5x", "1x", "2x", "4x", "8x", "16x"]
+EXPECTS = ["sobrevive", "vence", "perde"]
+
+
+def get_field(sc, who, attr):
+    if attr in ("x", "y", "ang"):
+        p = sc.get(who)
+        if not p:
+            return ""
+        return f"{(p[0], p[1], math.degrees(p[2]) % 360)[('x', 'y', 'ang').index(attr)]:.0f}"
+    if attr == "forca":
+        return f"{sc.get(who + '_strength', 1.0):g}"
+    if attr == "name":
+        return sc["name"]
+    return str(sc.get("duration_ms", 20000))  # duration
+
+
+def set_field(sc, who, attr, text):
+    """Aplica o texto digitado no cenário. ValueError = valor inválido (ignorado até ficar válido)."""
+    if attr in ("x", "y", "ang"):
+        x, y, th = sc[who]
+        v = float(text)
+        if attr == "x": x = v
+        elif attr == "y": y = v
+        else: th = math.radians(v)
+        sc[who] = (x, y, th)
+    elif attr == "forca":
+        v = float(text)
+        if v <= 0:
+            raise ValueError("força deve ser > 0")
+        sc[who + "_strength"] = v
+    elif attr == "name":
+        if not text.strip():
+            raise ValueError("nome vazio")
+        sc["name"] = text.strip()
+    else:
+        v = int(text)
+        if v <= 0:
+            raise ValueError("duração deve ser > 0")
+        sc["duration_ms"] = v
+
+
 def run_window(lib, scs):
     import pygame
+    import pygame_gui
+    from pygame_gui.elements import (UIButton, UICheckBox, UIDropDownMenu, UILabel, UIPanel,
+                                     UITextEntryLine)
+    from pygame_gui.windows import UIFileDialog
 
     pygame.init()
-    W = 820
+    W, PANEL_W, HUD_H = 820, 360, 110
     S = (W - 40) / (2 * ARENA_HALF + 2 * LINE_W)
-    screen = pygame.display.set_mode((W, W + 140))
+    screen = pygame.display.set_mode((W + PANEL_W, W + HUD_H))
     pygame.display.set_caption("Simulador sumô")
+    ui = pygame_gui.UIManager(screen.get_size())
     font = pygame.font.SysFont("monospace", 15)
     clock = pygame.time.Clock()
 
@@ -339,102 +388,229 @@ def run_window(lib, scs):
         c, s = math.cos(-b.th), math.sin(-b.th)
         return abs(dx * c - dy * s) <= ROBOT_HALF and abs(dx * s + dy * c) <= ROBOT_HALF
 
-    idx, speed, paused, editing = 0, 1, False, False
-    sim = Sim(lib, scs[idx])
-    drag = None             # "robot" | "opp" sendo arrastado
-    sel = "robot"           # selecionado no editor
-    msg = ""                # aviso do editor (exportou, erro no import...)
+    st = {"idx": 0, "speed": 1.0, "paused": True, "sel": "robot", "drag": None, "msg": "", "dialog": None}
+    sim = Sim(lib, scs[0])
+    w = {}  # widgets do painel
+    fields = {}  # entry -> (who, attr)
+
+    def sc():
+        return scs[st["idx"]]
 
     def body_of(key):
         return sim.robot if key == "robot" else sim.opp
 
-    def commit_pose(key):
-        """Grava a pose atual do corpo no cenário (para o reinício e o export)."""
-        b = body_of(key)
-        scs[idx][key] = (b.x, b.y, b.th)
-
-    def reset():
+    def restart(pause=True):
         nonlocal sim
-        sim = Sim(lib, scs[idx])
+        sim = Sim(lib, sc())
+        if pause:
+            set_paused(True)
 
+    def set_paused(v):
+        st["paused"] = v
+        if "play" in w:
+            w["play"].set_text("Rodar" if v else "Pausar")
+
+    def refresh_fields():
+        for entry, (who, attr) in fields.items():
+            if not entry.is_focused:
+                entry.set_text(get_field(sc(), who, attr))
+
+    def build_panel():
+        """(Re)cria o painel a partir do cenário atual."""
+        if "panel" in w:
+            w["panel"].kill()
+        w.clear(); fields.clear()
+        cur = sc()
+        panel = UIPanel(pygame.Rect(W, 0, PANEL_W, W + HUD_H), manager=ui)
+        w["panel"] = panel
+        y = 10
+        LW, EW, X0 = 125, PANEL_W - 150, 10
+
+        def label(text, yy, width=LW, bold=False):
+            UILabel(pygame.Rect(X0, yy, width, 30), text.upper() if bold else text, manager=ui, container=panel,
+                    object_id=None)
+
+        def row(text, who, attr, numeric=True):
+            nonlocal y
+            label(text, y)
+            e = UITextEntryLine(pygame.Rect(X0 + LW, y, EW, 30), manager=ui, container=panel)
+            if numeric:
+                e.set_allowed_characters(list("0123456789-."))
+            e.set_text(get_field(cur, who, attr))
+            if who == "opp" and not cur.get("opp"):
+                e.disable()
+            fields[e] = (who, attr)
+            y += 34
+
+        def dropdown(key, text, options, selected, enabled=True):
+            nonlocal y
+            label(text, y)
+            d = UIDropDownMenu(options, selected, pygame.Rect(X0 + LW, y, EW, 30), manager=ui, container=panel)
+            if not enabled:
+                d.disable()
+            w[key] = d
+            y += 34
+
+        names = [s["name"] for s in scs]
+        # nomes repetidos quebram o dropdown: mostra índice + nome
+        opts = [f"{i + 1}. {n}" for i, n in enumerate(names)]
+        dropdown("scenario", "Cenário", opts, opts[st["idx"]])
+        w["play"] = UIButton(pygame.Rect(X0, y, 110, 30), "Rodar" if st["paused"] else "Pausar", manager=ui,
+                             container=panel)
+        w["restart"] = UIButton(pygame.Rect(X0 + 115, y, 110, 30), "Reiniciar", manager=ui, container=panel)
+        y += 34
+        dropdown("speed", "Velocidade", SPEEDS, f"{st['speed']:g}x")
+        y += 8
+
+        label("Cenário", y, PANEL_W, True); y += 30
+        row("Nome", "sc", "name", numeric=False)
+        dropdown("expect", "Esperado", EXPECTS, cur["expect"])
+        row("Duração (ms)", "sc", "duration")
+        y += 8
+
+        label("Robô (azul)", y, PANEL_W, True); y += 30
+        row("X (mm)", "robot", "x"); row("Y (mm)", "robot", "y")
+        row("Ângulo (°)", "robot", "ang"); row("Força", "robot", "forca")
+        y += 8
+
+        label("Oponente (vermelho)", y, 200, True)
+        w["opp_on"] = UICheckBox(pygame.Rect(X0 + 220, y + 7, 16, 16), "Ativo", manager=ui, container=panel,
+                                 initial_state=bool(cur.get("opp")))
+        y += 30
+        row("X (mm)", "opp", "x"); row("Y (mm)", "opp", "y")
+        row("Ângulo (°)", "opp", "ang"); row("Força", "opp", "forca")
+        dropdown("behavior", "Comportamento", BEHAVIORS, cur.get("opp_behavior", "parado"), bool(cur.get("opp")))
+        y += 8
+
+        w["import"] = UIButton(pygame.Rect(X0, y, 160, 32), "Importar JSON", manager=ui, container=panel)
+        w["export"] = UIButton(pygame.Rect(X0 + 170, y, 160, 32), "Exportar JSON", manager=ui, container=panel)
+
+    def select_scenario(i):
+        st["idx"] = i % len(scs)
+        st["msg"] = ""
+        restart()
+        build_panel()
+
+    def import_file(path):
+        try:
+            scs.append(load_json(path))
+            st["msg"] = f"importado: {path}"
+            select_scenario(len(scs) - 1)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            st["msg"] = f"erro ao importar: {e}"
+
+    def open_dialog(kind):
+        if st["dialog"]:
+            st["dialog"][1].kill()
+        rect = pygame.Rect(60, 60, 700, 500)
+        SCENARIO_DIR.mkdir(exist_ok=True)
+        if kind == "import":
+            d = UIFileDialog(rect, ui, "Importar cenário (JSON)", allowed_suffixes={".json"},
+                             initial_file_path=str(SCENARIO_DIR),
+                             allow_existing_files_only=True)
+        else:
+            d = UIFileDialog(rect, ui, "Exportar cenário (JSON)", initial_file_path=str(default_export_path(sc())))
+        st["dialog"] = (kind, d)
+
+    def typing():
+        return any(e.is_focused for e in fields)
+
+    build_panel()
     while True:
+        dt = clock.tick(60) / 1000
         for ev in pygame.event.get():
-            sc = scs[idx]
             if ev.type == pygame.QUIT:
                 return 0
+            consumed = ui.process_events(ev)
+
             if ev.type == pygame.DROPFILE:
+                import_file(ev.file)
+            elif ev.type == pygame_gui.UI_BUTTON_PRESSED:
+                if ev.ui_element is w.get("play"): set_paused(not st["paused"])
+                elif ev.ui_element is w.get("restart"): restart(pause=False)
+                elif ev.ui_element is w.get("import"): open_dialog("import")
+                elif ev.ui_element is w.get("export"): open_dialog("export")
+            elif ev.type == pygame_gui.UI_DROP_DOWN_MENU_CHANGED:
+                el = ev.ui_element
+                if el is w.get("scenario"):
+                    select_scenario(int(ev.text.split(".", 1)[0]) - 1)
+                elif el is w.get("speed"):
+                    st["speed"] = float(ev.text.rstrip("x"))
+                elif el is w.get("expect"):
+                    sc()["expect"] = ev.text
+                    restart()
+                elif el is w.get("behavior"):
+                    sc()["opp_behavior"] = ev.text
+                    restart()
+            elif ev.type in (pygame_gui.UI_CHECK_BOX_CHECKED, pygame_gui.UI_CHECK_BOX_UNCHECKED) \
+                    and ev.ui_element is w.get("opp_on"):
+                if ev.type == pygame_gui.UI_CHECK_BOX_CHECKED:
+                    sc().setdefault("opp", (300, 0, math.pi))
+                else:
+                    sc().pop("opp", None)
+                    st["sel"] = "robot"
+                restart()
+                build_panel()
+            elif ev.type == pygame_gui.UI_TEXT_ENTRY_CHANGED and ev.ui_element in fields:
+                who, attr = fields[ev.ui_element]
                 try:
-                    scs.append(load_json(ev.file))
-                    idx = len(scs) - 1
-                    reset()
-                    msg = f"importado: {ev.file}"
-                except (OSError, ValueError, KeyError, TypeError) as e:
-                    msg = f"erro ao importar: {e!r}"
-            if ev.type == pygame.KEYDOWN:
+                    set_field(sc(), who, attr, ev.text)
+                    restart()
+                except (ValueError, KeyError, TypeError):
+                    pass  # valor incompleto/inválido: mantém o anterior
+            elif ev.type == pygame_gui.UI_TEXT_ENTRY_FINISHED and fields.get(ev.ui_element) == ("sc", "name"):
+                build_panel()  # atualiza o nome na lista de cenários
+            elif ev.type == pygame_gui.UI_FILE_DIALOG_PATH_PICKED and st["dialog"]:
+                kind, _ = st["dialog"]
+                st["dialog"] = None
+                if kind == "import":
+                    import_file(ev.text)
+                else:
+                    try:
+                        st["msg"] = f"exportado: {save_json(sc(), ev.text)}"
+                    except OSError as e:
+                        st["msg"] = f"erro ao exportar: {e}"
+                    build_panel()
+            elif ev.type == pygame_gui.UI_WINDOW_CLOSE and st["dialog"] and ev.ui_element is st["dialog"][1]:
+                st["dialog"] = None
+
+            if consumed:
+                continue
+            if ev.type == pygame.KEYDOWN and not typing() and not st["dialog"]:
                 k = ev.unicode
                 if ev.key == pygame.K_ESCAPE: return 0
-                elif ev.key == pygame.K_SPACE: paused = not paused
-                elif k == "e":
-                    editing = not editing
-                    paused = editing
-                    msg = ""
-                    reset()
-                elif k == "r": reset()
-                elif k and k in "np":
-                    idx = (idx + (1 if k == "n" else -1)) % len(scs)
-                    msg = ""
-                    reset()
-                elif k and k in "+=": speed = min(speed * 2, 16)
-                elif k == "-": speed = max(speed / 2, 0.125)
-                elif editing and k and k in "[]":
-                    key = f"{sel}_strength"
-                    sc[key] = max(0.25, sc.get(key, 1.0) + (0.25 if k == "]" else -0.25))
-                    reset()
-                elif editing and k == "b" and sc.get("opp"):
-                    cur = sc.get("opp_behavior", "parado")
-                    sc["opp_behavior"] = BEHAVIORS[(BEHAVIORS.index(cur) + 1) % len(BEHAVIORS)]
-                    reset()
-                elif editing and k == "o":
-                    if sc.get("opp"):
-                        sc.pop("opp")
-                        sel = "robot"
-                    else:
-                        sc["opp"] = (300, 0, math.pi)
-                    reset()
-                elif editing and k == "s":
-                    try:
-                        msg = f"exportado: {save_json(sc)}"
-                    except OSError as e:
-                        msg = f"erro ao exportar: {e}"
-            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button in (1, 3):
+                elif ev.key == pygame.K_SPACE: set_paused(not st["paused"])
+                elif k == "r": restart(pause=False)
+                elif k and k in "np": select_scenario(st["idx"] + (1 if k == "n" else -1))
+            elif ev.type == pygame.MOUSEBUTTONDOWN and ev.button in (1, 3) and ev.pos[0] < W:
                 x, y = mm(ev.pos)
-                drag = next((key for key in ("robot", "opp") if body_of(key) and hit(body_of(key), x, y)), None)
-                if drag:
-                    sel = drag
-            if ev.type == pygame.MOUSEBUTTONUP:
-                if drag and editing:
-                    commit_pose(drag)
-                drag = None
-            if ev.type == pygame.MOUSEMOTION and drag:
-                b = body_of(drag)
-                b.x, b.y = mm(ev.pos)
-                if editing:
-                    commit_pose(drag)
-                    reset()
-            if ev.type == pygame.MOUSEWHEEL and editing and body_of(sel):
+                st["drag"] = next((k for k in ("robot", "opp") if body_of(k) and hit(body_of(k), x, y)), None)
+                if st["drag"]:
+                    st["sel"] = st["drag"]
+            elif ev.type == pygame.MOUSEBUTTONUP:
+                st["drag"] = None
+            elif ev.type == pygame.MOUSEMOTION and st["drag"]:
+                key = st["drag"]
+                x, y = mm(ev.pos)
+                sc()[key] = (x, y, sc()[key][2])
+                restart()
+                refresh_fields()
+            elif ev.type == pygame.MOUSEWHEEL and pygame.mouse.get_pos()[0] < W and body_of(st["sel"]):
                 step = 45 if pygame.key.get_mods() & pygame.KMOD_SHIFT else 5
-                b = body_of(sel)
-                b.th += math.radians(step * ev.y)
-                commit_pose(sel)
-                reset()
+                x, y, th = sc()[st["sel"]]
+                sc()[st["sel"]] = (x, y, th + math.radians(step * ev.y))
+                restart()
+                refresh_fields()
 
-        if not paused:
-            sim.acc = getattr(sim, "acc", 0.0) + 1000 / 60 * speed
+        if not st["paused"] and not sim.result:
+            sim.acc = getattr(sim, "acc", 0.0) + dt * 1000 * st["speed"]
             while sim.acc >= 1 and not sim.result:
                 sim.tick()
                 sim.acc -= 1
+        ui.update(dt)
 
         screen.fill((60, 60, 70))
+        screen.set_clip(pygame.Rect(0, 0, W, W))  # desenho do tablado não invade painel/rodapé
         for half, color in ((ARENA_HALF, (235, 235, 235)), (ARENA_HALF - LINE_W, (15, 15, 15))):
             tl = px(-half, half)
             pygame.draw.rect(screen, color, (*tl, int(2 * half * S), int(2 * half * S)))
@@ -443,7 +619,7 @@ def run_window(lib, scs):
             b = body_of(key)
             pts = [px(*c) for c in b.corners()]
             pygame.draw.polygon(screen, color, pts)
-            if editing and key == sel:
+            if key == st["sel"]:
                 pygame.draw.polygon(screen, (255, 255, 255), pts, 3)
             pygame.draw.line(screen, (255, 255, 0), px(b.x, b.y), px(*b.to_world(ROBOT_HALF, 0)), 3)
 
@@ -459,34 +635,25 @@ def run_window(lib, scs):
         for p, on in zip(BORDA_POS, sim.brain.boundary):
             pygame.draw.circle(screen, (255, 40, 40) if on else (40, 255, 40), px(*sim.robot.to_world(*p)), 5)
 
-        sc = sim.sc
+        screen.set_clip(None)
+        cur = sim.sc
         dist_txt = " ".join("--" if d == NO_TARGET else str(d) for d in sim.brain.dist)
         lines = [
-            f"[{idx + 1}/{len(scs)}] {sc['name']}  t={sim.t / 1000:5.2f}s  x{speed:g}{'  PAUSA' if paused else ''}",
-            f"estado={STATE_NAMES[sim.brain.state]:<11} motor=({sim.robot.cmd[0]:4d},{sim.robot.cmd[1]:4d})  "
+            f"{cur['name']}  t={sim.t / 1000:5.2f}s  x{st['speed']:g}{'  PAUSA' if st['paused'] else ''}",
+            f"robô: {STATE_NAMES[sim.brain.state]:<11} motor=({sim.robot.cmd[0]:4d},{sim.robot.cmd[1]:4d})  "
             f"dist[F E D]={dist_txt}",
         ]
         if sim.opp_brain:
-            lines.append(f"oponente: estado={STATE_NAMES[sim.opp_brain.state]:<11} "
+            lines.append(f"oponente: {STATE_NAMES[sim.opp_brain.state]:<11} "
                          f"motor=({sim.opp.cmd[0]:4d},{sim.opp.cmd[1]:4d})")
         if sim.result:
-            lines[0] += f"  -> {sim.result.upper()} ({'ok' if sim.passed() else 'esperado ' + sc['expect']})"
-        if editing:
-            b = body_of(sel)
-            opp_txt = (f"oponente força={sc.get('opp_strength', 1.0):g} {sc.get('opp_behavior', 'parado')}"
-                       if sc.get("opp") else "sem oponente")
-            lines += [
-                f"EDITOR  {'robô' if sel == 'robot' else 'oponente'} em ({b.x:.0f}, {b.y:.0f}) "
-                f"{math.degrees(b.th) % 360:.0f}°   robô força={sc.get('robot_strength', 1.0):g}   {opp_txt}",
-                "arrastar move · roda gira (shift 45°) · [ ] força · b comportamento",
-                "o liga/desliga oponente · s exporta · arraste .json p/ importar · e sai",
-            ]
-        if msg:
-            lines.append(msg)
+            lines[0] += f"  -> {sim.result.upper()} ({'ok' if sim.passed() else 'esperado ' + cur['expect']})"
+        lines.append(st["msg"] or "tablado: arrastar move · roda do mouse gira (shift 45°)")
+        # rodapé à esquerda; corta o que passar da largura do tablado
         for i, s in enumerate(lines):
-            screen.blit(font.render(s, True, (240, 240, 240)), (10, W - 5 + i * 20))
+            screen.blit(font.render(s, True, (240, 240, 240)), (10, W - 5 + i * 20), area=pygame.Rect(0, 0, W - 20, 20))
+        ui.draw_ui(screen)
         pygame.display.flip()
-        clock.tick(60)
 
 
 def all_scenarios():
