@@ -30,7 +30,6 @@ ROBOT_HALF = 100        # 20 x 20 cm
 WHEELBASE = 170         # distância entre rodas
 V_MAX = 1000            # mm/s a 100 %
 MOTOR_TAU_MS = 80       # constante de tempo do motor (rampa de velocidade)
-COLLIDE_R = 110         # robôs tratados como círculos na colisão
 
 # Sensores de borda, ordem de board.h (BOARD_BORDA_0..3): frente, direita, trás, esquerda.
 BORDA_POS = [(95, 0), (0, -95), (-95, 0), (0, 95)]
@@ -94,13 +93,24 @@ def cheb(x, y):
 
 
 def collide(a, b):
-    dx, dy = b.x - a.x, b.y - a.y
-    d = math.hypot(dx, dy)
-    overlap = 2 * COLLIDE_R - d
-    if overlap > 0 and d > 1e-6:  # massas iguais: cada um recua metade
-        ux, uy = dx / d, dy / d
-        a.x -= ux * overlap / 2; a.y -= uy * overlap / 2
-        b.x += ux * overlap / 2; b.y += uy * overlap / 2
+    """Colisão quadrado x quadrado (SAT): separa pela face de menor penetração, sem deslizar pela quina."""
+    pa, pb = a.corners(), b.corners()
+    best = None
+    for th in (a.th, a.th + math.pi / 2, b.th, b.th + math.pi / 2):
+        ax, ay = math.cos(th), math.sin(th)
+        prj_a = [x * ax + y * ay for x, y in pa]
+        prj_b = [x * ax + y * ay for x, y in pb]
+        overlap = min(max(prj_a), max(prj_b)) - max(min(prj_a), min(prj_b))
+        if overlap <= 0:
+            return  # eixo separador: não há contato
+        if best is None or overlap < best[0]:
+            best = (overlap, ax, ay)
+    overlap, ax, ay = best
+    if (b.x - a.x) * ax + (b.y - a.y) * ay < 0:
+        ax, ay = -ax, -ay
+    # massas iguais: cada um recua metade
+    a.x -= ax * overlap / 2; a.y -= ay * overlap / 2
+    b.x += ax * overlap / 2; b.y += ay * overlap / 2
 
 
 def ray_square(ox, oy, ang, body):
