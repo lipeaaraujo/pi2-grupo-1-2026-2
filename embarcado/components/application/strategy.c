@@ -12,10 +12,6 @@
 #define PUSH_RANGE_MM   150 /* abaixo disso, empurra com tudo */
 #define ATTACK_SPEED    70
 
-/* Borda: ordem dos índices = BOARD_BORDA_*_GPIO em board.h. A ordem do enum também é a prioridade
- * quando mais de um sensor vê a linha no mesmo passo. */
-enum { BORDA_FRENTE = 0, BORDA_TRAS = 1, BORDA_ESQUERDA = 2, BORDA_DIREITA = 3 };
-
 /* Constantes FUGA_* (velocidades, tempos, limiar de inimigo perto) ficam em strategy.h. */
 
 static bool boundary_hit(const strategy_input_t *in, int i)

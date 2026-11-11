@@ -35,7 +35,7 @@ static void test_init_starts_stopped(void)
 /* ---------- FUGA ---------- */
 
 /* Índices na ordem de board.h (mesma ordem do enum em strategy.c). */
-enum { BORDA_FRENTE = 0, BORDA_TRAS = 1, BORDA_ESQUERDA = 2, BORDA_DIREITA = 3, SEM_BORDA = -1 };
+enum { SEM_BORDA = -1 }; /* BORDA_* vêm de strategy.h */
 
 #define T0      10000 /* longe de 0 para os testes de leitura velha */
 #define PERTO   (FUGA_INIMIGO_PERTO_MM - 50)
