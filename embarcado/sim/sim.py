@@ -21,8 +21,8 @@ from scenarios import SCENARIOS
 
 HERE = pathlib.Path(__file__).resolve().parent
 
-# --- Arena (regra mini/3 kg: dohyo de 154 cm, linha branca de 5 cm) ---
-DOHYO_R = 770
+# --- Arena: tablado quadrado de 154 cm de lado, linha branca de 5 cm na borda ---
+ARENA_HALF = 770  # meio lado
 LINE_W = 50
 
 # --- Robô: calibrar com medidas de bancada ---
@@ -35,7 +35,8 @@ COLLIDE_R = 110         # robôs tratados como círculos na colisão
 # Sensores de borda, ordem de board.h (BOARD_BORDA_0..3): frente, direita, trás, esquerda.
 BORDA_POS = [(95, 0), (0, -95), (-95, 0), (0, 95)]
 # Sensores de distância, ordem de events.h: frente, esquerda, direita. (x, y, ângulo)
-DIST_POS = [(100, 0, 0.0), (0, 100, math.pi / 2), (0, -100, -math.pi / 2)]
+# Laterais nos cantos da frente, virados 45° para fora.
+DIST_POS = [(100, 0, 0.0), (90, 90, math.pi / 4), (90, -90, -math.pi / 4)]
 DIST_RANGE = 1300       # alcance máximo considerado
 DIST_FOV_RAYS = (-0.17, 0.0, 0.17)  # cone de ~20°, menor leitura vence
 NO_TARGET = 0xFFFF
@@ -84,7 +85,12 @@ class Body:
         return [self.to_world(*p) for p in ((h, h), (-h, h), (-h, -h), (h, -h))]
 
     def out(self):
-        return math.hypot(self.x, self.y) > DOHYO_R
+        return cheb(self.x, self.y) > ARENA_HALF
+
+
+def cheb(x, y):
+    """Distância ao centro na métrica do quadrado (max |x|, |y|)."""
+    return max(abs(x), abs(y))
 
 
 def collide(a, b):
@@ -118,8 +124,8 @@ def ray_square(ox, oy, ang, body):
 def read_boundary(robot):
     out = []
     for p in BORDA_POS:
-        r = math.hypot(*robot.to_world(*p))
-        out.append(DOHYO_R - LINE_W <= r <= DOHYO_R)  # fora do dohyo = vazio = não reflete
+        r = cheb(*robot.to_world(*p))
+        out.append(ARENA_HALF - LINE_W <= r <= ARENA_HALF)  # fora do tablado = vazio = não reflete
     return out
 
 
@@ -231,7 +237,7 @@ def run_window(lib, scs):
 
     pygame.init()
     W = 820
-    S = (W - 40) / (2 * DOHYO_R + 2 * LINE_W)
+    S = (W - 40) / (2 * ARENA_HALF + 2 * LINE_W)
     screen = pygame.display.set_mode((W, W + 60))
     pygame.display.set_caption("Simulador sumô")
     font = pygame.font.SysFont("monospace", 15)
@@ -274,8 +280,9 @@ def run_window(lib, scs):
                 sim.acc -= 1
 
         screen.fill((60, 60, 70))
-        pygame.draw.circle(screen, (235, 235, 235), px(0, 0), int(DOHYO_R * S))
-        pygame.draw.circle(screen, (15, 15, 15), px(0, 0), int((DOHYO_R - LINE_W) * S))
+        for half, color in ((ARENA_HALF, (235, 235, 235)), (ARENA_HALF - LINE_W, (15, 15, 15))):
+            tl = px(-half, half)
+            pygame.draw.rect(screen, color, (*tl, int(2 * half * S), int(2 * half * S)))
 
         def draw_body(b, color):
             pygame.draw.polygon(screen, color, [px(*c) for c in b.corners()])

@@ -1,6 +1,6 @@
 """Cenários do simulador.
 
-robot / opp: (x_mm, y_mm, ângulo_rad). Centro do dohyo = (0, 0); ângulo 0 = olhando para +x.
+robot / opp: (x_mm, y_mm, ângulo_rad). Centro do tablado = (0, 0); ângulo 0 = olhando para +x.
 opp ausente = robô sozinho.
 opp_behavior: parado | avanca | gira | persegue (ver OPPONENTS em sim.py).
 expect: vence (oponente sai) | sobrevive (robô não sai até duration_ms; vencer também conta).
