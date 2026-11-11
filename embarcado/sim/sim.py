@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Simulador top-down da estratégia (components/application/strategy.c, compilada para o PC).
+
+Uso:
+  python3 sim.py                 # janela, todos os cenários (n/p trocam)
+  python3 sim.py persegue        # janela, só cenários cujo nome contém "persegue"
+  python3 sim.py --headless      # roda tudo sem janela e mostra PASSOU/FALHOU
+
+Teclas: espaço pausa · r reinicia · n/p próximo/anterior · +/- velocidade
+Mouse: arrastar com botão esquerdo move o oponente, com o direito move o robô.
+
+Unidades: mm, ms, rad. Frame do robô: +x = frente, +y = esquerda. Ângulo anti-horário positivo.
+"""
+import ctypes
+import math
+import pathlib
+import subprocess
+import sys
+
+from scenarios import SCENARIOS
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+# --- Arena (regra mini/3 kg: dohyo de 154 cm, linha branca de 5 cm) ---
+DOHYO_R = 770
+LINE_W = 50
+
+# --- Robô: calibrar com medidas de bancada ---
+ROBOT_HALF = 100        # 20 x 20 cm
+WHEELBASE = 170         # distância entre rodas
+V_MAX = 1000            # mm/s a 100 %
+MOTOR_TAU_MS = 80       # constante de tempo do motor (rampa de velocidade)
+COLLIDE_R = 110         # robôs tratados como círculos na colisão
+
+# Sensores de borda, ordem de board.h (BOARD_BORDA_0..3): frente, direita, trás, esquerda.
+BORDA_POS = [(95, 0), (0, -95), (-95, 0), (0, 95)]
+# Sensores de distância, ordem de events.h: frente, esquerda, direita. (x, y, ângulo)
+DIST_POS = [(100, 0, 0.0), (0, 100, math.pi / 2), (0, -100, -math.pi / 2)]
+DIST_RANGE = 1300       # alcance máximo considerado
+DIST_FOV_RAYS = (-0.17, 0.0, 0.17)  # cone de ~20°, menor leitura vence
+NO_TARGET = 0xFFFF
+
+BOUNDARY_PERIOD_MS = 10  # boundary_task; a control_task roda a cada leitura de borda
+DIST_PERIOD_MS = 40      # 3 leituras VL53L1X + mux; ajustar se medir diferente
+
+STATE_NAMES = ["PARADO", "FUGA", "ATAQUE", "REPOSICIONA", "BUSCA"]
+
+
+# ---------------------------------------------------------------- estratégia (C)
+def load_strategy():
+    subprocess.run(["make", "-s", "-C", str(HERE)], check=True)
+    lib = ctypes.CDLL(str(HERE / "build" / "libstrategy.so"))
+    lib.sim_strategy_size.restype = ctypes.c_size_t
+    lib.sim_step.argtypes = [ctypes.c_void_p, ctypes.c_bool * 4, ctypes.c_uint16 * 3, ctypes.c_uint32,
+                             ctypes.c_int, ctypes.c_uint32, ctypes.c_int * 2]
+    lib.sim_step.restype = ctypes.c_int
+    lib.strategy_init.argtypes = [ctypes.c_void_p]
+    return lib
+
+
+# ---------------------------------------------------------------- física
+class Body:
+    def __init__(self, x, y, th):
+        self.x, self.y, self.th = x, y, th
+        self.vl = self.vr = 0.0   # velocidade real de cada roda (mm/s)
+        self.cmd = (0, 0)         # comando em %
+
+    def to_world(self, lx, ly):
+        c, s = math.cos(self.th), math.sin(self.th)
+        return self.x + lx * c - ly * s, self.y + lx * s + ly * c
+
+    def step(self, dt_ms):
+        a = dt_ms / MOTOR_TAU_MS
+        self.vl += (self.cmd[0] / 100 * V_MAX - self.vl) * a
+        self.vr += (self.cmd[1] / 100 * V_MAX - self.vr) * a
+        v, w = (self.vl + self.vr) / 2, (self.vr - self.vl) / WHEELBASE
+        dt = dt_ms / 1000
+        self.x += v * math.cos(self.th) * dt
+        self.y += v * math.sin(self.th) * dt
+        self.th += w * dt
+
+    def corners(self):
+        h = ROBOT_HALF
+        return [self.to_world(*p) for p in ((h, h), (-h, h), (-h, -h), (h, -h))]
+
+    def out(self):
+        return math.hypot(self.x, self.y) > DOHYO_R
+
+
+def collide(a, b):
+    dx, dy = b.x - a.x, b.y - a.y
+    d = math.hypot(dx, dy)
+    overlap = 2 * COLLIDE_R - d
+    if overlap > 0 and d > 1e-6:  # massas iguais: cada um recua metade
+        ux, uy = dx / d, dy / d
+        a.x -= ux * overlap / 2; a.y -= uy * overlap / 2
+        b.x += ux * overlap / 2; b.y += uy * overlap / 2
+
+
+def ray_square(ox, oy, ang, body):
+    """Distância do raio até a borda do quadrado do corpo, ou None."""
+    dx, dy = math.cos(ang), math.sin(ang)
+    best = None
+    pts = body.corners()
+    for i in range(4):
+        (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % 4]
+        ex, ey = x2 - x1, y2 - y1
+        den = dx * ey - dy * ex
+        if abs(den) < 1e-9:
+            continue
+        t = ((x1 - ox) * ey - (y1 - oy) * ex) / den
+        u = ((x1 - ox) * dy - (y1 - oy) * dx) / den
+        if t >= 0 and 0 <= u <= 1 and (best is None or t < best):
+            best = t
+    return best
+
+
+def read_boundary(robot):
+    out = []
+    for p in BORDA_POS:
+        r = math.hypot(*robot.to_world(*p))
+        out.append(DOHYO_R - LINE_W <= r <= DOHYO_R)  # fora do dohyo = vazio = não reflete
+    return out
+
+
+def read_distance(robot, opp):
+    out = []
+    for lx, ly, la in DIST_POS:
+        ox, oy = robot.to_world(lx, ly)
+        best = NO_TARGET
+        if opp is not None:
+            for off in DIST_FOV_RAYS:
+                t = ray_square(ox, oy, robot.th + la + off, opp)
+                if t is not None and t <= DIST_RANGE:
+                    best = min(best, int(t))
+        out.append(best)
+    return out
+
+
+# ---------------------------------------------------------------- oponentes
+def opp_parado(o, r, t):
+    return 0, 0
+
+
+def opp_avanca(o, r, t):
+    return 60, 60
+
+
+def opp_gira(o, r, t):
+    return 30, -30
+
+
+def opp_persegue(o, r, t):
+    err = math.atan2(r.y - o.y, r.x - o.x) - o.th
+    err = math.atan2(math.sin(err), math.cos(err))
+    turn = max(-60, min(60, err * 120))
+    fwd = 70 if abs(err) < 0.4 else 0
+    return int(max(-100, min(100, fwd - turn))), int(max(-100, min(100, fwd + turn)))
+
+
+OPPONENTS = {"parado": opp_parado, "avanca": opp_avanca, "gira": opp_gira, "persegue": opp_persegue}
+
+
+# ---------------------------------------------------------------- simulação
+class Sim:
+    def __init__(self, lib, sc):
+        self.lib, self.sc = lib, sc
+        self.buf = ctypes.create_string_buffer(lib.sim_strategy_size())
+        lib.strategy_init(self.buf)
+        self.robot = Body(*sc["robot"])
+        self.opp = Body(*sc["opp"]) if sc.get("opp") else None
+        self.opp_fn = OPPONENTS[sc.get("opp_behavior", "parado")]
+        self.t = 0
+        self.state = 0
+        self.dist = [NO_TARGET] * 3
+        self.dist_ts, self.has_dist = 0, 0
+        self.boundary = [False] * 4
+        self.result = None  # "vence" | "perde" | "sobrevive"
+
+    def tick(self):
+        """Avança 1 ms."""
+        if self.result:
+            return
+        t = self.t
+        if t % DIST_PERIOD_MS == 0:
+            self.dist = read_distance(self.robot, self.opp)
+            self.dist_ts, self.has_dist = t, 1
+        if t % BOUNDARY_PERIOD_MS == 0:
+            self.boundary = read_boundary(self.robot)
+            out = (ctypes.c_int * 2)()
+            self.state = self.lib.sim_step(self.buf, (ctypes.c_bool * 4)(*self.boundary),
+                                           (ctypes.c_uint16 * 3)(*self.dist), self.dist_ts, self.has_dist, t, out)
+            self.robot.cmd = (out[0], out[1])
+            if self.opp:
+                self.opp.cmd = self.opp_fn(self.opp, self.robot, t)
+        self.robot.step(1)
+        if self.opp:
+            self.opp.step(1)
+            collide(self.robot, self.opp)
+        self.t += 1
+
+        if self.robot.out():
+            self.result = "perde"
+        elif self.opp and self.opp.out():
+            self.result = "vence"
+        elif self.t >= self.sc.get("duration_ms", 20000):
+            self.result = "sobrevive"
+
+    def passed(self):
+        return self.result == self.sc["expect"] or (self.sc["expect"] == "sobrevive" and self.result == "vence")
+
+
+# ---------------------------------------------------------------- headless
+def run_headless(lib, scs):
+    fails = 0
+    for sc in scs:
+        sim = Sim(lib, sc)
+        while not sim.result:
+            sim.tick()
+        ok = sim.passed()
+        fails += not ok
+        print(f"{'PASSOU' if ok else 'FALHOU'}  {sc['name']:<28} esperado={sc['expect']:<10} "
+              f"obtido={sim.result:<10} t={sim.t / 1000:.2f}s")
+    print(f"\n{len(scs) - fails}/{len(scs)} cenários ok")
+    return 1 if fails else 0
+
+
+# ---------------------------------------------------------------- janela
+def run_window(lib, scs):
+    import pygame
+
+    pygame.init()
+    W = 820
+    S = (W - 40) / (2 * DOHYO_R + 2 * LINE_W)
+    screen = pygame.display.set_mode((W, W + 60))
+    pygame.display.set_caption("Simulador sumô")
+    font = pygame.font.SysFont("monospace", 15)
+    clock = pygame.time.Clock()
+
+    def px(x, y):
+        return int(W / 2 + x * S), int(W / 2 - y * S)
+
+    def mm(p):
+        return (p[0] - W / 2) / S, (W / 2 - p[1]) / S
+
+    idx, speed, paused = 0, 1, False
+    sim = Sim(lib, scs[idx])
+    drag = None
+    while True:
+        for ev in pygame.event.get():
+            if ev.type == pygame.QUIT:
+                return 0
+            if ev.type == pygame.KEYDOWN:
+                k = ev.unicode
+                if ev.key == pygame.K_SPACE: paused = not paused
+                elif k == "r": sim = Sim(lib, scs[idx])
+                elif k in "np" and k:
+                    idx = (idx + (1 if k == "n" else -1)) % len(scs)
+                    sim = Sim(lib, scs[idx])
+                elif k in "+=" and k: speed = min(speed * 2, 16)
+                elif k == "-": speed = max(speed / 2, 0.125)
+                elif ev.key == pygame.K_ESCAPE: return 0
+            if ev.type == pygame.MOUSEBUTTONDOWN:
+                drag = sim.opp if ev.button == 1 else sim.robot if ev.button == 3 else None
+            if ev.type == pygame.MOUSEBUTTONUP:
+                drag = None
+            if ev.type == pygame.MOUSEMOTION and drag is not None:
+                drag.x, drag.y = mm(ev.pos)
+
+        if not paused:
+            sim.acc = getattr(sim, "acc", 0.0) + 1000 / 60 * speed
+            while sim.acc >= 1 and not sim.result:
+                sim.tick()
+                sim.acc -= 1
+
+        screen.fill((60, 60, 70))
+        pygame.draw.circle(screen, (235, 235, 235), px(0, 0), int(DOHYO_R * S))
+        pygame.draw.circle(screen, (15, 15, 15), px(0, 0), int((DOHYO_R - LINE_W) * S))
+
+        def draw_body(b, color):
+            pygame.draw.polygon(screen, color, [px(*c) for c in b.corners()])
+            pygame.draw.line(screen, (255, 255, 0), px(b.x, b.y), px(*b.to_world(ROBOT_HALF, 0)), 3)
+
+        if sim.opp:
+            draw_body(sim.opp, (200, 60, 60))
+        draw_body(sim.robot, (50, 110, 220))
+        for (lx, ly, la), d in zip(DIST_POS, sim.dist):
+            o = sim.robot.to_world(lx, ly)
+            L = DIST_RANGE if d == NO_TARGET else d
+            a = sim.robot.th + la
+            end = (o[0] + L * math.cos(a), o[1] + L * math.sin(a))
+            pygame.draw.line(screen, (0, 220, 120) if d != NO_TARGET else (90, 90, 110), px(*o), px(*end), 1)
+        for p, on in zip(BORDA_POS, sim.boundary):
+            pygame.draw.circle(screen, (255, 40, 40) if on else (40, 255, 40), px(*sim.robot.to_world(*p)), 5)
+
+        dist_txt = " ".join("--" if d == NO_TARGET else str(d) for d in sim.dist)
+        lines = [
+            f"[{idx + 1}/{len(scs)}] {sim.sc['name']}  t={sim.t / 1000:5.2f}s  x{speed:g}{'  PAUSA' if paused else ''}",
+            f"estado={STATE_NAMES[sim.state]:<11} motor=({sim.robot.cmd[0]:4d},{sim.robot.cmd[1]:4d})  "
+            f"dist[F E D]={dist_txt}",
+        ]
+        if sim.result:
+            lines[0] += f"  -> {sim.result.upper()} ({'ok' if sim.passed() else 'esperado ' + sim.sc['expect']})"
+        for i, s in enumerate(lines):
+            screen.blit(font.render(s, True, (240, 240, 240)), (10, W - 5 + i * 20))
+        pygame.display.flip()
+        clock.tick(60)
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    scs = [s for s in SCENARIOS if not args or any(a in s["name"] for a in args)]
+    if not scs:
+        sys.exit(f"nenhum cenário com {args}")
+    lib = load_strategy()
+    sys.exit(run_headless(lib, scs) if "--headless" in sys.argv else run_window(lib, scs))
+
+
+if __name__ == "__main__":
+    main()
