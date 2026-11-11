@@ -18,6 +18,9 @@ SCENARIOS = [
      "expect": "sobrevive", "duration_ms": 20000},
     {"name": "espelho_desalinhado", "robot": (-300, -100, 0.3), "opp": (300, 150, pi), "opp_behavior": "espelho",
      "expect": "sobrevive", "duration_ms": 20000},
+    # Borda a 270 mm do nosso lado direito; oponente bate na nossa esquerda empurrando para ela.
+    {"name": "empurrado_pela_lateral_perto_da_borda", "robot": (0, -500, 0), "opp": (0, -200, -pi / 2),
+     "opp_behavior": "persegue", "expect": "sobrevive", "duration_ms": 10000},
     {"name": "sozinho_nao_sai", "robot": (0, 0, 0), "duration_ms": 30000, "expect": "sobrevive"},
     {"name": "sozinho_de_frente_pra_borda", "robot": (550, 0, 0), "duration_ms": 30000, "expect": "sobrevive"},
     {"name": "sozinho_de_costas_pra_borda", "robot": (-550, 0, 0), "duration_ms": 30000, "expect": "sobrevive"},
