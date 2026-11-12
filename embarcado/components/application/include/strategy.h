@@ -15,6 +15,10 @@
 #define FUGA_AVANCO_MS        300 /* tempo de avanço da fuga leve */
 #define FUGA_DESESPERADA_MS   200 /* fuga desesperada continua isto depois que a borda some */
 
+/* REPOSICIONA — valores iniciais, calibrar na arena. */
+#define REPOSICIONA_EMPURRADO_MM 50 /* sensor lateral até isto (inclusive) = sendo empurrado de lado */
+#define REPOSICIONA_GIRO_SPEED   60 /* % de potência do giro em direção ao inimigo */
+
 typedef enum {
     ST_PARADO,
     ST_FUGA,

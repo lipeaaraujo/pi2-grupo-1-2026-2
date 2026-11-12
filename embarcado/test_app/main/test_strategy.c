@@ -338,195 +338,156 @@ static void test_attack_ignores_missing_distance_data(void)
 
 /* ---------- REPOSICIONA ---------- */
 
-/* Desativados junto com reposiciona() em strategy.c. */
-#if 0
-static void test_left_target_turns_left(void)
+#define EMPURRADO REPOSICIONA_EMPURRADO_MM
+#define REPOS     REPOSICIONA_GIRO_SPEED
+
+/* Um passo sem borda, com o inimigo a left_mm/right_mm dos sensores laterais. */
+static strategy_cmd_t step_lateral(strategy_t *s, uint16_t left_mm, uint16_t right_mm)
 {
-    strategy_t s;
-    strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_LEFT] = 300;
-
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(-50, cmd.left);
-    TEST_ASSERT_EQUAL_INT(50, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
+    s_distance.distance_mm[DIST_LEFT] = left_mm;
+    s_distance.distance_mm[DIST_RIGHT] = right_mm;
+    return strategy_step(s, &in);
 }
 
-static void test_right_target_turns_right(void)
+static void assert_reposiciona(int left, int right, strategy_cmd_t cmd, const strategy_t *s)
 {
-    strategy_t s;
-    strategy_init(&s);
-    strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_RIGHT] = 300;
-
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(50, cmd.left);
-    TEST_ASSERT_EQUAL_INT(-50, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
+    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s->state);
+    TEST_ASSERT_EQUAL_INT(left, cmd.left);
+    TEST_ASSERT_EQUAL_INT(right, cmd.right);
 }
 
-static void test_two_targets_turns_to_nearest(void)
+static void test_reposiciona_empurrado_esquerda_gira_para_esquerda(void)
 {
     strategy_t s;
     strategy_init(&s);
-    strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_LEFT] = 200;
-    s_distance.distance_mm[DIST_RIGHT] = 400;
-
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(-50, cmd.left);
-    TEST_ASSERT_EQUAL_INT(50, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
+    assert_reposiciona(-REPOS, REPOS, step_lateral(&s, 20, LONGE), &s);
 }
 
-static void test_two_targets_turns_right_when_right_is_nearer(void)
+static void test_reposiciona_empurrado_direita_gira_para_direita(void)
 {
     strategy_t s;
     strategy_init(&s);
-    strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_LEFT] = 400;
-    s_distance.distance_mm[DIST_RIGHT] = 200;
-
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(50, cmd.left);
-    TEST_ASSERT_EQUAL_INT(-50, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
+    assert_reposiciona(REPOS, -REPOS, step_lateral(&s, LONGE, 20), &s);
 }
 
-static void test_equal_side_distances_turn_right(void)
+static void test_reposiciona_no_limiar_assume(void)
 {
     strategy_t s;
     strategy_init(&s);
-    strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_LEFT] = 300;
-    s_distance.distance_mm[DIST_RIGHT] = 300;
-
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(50, cmd.left);
-    TEST_ASSERT_EQUAL_INT(-50, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
+    assert_reposiciona(-REPOS, REPOS, step_lateral(&s, EMPURRADO, LONGE), &s);
 }
 
-static void test_target_just_inside_range_triggers(void)
+/* Acima do limiar não é empurrão: a BUSCA continua orientando pelo sensor lateral. */
+static void test_reposiciona_acima_do_limiar_nao_assume(void)
 {
     strategy_t s;
     strategy_init(&s);
-    strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_LEFT] = 499;
-
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(-50, cmd.left);
-    TEST_ASSERT_EQUAL_INT(50, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
+    step_lateral(&s, EMPURRADO + 1, EMPURRADO + 1);
+    TEST_ASSERT_EQUAL_INT(ST_BUSCA, s.state);
 }
 
-static void test_targets_at_or_beyond_range_do_not_trigger(void)
+static void test_reposiciona_dois_lados_gira_para_o_mais_proximo(void)
 {
     strategy_t s;
     strategy_init(&s);
-    strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_LEFT] = 500;
-    s_distance.distance_mm[DIST_RIGHT] = 600;
-
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(0, cmd.left);
-    TEST_ASSERT_EQUAL_INT(0, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_PARADO, s.state);
+    assert_reposiciona(-REPOS, REPOS, step_lateral(&s, 20, 40), &s);
+    assert_reposiciona(REPOS, -REPOS, step_lateral(&s, 40, 20), &s);
 }
 
-static void test_invalid_or_old_side_reading_is_ignored(void)
+static void test_reposiciona_empate_gira_para_direita(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    assert_reposiciona(REPOS, -REPOS, step_lateral(&s, 30, 30), &s);
+}
+
+static void test_reposiciona_solta_quando_inimigo_se_afasta(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    assert_reposiciona(-REPOS, REPOS, step_lateral(&s, 20, LONGE), &s);
+    step_lateral(&s, LONGE, LONGE);
+    TEST_ASSERT_NOT_EQUAL_INT(ST_REPOSICIONA, s.state);
+}
+
+static void test_reposiciona_ignora_leitura_invalida(void)
 {
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_LEFT] = 300;
+    s_distance.distance_mm[DIST_LEFT] = 20;
     s_distance.valid[DIST_LEFT] = false;
 
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-    TEST_ASSERT_EQUAL_INT(0, cmd.left);
-    TEST_ASSERT_EQUAL_INT(0, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_PARADO, s.state);
+    strategy_step(&s, &in);
 
-    s_distance.valid[DIST_LEFT] = true;
-    in.now_ms = 1201; /* limite de idade: 200 ms */
-    cmd = strategy_step(&s, &in);
-    TEST_ASSERT_EQUAL_INT(0, cmd.left);
-    TEST_ASSERT_EQUAL_INT(0, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_PARADO, s.state);
+    TEST_ASSERT_NOT_EQUAL_INT(ST_REPOSICIONA, s.state);
 }
 
-static void test_valid_side_wins_when_other_side_is_invalid(void)
+static void test_reposiciona_lado_valido_vence_com_outro_invalido(void)
 {
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_LEFT] = 200;
+    s_distance.distance_mm[DIST_LEFT] = 20;
     s_distance.valid[DIST_LEFT] = false;
-    s_distance.distance_mm[DIST_RIGHT] = 300;
+    s_distance.distance_mm[DIST_RIGHT] = 40;
 
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(50, cmd.left);
-    TEST_ASSERT_EQUAL_INT(-50, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
+    assert_reposiciona(REPOS, -REPOS, strategy_step(&s, &in), &s);
 }
 
-static void test_reading_at_max_age_is_accepted(void)
+static void test_reposiciona_ignora_leitura_velha(void)
 {
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_RIGHT] = 300;
-    in.now_ms = 1200;
+    s_distance.distance_mm[DIST_LEFT] = 20;
+    s_distance.timestamp_ms = 1000 - 201; /* 201 ms de idade: passa do limite de 200 ms */
 
-    strategy_cmd_t cmd = strategy_step(&s, &in);
+    strategy_step(&s, &in);
 
-    TEST_ASSERT_EQUAL_INT(50, cmd.left);
-    TEST_ASSERT_EQUAL_INT(-50, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
+    TEST_ASSERT_NOT_EQUAL_INT(ST_REPOSICIONA, s.state);
 }
 
-static void test_repositioning_stops_when_target_disappears(void)
-{
-    strategy_t s;
-    strategy_init(&s);
-    strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_LEFT] = 300;
-
-    strategy_cmd_t cmd = strategy_step(&s, &in);
-    TEST_ASSERT_EQUAL_INT(ST_REPOSICIONA, s.state);
-    TEST_ASSERT_EQUAL_INT(-50, cmd.left);
-
-    s_distance.distance_mm[DIST_LEFT] = DISTANCE_SENSOR_NO_TARGET;
-    cmd = strategy_step(&s, &in);
-
-    TEST_ASSERT_EQUAL_INT(0, cmd.left);
-    TEST_ASSERT_EQUAL_INT(0, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_PARADO, s.state);
-}
-
-static void test_absent_distance_data_does_not_reposition(void)
+static void test_reposiciona_sem_dados_de_distancia_nao_assume(void)
 {
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
     in.distance = NULL;
 
-    strategy_cmd_t cmd = strategy_step(&s, &in);
+    strategy_step(&s, &in);
 
-    TEST_ASSERT_EQUAL_INT(0, cmd.left);
-    TEST_ASSERT_EQUAL_INT(0, cmd.right);
-    TEST_ASSERT_EQUAL_INT(ST_PARADO, s.state);
+    TEST_ASSERT_NOT_EQUAL_INT(ST_REPOSICIONA, s.state);
 }
-#endif
+
+/* Inimigo também na frente: o ATAQUE tem prioridade e empurra. */
+static void test_reposiciona_ataque_vence_com_inimigo_na_frente(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_distance.distance_mm[DIST_LEFT] = 20;
+    s_distance.distance_mm[DIST_FRONT] = 100;
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
+}
+
+/* Empurrado de lado até a borda: a FUGA tem prioridade. */
+static void test_reposiciona_fuga_vence_na_borda(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    s_boundary.on_boundary[BORDA_DIREITA] = true;
+    s_distance.distance_mm[DIST_LEFT] = 20;
+
+    strategy_step(&s, &in);
+
+    TEST_ASSERT_EQUAL_INT(ST_FUGA, s.state);
+}
 
 void run_strategy_tests(void)
 {
@@ -561,18 +522,17 @@ void run_strategy_tests(void)
     RUN_TEST(test_attack_ignores_stale_reading);
     RUN_TEST(test_attack_ignores_missing_distance_data);
 
-#if 0
-    RUN_TEST(test_left_target_turns_left);
-    RUN_TEST(test_right_target_turns_right);
-    RUN_TEST(test_two_targets_turns_to_nearest);
-    RUN_TEST(test_two_targets_turns_right_when_right_is_nearer);
-    RUN_TEST(test_equal_side_distances_turn_right);
-    RUN_TEST(test_target_just_inside_range_triggers);
-    RUN_TEST(test_targets_at_or_beyond_range_do_not_trigger);
-    RUN_TEST(test_invalid_or_old_side_reading_is_ignored);
-    RUN_TEST(test_valid_side_wins_when_other_side_is_invalid);
-    RUN_TEST(test_reading_at_max_age_is_accepted);
-    RUN_TEST(test_repositioning_stops_when_target_disappears);
-    RUN_TEST(test_absent_distance_data_does_not_reposition);
-#endif
+    RUN_TEST(test_reposiciona_empurrado_esquerda_gira_para_esquerda);
+    RUN_TEST(test_reposiciona_empurrado_direita_gira_para_direita);
+    RUN_TEST(test_reposiciona_no_limiar_assume);
+    RUN_TEST(test_reposiciona_acima_do_limiar_nao_assume);
+    RUN_TEST(test_reposiciona_dois_lados_gira_para_o_mais_proximo);
+    RUN_TEST(test_reposiciona_empate_gira_para_direita);
+    RUN_TEST(test_reposiciona_solta_quando_inimigo_se_afasta);
+    RUN_TEST(test_reposiciona_ignora_leitura_invalida);
+    RUN_TEST(test_reposiciona_lado_valido_vence_com_outro_invalido);
+    RUN_TEST(test_reposiciona_ignora_leitura_velha);
+    RUN_TEST(test_reposiciona_sem_dados_de_distancia_nao_assume);
+    RUN_TEST(test_reposiciona_ataque_vence_com_inimigo_na_frente);
+    RUN_TEST(test_reposiciona_fuga_vence_na_borda);
 }
