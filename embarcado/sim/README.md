@@ -8,30 +8,42 @@ Simula só a estratégia: `control_task`, eventos, espera de 5 s e tranco da ram
 
 ```sh
 pip install --user pygame-ce pygame_gui
-python3 sim/sim.py              # janela com painel de edição
-python3 sim/sim.py --headless   # roda todos e mostra PASSOU/FALHOU (código de saída 1 se falhar)
+python3 sim/sim.py                    # menu de cenários
+python3 sim/sim.py --headless         # roda todos e mostra PASSOU/FALHOU (código de saída 1 se falhar)
+python3 sim/sim.py --headless borda   # só cenários com "borda" no nome
 ```
 
 A estratégia é recompilada automaticamente a cada execução.
 
-## Editor de cenários
+## Menu de cenários (tela inicial)
 
-Painel à direita da janela:
+Lista os cenários de `sim/cenarios/`, do editado mais recentemente para o mais antigo, com as datas de criação e
+última edição.
 
-- **Cenário**: escolhe o cenário, Rodar/Pausar, Reiniciar, velocidade
-- **Nome, Esperado, Duração**
-- **Robô / Oponente**: X, Y (mm), ângulo (°), força; checkbox liga/desliga o oponente; comportamento
-- **Importar / Exportar JSON**: abre seletor de arquivo (padrão `sim/cenarios/`); arrastar um `.json` para a janela
-  também importa, e `python3 sim/sim.py arquivo.json` abre direto
+- **Abrir** (ou duplo clique / Enter): abre o cenário no editor
+- **Novo**: cenário novo (frente a frente, oponente perseguindo); só vira arquivo ao salvar
+- **Duplicar**: cria `<nome>_copia` já salvo
+- **Excluir** (ou Delete): apaga o JSON, com confirmação
+- **Rodar todos**: roda todos sem janela e mostra PASSOU/FALHOU na lista
 
-No tablado: arrastar move o robô/oponente, roda do mouse gira o selecionado (shift: 45°).
-Qualquer edição volta o cenário ao início e pausa. Atalhos: espaço roda/pausa, `r` reinicia, `n`/`p` troca cenário.
+## Editor
 
-JSONs em `sim/cenarios/` entram automaticamente na lista (inclusive no `--headless`). Formato:
+Tablado + painel à direita: nome, esperado, duração, posição/ângulo/força do robô e do oponente, oponente
+ativo e comportamento. No tablado, arrastar move o robô/oponente e a roda do mouse gira o selecionado (shift: 45°).
+
+Qualquer edição volta a simulação ao início e pausa; `*` no rodapé = alterações não salvas.
+**Salvar** (ou Ctrl+S) grava o JSON. **< Menu** (ou Esc) volta; com alterações não salvas, pede confirmação.
+Atalhos: espaço roda/pausa, `r` reinicia.
+
+## Formato do JSON
+
+Um arquivo por cenário: `sim/cenarios/<nome>.json` (nome sem acentos/espaços). Renomear no editor renomeia o arquivo.
 
 ```json
 {
   "name": "meu_cenario",
+  "criado_em": "2026-11-12T15:56:06-03:00",
+  "editado_em": "2026-11-12T16:10:00-03:00",
   "expect": "sobrevive",
   "duration_ms": 20000,
   "robot": {"x": -300, "y": 0, "angulo_graus": 0, "forca": 1.0},
@@ -39,9 +51,11 @@ JSONs em `sim/cenarios/` entram automaticamente na lista (inclusive no `--headle
 }
 ```
 
-`expect`: `vence` | `sobrevive` | `perde`. `comportamento`: `parado` | `avanca` | `gira` | `persegue` | `espelho`.
-`opp` pode ser omitido (robô sozinho).
+- `expect`: `vence` (oponente sai) | `sobrevive` (robô não sai até `duration_ms`; vencer também conta) | `perde`
+- `comportamento`: `parado` | `avanca` | `gira` | `persegue` | `espelho` (roda o nosso `strategy.c`)
+- `opp` pode ser omitido (robô sozinho)
+- Coordenadas em mm, centro do tablado = (0, 0), ângulo 0 = olhando para +x, anti-horário positivo
+- Datas são preenchidas ao salvar; JSON sem datas usa a data do arquivo
 
-- Cenários: `sim/scenarios.py`.
-- Parâmetros físicos (`V_MAX`, `WHEELBASE`, `MOTOR_TAU_MS`, posições dos sensores, períodos): topo de `sim/sim.py`.
-  São estimativas; calibrar com medidas de bancada, principalmente porque os giros da FUGA são por tempo.
+Parâmetros físicos (`V_MAX`, `WHEELBASE`, `MOTOR_TAU_MS`, posições dos sensores, períodos): topo de `sim/sim.py`.
+São estimativas; calibrar com medidas de bancada, principalmente porque os giros da FUGA são por tempo.

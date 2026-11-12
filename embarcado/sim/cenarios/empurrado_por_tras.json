@@ -1,0 +1,20 @@
+{
+  "name": "empurrado_por_tras",
+  "criado_em": "2026-11-12T15:56:06-03:00",
+  "editado_em": "2026-11-12T15:56:06-03:00",
+  "expect": "sobrevive",
+  "duration_ms": 10000,
+  "robot": {
+    "x": 300,
+    "y": 0,
+    "angulo_graus": 0.0,
+    "forca": 1.0
+  },
+  "opp": {
+    "x": 0,
+    "y": 0,
+    "angulo_graus": 0.0,
+    "forca": 1.0,
+    "comportamento": "avanca"
+  }
+}

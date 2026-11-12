@@ -1,0 +1,13 @@
+{
+  "name": "sozinho_de_frente_pra_borda",
+  "criado_em": "2026-11-12T15:56:06-03:00",
+  "editado_em": "2026-11-12T15:56:06-03:00",
+  "expect": "sobrevive",
+  "duration_ms": 30000,
+  "robot": {
+    "x": 550,
+    "y": 0,
+    "angulo_graus": 0.0,
+    "forca": 1.0
+  }
+}
