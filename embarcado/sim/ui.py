@@ -7,7 +7,7 @@ import pygame_gui
 from pygame_gui.elements import UIButton, UICheckBox, UIDropDownMenu, UILabel, UIPanel, UITextEntryLine
 from pygame_gui.windows import UIConfirmationDialog
 
-from sim import (ARENA_HALF, BEHAVIORS, BORDA_POS, DIST_POS, DIST_RANGE, EXPECTS, LINE_W, NO_TARGET, ROBOT_HALF,
+from sim import (V_MAX, ARENA_HALF, BEHAVIORS, BORDA_POS, DIST_POS, DIST_RANGE, EXPECTS, LINE_W, NO_TARGET, ROBOT_HALF,
                  STATE_NAMES, Sim, delete_scenario, duplicate_scenario, load_all, new_scenario, run_scenario,
                  save_scenario)
 
@@ -279,6 +279,7 @@ class App:
             label("Robô (azul)", y, PANEL_W - 20, True); y += 30
             row("X (mm)", "robot", "x"); row("Y (mm)", "robot", "y")
             row("Ângulo (°)", "robot", "ang"); row("Força", "robot", "forca")
+            row("Vel. (mm/s)", "robot", "vel")
             y += 8
 
             label("Oponente (vermelho)", y, 200, True)
@@ -287,6 +288,7 @@ class App:
             y += 30
             row("X (mm)", "opp", "x"); row("Y (mm)", "opp", "y")
             row("Ângulo (°)", "opp", "ang"); row("Força", "opp", "forca")
+            row("Vel. (mm/s)", "opp", "vel")
             dropdown("behavior", "Comportamento", BEHAVIORS, work.get("opp_behavior", "parado"), bool(work.get("opp")))
 
         def save():
@@ -447,6 +449,8 @@ def get_field(sc, who, attr):
         return f"{(p[0], p[1], math.degrees(p[2]) % 360)[('x', 'y', 'ang').index(attr)]:.0f}"
     if attr == "forca":
         return f"{sc.get(who + '_strength', 1.0):g}"
+    if attr == "vel":
+        return f"{sc.get(who + '_vmax', V_MAX):g}"
     if attr == "name":
         return sc["name"]
     return str(sc.get("duration_ms", 20000))  # duration
@@ -466,6 +470,11 @@ def set_field(sc, who, attr, text):
         if v <= 0:
             raise ValueError("força deve ser > 0")
         sc[who + "_strength"] = v
+    elif attr == "vel":
+        v = float(text)
+        if v <= 0:
+            raise ValueError("velocidade deve ser > 0")
+        sc[who + "_vmax"] = v
     elif attr == "name":
         if not text.strip():
             raise ValueError("nome vazio")

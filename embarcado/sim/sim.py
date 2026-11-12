@@ -30,7 +30,7 @@ LINE_W = ARENA_HALF - 900          # faixa branca de 20 cm (até a parte preta d
 # --- Robô: calibrar com medidas de bancada ---
 ROBOT_HALF = 100        # 20 x 20 cm (fixo)
 WHEELBASE = 170         # distância entre rodas
-V_MAX = 1000            # mm/s a 100 %
+V_MAX = 1000            # mm/s a 100 % (padrão; configurável por robô no cenário)
 MOTOR_TAU_MS = 80       # constante de tempo do motor (rampa de velocidade)
 
 # Sensores de borda, ordem de board.h (BOARD_BORDA_0..3): frente, direita, trás, esquerda.
@@ -62,9 +62,10 @@ def load_strategy():
 
 # ---------------------------------------------------------------- física
 class Body:
-    def __init__(self, x, y, th, strength=1.0):
+    def __init__(self, x, y, th, strength=1.0, vmax=V_MAX):
         self.x, self.y, self.th = x, y, th
         self.strength = strength  # força relativa no empurrão (2 = empurra o dobro)
+        self.vmax = vmax          # mm/s de cada roda com o motor a 100 % (reta, curva e giro escalam juntos)
         self.vl = self.vr = 0.0   # velocidade real de cada roda (mm/s)
         self.cmd = (0, 0)         # comando em %
 
@@ -74,8 +75,8 @@ class Body:
 
     def step(self, dt_ms):
         a = dt_ms / MOTOR_TAU_MS
-        self.vl += (self.cmd[0] / 100 * V_MAX - self.vl) * a
-        self.vr += (self.cmd[1] / 100 * V_MAX - self.vr) * a
+        self.vl += (self.cmd[0] / 100 * self.vmax - self.vl) * a
+        self.vr += (self.cmd[1] / 100 * self.vmax - self.vr) * a
         v, w = (self.vl + self.vr) / 2, (self.vr - self.vl) / WHEELBASE
         dt = dt_ms / 1000
         self.x += v * math.cos(self.th) * dt
@@ -220,8 +221,8 @@ class Brain:
 class Sim:
     def __init__(self, lib, sc):
         self.sc = sc
-        self.robot = Body(*sc["robot"], sc.get("robot_strength", 1.0))
-        self.opp = Body(*sc["opp"], sc.get("opp_strength", 1.0)) if sc.get("opp") else None
+        self.robot = Body(*sc["robot"], sc.get("robot_strength", 1.0), sc.get("robot_vmax", V_MAX))
+        self.opp = Body(*sc["opp"], sc.get("opp_strength", 1.0), sc.get("opp_vmax", V_MAX)) if sc.get("opp") else None
         behavior = sc.get("opp_behavior", "parado")
         self.brain = Brain(lib)
         self.opp_brain = Brain(lib) if behavior == "espelho" else None
@@ -266,14 +267,14 @@ def now_iso():
 
 
 def to_json(sc):
-    def pose(p, strength):
+    def pose(p, who):
         return {"x": round(p[0]), "y": round(p[1]), "angulo_graus": round(math.degrees(p[2]) % 360, 1),
-                "forca": strength}
+                "forca": sc.get(f"{who}_strength", 1.0), "velocidade_mm_s": sc.get(f"{who}_vmax", V_MAX)}
     d = {"name": sc["name"], "criado_em": sc.get("created"), "editado_em": sc.get("edited"),
          "expect": sc["expect"], "duration_ms": sc.get("duration_ms", 20000),
-         "robot": pose(sc["robot"], sc.get("robot_strength", 1.0))}
+         "robot": pose(sc["robot"], "robot")}
     if sc.get("opp"):
-        d["opp"] = {**pose(sc["opp"], sc.get("opp_strength", 1.0)),
+        d["opp"] = {**pose(sc["opp"], "opp"),
                     "comportamento": sc.get("opp_behavior", "parado")}
     return d
 
@@ -284,12 +285,14 @@ def from_json(d):
         return (float(p["x"]), float(p["y"]), math.radians(float(p.get("angulo_graus", 0))))
     sc = {"name": str(d["name"]), "created": d.get("criado_em"), "edited": d.get("editado_em"),
           "expect": d.get("expect", "sobrevive"), "duration_ms": int(d.get("duration_ms", 20000)),
-          "robot": pose(d["robot"]), "robot_strength": float(d["robot"].get("forca", 1.0))}
+          "robot": pose(d["robot"]), "robot_strength": float(d["robot"].get("forca", 1.0)),
+          "robot_vmax": float(d["robot"].get("velocidade_mm_s", V_MAX))}
     if sc["expect"] not in EXPECTS:
         raise ValueError(f"expect inválido: {sc['expect']}")
     if d.get("opp"):
         sc["opp"] = pose(d["opp"])
         sc["opp_strength"] = float(d["opp"].get("forca", 1.0))
+        sc["opp_vmax"] = float(d["opp"].get("velocidade_mm_s", V_MAX))
         sc["opp_behavior"] = d["opp"].get("comportamento", "parado")
         if sc["opp_behavior"] not in BEHAVIORS:
             raise ValueError(f"comportamento inválido: {sc['opp_behavior']} (use {', '.join(BEHAVIORS)})")
