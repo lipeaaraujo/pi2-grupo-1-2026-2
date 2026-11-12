@@ -32,6 +32,7 @@ ROBOT_HALF = 100        # 20 x 20 cm (fixo)
 WHEELBASE = 170         # distância entre rodas
 V_MAX = 1000            # mm/s a 100 % (padrão; configurável por robô no cenário)
 MOTOR_TAU_MS = 80       # constante de tempo do motor (rampa de velocidade)
+PASSIVE_RESIST = 0.3    # parado/recuando, o robô ainda resiste a ser empurrado com esta fração da força (atrito)
 
 # Sensores de borda, ordem de board.h (BOARD_BORDA_0..3): frente, direita, trás, esquerda.
 BORDA_POS = [(95, 0), (0, -95), (-95, 0), (0, 95)]
@@ -72,6 +73,9 @@ class Body:
     def to_world(self, lx, ly):
         c, s = math.cos(self.th), math.sin(self.th)
         return self.x + lx * c - ly * s, self.y + lx * s + ly * c
+
+    def speed(self):
+        return (self.vl + self.vr) / 2
 
     def step(self, dt_ms):
         a = dt_ms / MOTOR_TAU_MS
@@ -114,7 +118,7 @@ def sat_overlap(pa, pb, angles):
     return best
 
 
-def collide(a, b):
+def collide(a, b, dt_ms):
     """Colisão quadrado x quadrado (SAT): separa pela face de menor penetração, sem deslizar pela quina."""
     best = sat_overlap(a.corners(), b.corners(), (a.th, a.th + math.pi / 2, b.th, b.th + math.pi / 2))
     if best is None:
@@ -122,11 +126,23 @@ def collide(a, b):
     overlap, ax, ay = best
     if (b.x - a.x) * ax + (b.y - a.y) * ay < 0:
         ax, ay = -ax, -ay
-    # cada um recua proporcional à força do outro: o mais forte cede menos
-    ka = b.strength / (a.strength + b.strength)
-    kb = 1 - ka
-    a.x -= ax * overlap * ka; a.y -= ay * overlap * ka
-    b.x += ax * overlap * kb; b.y += ay * overlap * kb
+    # Balanço de forças na normal do contato (a -> b). Força de empurrão = força x acelerador na direção do outro
+    # (fração da velocidade máxima), então a velocidade máxima não muda quem vence, só a rapidez do empurrão.
+    u_a = a.speed() * (math.cos(a.th) * ax + math.sin(a.th) * ay)     # a indo em direção a b (mm/s)
+    u_b = -b.speed() * (math.cos(b.th) * ax + math.sin(b.th) * ay)    # b indo em direção a a (mm/s)
+    if u_a + u_b > 0:
+        f_a = a.strength * max(u_a / a.vmax, PASSIVE_RESIST)
+        f_b = b.strength * max(u_b / b.vmax, PASSIVE_RESIST)
+        net = f_a - f_b
+        # dupla anda junto na velocidade do vencedor, reduzida pela parte da força anulada pelo outro
+        v = max(u_a, 0) * net / f_a if net >= 0 else -max(u_b, 0) * -net / f_b
+        da, db = (v - u_a) * dt_ms / 1000, (v + u_b) * dt_ms / 1000
+        a.x += ax * da; a.y += ay * da
+        b.x += ax * db; b.y += ay * db
+        overlap -= db - da
+    if overlap > 0:  # sobra de penetração (ex.: arrastado no editor): separa meio a meio
+        a.x -= ax * overlap / 2; a.y -= ay * overlap / 2
+        b.x += ax * overlap / 2; b.y += ay * overlap / 2
 
 
 def ray_square(ox, oy, ang, body):
@@ -243,7 +259,7 @@ class Sim:
         self.robot.step(1)
         if self.opp:
             self.opp.step(1)
-            collide(self.robot, self.opp)
+            collide(self.robot, self.opp, 1)
         self.t += 1
 
         if self.robot.out():
