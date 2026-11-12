@@ -233,8 +233,8 @@ class Sim:
         self.opp = Body(*sc["opp"], sc.get("opp_strength", 1.0), sc.get("opp_vmax", V_MAX)) if sc.get("opp") else None
         behavior = sc.get("opp_behavior", "parado")
         self.brain = Brain(lib)
-        self.opp_brain = Brain(lib) if behavior == "espelho" else None
-        self.opp_fn = None if self.opp_brain else OPPONENTS[behavior]
+        self.opp_brain = Brain(lib) if self.opp and behavior == "espelho" else None
+        self.opp_fn = OPPONENTS.get(behavior)
         self.t = 0
         self.result = None  # "vence" | "perde" | "sobrevive"
 
