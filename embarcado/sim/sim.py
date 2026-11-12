@@ -30,7 +30,7 @@ LINE_W = ARENA_HALF - 900          # faixa branca de 20 cm (até a parte preta d
 # --- Robô: calibrar com medidas de bancada ---
 ROBOT_HALF = 100        # 20 x 20 cm (fixo)
 WHEELBASE = 170         # distância entre rodas
-V_MAX = 1000            # mm/s a 100 % (padrão; configurável por robô no cenário)
+V_MAX = 1500            # mm/s a 100 % (padrão; configurável por robô no cenário)
 MOTOR_TAU_MS = 80       # constante de tempo do motor (rampa de velocidade)
 PASSIVE_RESIST = 0.3    # parado/recuando, o robô ainda resiste a ser empurrado com esta fração da força (atrito)
 
@@ -198,15 +198,7 @@ def opp_gira(o, r, t):
     return 30, -30
 
 
-def opp_persegue(o, r, t):
-    err = math.atan2(r.y - o.y, r.x - o.x) - o.th
-    err = math.atan2(math.sin(err), math.cos(err))
-    turn = max(-60, min(60, err * 120))
-    fwd = 70 if abs(err) < 0.4 else 0
-    return int(max(-100, min(100, fwd - turn))), int(max(-100, min(100, fwd + turn)))
-
-
-OPPONENTS = {"parado": opp_parado, "avanca": opp_avanca, "gira": opp_gira, "persegue": opp_persegue}
+OPPONENTS = {"parado": opp_parado, "avanca": opp_avanca, "gira": opp_gira}
 
 
 # ---------------------------------------------------------------- simulação
@@ -381,9 +373,9 @@ def duplicate_scenario(sc):
 
 
 def new_scenario():
-    """Cenário novo (ainda não salvo): frente a frente, oponente perseguindo."""
+    """Cenário novo (ainda não salvo): frente a frente, oponente espelho."""
     return {"name": unique_name("novo_cenario"), "expect": "sobrevive", "duration_ms": 20000,
-            "robot": (-300.0, 0.0, 0.0), "opp": (300.0, 0.0, math.pi), "opp_behavior": "persegue"}
+            "robot": (-300.0, 0.0, 0.0), "opp": (300.0, 0.0, math.pi), "opp_behavior": "espelho"}
 
 
 def run_scenario(lib, sc):

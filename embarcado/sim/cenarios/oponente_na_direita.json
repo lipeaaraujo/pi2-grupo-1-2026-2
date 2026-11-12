@@ -9,14 +9,14 @@
     "y": 300,
     "angulo_graus": 0.0,
     "forca": 1.0,
-    "velocidade_mm_s": 1000.0
+    "velocidade_mm_s": 1500.0
   },
   "opp": {
     "x": 0,
     "y": -300,
     "angulo_graus": 0.0,
     "forca": 1.0,
-    "velocidade_mm_s": 1000.0,
+    "velocidade_mm_s": 1500.0,
     "comportamento": "parado"
   }
 }

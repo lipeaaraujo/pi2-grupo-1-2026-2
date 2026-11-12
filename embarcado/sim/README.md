@@ -21,7 +21,7 @@ Lista os cenários de `sim/cenarios/`, do editado mais recentemente para o mais 
 última edição.
 
 - **Abrir** (ou duplo clique / Enter): abre o cenário no editor
-- **Novo**: cenário novo (frente a frente, oponente perseguindo); só vira arquivo ao salvar
+- **Novo**: cenário novo (frente a frente, oponente espelho); só vira arquivo ao salvar
 - **Duplicar**: cria `<nome>_copia` já salvo
 - **Excluir** (ou Delete): apaga o JSON, com confirmação
 - **Rodar todos**: roda todos sem janela e mostra PASSOU/FALHOU na lista
@@ -46,14 +46,14 @@ Um arquivo por cenário: `sim/cenarios/<nome>.json` (nome sem acentos/espaços).
   "editado_em": "2026-11-12T16:10:00-03:00",
   "expect": "sobrevive",
   "duration_ms": 20000,
-  "robot": {"x": -300, "y": 0, "angulo_graus": 0, "forca": 1.0, "velocidade_mm_s": 1000},
-  "opp": {"x": 300, "y": 0, "angulo_graus": 180, "forca": 2.0, "velocidade_mm_s": 1000, "comportamento": "persegue"}
+  "robot": {"x": -300, "y": 0, "angulo_graus": 0, "forca": 1.0, "velocidade_mm_s": 1500},
+  "opp": {"x": 300, "y": 0, "angulo_graus": 180, "forca": 2.0, "velocidade_mm_s": 1500, "comportamento": "espelho"}
 }
 ```
 
 - `expect`: `vence` (oponente sai) | `sobrevive` (robô não sai até `duration_ms`; vencer também conta) | `perde`
-- `comportamento`: `parado` | `avanca` | `gira` | `persegue` | `espelho` (roda o nosso `strategy.c`)
-- `velocidade_mm_s`: velocidade de cada roda com o motor a 100 % (padrão 1000). Escala reta, curva e giro juntos;
+- `comportamento`: `parado` | `avanca` | `gira` | `espelho` (roda o nosso `strategy.c`)
+- `velocidade_mm_s`: velocidade de cada roda com o motor a 100 % (padrão 1500). Escala reta, curva e giro juntos;
   medir em bancada (distância percorrida em 1 s a 100 %) para calibrar
 - `opp` pode ser omitido (robô sozinho)
 - Coordenadas em mm, centro do tablado = (0, 0), ângulo 0 = olhando para +x, anti-horário positivo
