@@ -91,7 +91,10 @@ class Body:
         return [self.to_world(*p) for p in ((h, h), (-h, h), (-h, -h), (h, -h))]
 
     def out(self):
-        return cheb(self.x, self.y) > ARENA_HALF
+        """Fora da arena = corpo inteiro fora da parte preta (todo sobre a borda branca ou além)."""
+        h = ARENA_HALF - LINE_W
+        black = [(h, h), (-h, h), (-h, -h), (h, -h)]
+        return sat_overlap(self.corners(), black, (self.th, self.th + math.pi / 2, 0.0, math.pi / 2)) is None
 
 
 def cheb(x, y):
@@ -99,19 +102,26 @@ def cheb(x, y):
     return max(abs(x), abs(y))
 
 
-def collide(a, b):
-    """Colisão quadrado x quadrado (SAT): separa pela face de menor penetração, sem deslizar pela quina."""
-    pa, pb = a.corners(), b.corners()
+def sat_overlap(pa, pb, angles):
+    """SAT entre dois polígonos convexos: (penetração mínima, ax, ay) ou None se separados."""
     best = None
-    for th in (a.th, a.th + math.pi / 2, b.th, b.th + math.pi / 2):
+    for th in angles:
         ax, ay = math.cos(th), math.sin(th)
         prj_a = [x * ax + y * ay for x, y in pa]
         prj_b = [x * ax + y * ay for x, y in pb]
         overlap = min(max(prj_a), max(prj_b)) - max(min(prj_a), min(prj_b))
         if overlap <= 0:
-            return  # eixo separador: não há contato
+            return None  # eixo separador
         if best is None or overlap < best[0]:
             best = (overlap, ax, ay)
+    return best
+
+
+def collide(a, b):
+    """Colisão quadrado x quadrado (SAT): separa pela face de menor penetração, sem deslizar pela quina."""
+    best = sat_overlap(a.corners(), b.corners(), (a.th, a.th + math.pi / 2, b.th, b.th + math.pi / 2))
+    if best is None:
+        return
     overlap, ax, ay = best
     if (b.x - a.x) * ax + (b.y - a.y) * ay < 0:
         ax, ay = -ax, -ay
