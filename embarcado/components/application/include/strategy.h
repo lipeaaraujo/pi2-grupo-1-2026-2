@@ -19,6 +19,11 @@
 #define REPOSICIONA_EMPURRADO_MM 50 /* sensor lateral até isto (inclusive) = sendo empurrado de lado */
 #define REPOSICIONA_GIRO_SPEED   60 /* % de potência do giro em direção ao inimigo */
 
+/* ATAQUE e alcance dos sensores de distância — valores iniciais, calibrar na arena. */
+#define DISTANCE_DETECT_MM 1800 /* alvo abaixo disso: no frontal o ATAQUE assume; nas laterais a BUSCA gira para ele */
+#define PUSH_RANGE_MM      150  /* frontal abaixo disso: empurra com tudo */
+#define ATTACK_SPEED       70   /* % de potência ao avançar no oponente ainda longe */
+
 /* Índices dos sensores de borda: mesma ordem de BOARD_BORDA_*_GPIO em board.h. A ordem também é a
  * prioridade quando mais de um sensor vê a linha no mesmo passo. */
 enum { BORDA_FRENTE = 0, BORDA_DIREITA = 1, BORDA_TRAS = 2, BORDA_ESQUERDA = 3 };

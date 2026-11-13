@@ -7,11 +7,7 @@
 
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
 
-/* ATAQUE — valores iniciais, calibrar na arena */
-#define PUSH_RANGE_MM   150 /* abaixo disso, empurra com tudo */
-#define ATTACK_SPEED    70
-
-/* Constantes FUGA_* (velocidades, tempos, limiar de inimigo perto) ficam em strategy.h. */
+/* Constantes FUGA_*, REPOSICIONA_*, do ATAQUE e o alcance DISTANCE_DETECT_MM ficam em strategy.h. */
 
 static bool boundary_hit(const strategy_input_t *in, int i)
 {
@@ -102,7 +98,6 @@ static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_
 
 /* BUSCA — valores iniciais, calibrar na arena */
 #define SEARCH_SPEED       40   /* giro no lugar */
-#define DISTANCE_DETECT_MM   1800 /* alcance para orientar pelo sensor lateral */
 #define SEARCH_TIMEOUT_MS  2000 /* tempo girando antes de ir para o polígono */
 #define POLY_SPEED         50
 #define POLY_FORWARD_MS    800  /* ≈ 540 mm por avanço no simulador; curto demais e o robô não sai do lugar */

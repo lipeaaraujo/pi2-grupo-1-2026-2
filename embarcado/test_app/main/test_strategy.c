@@ -3,10 +3,6 @@
 #include "strategy.h"
 #include "unity.h"
 
-/* Cópias dos valores privados de strategy.c; atualizar junto se forem recalibrados. */
-#define ATTACK_RANGE_MM 600
-#define ATTACK_SPEED    70
-
 static events_boundary_data_t s_boundary;
 static events_distance_data_t s_distance;
 
@@ -277,7 +273,7 @@ static void test_attack_ignores_opponent_at_exact_range(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_FRONT] = ATTACK_RANGE_MM;
+    s_distance.distance_mm[DIST_FRONT] = DISTANCE_DETECT_MM;
 
     strategy_step(&s, &in);
 
