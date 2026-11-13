@@ -8,13 +8,8 @@
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
 
 /* ATAQUE — valores iniciais, calibrar na arena */
-#define ATTACK_RANGE_MM 600 /* abaixo disso, o que está na frente é tratado como oponente */
 #define PUSH_RANGE_MM   150 /* abaixo disso, empurra com tudo */
 #define ATTACK_SPEED    70
-
-/* Borda: ordem dos índices = BOARD_BORDA_*_GPIO em board.h. A ordem do enum também é a prioridade
- * quando mais de um sensor vê a linha no mesmo passo. */
-enum { BORDA_FRENTE = 0, BORDA_TRAS = 1, BORDA_ESQUERDA = 2, BORDA_DIREITA = 3 };
 
 /* Constantes FUGA_* (velocidades, tempos, limiar de inimigo perto) ficam em strategy.h. */
 
@@ -107,7 +102,7 @@ static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_
 
 /* BUSCA — valores iniciais, calibrar na arena */
 #define SEARCH_SPEED       40   /* giro no lugar */
-#define SEARCH_DETECT_MM   600  /* alcance para orientar pelo sensor lateral */
+#define DISTANCE_DETECT_MM   1800 /* alcance para orientar pelo sensor lateral */
 #define SEARCH_TIMEOUT_MS  2000 /* tempo girando antes de ir para o polígono */
 #define POLY_SPEED         50
 #define POLY_FORWARD_MS    400
@@ -127,7 +122,7 @@ static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out
 
     uint16_t left = distance_mm(in, DIST_LEFT);
     uint16_t right = distance_mm(in, DIST_RIGHT);
-    if (left < SEARCH_DETECT_MM || right < SEARCH_DETECT_MM) {
+    if (left < DISTANCE_DETECT_MM || right < DISTANCE_DETECT_MM) {
         /* Se ambos detectam, escolhe o mais próximo; empate gira à direita. */
         int direction = left < right ? -1 : +1;
         s->busca.phase = SEARCH_SCAN;
@@ -159,7 +154,7 @@ static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
     uint16_t front = distance_mm(in, DIST_FRONT);
-    if (front >= ATTACK_RANGE_MM) {
+    if (front >= DISTANCE_DETECT_MM) {
         return false;
     }
     int speed = front < PUSH_RANGE_MM ? MOTOR_SPEED_MAX : ATTACK_SPEED;
