@@ -58,6 +58,7 @@ typedef struct {
     struct {
         uint32_t phase_started_ms;
         strategy_search_phase_t phase;
+        int scan_dir; /* sentido da varredura: +1 horário (direita), -1 anti-horário (esquerda) */
     } busca;
 } strategy_t;
 
