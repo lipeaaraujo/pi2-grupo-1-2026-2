@@ -216,27 +216,6 @@ O status geral da semana foi classificado como **Em atraso** devido a inconformi
 | R-02 | Interferência de ruído elétrico da ponte H na alimentação lógica da ESP32 | Média | Alto | Avaliar filtros capacitivos na linha de 5V e uso de optoacoplamento se houver reset | Marcos | Aberto |
 | R-03 | Necessidade de retrabalho no diâmetro do arco de proteção superior | Alta | Médio | Usinar ou alargar a furação do arco na oficina da FGA | Samuel | Aberto |
 
-## Verificação de qualidade
-
-Checklist pré-publicação do acompanhamento semanal:
-
-- [x] Todas as frentes informaram o realizado referente ao período.
-- [x] Os status das tarefas estão coerentes com os resultados descritos e critérios objetivos.
-- [x] As tarefas possuem os executores reais (e pareamentos) devidamente identificados.
-- [x] A tabela de bloqueios e dependências ativas reflete os gargalos reais entre as equipes.
-- [x] As compras, custos e serviços rápidos da semana estão lançados na tabela de aquisições com comprovantes anexados.
-- [x] Alterações de escopo, pinagem ou arquitetura possuem solicitante e aprovação formal registrada na tabela de desvios.
-- [x] As tarefas concluídas possuem evidências acessíveis (issues, commits, docs ou figuras).
-- [x] Os indicadores numéricos do resumo executivo correspondem com exatidão às tabelas das frentes.
-- [x] As pendências da próxima semana possuem responsável, prazo e critério de conclusão verificável.
-- [x] Os riscos anteriores foram reavaliados e atualizados.
-- [x] Nenhuma imagem foi inserida diretamente dentro de células de tabela (utilizou-se âncora para a subseção de evidências visuais).
-- [x] Todas as imagens possuem legendas técnicas descritivas, atributo `alt` e identificador semântico (`id`).
-- [x] Os arquivos de imagem estão alocados na pasta padronizada do período (`docs/assets/acompanhamento/2026-10-23-a-31/`) e foram devidamente comprimidos.
-- [x] Links, âncoras e imagens foram conferidos e validados no `mkdocs serve`.
-- [x] O site compila limpo com `.venv/bin/mkdocs build` sem advertências de quebra de página.
-- [x] O documento não contém comentários de rascunho não preenchidos ou dados sem confirmação.
-
 ## Registro do documento
 
 | Data | Descrição | Autor(es) | Revisor(es) |
