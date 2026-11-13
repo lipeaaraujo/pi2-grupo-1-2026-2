@@ -15,6 +15,10 @@
 #define FUGA_AVANCO_MS        300 /* tempo de avanço da fuga leve */
 #define FUGA_DESESPERADA_MS   200 /* fuga desesperada continua isto depois que a borda some */
 
+/* REPOSICIONA — valores iniciais, calibrar na arena. */
+#define REPOSICIONA_EMPURRADO_MM 50 /* sensor lateral até isto (inclusive) = sendo empurrado de lado */
+#define REPOSICIONA_GIRO_SPEED   60 /* % de potência do giro em direção ao inimigo */
+
 /* Índices dos sensores de borda: mesma ordem de BOARD_BORDA_*_GPIO em board.h. A ordem também é a
  * prioridade quando mais de um sensor vê a linha no mesmo passo. */
 enum { BORDA_FRENTE = 0, BORDA_DIREITA = 1, BORDA_TRAS = 2, BORDA_ESQUERDA = 3 };
