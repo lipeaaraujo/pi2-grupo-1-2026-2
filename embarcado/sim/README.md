@@ -2,7 +2,7 @@
 
 Roda a estratégia real (`components/application/strategy.c`, compilada com gcc para o PC) num tablado quadrado simulado
 (2,20 x 2,20 m, parte preta interna 1,80 x 1,80 m, robôs 20 x 20 cm):
-tração diferencial, 4 sensores de borda e 3 de distância (raycast; laterais nos cantos da frente a 45°), oponente com comportamento simples.
+tração diferencial, 4 sensores de borda e 3 de distância (raycast; laterais nos cantos da frente a 24°), oponente com comportamento simples.
 
 Simula só a estratégia: `control_task`, eventos, espera de 5 s e tranco da rampa ficam de fora.
 
@@ -14,6 +14,21 @@ python3 sim/sim.py --headless borda   # só cenários com "borda" no nome
 ```
 
 A estratégia é recompilada automaticamente a cada execução.
+
+## Torneio
+
+Complementa os cenários fixos: roda a estratégia em centenas de posições aleatórias contra cada oponente e mostra a
+% de vitória, empate e derrota. Usar para comparar versões da estratégia antes de mudar parâmetros.
+
+```sh
+python3 sim/torneio.py                     # 60 lutas por oponente (semente fixa: resultado reproduzível)
+python3 sim/torneio.py -n 200 -o parado,gira
+python3 sim/torneio.py --base dev          # inclui como oponente a estratégia de outro commit/branch
+python3 sim/torneio.py -p DIST_RANGE=800   # robustez: muda um parâmetro físico de sim.py
+```
+
+Oponentes: `parado`, `longe` (parado fora do alcance dos sensores), `avanca`, `gira`, `espelho`, `sozinho` e, com
+`--base`, `base` (força 1.0) e `base_forte` (força 1.3).
 
 ## Menu de cenários (tela inicial)
 

@@ -37,8 +37,8 @@ PASSIVE_RESIST = 0.3    # parado/recuando, o robô ainda resiste a ser empurrado
 # Sensores de borda, ordem de board.h (BOARD_BORDA_0..3): frente, direita, trás, esquerda.
 BORDA_POS = [(95, 0), (0, -95), (-95, 0), (0, 95)]
 # Sensores de distância, ordem de events.h: frente, esquerda, direita. (x, y, ângulo)
-# Laterais nos cantos da frente, virados 45° para fora.
-DIST_POS = [(100, 0, 0.0), (90, 90, math.pi / 4), (90, -90, -math.pi / 4)]
+# Laterais nos cantos da frente, virados 24° para fora.
+DIST_POS = [(100, 0, 0.0), (90, 90, math.radians(24)), (90, -90, -math.radians(24))]
 DIST_RANGE = 1300       # alcance máximo considerado
 DIST_FOV_RAYS = (-0.17, 0.0, 0.17)  # cone de ~20°, menor leitura vence
 NO_TARGET = 0xFFFF
