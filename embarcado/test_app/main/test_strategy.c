@@ -36,8 +36,26 @@ static void test_init_starts_stopped(void)
 
 /* ---------- FUGA ---------- */
 
-/* Índices na ordem de board.h (mesma ordem do enum em strategy.c). */
-enum { SEM_BORDA = -1 }; /* BORDA_* vêm de strategy.h */
+/* Máscaras de sensores de borda (índices BORDA_* de strategy.h, nas diagonais). Um lado inteiro na linha = os
+ * dois sensores daquele lado. */
+enum {
+    SEM_BORDA = 0,
+    FE = 1 << BORDA_FRENTE_ESQ,
+    FD = 1 << BORDA_FRENTE_DIR,
+    TE = 1 << BORDA_TRAS_ESQ,
+    TD = 1 << BORDA_TRAS_DIR,
+    FRENTE = FE | FD,
+    TRAS = TE | TD,
+    ESQUERDA = FE | TE,
+    DIREITA = FD | TD,
+};
+
+static void set_bordas(int bordas)
+{
+    for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
+        s_boundary.on_boundary[i] = bordas & (1 << i);
+    }
+}
 
 #define T0      10000 /* longe de 0 para os testes de leitura velha */
 #define PERTO   (FUGA_INIMIGO_PERTO_MM - 50)
@@ -46,27 +64,20 @@ enum { SEM_BORDA = -1 }; /* BORDA_* vêm de strategy.h */
 #define GIRO    FUGA_GIRO_SPEED
 #define AVANCO  FUGA_AVANCO_SPEED
 
-/* Um passo com (no máximo) um sensor de borda vendo a linha e o inimigo a dist_mm do sensor lateral esquerdo.
+/* Um passo com os sensores de borda da máscara bordas vendo a linha e o inimigo a dist_mm do sensor lateral esquerdo.
  * Lateral, e não frontal: inimigo colado na frente com a borda na frente = empurrando (ver testes de empurrão). */
-static strategy_cmd_t step(strategy_t *s, uint32_t now_ms, int borda, uint16_t dist_mm)
+/* Um passo com os sensores de borda da máscara bordas e o inimigo a dist_mm do sensor sensor. */
+static strategy_cmd_t step_bordas(strategy_t *s, uint32_t now_ms, int bordas, int sensor, uint16_t dist_mm)
 {
     strategy_input_t in = make_input(now_ms);
-    if (borda != SEM_BORDA) {
-        s_boundary.on_boundary[borda] = true;
-    }
-    s_distance.distance_mm[DIST_LEFT] = dist_mm;
+    set_bordas(bordas);
+    s_distance.distance_mm[sensor] = dist_mm;
     return strategy_step(s, &in);
 }
 
-/* Um passo com os sensores de borda em bordas[] (SEM_BORDA termina) e o inimigo a dist_mm do sensor sensor. */
-static strategy_cmd_t step_bordas(strategy_t *s, uint32_t now_ms, const int *bordas, int sensor, uint16_t dist_mm)
+static strategy_cmd_t step(strategy_t *s, uint32_t now_ms, int bordas, uint16_t dist_mm)
 {
-    strategy_input_t in = make_input(now_ms);
-    for (; *bordas != SEM_BORDA; bordas++) {
-        s_boundary.on_boundary[*bordas] = true;
-    }
-    s_distance.distance_mm[sensor] = dist_mm;
-    return strategy_step(s, &in);
+    return step_bordas(s, now_ms, bordas, DIST_LEFT, dist_mm);
 }
 
 static void assert_fuga(int left, int right, strategy_cmd_t cmd, const strategy_t *s)
@@ -90,22 +101,22 @@ static void check_fuga_leve(int borda, int left, int right, uint32_t ms)
 
 static void test_fuga_leve_frente_gira_anti_horario(void)
 {
-    check_fuga_leve(BORDA_FRENTE, -GIRO, GIRO, FUGA_GIRO_135_MS);
+    check_fuga_leve(FRENTE, -GIRO, GIRO, FUGA_GIRO_135_MS);
 }
 
 static void test_fuga_leve_tras_avanca_reto(void)
 {
-    check_fuga_leve(BORDA_TRAS, AVANCO, AVANCO, FUGA_AVANCO_MS);
+    check_fuga_leve(TRAS, AVANCO, AVANCO, FUGA_AVANCO_MS);
 }
 
 static void test_fuga_leve_esquerda_gira_horario(void)
 {
-    check_fuga_leve(BORDA_ESQUERDA, GIRO, -GIRO, FUGA_GIRO_90_MS);
+    check_fuga_leve(ESQUERDA, GIRO, -GIRO, FUGA_GIRO_90_MS);
 }
 
 static void test_fuga_leve_direita_gira_anti_horario(void)
 {
-    check_fuga_leve(BORDA_DIREITA, -GIRO, GIRO, FUGA_GIRO_90_MS);
+    check_fuga_leve(DIREITA, -GIRO, GIRO, FUGA_GIRO_90_MS);
 }
 
 static void test_fuga_leve_borda_durante_giro_nao_reinicia(void)
@@ -113,9 +124,9 @@ static void test_fuga_leve_borda_durante_giro_nao_reinicia(void)
     strategy_t s;
     strategy_init(&s);
 
-    step(&s, T0, BORDA_FRENTE, LONGE);
-    assert_fuga(-GIRO, GIRO, step(&s, T0 + 100, BORDA_FRENTE, LONGE), &s);
-    assert_fuga(-GIRO, GIRO, step(&s, T0 + FUGA_GIRO_135_MS - 1, BORDA_FRENTE, LONGE), &s);
+    step(&s, T0, FRENTE, LONGE);
+    assert_fuga(-GIRO, GIRO, step(&s, T0 + 100, FRENTE, LONGE), &s);
+    assert_fuga(-GIRO, GIRO, step(&s, T0 + FUGA_GIRO_135_MS - 1, FRENTE, LONGE), &s);
     step(&s, T0 + FUGA_GIRO_135_MS, SEM_BORDA, LONGE); /* terminou em t0 + ms, não depois */
     TEST_ASSERT_NOT_EQUAL(ST_FUGA, s.state);
 }
@@ -126,8 +137,8 @@ static void test_fuga_leve_ainda_na_borda_inicia_nova_manobra(void)
     strategy_init(&s);
     uint32_t t1 = T0 + FUGA_GIRO_135_MS;
 
-    step(&s, T0, BORDA_FRENTE, LONGE);
-    assert_fuga(-GIRO, GIRO, step(&s, t1, BORDA_FRENTE, LONGE), &s);
+    step(&s, T0, FRENTE, LONGE);
+    assert_fuga(-GIRO, GIRO, step(&s, t1, FRENTE, LONGE), &s);
     assert_fuga(-GIRO, GIRO, step(&s, t1 + FUGA_GIRO_135_MS - 1, SEM_BORDA, LONGE), &s);
     step(&s, t1 + FUGA_GIRO_135_MS, SEM_BORDA, LONGE);
     TEST_ASSERT_NOT_EQUAL(ST_FUGA, s.state);
@@ -147,22 +158,23 @@ static void check_fuga_desesperada(int borda, int left, int right)
 
 static void test_fuga_desesperada_frente_re_total(void)
 {
-    check_fuga_desesperada(BORDA_FRENTE, -VEL_MAX, -VEL_MAX);
+    check_fuga_desesperada(FRENTE, -VEL_MAX, -VEL_MAX);
 }
 
 static void test_fuga_desesperada_tras_frente_total(void)
 {
-    check_fuga_desesperada(BORDA_TRAS, VEL_MAX, VEL_MAX);
+    check_fuga_desesperada(TRAS, VEL_MAX, VEL_MAX);
 }
 
-static void test_fuga_desesperada_esquerda(void)
+/* Lateral inteira na linha: pivô para dentro. */
+static void test_fuga_desesperada_esquerda_pivota(void)
 {
-    check_fuga_desesperada(BORDA_ESQUERDA, VEL_MAX, VEL_MAX / 2);
+    check_fuga_desesperada(ESQUERDA, VEL_MAX, 0);
 }
 
-static void test_fuga_desesperada_direita(void)
+static void test_fuga_desesperada_direita_pivota(void)
 {
-    check_fuga_desesperada(BORDA_DIREITA, VEL_MAX / 2, VEL_MAX);
+    check_fuga_desesperada(DIREITA, 0, VEL_MAX);
 }
 
 static void test_fuga_desesperada_inimigo_no_sensor_lateral(void)
@@ -170,7 +182,7 @@ static void test_fuga_desesperada_inimigo_no_sensor_lateral(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(T0);
-    s_boundary.on_boundary[BORDA_FRENTE] = true;
+    set_bordas(FRENTE);
     s_distance.distance_mm[DIST_LEFT] = PERTO;
 
     assert_fuga(-VEL_MAX, -VEL_MAX, strategy_step(&s, &in), &s);
@@ -181,8 +193,8 @@ static void test_fuga_desesperada_interrompe_giro_da_leve(void)
     strategy_t s;
     strategy_init(&s);
 
-    assert_fuga(-GIRO, GIRO, step(&s, T0, BORDA_FRENTE, LONGE), &s);
-    assert_fuga(-VEL_MAX, -VEL_MAX, step(&s, T0 + 50, BORDA_FRENTE, PERTO), &s);
+    assert_fuga(-GIRO, GIRO, step(&s, T0, FRENTE, LONGE), &s);
+    assert_fuga(-VEL_MAX, -VEL_MAX, step(&s, T0 + 50, FRENTE, PERTO), &s);
     assert_fuga(-VEL_MAX, -VEL_MAX, step(&s, T0 + 50 + FUGA_DESESPERADA_MS - 1, SEM_BORDA, LONGE), &s);
     step(&s, T0 + 50 + FUGA_DESESPERADA_MS, SEM_BORDA, LONGE);
     TEST_ASSERT_NOT_EQUAL(ST_FUGA, s.state);
@@ -193,7 +205,7 @@ static void test_fuga_distancia_no_limiar_e_leve(void)
     strategy_t s;
     strategy_init(&s);
 
-    assert_fuga(-GIRO, GIRO, step(&s, T0, BORDA_FRENTE, FUGA_INIMIGO_PERTO_MM), &s);
+    assert_fuga(-GIRO, GIRO, step(&s, T0, FRENTE, FUGA_INIMIGO_PERTO_MM), &s);
 }
 
 /* ---------- FUGA: várias bordas ao mesmo tempo ---------- */
@@ -202,24 +214,23 @@ static void test_fuga_desesperada_frente_e_tras_avanca(void)
 {
     strategy_t s;
     strategy_init(&s);
-    const int bordas[] = { BORDA_FRENTE, BORDA_TRAS, SEM_BORDA };
+    const int bordas = FRENTE | TRAS;
     assert_fuga(VEL_MAX, VEL_MAX, step_bordas(&s, T0, bordas, DIST_LEFT, PERTO), &s);
 }
 
-/* Montado na linha (frente, traseira e esquerda nela): pivô para a direita, para dentro. */
-static void test_fuga_desesperada_montado_na_linha_pivota(void)
+/* Só a frente-esquerda no preto (canto): avança curvando para ela. */
+static void test_fuga_desesperada_tres_sensores_curva_para_o_canto_livre(void)
 {
     strategy_t s;
     strategy_init(&s);
-    const int bordas[] = { BORDA_FRENTE, BORDA_TRAS, BORDA_ESQUERDA, SEM_BORDA };
-    assert_fuga(VEL_MAX, 0, step_bordas(&s, T0, bordas, DIST_LEFT, PERTO), &s);
+    assert_fuga(VEL_MAX / 2, VEL_MAX, step(&s, T0, FD | TE | TD, PERTO), &s);
 }
 
 static void test_fuga_desesperada_tras_e_esquerda_curva_para_direita(void)
 {
     strategy_t s;
     strategy_init(&s);
-    const int bordas[] = { BORDA_TRAS, BORDA_ESQUERDA, SEM_BORDA };
+    const int bordas = TRAS | ESQUERDA;
     assert_fuga(VEL_MAX, VEL_MAX / 2, step_bordas(&s, T0, bordas, DIST_LEFT, PERTO), &s);
 }
 
@@ -227,7 +238,7 @@ static void test_fuga_leve_frente_e_esquerda_gira_horario(void)
 {
     strategy_t s;
     strategy_init(&s);
-    const int bordas[] = { BORDA_FRENTE, BORDA_ESQUERDA, SEM_BORDA };
+    const int bordas = FRENTE | ESQUERDA;
     assert_fuga(GIRO, -GIRO, step_bordas(&s, T0, bordas, DIST_LEFT, LONGE), &s);
     assert_fuga(GIRO, -GIRO, step(&s, T0 + FUGA_GIRO_135_MS - 1, SEM_BORDA, LONGE), &s);
 }
@@ -236,19 +247,25 @@ static void test_fuga_leve_tras_e_esquerda_avanca_curvando_para_direita(void)
 {
     strategy_t s;
     strategy_init(&s);
-    const int bordas[] = { BORDA_TRAS, BORDA_ESQUERDA, SEM_BORDA };
+    const int bordas = TRAS | ESQUERDA;
     assert_fuga(AVANCO, AVANCO / 2, step_bordas(&s, T0, bordas, DIST_LEFT, LONGE), &s);
 }
 
-static void test_fuga_leve_montado_na_linha_gira_para_longe_da_lateral(void)
+/* Um só sensor da frente: gira para longe dele. */
+static void test_fuga_leve_frente_esquerda_gira_horario(void)
 {
-    strategy_t s;
-    strategy_init(&s);
-    const int bordas[] = { BORDA_FRENTE, BORDA_TRAS, BORDA_DIREITA, SEM_BORDA };
-    assert_fuga(-GIRO, GIRO, step_bordas(&s, T0, bordas, DIST_LEFT, LONGE), &s);
-    assert_fuga(-GIRO, GIRO, step(&s, T0 + FUGA_GIRO_90_MS - 1, SEM_BORDA, LONGE), &s);
-    step(&s, T0 + FUGA_GIRO_90_MS, SEM_BORDA, LONGE);
-    TEST_ASSERT_NOT_EQUAL(ST_FUGA, s.state);
+    check_fuga_leve(FE, GIRO, -GIRO, FUGA_GIRO_135_MS);
+}
+
+static void test_fuga_leve_frente_direita_gira_anti_horario(void)
+{
+    check_fuga_leve(FD, -GIRO, GIRO, FUGA_GIRO_135_MS);
+}
+
+/* Um só sensor de trás: avança curvando para longe dele. */
+static void test_fuga_leve_tras_direita_avanca_curvando_para_esquerda(void)
+{
+    check_fuga_leve(TD, AVANCO / 2, AVANCO, FUGA_AVANCO_MS);
 }
 
 /* Avançando para longe da borda de trás e a frente vê outra (canto): nova manobra na hora. */
@@ -257,8 +274,8 @@ static void test_fuga_leve_avanco_interrompido_por_borda_na_frente(void)
     strategy_t s;
     strategy_init(&s);
 
-    assert_fuga(AVANCO, AVANCO, step(&s, T0, BORDA_TRAS, LONGE), &s);
-    assert_fuga(-GIRO, GIRO, step(&s, T0 + 100, BORDA_FRENTE, LONGE), &s);
+    assert_fuga(AVANCO, AVANCO, step(&s, T0, TRAS, LONGE), &s);
+    assert_fuga(-GIRO, GIRO, step(&s, T0 + 100, FRENTE, LONGE), &s);
     assert_fuga(-GIRO, GIRO, step(&s, T0 + 100 + FUGA_GIRO_135_MS - 1, SEM_BORDA, LONGE), &s);
 }
 
@@ -269,7 +286,7 @@ static void test_fuga_empurrando_segue_ate_o_limite_e_recua(void)
 {
     strategy_t s;
     strategy_init(&s);
-    const int bordas[] = { BORDA_FRENTE, SEM_BORDA };
+    const int bordas = FRENTE;
 
     strategy_cmd_t cmd = step_bordas(&s, T0, bordas, DIST_FRONT, PUSH_RANGE_MM - 1);
     TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
@@ -285,7 +302,7 @@ static void test_fuga_empurrando_com_traseira_na_borda_foge(void)
 {
     strategy_t s;
     strategy_init(&s);
-    const int bordas[] = { BORDA_FRENTE, BORDA_TRAS, SEM_BORDA };
+    const int bordas = FRENTE | TRAS;
 
     step_bordas(&s, T0, bordas, DIST_FRONT, 100);
     TEST_ASSERT_EQUAL_INT(ST_FUGA, s.state);
@@ -296,7 +313,7 @@ static void test_fuga_inimigo_na_frente_longe_nao_empurra(void)
 {
     strategy_t s;
     strategy_init(&s);
-    const int bordas[] = { BORDA_FRENTE, SEM_BORDA };
+    const int bordas = FRENTE;
 
     assert_fuga(-GIRO, GIRO, step_bordas(&s, T0, bordas, DIST_FRONT, PUSH_RANGE_MM), &s);
 }
@@ -306,7 +323,7 @@ static void test_fuga_distancia_invalida_e_leve(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(T0);
-    s_boundary.on_boundary[BORDA_FRENTE] = true;
+    set_bordas(FRENTE);
     s_distance.distance_mm[DIST_FRONT] = PERTO;
     s_distance.valid[DIST_FRONT] = false;
 
@@ -318,7 +335,7 @@ static void test_fuga_distancia_velha_e_leve(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(T0);
-    s_boundary.on_boundary[BORDA_FRENTE] = true;
+    set_bordas(FRENTE);
     s_distance.distance_mm[DIST_FRONT] = PERTO;
     s_distance.timestamp_ms = T0 - 1000; /* bem acima de DISTANCE_MAX_AGE_MS */
 
@@ -330,8 +347,9 @@ static void test_fuga_borda_invalida_ignorada(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(T0);
-    s_boundary.on_boundary[BORDA_FRENTE] = true;
-    s_boundary.valid[BORDA_FRENTE] = false;
+    set_bordas(FRENTE);
+    s_boundary.valid[BORDA_FRENTE_ESQ] = false;
+    s_boundary.valid[BORDA_FRENTE_DIR] = false;
 
     strategy_step(&s, &in);
     TEST_ASSERT_NOT_EQUAL(ST_FUGA, s.state);
@@ -621,7 +639,7 @@ static void test_reposiciona_fuga_vence_na_borda(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_boundary.on_boundary[BORDA_DIREITA] = true;
+    set_bordas(DIREITA);
     s_distance.distance_mm[DIST_LEFT] = 20;
 
     strategy_step(&s, &in);
@@ -642,8 +660,8 @@ void run_strategy_tests(void)
 
     RUN_TEST(test_fuga_desesperada_frente_re_total);
     RUN_TEST(test_fuga_desesperada_tras_frente_total);
-    RUN_TEST(test_fuga_desesperada_esquerda);
-    RUN_TEST(test_fuga_desesperada_direita);
+    RUN_TEST(test_fuga_desesperada_esquerda_pivota);
+    RUN_TEST(test_fuga_desesperada_direita_pivota);
     RUN_TEST(test_fuga_desesperada_inimigo_no_sensor_lateral);
     RUN_TEST(test_fuga_desesperada_interrompe_giro_da_leve);
 
@@ -652,11 +670,13 @@ void run_strategy_tests(void)
     RUN_TEST(test_fuga_distancia_velha_e_leve);
     RUN_TEST(test_fuga_borda_invalida_ignorada);
     RUN_TEST(test_fuga_desesperada_frente_e_tras_avanca);
-    RUN_TEST(test_fuga_desesperada_montado_na_linha_pivota);
+    RUN_TEST(test_fuga_desesperada_tres_sensores_curva_para_o_canto_livre);
     RUN_TEST(test_fuga_desesperada_tras_e_esquerda_curva_para_direita);
     RUN_TEST(test_fuga_leve_frente_e_esquerda_gira_horario);
     RUN_TEST(test_fuga_leve_tras_e_esquerda_avanca_curvando_para_direita);
-    RUN_TEST(test_fuga_leve_montado_na_linha_gira_para_longe_da_lateral);
+    RUN_TEST(test_fuga_leve_frente_esquerda_gira_horario);
+    RUN_TEST(test_fuga_leve_frente_direita_gira_anti_horario);
+    RUN_TEST(test_fuga_leve_tras_direita_avanca_curvando_para_esquerda);
     RUN_TEST(test_fuga_leve_avanco_interrompido_por_borda_na_frente);
     RUN_TEST(test_fuga_empurrando_segue_ate_o_limite_e_recua);
     RUN_TEST(test_fuga_empurrando_com_traseira_na_borda_foge);

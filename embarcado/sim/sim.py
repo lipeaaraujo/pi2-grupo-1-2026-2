@@ -34,8 +34,8 @@ V_MAX = 1500            # mm/s a 100 % (padrão; configurável por robô no cen�
 MOTOR_TAU_MS = 80       # constante de tempo do motor (rampa de velocidade)
 PASSIVE_RESIST = 0.3    # parado/recuando, o robô ainda resiste a ser empurrado com esta fração da força (atrito)
 
-# Sensores de borda, ordem de board.h (BOARD_BORDA_0..3): frente, direita, trás, esquerda.
-BORDA_POS = [(95, 0), (0, -95), (-95, 0), (0, 95)]
+# Sensores de borda nas diagonais, ordem de board.h (BOARD_BORDA_0..3): frente-dir, trás-dir, trás-esq, frente-esq.
+BORDA_POS = [(85, -85), (-85, -85), (-85, 85), (85, 85)]
 # Sensores de distância, ordem de events.h: frente, esquerda, direita. (x, y, ângulo)
 # Laterais nos cantos da frente, virados 24° para fora.
 DIST_POS = [(100, 0, 0.0), (90, 90, math.radians(24)), (90, -90, -math.radians(24))]

@@ -2,7 +2,7 @@
 
 Roda a estratégia real (`components/application/strategy.c`, compilada com gcc para o PC) num tablado quadrado simulado
 (2,20 x 2,20 m, parte preta interna 1,80 x 1,80 m, robôs 20 x 20 cm):
-tração diferencial, 4 sensores de borda e 3 de distância (raycast; laterais nos cantos da frente a 24°), oponente com comportamento simples.
+tração diferencial, 4 sensores de borda (nas diagonais) e 3 de distância (raycast; laterais nos cantos da frente a 24°), oponente com comportamento simples.
 
 Simula só a estratégia: `control_task`, eventos, espera de 5 s e tranco da rampa ficam de fora.
 

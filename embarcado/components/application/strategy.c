@@ -51,11 +51,13 @@ static bool indo_para_borda(strategy_cmd_t cmd, bool frente, bool tras)
     return (frente && cmd.left > 0 && cmd.right > 0) || (tras && cmd.left < 0 && cmd.right < 0);
 }
 
-/* FUGA: borda vista → executa uma manobra por um tempo, mesmo depois que a linha some. Olha todos os sensores
- * de borda juntos: no fundo da faixa branca a frente e a traseira podem ver a linha ao mesmo tempo, e dar ré só
- * porque a frente vê levaria o robô para fora.
+/* FUGA: borda vista → executa uma manobra por um tempo, mesmo depois que a linha some. Sensores de borda nas 4
+ * diagonais; a manobra sai do "vetor" das bordas vistas: x = sensores de trás − sensores da frente na linha (> 0 =
+ * fugir para frente), y = direita − esquerda (> 0 = fugir para a esquerda). Olha todos juntos: no fundo da faixa
+ * branca a frente e a traseira podem ver a linha ao mesmo tempo, e dar ré só porque a frente vê levaria o robô
+ * para fora.
  * - Inimigo perto (desesperada): sempre (re)aplica, mesmo no meio de outra manobra. Anda a toda para longe das
- *   bordas vistas; montado na linha (frente e traseira nela, mais uma lateral), pivota para dentro.
+ *   bordas vistas; montado na linha (frente e traseira nela, mais de um lado), pivota para dentro.
  * - Inimigo longe (leve): só inicia se não há manobra ativa ou se a manobra leva para a borda vista; a borda vista
  *   durante o giro não reinicia, senão o giro passaria do ângulo calibrado.
  * - Empurrando (inimigo colado no sensor da frente), frente na borda e traseira não: o inimigo já está sobre a
@@ -63,9 +65,11 @@ static bool indo_para_borda(strategy_cmd_t cmd, bool frente, bool tras)
  * Sem encoder/IMU: ângulo do giro = tempo (FUGA_GIRO_*_MS). Anti-horário = (-giro, +giro). */
 static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
-    bool frente = boundary_hit(in, BORDA_FRENTE), tras = boundary_hit(in, BORDA_TRAS);
-    bool esq = boundary_hit(in, BORDA_ESQUERDA), dir = boundary_hit(in, BORDA_DIREITA);
-    bool borda = frente || tras || esq || dir;
+    int fe = boundary_hit(in, BORDA_FRENTE_ESQ), fd = boundary_hit(in, BORDA_FRENTE_DIR);
+    int te = boundary_hit(in, BORDA_TRAS_ESQ), td = boundary_hit(in, BORDA_TRAS_DIR);
+    bool frente = fe || fd, tras = te || td, borda = frente || tras;
+    int x = te + td - fe - fd; /* > 0 = fugir para frente */
+    int y = fd + td - fe - te; /* > 0 = fugir para a esquerda */
     bool ativa = in->now_ms < s->fuga.until_ms;
     const int max = MOTOR_SPEED_MAX, giro = FUGA_GIRO_SPEED, avanco = FUGA_AVANCO_SPEED;
 
@@ -82,12 +86,10 @@ static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
     }
 
     if (borda && inimigo_perto(in)) {
-        int x = tras - frente; /* +1 = fugir para frente */
-        int y = dir - esq;     /* +1 = fugir para a esquerda */
         if (x < 0) {
             s->fuga.cmd = (strategy_cmd_t){ -max, -max }; /* ré total */
         } else if (y != 0) { /* curva para longe da lateral; montado na linha: pivô */
-            int dentro = frente ? 0 : max / 2;
+            int dentro = x > 0 ? max / 2 : 0;
             s->fuga.cmd = y > 0 ? (strategy_cmd_t){ dentro, max } : (strategy_cmd_t){ max, dentro };
         } else {
             s->fuga.cmd = (strategy_cmd_t){ max, max }; /* traseira, ou frente e traseira juntas: frente total */
@@ -95,13 +97,13 @@ static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
         s->fuga.until_ms = in->now_ms + FUGA_DESESPERADA_MS;
     } else if (borda && (!ativa || indo_para_borda(s->fuga.cmd, frente, tras))) {
         uint32_t ms;
-        if (tras && !frente) { /* avança, curvando para longe da lateral que também vê a borda */
-            int curva = esq == dir ? avanco : avanco / 2;
-            s->fuga.cmd = esq ? (strategy_cmd_t){ avanco, curva } : (strategy_cmd_t){ curva, avanco };
+        if (x > 0) { /* avança, curvando para longe do lado da borda */
+            int curva = y == 0 ? avanco : avanco / 2;
+            s->fuga.cmd = y < 0 ? (strategy_cmd_t){ avanco, curva } : (strategy_cmd_t){ curva, avanco };
             ms = FUGA_AVANCO_MS;
-        } else { /* gira no lugar, para longe da lateral que vê a borda; nenhuma (ou as duas): anti-horário */
-            int sentido = esq && !dir ? -1 : +1; /* +1 = anti-horário */
-            ms = frente && !tras ? FUGA_GIRO_135_MS : FUGA_GIRO_90_MS;
+        } else { /* gira no lugar, para longe do lado da borda; sem lado: anti-horário */
+            int sentido = y < 0 ? -1 : +1; /* +1 = anti-horário */
+            ms = x < 0 ? FUGA_GIRO_135_MS : FUGA_GIRO_90_MS;
             s->fuga.cmd = (strategy_cmd_t){ -sentido * giro, sentido * giro };
         }
         s->fuga.until_ms = in->now_ms + ms;

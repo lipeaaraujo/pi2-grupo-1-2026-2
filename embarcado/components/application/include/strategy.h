@@ -14,15 +14,14 @@
 #define FUGA_GIRO_90_MS       200 /* tempo de giro ≈ 90° */
 #define FUGA_AVANCO_MS        300 /* tempo de avanço da fuga leve */
 #define FUGA_DESESPERADA_MS   200 /* fuga desesperada continua isto depois que a borda some */
-#define FUGA_EMPURRA_BORDA_MS 80  /* empurrando o inimigo, segue isto depois que a borda aparece na frente */
+#define FUGA_EMPURRA_BORDA_MS 250  /* empurrando o inimigo, segue isto depois que a borda aparece na frente */
 
 /* REPOSICIONA — valores iniciais, calibrar na arena. */
 #define REPOSICIONA_EMPURRADO_MM 50 /* sensor lateral até isto (inclusive) = sendo empurrado de lado */
 #define REPOSICIONA_GIRO_SPEED   100 /* % de potência do giro em direção ao inimigo */
 
-/* Índices dos sensores de borda: mesma ordem de BOARD_BORDA_*_GPIO em board.h. A ordem também é a
- * prioridade quando mais de um sensor vê a linha no mesmo passo. */
-enum { BORDA_FRENTE = 0, BORDA_DIREITA = 1, BORDA_TRAS = 2, BORDA_ESQUERDA = 3 };
+/* Índices dos sensores de borda, nas 4 diagonais do robô: mesma ordem de BOARD_BORDA_*_GPIO em board.h. */
+enum { BORDA_FRENTE_DIR = 0, BORDA_TRAS_DIR = 1, BORDA_TRAS_ESQ = 2, BORDA_FRENTE_ESQ = 3 };
 
 typedef enum {
     ST_PARADO,
