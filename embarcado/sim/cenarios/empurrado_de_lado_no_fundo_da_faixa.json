@@ -1,0 +1,22 @@
+{
+  "name": "empurrado_de_lado_no_fundo_da_faixa",
+  "criado_em": "2026-11-13T15:53:51-03:00",
+  "editado_em": "2026-11-13T15:53:51-03:00",
+  "expect": "sobrevive",
+  "duration_ms": 10000,
+  "robot": {
+    "x": 0,
+    "y": -960,
+    "angulo_graus": 180.0,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500
+  },
+  "opp": {
+    "x": 0,
+    "y": -700,
+    "angulo_graus": 270.0,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500,
+    "comportamento": "avanca"
+  }
+}
