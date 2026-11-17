@@ -18,7 +18,9 @@ mkdir -p "$build_dir"
     "$unity_dir/src/unity.c" "$script_dir/test_main.c" \
     "$firmware_dir/test_app/main/test_strategy.c" \
     "$firmware_dir/test_app/main/test_search.c" \
+    "$firmware_dir/test_app/main/test_speed_ramp.c" \
     "$firmware_dir/components/application/strategy.c" \
+    "$firmware_dir/components/application/speed_ramp.c" \
     -o "$build_dir/strategy_tests"
 
 "$build_dir/strategy_tests"

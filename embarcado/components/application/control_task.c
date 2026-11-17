@@ -8,6 +8,7 @@
 #include <inttypes.h>
 #include <stdint.h>
 #include "strategy.h"
+#include "speed_ramp.h"
 #include "esp_timer.h"
 #include "board.h"
 
@@ -78,10 +79,15 @@ void control_task(void *arg)
     uint32_t motor_errors = 0;
     uint32_t last_error_log_ms = 0;
     uint32_t last_status_log_ms = 0;
+    /* Parte do tranco de ré. */
+    speed_ramp_t ramp;
+    speed_ramp_reset(&ramp, -RAMPA_RE_SPEED, -RAMPA_RE_SPEED, now_ms());
 
     for (;;) {
         if (events_wait_boundary(&boundary, CONTROL_WATCHDOG_MS) != ESP_OK) {
+            /* Parada imediata, sem rampa: é a falha segura. */
             motor_stop(&deps->motor);
+            speed_ramp_reset(&ramp, 0, 0, now_ms());
             continue;
         }
         bool has_distance = events_peek_distance(&distance) == ESP_OK;
@@ -91,11 +97,13 @@ void control_task(void *arg)
         if (strategy.state != before) {
             ESP_LOGD(TAG, "estado %d -> %d", before, strategy.state);
         }
+        strategy_cmd_t out = speed_ramp_step(&ramp, cmd, in.now_ms);
         if (in.now_ms - last_status_log_ms >= STATUS_LOG_PERIOD_MS) {
-            ESP_LOGD(TAG, "estado=%s motor=(%d,%d)", state_name(strategy.state), cmd.left, cmd.right);
+            ESP_LOGD(TAG, "estado=%s cmd=(%d,%d) motor=(%d,%d)", state_name(strategy.state), cmd.left, cmd.right,
+                     out.left, out.right);
             last_status_log_ms = in.now_ms;
         }
-        if (motor_set_speed(&deps->motor, cmd.left, cmd.right) != ESP_OK) {
+        if (motor_set_speed(&deps->motor, out.left, out.right) != ESP_OK) {
             motor_errors++;
         }
         /* Log no máximo 1x/s; não há recuperação definida para falha do motor. */

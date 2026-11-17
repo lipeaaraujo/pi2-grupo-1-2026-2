@@ -1,4 +1,4 @@
-idf_component_register(SRCS "application.c" "boundary_task.c" "distance_task.c" "control_task.c" "strategy.c"
+idf_component_register(SRCS "application.c" "boundary_task.c" "distance_task.c" "control_task.c" "strategy.c" "speed_ramp.c"
                        INCLUDE_DIRS "include"
                        REQUIRES interfaces events board
                        PRIV_REQUIRES logging esp_timer tcrt5000 bts7960 vl53l1x sg90)
