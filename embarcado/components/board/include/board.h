@@ -74,12 +74,16 @@
 #define BOARD_MOTOR_LEDC_TIMER LEDC_TIMER_0
 
 /*
- * Servo SG-90 da trava da rampa. TODO: pino provisório (GPIO13 livre e sem
- * strapping); validar com eletroenergia. Alimentar com 5 V separado, GND comum.
- * Timer próprio: 50 Hz não é compatível com o timer das pontes H.
+ * Servos SG-90 da trava da rampa, um em cada haste. TODO: pinos provisórios
+ * (livres e sem strapping); validar com eletroenergia. Alimentar com 5 V
+ * separado, GND comum. Timer próprio (compartilhado pelos dois): 50 Hz não é
+ * compatível com o timer das pontes H.
  */
-#define BOARD_RAMP_SERVO_GPIO GPIO_NUM_13
-#define BOARD_RAMP_SERVO_CHANNEL LEDC_CHANNEL_4
+#define BOARD_RAMP_SERVO_COUNT 2
+#define BOARD_RAMP_SERVO_LEFT_GPIO GPIO_NUM_16
+#define BOARD_RAMP_SERVO_LEFT_CHANNEL LEDC_CHANNEL_4
+#define BOARD_RAMP_SERVO_RIGHT_GPIO GPIO_NUM_17
+#define BOARD_RAMP_SERVO_RIGHT_CHANNEL LEDC_CHANNEL_5
 #define BOARD_RAMP_SERVO_LEDC_TIMER LEDC_TIMER_1
 
 /* Calibração do servo e posições da trava. TODO: calibrar em bancada. */

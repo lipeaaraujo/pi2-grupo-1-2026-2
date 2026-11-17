@@ -41,14 +41,24 @@ static const bts7960_config_t s_motor_cfg = {
 };
 
 /* Começa liberado para não atrapalhar a descida da rampa. */
-static sg90_t s_ramp_servo;
-static const sg90_config_t s_ramp_servo_cfg = {
-    .gpio = BOARD_RAMP_SERVO_GPIO,
-    .channel = BOARD_RAMP_SERVO_CHANNEL,
-    .timer = BOARD_RAMP_SERVO_LEDC_TIMER,
-    .min_us = BOARD_RAMP_SERVO_MIN_US,
-    .max_us = BOARD_RAMP_SERVO_MAX_US,
-    .initial_deg = BOARD_RAMP_SERVO_RELEASED_DEG,
+static sg90_t s_ramp_servo[BOARD_RAMP_SERVO_COUNT];
+static const sg90_config_t s_ramp_servo_cfg[BOARD_RAMP_SERVO_COUNT] = {
+    {
+        .gpio = BOARD_RAMP_SERVO_LEFT_GPIO,
+        .channel = BOARD_RAMP_SERVO_LEFT_CHANNEL,
+        .timer = BOARD_RAMP_SERVO_LEDC_TIMER,
+        .min_us = BOARD_RAMP_SERVO_MIN_US,
+        .max_us = BOARD_RAMP_SERVO_MAX_US,
+        .initial_deg = BOARD_RAMP_SERVO_RELEASED_DEG,
+    },
+    {
+        .gpio = BOARD_RAMP_SERVO_RIGHT_GPIO,
+        .channel = BOARD_RAMP_SERVO_RIGHT_CHANNEL,
+        .timer = BOARD_RAMP_SERVO_LEDC_TIMER,
+        .min_us = BOARD_RAMP_SERVO_MIN_US,
+        .max_us = BOARD_RAMP_SERVO_MAX_US,
+        .initial_deg = BOARD_RAMP_SERVO_RELEASED_DEG,
+    },
 };
 
 /* Ordem dos índices: ver BOARD_BORDA_*_GPIO em board.h. */
@@ -89,8 +99,11 @@ esp_err_t application_init(void)
     ESP_RETURN_ON_ERROR(bts7960_init(&s_motor, &s_motor_cfg), TAG, "Falha ao inicializar as pontes H");
     s_deps.motor = bts7960_motor_create(&s_motor);
 
-    ESP_RETURN_ON_ERROR(sg90_init(&s_ramp_servo, &s_ramp_servo_cfg), TAG, "Falha ao inicializar o servo da rampa");
-    s_deps.ramp_servo = sg90_servo_create(&s_ramp_servo);
+    for (int i = 0; i < BOARD_RAMP_SERVO_COUNT; i++) {
+        ESP_RETURN_ON_ERROR(sg90_init(&s_ramp_servo[i], &s_ramp_servo_cfg[i]), TAG,
+                            "Falha ao inicializar o servo da rampa %d", i);
+        s_deps.ramp_servo[i] = sg90_servo_create(&s_ramp_servo[i]);
+    }
 
     for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
         ESP_RETURN_ON_ERROR(vl53l1x_dist_init(&s_dist[i], board_i2c_bus(), s_dist_canal[i]), TAG,
