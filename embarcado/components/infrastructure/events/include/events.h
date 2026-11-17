@@ -3,9 +3,8 @@
  *
  * Responsabilidades: encapsular os mecanismos do FreeRTOS usados
  * para troca de mensagens entre tasks:
- * - mailboxes (filas de tamanho 1, sobrescritas a cada publicação): última leitura
- *   de borda e última leitura de distância, consumidas pela task de controle;
- * - mutex: sincronização de acesso a periféricos compartilhados (ex.: I2C / multiplexador).
+ * mailboxes (filas de tamanho 1, sobrescritas a cada publicação) com a última
+ * leitura de borda e a última leitura de distância, consumidas pela task de controle.
  *
  */
 #pragma once
@@ -54,7 +53,3 @@ esp_err_t events_publish_distance(const events_distance_data_t *data);
 /* Copia a última leitura de distância SEM consumir e SEM esperar.
  * ESP_ERR_NOT_FOUND se nada foi publicado ainda. */
 esp_err_t events_peek_distance(events_distance_data_t *data);
-
-/* Proteção de exclusão mútua para recursos compartilhados como o multiplexador I2C. */
-esp_err_t events_i2c_mutex_take(uint32_t timeout_ms);
-esp_err_t events_i2c_mutex_give(void);

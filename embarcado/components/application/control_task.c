@@ -9,7 +9,6 @@
 #include <stdint.h>
 #include "strategy.h"
 #include "speed_ramp.h"
-#include "esp_timer.h"
 #include "board.h"
 
 #define START_DELAY_MS 5000
@@ -21,10 +20,6 @@
 #define RAMPA_RE_MS    150
 
 static const char *TAG = "control";
-
-static uint32_t now_ms(void) {
-    return (uint32_t)(esp_timer_get_time() / 1000);
-}
 
 static const char *state_name(strategy_state_t st)
 {
@@ -81,17 +76,17 @@ void control_task(void *arg)
     uint32_t last_status_log_ms = 0;
     /* Parte do tranco de ré. */
     speed_ramp_t ramp;
-    speed_ramp_reset(&ramp, -RAMPA_RE_SPEED, -RAMPA_RE_SPEED, now_ms());
+    speed_ramp_reset(&ramp, -RAMPA_RE_SPEED, -RAMPA_RE_SPEED, app_now_ms());
 
     for (;;) {
         if (events_wait_boundary(&boundary, CONTROL_WATCHDOG_MS) != ESP_OK) {
             /* Parada imediata, sem rampa: é a falha segura. */
             motor_stop(&deps->motor);
-            speed_ramp_reset(&ramp, 0, 0, now_ms());
+            speed_ramp_reset(&ramp, 0, 0, app_now_ms());
             continue;
         }
         bool has_distance = events_peek_distance(&distance) == ESP_OK;
-        strategy_input_t in = { &boundary, has_distance ? &distance : NULL, now_ms() };
+        strategy_input_t in = { &boundary, has_distance ? &distance : NULL, app_now_ms() };
         strategy_state_t before = strategy.state;
         strategy_cmd_t cmd = strategy_step(&strategy, &in);
         if (strategy.state != before) {

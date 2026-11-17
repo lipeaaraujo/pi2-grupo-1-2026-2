@@ -6,14 +6,9 @@ static const char *TAG = "board";
 
 static i2c_master_bus_handle_t s_bus = NULL;
 static i2c_master_dev_handle_t s_mux = NULL;
-static bool s_inicializado = false;
 
 esp_err_t board_init(void)
 {
-    if (s_inicializado) {
-        return ESP_OK;
-    }
-
     i2c_master_bus_config_t bus_cfg = {
         .i2c_port = BOARD_I2C_PORT,
         .sda_io_num = BOARD_I2C_SDA_GPIO,
@@ -42,7 +37,6 @@ esp_err_t board_init(void)
 
     // TODO: Configurar o botão de início
 
-    s_inicializado = true;
     ESP_LOGI(TAG, "Placa inicializada (I2C SDA=%d SCL=%d, TCA 0x%02X)", (int)BOARD_I2C_SDA_GPIO,
              (int)BOARD_I2C_SCL_GPIO, BOARD_TCA9548A_ADDR);
     return ESP_OK;

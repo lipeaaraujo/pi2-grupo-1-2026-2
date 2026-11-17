@@ -1,14 +1,9 @@
-#include "application.h"
-#include "boundary_sensor.h"
-#include "esp_err.h"
-#include "events.h"
-#include "freertos/idf_additions.h"
-#include "freertos/projdefs.h"
-#include "portmacro.h"
-#include <stdint.h>
-#include "esp_timer.h"
-#include "logging.h"
 #include <string.h>
+
+#include "application.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "logging.h"
 
 #define BOUNDARY_PERIOD_MS 10
 
@@ -26,7 +21,7 @@ void boundary_task(void *arg)
         for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
             data.valid[i] = boundary_sensor_is_on_boundary(&sensors[i], &data.on_boundary[i]) == ESP_OK;
         }
-        data.timestamp_ms = (uint32_t)(esp_timer_get_time() / 1000);
+        data.timestamp_ms = app_now_ms();
         /* Só loga quando algo muda (a task roda a 100 Hz). */
         if (primeira || memcmp(data.on_boundary, anterior.on_boundary, sizeof(data.on_boundary)) != 0 ||
             memcmp(data.valid, anterior.valid, sizeof(data.valid)) != 0) {

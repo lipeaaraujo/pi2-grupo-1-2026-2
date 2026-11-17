@@ -27,6 +27,9 @@ typedef struct {
     boundary_sensor_t boundary[EVENTS_BOUNDARY_SENSOR_COUNT];
 } app_deps_t;
 
+/* Tempo desde o boot, em ms. Dá a volta em ~49 dias: compare por subtração sem sinal. */
+uint32_t app_now_ms(void);
+
 void boundary_task(void *arg); /* arg = boundary_sensor_t[EVENTS_BOUNDARY_SENSOR_COUNT] */
 void distance_task(void *arg); /* arg = distance_sensor_t[EVENTS_DISTANCE_SENSOR_COUNT] */
 void control_task(void *arg);  /* arg = app_deps_t * */

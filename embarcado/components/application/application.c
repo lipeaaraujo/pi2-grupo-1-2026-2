@@ -4,6 +4,7 @@
 #include "esp_check.h"
 #include "esp_err.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 #include "events.h"
 #include "freertos/idf_additions.h"
 #include "freertos/projdefs.h"
@@ -77,6 +78,11 @@ static const uint8_t s_dist_canal[EVENTS_DISTANCE_SENSOR_COUNT] = {
     BOARD_DIST_1_MUX_CANAL,
     BOARD_DIST_2_MUX_CANAL,
 };
+
+uint32_t app_now_ms(void)
+{
+    return (uint32_t)(esp_timer_get_time() / 1000);
+}
 
 esp_err_t application_init(void)
 {
