@@ -119,8 +119,9 @@ static void test_search_expires_readings_after_200_ms(void)
     distance.distance_mm[DIST_LEFT] = 300;
     in.now_ms = 1200;
     assert_command(&s, &in, -SEARCH_SPEED, SEARCH_SPEED);
+    /* Expirada: a varredura segue para o lado do alvo, mas o tempo dela para de reiniciar (conta desde 1200). */
     in.now_ms = 1201;
-    assert_command(&s, &in, SEARCH_SPEED, -SEARCH_SPEED);
+    assert_command(&s, &in, -SEARCH_SPEED, SEARCH_SPEED);
     in.now_ms = 3200;
     assert_command(&s, &in, POLY_SPEED, POLY_SPEED);
 }
@@ -130,10 +131,47 @@ static void test_search_lateral_range_boundary(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    distance.distance_mm[DIST_LEFT] = 600;
+    distance.distance_mm[DIST_LEFT] = DISTANCE_DETECT_MM;
     assert_command(&s, &in, SEARCH_SPEED, -SEARCH_SPEED);
-    distance.distance_mm[DIST_LEFT] = 599;
+    distance.distance_mm[DIST_LEFT] = DISTANCE_DETECT_MM - 1;
     assert_command(&s, &in, -SEARCH_SPEED, SEARCH_SPEED);
+}
+
+/* Entre o cone do sensor lateral e o do frontal há uma faixa cega: ao perder o alvo, a varredura
+ * continua para o lado dele em vez de voltar a girar à direita (o robô oscilava sem apontar para o alvo). */
+static void test_search_keeps_turning_toward_lost_left_target(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    distance.distance_mm[DIST_LEFT] = 400;
+    assert_command(&s, &in, -SEARCH_SPEED, SEARCH_SPEED);
+    assert_no_target(&s, 1040, -SEARCH_SPEED, SEARCH_SPEED);
+    assert_no_target(&s, 2999, -SEARCH_SPEED, SEARCH_SPEED);
+}
+
+static void test_search_keeps_turning_toward_lost_right_target(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    distance.distance_mm[DIST_LEFT] = 400;
+    assert_command(&s, &in, -SEARCH_SPEED, SEARCH_SPEED);
+    in = make_input(1040);
+    distance.distance_mm[DIST_RIGHT] = 400;
+    assert_command(&s, &in, SEARCH_SPEED, -SEARCH_SPEED);
+    assert_no_target(&s, 1080, SEARCH_SPEED, -SEARCH_SPEED);
+}
+
+static void test_search_scan_direction_resets_after_other_behavior(void)
+{
+    strategy_t s;
+    strategy_init(&s);
+    strategy_input_t in = make_input(1000);
+    distance.distance_mm[DIST_LEFT] = 400;
+    assert_command(&s, &in, -SEARCH_SPEED, SEARCH_SPEED);
+    s.state = ST_FUGA;
+    assert_no_target(&s, 5000, SEARCH_SPEED, -SEARCH_SPEED);
 }
 
 static void test_search_polygon_phase_boundaries(void)
@@ -143,10 +181,10 @@ static void test_search_polygon_phase_boundaries(void)
     assert_no_target(&s, 1000, SEARCH_SPEED, -SEARCH_SPEED);
     assert_no_target(&s, 2999, SEARCH_SPEED, -SEARCH_SPEED);
     assert_no_target(&s, 3000, POLY_SPEED, POLY_SPEED);
-    assert_no_target(&s, 3399, POLY_SPEED, POLY_SPEED);
-    assert_no_target(&s, 3400, POLY_SPEED, -POLY_SPEED);
-    assert_no_target(&s, 3649, POLY_SPEED, -POLY_SPEED);
-    assert_no_target(&s, 3650, POLY_SPEED, POLY_SPEED);
+    assert_no_target(&s, 3799, POLY_SPEED, POLY_SPEED);
+    assert_no_target(&s, 3800, POLY_SPEED, -POLY_SPEED);
+    assert_no_target(&s, 4049, POLY_SPEED, -POLY_SPEED);
+    assert_no_target(&s, 4050, POLY_SPEED, POLY_SPEED);
 }
 
 static void test_search_repeated_timestamp_keeps_phase(void)
@@ -156,8 +194,8 @@ static void test_search_repeated_timestamp_keeps_phase(void)
     assert_no_target(&s, 1000, SEARCH_SPEED, -SEARCH_SPEED);
     assert_no_target(&s, 3000, POLY_SPEED, POLY_SPEED);
     assert_no_target(&s, 3000, POLY_SPEED, POLY_SPEED);
-    assert_no_target(&s, 3400, POLY_SPEED, -POLY_SPEED);
-    assert_no_target(&s, 3400, POLY_SPEED, -POLY_SPEED);
+    assert_no_target(&s, 3800, POLY_SPEED, -POLY_SPEED);
+    assert_no_target(&s, 3800, POLY_SPEED, -POLY_SPEED);
 }
 
 static void test_search_late_step_starts_full_phase(void)
@@ -166,10 +204,10 @@ static void test_search_late_step_starts_full_phase(void)
     strategy_init(&s);
     assert_no_target(&s, 1000, SEARCH_SPEED, -SEARCH_SPEED);
     assert_no_target(&s, 10000, POLY_SPEED, POLY_SPEED);
-    assert_no_target(&s, 10399, POLY_SPEED, POLY_SPEED);
-    assert_no_target(&s, 10400, POLY_SPEED, -POLY_SPEED);
+    assert_no_target(&s, 10799, POLY_SPEED, POLY_SPEED);
+    assert_no_target(&s, 10800, POLY_SPEED, -POLY_SPEED);
     assert_no_target(&s, 20000, POLY_SPEED, POLY_SPEED);
-    assert_no_target(&s, 20399, POLY_SPEED, POLY_SPEED);
+    assert_no_target(&s, 20799, POLY_SPEED, POLY_SPEED);
 }
 
 static void test_search_side_target_interrupts_polygon(void)
@@ -181,13 +219,14 @@ static void test_search_side_target_interrupts_polygon(void)
         assert_no_target(&s, 1000, SEARCH_SPEED, -SEARCH_SPEED);
         assert_no_target(&s, 3000, POLY_SPEED, POLY_SPEED);
         if (turn_phase) {
-            assert_no_target(&s, 3400, POLY_SPEED, -POLY_SPEED);
+            assert_no_target(&s, 3800, POLY_SPEED, -POLY_SPEED);
         }
-        strategy_input_t in = make_input(3500);
+        uint32_t seen_ms = turn_phase ? 3900 : 3500;
+        strategy_input_t in = make_input(seen_ms);
         distance.distance_mm[DIST_LEFT] = 300;
         assert_command(&s, &in, -SEARCH_SPEED, SEARCH_SPEED);
-        assert_no_target(&s, 5499, SEARCH_SPEED, -SEARCH_SPEED);
-        assert_no_target(&s, 5500, POLY_SPEED, POLY_SPEED);
+        assert_no_target(&s, seen_ms + 1999, -SEARCH_SPEED, SEARCH_SPEED);
+        assert_no_target(&s, seen_ms + 2000, POLY_SPEED, POLY_SPEED);
     }
 }
 
@@ -201,7 +240,7 @@ static void test_search_keeps_tracking_while_target_is_visible(void)
     in = make_input(10000);
     distance.distance_mm[DIST_LEFT] = 300;
     assert_command(&s, &in, -SEARCH_SPEED, SEARCH_SPEED);
-    assert_no_target(&s, 11999, SEARCH_SPEED, -SEARCH_SPEED);
+    assert_no_target(&s, 11999, -SEARCH_SPEED, SEARCH_SPEED);
     assert_no_target(&s, 12000, POLY_SPEED, POLY_SPEED);
 }
 
@@ -230,7 +269,7 @@ static void test_search_scan_survives_clock_wrap(void)
     assert_no_target(&s, start, SEARCH_SPEED, -SEARCH_SPEED);
     assert_no_target(&s, start + 1999u, SEARCH_SPEED, -SEARCH_SPEED);
     assert_no_target(&s, start + 2000u, POLY_SPEED, POLY_SPEED);
-    assert_no_target(&s, start + 2400u, POLY_SPEED, -POLY_SPEED);
+    assert_no_target(&s, start + 2800u, POLY_SPEED, -POLY_SPEED);
 }
 
 static void test_search_polygon_survives_clock_wrap(void)
@@ -238,15 +277,15 @@ static void test_search_polygon_survives_clock_wrap(void)
     for (int wrap_on_turn = 0; wrap_on_turn < 2; wrap_on_turn++) {
         strategy_t s;
         strategy_init(&s);
-        uint32_t start = UINT32_MAX - (wrap_on_turn ? 2500u : 2100u);
+        uint32_t start = UINT32_MAX - (wrap_on_turn ? 2900u : 2100u);
         assert_no_target(&s, start, SEARCH_SPEED, -SEARCH_SPEED);
         assert_no_target(&s, start + 2000u, POLY_SPEED, POLY_SPEED);
         assert_no_target(&s, start + 2001u, POLY_SPEED, POLY_SPEED);
-        assert_no_target(&s, start + 2399u, POLY_SPEED, POLY_SPEED);
-        assert_no_target(&s, start + 2400u, POLY_SPEED, -POLY_SPEED);
-        assert_no_target(&s, start + 2401u, POLY_SPEED, -POLY_SPEED);
-        assert_no_target(&s, start + 2649u, POLY_SPEED, -POLY_SPEED);
-        assert_no_target(&s, start + 2650u, POLY_SPEED, POLY_SPEED);
+        assert_no_target(&s, start + 2799u, POLY_SPEED, POLY_SPEED);
+        assert_no_target(&s, start + 2800u, POLY_SPEED, -POLY_SPEED);
+        assert_no_target(&s, start + 2801u, POLY_SPEED, -POLY_SPEED);
+        assert_no_target(&s, start + 3049u, POLY_SPEED, -POLY_SPEED);
+        assert_no_target(&s, start + 3050u, POLY_SPEED, POLY_SPEED);
     }
 }
 
@@ -261,6 +300,9 @@ void run_search_tests(void)
     RUN_TEST(test_search_ignores_missing_distance);
     RUN_TEST(test_search_expires_readings_after_200_ms);
     RUN_TEST(test_search_lateral_range_boundary);
+    RUN_TEST(test_search_keeps_turning_toward_lost_left_target);
+    RUN_TEST(test_search_keeps_turning_toward_lost_right_target);
+    RUN_TEST(test_search_scan_direction_resets_after_other_behavior);
     RUN_TEST(test_search_polygon_phase_boundaries);
     RUN_TEST(test_search_repeated_timestamp_keeps_phase);
     RUN_TEST(test_search_late_step_starts_full_phase);

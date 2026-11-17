@@ -7,11 +7,7 @@
 
 #define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
 
-/* ATAQUE — valores iniciais, calibrar na arena */
-#define PUSH_RANGE_MM   150 /* abaixo disso, empurra com tudo */
-#define ATTACK_SPEED    70
-
-/* Constantes FUGA_* (velocidades, tempos, limiar de inimigo perto) ficam em strategy.h. */
+/* Constantes FUGA_*, REPOSICIONA_*, do ATAQUE e o alcance DISTANCE_DETECT_MM ficam em strategy.h. */
 
 static bool boundary_hit(const strategy_input_t *in, int i)
 {
@@ -102,33 +98,33 @@ static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_
 
 /* BUSCA — valores iniciais, calibrar na arena */
 #define SEARCH_SPEED       40   /* giro no lugar */
-#define DISTANCE_DETECT_MM   1800 /* alcance para orientar pelo sensor lateral */
 #define SEARCH_TIMEOUT_MS  2000 /* tempo girando antes de ir para o polígono */
 #define POLY_SPEED         50
-#define POLY_FORWARD_MS    400
+#define POLY_FORWARD_MS    800  /* ≈ 540 mm por avanço no simulador; curto demais e o robô não sai do lugar */
 #define POLY_TURN_MS       250
 
 /* Busca (ticket 08): comportamento padrão da luta.
  * 1. Giro no lugar varrendo a arena com os sensores de distância.
  * 2. Busca em polígono: alterna avanço e giro, mudando de posição na arena.
- * Alvo lateral interrompe qualquer fase e reinicia a varredura na direção dele.
+ * Alvo lateral interrompe qualquer fase e reinicia a varredura na direção dele. A varredura mantém esse
+ * sentido depois que o alvo some: entre o cone do sensor lateral e o do frontal há uma faixa cega, e voltar
+ * a girar para o outro lado ali desfaria o giro (o robô ficava oscilando sem nunca apontar para o alvo).
  * Sem delays: os comportamentos prioritários podem assumir a cada passo. */
 static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
     if (s->state != ST_BUSCA) {
         s->busca.phase = SEARCH_SCAN;
         s->busca.phase_started_ms = in->now_ms;
+        s->busca.scan_dir = +1;
     }
 
     uint16_t left = distance_mm(in, DIST_LEFT);
     uint16_t right = distance_mm(in, DIST_RIGHT);
     if (left < DISTANCE_DETECT_MM || right < DISTANCE_DETECT_MM) {
         /* Se ambos detectam, escolhe o mais próximo; empate gira à direita. */
-        int direction = left < right ? -1 : +1;
+        s->busca.scan_dir = left < right ? -1 : +1;
         s->busca.phase = SEARCH_SCAN;
         s->busca.phase_started_ms = in->now_ms;
-        *out = (strategy_cmd_t){ direction * SEARCH_SPEED, -direction * SEARCH_SPEED };
-        return true;
     }
 
     /* Subtração sem sinal continua válida quando o contador de ms dá a volta.
@@ -143,9 +139,10 @@ static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out
 
     if (s->busca.phase == SEARCH_FORWARD) {
         *out = (strategy_cmd_t){ POLY_SPEED, POLY_SPEED };
+    } else if (s->busca.phase == SEARCH_SCAN) {
+        *out = (strategy_cmd_t){ s->busca.scan_dir * SEARCH_SPEED, -s->busca.scan_dir * SEARCH_SPEED };
     } else {
-        int speed = s->busca.phase == SEARCH_SCAN ? SEARCH_SPEED : POLY_SPEED;
-        *out = (strategy_cmd_t){ speed, -speed };
+        *out = (strategy_cmd_t){ POLY_SPEED, -POLY_SPEED };
     }
     return true;
 }
