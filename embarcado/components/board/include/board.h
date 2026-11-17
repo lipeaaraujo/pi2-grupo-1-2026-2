@@ -43,14 +43,13 @@
 /*
  * Sensores de borda (TCRT5000, saída digital DO), um em cada diagonal do robô.
  * A ordem define o índice 0..3 usado pela aplicação (BORDA_* em strategy.h).
- * TODO: confirmar na montagem qual GPIO fica em cada diagonal.
  * Atenção: GPIO2 e GPIO15 são pinos de strapping. GPIO2 precisa estar em
  * nível baixo (ou flutuando) no reset para entrar em modo de gravação.
  */
-#define BOARD_BORDA_0_GPIO GPIO_NUM_4 /* posição: frente-esquerda */
-#define BOARD_BORDA_1_GPIO GPIO_NUM_6  /* posição: frente-direita */
-#define BOARD_BORDA_2_GPIO GPIO_NUM_7  /* posição: trás-direita */
-#define BOARD_BORDA_3_GPIO GPIO_NUM_5 /* posição: trás-esquerda */
+#define BOARD_BORDA_0_GPIO GPIO_NUM_4 /* posição: frente-direita */
+#define BOARD_BORDA_1_GPIO GPIO_NUM_6  /* posição: trás-direita */
+#define BOARD_BORDA_2_GPIO GPIO_NUM_7  /* posição: trás-esquerda */
+#define BOARD_BORDA_3_GPIO GPIO_NUM_5 /* posição: frente-esquerda */
 
 /* Nível (0 ou 1) que o DO dos módulos entrega sobre o branco (confirmado em bancada). */
 #define BOARD_BORDA_WHITE_LEVEL 0

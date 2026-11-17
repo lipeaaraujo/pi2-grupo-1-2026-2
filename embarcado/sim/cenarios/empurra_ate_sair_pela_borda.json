@@ -1,0 +1,22 @@
+{
+  "name": "empurra_ate_sair_pela_borda",
+  "criado_em": "2026-11-13T15:53:51-03:00",
+  "editado_em": "2026-11-13T15:53:51-03:00",
+  "expect": "vence",
+  "duration_ms": 15000,
+  "robot": {
+    "x": 160,
+    "y": -477,
+    "angulo_graus": 190.7,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500
+  },
+  "opp": {
+    "x": -367,
+    "y": 261,
+    "angulo_graus": 105.1,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500,
+    "comportamento": "parado"
+  }
+}

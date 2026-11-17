@@ -1,0 +1,22 @@
+{
+  "name": "busca_alvo_no_limite_do_alcance",
+  "criado_em": "2026-11-13T15:53:51-03:00",
+  "editado_em": "2026-11-13T15:53:51-03:00",
+  "expect": "vence",
+  "duration_ms": 15000,
+  "robot": {
+    "x": 654,
+    "y": -620,
+    "angulo_graus": 18.3,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500
+  },
+  "opp": {
+    "x": -476,
+    "y": 392,
+    "angulo_graus": 61.0,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500,
+    "comportamento": "parado"
+  }
+}

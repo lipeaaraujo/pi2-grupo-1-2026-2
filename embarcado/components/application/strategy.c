@@ -5,7 +5,8 @@
 #include "distance_sensor.h"
 #include "motor.h"
 
-#define DISTANCE_MAX_AGE_MS 200 /* leitura mais velha que isso = sem alvo */
+#define DISTANCE_MAX_AGE_MS 200  /* leitura mais velha que isso = sem alvo */
+#define ALVO_MEMORIA_MS     600  /* perdeu o alvo: continua girando para o último lado visto por isto */
 
 /* Constantes FUGA_*, REPOSICIONA_*, do ATAQUE e o alcance DISTANCE_DETECT_MM ficam em strategy.h. */
 
@@ -38,97 +39,72 @@ static bool inimigo_perto(const strategy_input_t *in)
     return false;
 }
 
-/* Sensores de borda como bits, para a tabela da FUGA. */
-#define FE (1u << BORDA_FRENTE_ESQ)
-#define FD (1u << BORDA_FRENTE_DIR)
-#define TD (1u << BORDA_TRAS_DIR)
-#define TE (1u << BORDA_TRAS_ESQ)
-
-typedef struct {
-    strategy_maneuver_step_t leve[2]; /* inimigo longe: até dois passos em sequência */
-    strategy_cmd_t desesperada;       /* inimigo perto: um comando forte por FUGA_DESESPERADA_MS */
-} fuga_manobra_t;
-
-#define PASSO(l, r, ms) { { (l), (r) }, (ms) }
-#define CMD(l, r)       { (l), (r) }
-
-/* Tabela da FUGA: sensores na linha → manobra para longe dela. Sem encoder/IMU, ângulo do giro = tempo.
- * Giro horário = (+v, -v); anti-horário = (-v, +v). Curva = uma roda com metade da potência. */
-static fuga_manobra_t fuga_tabela(unsigned mask)
+/* A manobra em andamento leva o robô para a borda vista (avançando com a frente na linha ou em ré com a traseira)? */
+static bool indo_para_borda(strategy_cmd_t cmd, bool frente, bool tras)
 {
-    const int g = FUGA_GIRO_SPEED, a = FUGA_AVANCO_SPEED, m = MOTOR_SPEED_MAX;
-    switch (mask) {
-    /* Um sensor (quina): gira ou curva para longe dela. */
-    case FE: return (fuga_manobra_t){ { PASSO(g, -g, FUGA_GIRO_45_MS) },     CMD(-m, -m / 2) };
-    case FD: return (fuga_manobra_t){ { PASSO(-g, g, FUGA_GIRO_45_MS) },     CMD(-m / 2, -m) };
-    case TE: return (fuga_manobra_t){ { PASSO(a, a / 2, FUGA_AVANCO_MS) },   CMD(m, m / 2) };
-    case TD: return (fuga_manobra_t){ { PASSO(a / 2, a, FUGA_AVANCO_MS) },   CMD(m / 2, m) };
-    /* Dois sensores do mesmo lado. */
-    case TE | TD: return (fuga_manobra_t){ { PASSO(a, a, FUGA_AVANCO_MS) },   CMD(m, m) };         /* trás */
-    case FE | TE: return (fuga_manobra_t){ { PASSO(g, -g, FUGA_GIRO_90_MS) }, CMD(m, m / 2) };     /* esquerda */
-    case FD | TD: return (fuga_manobra_t){ { PASSO(-g, g, FUGA_GIRO_90_MS) }, CMD(m / 2, m) };     /* direita */
-    /* Três sensores (canto): sai pelo lado do sensor livre. */
-    case FD | TD | TE: return (fuga_manobra_t){ { PASSO(a / 2, a, FUGA_AVANCO_MS) },   CMD(m / 2, m) };   /* livre: FE */
-    case FE | TE | TD: return (fuga_manobra_t){ { PASSO(a, a / 2, FUGA_AVANCO_MS) },   CMD(m, m / 2) };   /* livre: FD */
-    case FE | FD | TE: return (fuga_manobra_t){ { PASSO(-a, -a / 2, FUGA_AVANCO_MS) }, CMD(-m, -m / 2) }; /* livre: TD */
-    case FE | FD | TD: return (fuga_manobra_t){ { PASSO(-a / 2, -a, FUGA_AVANCO_MS) }, CMD(-m / 2, -m) }; /* livre: TE */
-    /* Diagonais opostas: a linha cruza o robô; vale o sensor da frente. */
-    case FE | TD: return fuga_tabela(FE);
-    case FD | TE: return fuga_tabela(FD);
-    /* Frente (FE | FD) e os quatro sensores: ré curta e giro de ~135°. */
-    default:
-        return (fuga_manobra_t){ { PASSO(-a, -a, FUGA_RE_MS), PASSO(-g, g, FUGA_GIRO_135_MS) }, CMD(-m, -m) };
-    }
+    return (frente && cmd.left > 0 && cmd.right > 0) || (tras && cmd.left < 0 && cmd.right < 0);
 }
 
-static void fuga_inicia(strategy_t *s, const strategy_input_t *in, unsigned mask,
-                        strategy_maneuver_step_t p0, strategy_maneuver_step_t p1)
-{
-    s->fuga.ativa = true;
-    s->fuga.started_ms = in->now_ms;
-    s->fuga.mask = mask;
-    s->fuga.passos[0] = p0;
-    s->fuga.passos[1] = p1;
-}
-
-/* FUGA: borda vista → executa a manobra da tabela por um tempo, mesmo depois que a linha some.
- * - Linha na frente com o inimigo colado na frente: estamos empurrando ele para fora; não foge e o ATAQUE
- *   continua empurrando.
- * - Inimigo perto (desesperada): sempre (re)aplica, mesmo no meio de outra manobra.
- * - Inimigo longe (leve): inicia se não há manobra ativa. Durante a manobra, os mesmos sensores na linha não a
- *   reiniciam (senão o giro passaria do ângulo calibrado), mas um sensor novo na linha (ex.: canto) reinicia
- *   com todos os sensores vistos desde o início. */
+/* FUGA: borda vista → executa uma manobra por um tempo, mesmo depois que a linha some. Sensores de borda nas 4
+ * diagonais; a manobra sai do "vetor" das bordas vistas: x = sensores de trás − sensores da frente na linha (> 0 =
+ * fugir para frente), y = direita − esquerda (> 0 = fugir para a esquerda). Olha todos juntos: no fundo da faixa
+ * branca a frente e a traseira podem ver a linha ao mesmo tempo, e dar ré só porque a frente vê levaria o robô
+ * para fora.
+ * - Inimigo perto (desesperada): sempre (re)aplica, mesmo no meio de outra manobra. Anda a toda para longe das
+ *   bordas vistas; montado na linha (frente e traseira nela, mais de um lado), pivota para dentro.
+ * - Inimigo longe (leve): só inicia se não há manobra ativa ou se a manobra leva para a borda vista; a borda vista
+ *   durante o giro não reinicia, senão o giro passaria do ângulo calibrado.
+ * - Empurrando (inimigo colado no sensor da frente), frente na borda e traseira não: o inimigo já está sobre a
+ *   linha. Deixa o ATAQUE seguir empurrando por FUGA_EMPURRA_BORDA_MS antes de recuar.
+ * Sem encoder/IMU: ângulo do giro = tempo (FUGA_GIRO_*_MS). Anti-horário = (-giro, +giro). */
 static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
-    unsigned mask = 0;
-    for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
-        if (boundary_hit(in, i)) {
-            mask |= 1u << i;
+    int fe = boundary_hit(in, BORDA_FRENTE_ESQ), fd = boundary_hit(in, BORDA_FRENTE_DIR);
+    int te = boundary_hit(in, BORDA_TRAS_ESQ), td = boundary_hit(in, BORDA_TRAS_DIR);
+    bool frente = fe || fd, tras = te || td, borda = frente || tras;
+    int x = te + td - fe - fd; /* > 0 = fugir para frente */
+    int y = fd + td - fe - te; /* > 0 = fugir para a esquerda */
+    bool ativa = in->now_ms < s->fuga.until_ms;
+    const int max = MOTOR_SPEED_MAX, giro = FUGA_GIRO_SPEED, avanco = FUGA_AVANCO_SPEED;
+
+    if (frente && !tras && distance_mm(in, DIST_FRONT) < PUSH_RANGE_MM) {
+        if (!s->fuga.empurrando) {
+            s->fuga.empurrando = true;
+            s->fuga.empurra_desde_ms = in->now_ms;
         }
-    }
-    /* Subtração sem sinal continua válida quando o contador de ms dá a volta. */
-    uint32_t total_ms = s->fuga.passos[0].ms + s->fuga.passos[1].ms;
-    bool ativa = s->fuga.ativa && in->now_ms - s->fuga.started_ms < total_ms;
-
-    if ((mask & (FE | FD)) && distance_mm(in, DIST_FRONT) < PUSH_RANGE_MM) {
-        s->fuga.ativa = false;
-        return false;
+        if (in->now_ms - s->fuga.empurra_desde_ms < FUGA_EMPURRA_BORDA_MS) {
+            return false;
+        }
+    } else {
+        s->fuga.empurrando = false;
     }
 
-    if (mask && inimigo_perto(in)) {
-        strategy_maneuver_step_t forte = { fuga_tabela(mask).desesperada, FUGA_DESESPERADA_MS };
-        fuga_inicia(s, in, mask, forte, (strategy_maneuver_step_t){ 0 });
-    } else if (mask && (!ativa || (mask & ~s->fuga.mask))) {
-        unsigned todos = ativa ? (mask | s->fuga.mask) : mask;
-        fuga_manobra_t m = fuga_tabela(todos);
-        fuga_inicia(s, in, todos, m.leve[0], m.leve[1]);
+    if (borda && inimigo_perto(in)) {
+        if (x < 0) {
+            s->fuga.cmd = (strategy_cmd_t){ -max, -max }; /* ré total */
+        } else if (y != 0) { /* curva para longe da lateral; montado na linha: pivô */
+            int dentro = x > 0 ? max / 2 : 0;
+            s->fuga.cmd = y > 0 ? (strategy_cmd_t){ dentro, max } : (strategy_cmd_t){ max, dentro };
+        } else {
+            s->fuga.cmd = (strategy_cmd_t){ max, max }; /* traseira, ou frente e traseira juntas: frente total */
+        }
+        s->fuga.until_ms = in->now_ms + FUGA_DESESPERADA_MS;
+    } else if (borda && (!ativa || indo_para_borda(s->fuga.cmd, frente, tras))) {
+        uint32_t ms;
+        if (x > 0) { /* avança, curvando para longe do lado da borda */
+            int curva = y == 0 ? avanco : avanco / 2;
+            s->fuga.cmd = y < 0 ? (strategy_cmd_t){ avanco, curva } : (strategy_cmd_t){ curva, avanco };
+            ms = FUGA_AVANCO_MS;
+        } else { /* gira no lugar, para longe do lado da borda; sem lado: anti-horário */
+            int sentido = y < 0 ? -1 : +1; /* +1 = anti-horário */
+            ms = x < 0 ? FUGA_GIRO_135_MS : FUGA_GIRO_90_MS;
+            s->fuga.cmd = (strategy_cmd_t){ -sentido * giro, sentido * giro };
+        }
+        s->fuga.until_ms = in->now_ms + ms;
     } else if (!ativa) {
-        s->fuga.ativa = false;
         return false;
     }
-
-    uint32_t elapsed = in->now_ms - s->fuga.started_ms;
-    *out = elapsed < s->fuga.passos[0].ms ? s->fuga.passos[0].cmd : s->fuga.passos[1].cmd;
+    *out = s->fuga.cmd;
     return true;
 }
 
@@ -150,66 +126,97 @@ static bool reposiciona(strategy_t *s, const strategy_input_t *in, strategy_cmd_
     return true;
 }
 
-/* BUSCA — valores iniciais, calibrar na arena */
-#define SEARCH_SPEED       40   /* giro no lugar */
-#define SEARCH_TIMEOUT_MS  2000 /* tempo girando antes de ir para o polígono */
-#define POLY_SPEED         50
-#define POLY_FORWARD_MS    800  /* ≈ 540 mm por avanço no simulador; curto demais e o robô não sai do lugar */
-#define POLY_TURN_MS       250
-
-/* Busca (ticket 08): comportamento padrão da luta.
- * 1. Giro no lugar varrendo a arena com os sensores de distância.
- * 2. Busca em polígono: alterna avanço e giro, mudando de posição na arena.
- * Alvo lateral interrompe qualquer fase e reinicia a varredura na direção dele. A varredura mantém esse
- * sentido depois que o alvo some: entre o cone do sensor lateral e o do frontal há uma faixa cega, e voltar
- * a girar para o outro lado ali desfaria o giro (o robô ficava oscilando sem nunca apontar para o alvo).
- * Sem delays: os comportamentos prioritários podem assumir a cada passo. */
-static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
+/* Memória do alvo, atualizada a cada passo antes dos comportamentos. Guarda o último lado em que um sensor
+ * lateral viu o inimigo: quando ele some (sai do cone do sensor), quase sempre está desse lado. */
+static void atualiza_alvo(strategy_t *s, const strategy_input_t *in)
 {
-    if (s->state != ST_BUSCA) {
-        s->busca.phase = SEARCH_SCAN;
-        s->busca.phase_started_ms = in->now_ms;
-        s->busca.scan_dir = +1;
-    }
-
+    uint16_t front = distance_mm(in, DIST_FRONT);
     uint16_t left = distance_mm(in, DIST_LEFT);
     uint16_t right = distance_mm(in, DIST_RIGHT);
     if (left < DISTANCE_DETECT_MM || right < DISTANCE_DETECT_MM) {
-        /* Se ambos detectam, escolhe o mais próximo; empate gira à direita. */
-        s->busca.scan_dir = left < right ? -1 : +1;
+        s->alvo.lado = left < right ? -1 : +1;
+    }
+    uint16_t mais_perto = front < left ? front : left;
+    mais_perto = right < mais_perto ? right : mais_perto;
+    if (mais_perto < DISTANCE_DETECT_MM) {
+        s->alvo.dist_mm = mais_perto;
+        s->alvo.visto = true;
+        s->alvo.visto_ms = in->now_ms;
+    }
+}
+
+/* BUSCA — valores iniciais, calibrar na arena */
+#define TRACK_SPEED       70   /* giro em direção ao alvo perto (< TRACK_NEAR_MM) */
+#define TRACK_FAR_SPEED   50   /* alvo longe: curva só com a roda de fora, aproximando enquanto gira; giro lento
+                                * para não passar pelo cone do sensor entre duas leituras */
+#define TRACK_NEAR_MM     500
+#define SEARCH_SPEED      40   /* giro no lugar sem alvo */
+#define SEARCH_TIMEOUT_MS 1000 /* ≈ 1 volta a SEARCH_SPEED */
+#define POLY_SPEED        60
+#define POLY_FORWARD_MS   600
+
+/* Busca (ticket 08): comportamento padrão da luta.
+ * 0. Alvo num sensor lateral, ou perdido há pouco (ALVO_MEMORIA_MS): gira para o lado dele até o sensor da
+ *    frente pegar (ATAQUE). Sem a memória o robô oscila: o alvo sai do cone lateral antes de entrar no da frente.
+ * 1. Sem alvo, busca em polígono: alterna uma volta no lugar (varrendo a arena com os sensores de distância,
+ *    para o último lado visto) e um avanço para outra posição. A FUGA desvia o avanço nas bordas.
+ * Sem delays: os comportamentos prioritários podem assumir a cada passo. */
+static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
+{
+    int lado = s->alvo.lado ? s->alvo.lado : +1; /* nunca viu: gira à direita */
+    bool lembra = s->alvo.visto && in->now_ms - s->alvo.visto_ms < ALVO_MEMORIA_MS;
+    if (s->state != ST_BUSCA || lembra) {
         s->busca.phase = SEARCH_SCAN;
         s->busca.phase_started_ms = in->now_ms;
+    }
+    if (lembra) {
+        if (s->alvo.dist_mm < TRACK_NEAR_MM) {
+            *out = (strategy_cmd_t){ lado * TRACK_SPEED, -lado * TRACK_SPEED };
+        } else {
+            *out = lado > 0 ? (strategy_cmd_t){ TRACK_FAR_SPEED, 0 } : (strategy_cmd_t){ 0, TRACK_FAR_SPEED };
+        }
+        return true;
     }
 
     /* Subtração sem sinal continua válida quando o contador de ms dá a volta.
      * Cada fase começa ao emitir seu comando, mesmo se um ciclo atrasar. */
     uint32_t elapsed = in->now_ms - s->busca.phase_started_ms;
-    uint32_t duration = s->busca.phase == SEARCH_SCAN ? SEARCH_TIMEOUT_MS :
-                        s->busca.phase == SEARCH_FORWARD ? POLY_FORWARD_MS : POLY_TURN_MS;
+    uint32_t duration = s->busca.phase == SEARCH_SCAN ? SEARCH_TIMEOUT_MS : POLY_FORWARD_MS;
     if (elapsed >= duration) {
-        s->busca.phase = s->busca.phase == SEARCH_FORWARD ? SEARCH_TURN : SEARCH_FORWARD;
+        s->busca.phase = s->busca.phase == SEARCH_SCAN ? SEARCH_FORWARD : SEARCH_SCAN;
         s->busca.phase_started_ms = in->now_ms;
     }
 
     if (s->busca.phase == SEARCH_FORWARD) {
         *out = (strategy_cmd_t){ POLY_SPEED, POLY_SPEED };
-    } else if (s->busca.phase == SEARCH_SCAN) {
-        *out = (strategy_cmd_t){ s->busca.scan_dir * SEARCH_SPEED, -s->busca.scan_dir * SEARCH_SPEED };
     } else {
-        *out = (strategy_cmd_t){ POLY_SPEED, -POLY_SPEED };
+        *out = (strategy_cmd_t){ lado * SEARCH_SPEED, -lado * SEARCH_SPEED };
     }
     return true;
 }
 
-/* ATAQUE: sensor frontal. */
+/* ATAQUE: inimigo no sensor da frente. Se ele também aparece num lateral, está deslocado para esse lado:
+ * curva para centralizar (só antes do contato, para não perder força no empurrão). */
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
     uint16_t front = distance_mm(in, DIST_FRONT);
     if (front >= DISTANCE_DETECT_MM) {
         return false;
     }
-    int speed = front < PUSH_RANGE_MM ? MOTOR_SPEED_MAX : ATTACK_SPEED;
-    *out = (strategy_cmd_t){ speed, speed };
+    if (front < PUSH_RANGE_MM) {
+        *out = (strategy_cmd_t){ MOTOR_SPEED_MAX, MOTOR_SPEED_MAX };
+        return true;
+    }
+    uint16_t left = distance_mm(in, DIST_LEFT);
+    uint16_t right = distance_mm(in, DIST_RIGHT);
+    int inner = ATTACK_SPEED * ATTACK_CURVA / 100;
+    if (left < DISTANCE_DETECT_MM && left <= right) {
+        *out = (strategy_cmd_t){ inner, ATTACK_SPEED };
+    } else if (right < DISTANCE_DETECT_MM) {
+        *out = (strategy_cmd_t){ ATTACK_SPEED, inner };
+    } else {
+        *out = (strategy_cmd_t){ ATTACK_SPEED, ATTACK_SPEED };
+    }
     return true;
 }
 
@@ -231,6 +238,7 @@ void strategy_init(strategy_t *s)
 strategy_cmd_t strategy_step(strategy_t *s, const strategy_input_t *in)
 {
     strategy_cmd_t cmd = { 0, 0 };
+    atualiza_alvo(s, in);
     for (size_t i = 0; i < sizeof(BEHAVIORS) / sizeof(BEHAVIORS[0]); i++) {
         if (BEHAVIORS[i].fn(s, in, &cmd)) {
             s->state = BEHAVIORS[i].state;

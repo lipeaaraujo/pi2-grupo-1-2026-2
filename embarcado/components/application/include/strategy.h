@@ -12,22 +12,22 @@
 #define FUGA_AVANCO_SPEED     60  /* % de potência no avanço da fuga leve */
 #define FUGA_GIRO_135_MS      300 /* tempo de giro ≈ 135° */
 #define FUGA_GIRO_90_MS       200 /* tempo de giro ≈ 90° */
-#define FUGA_GIRO_45_MS       100 /* tempo de giro ≈ 45° */
-#define FUGA_RE_MS            150 /* ré curta antes do giro, quando a linha está na frente */
 #define FUGA_AVANCO_MS        300 /* tempo de avanço da fuga leve */
 #define FUGA_DESESPERADA_MS   200 /* fuga desesperada continua isto depois que a borda some */
+#define FUGA_EMPURRA_BORDA_MS 250  /* empurrando o inimigo, segue isto depois que a borda aparece na frente */
 
 /* REPOSICIONA — valores iniciais, calibrar na arena. */
 #define REPOSICIONA_EMPURRADO_MM 50 /* sensor lateral até isto (inclusive) = sendo empurrado de lado */
-#define REPOSICIONA_GIRO_SPEED   60 /* % de potência do giro em direção ao inimigo */
+#define REPOSICIONA_GIRO_SPEED   100 /* % de potência do giro em direção ao inimigo */
 
 /* ATAQUE e alcance dos sensores de distância — valores iniciais, calibrar na arena. */
-#define DISTANCE_DETECT_MM 1800 /* alvo abaixo disso: no frontal o ATAQUE assume; nas laterais a BUSCA gira para ele */
+#define DISTANCE_DETECT_MM 1800 /* leitura abaixo disso = inimigo */
 #define PUSH_RANGE_MM      150  /* frontal abaixo disso: empurra com tudo */
-#define ATTACK_SPEED       70   /* % de potência ao avançar no oponente ainda longe */
+#define ATTACK_SPEED       100  /* % de potência ao avançar no oponente ainda longe */
+#define ATTACK_CURVA       50   /* roda de dentro a esta % da de fora ao centralizar o alvo */
 
-/* Índices dos sensores de borda, um em cada diagonal: mesma ordem de BOARD_BORDA_*_GPIO em board.h. */
-enum { BORDA_FRENTE_ESQ = 0, BORDA_FRENTE_DIR = 1, BORDA_TRAS_DIR = 2, BORDA_TRAS_ESQ = 3 };
+/* Índices dos sensores de borda, nas 4 diagonais do robô: mesma ordem de BOARD_BORDA_*_GPIO em board.h. */
+enum { BORDA_FRENTE_DIR = 0, BORDA_TRAS_DIR = 1, BORDA_TRAS_ESQ = 2, BORDA_FRENTE_ESQ = 3 };
 
 typedef enum {
     ST_PARADO,
@@ -48,32 +48,30 @@ typedef struct {
     uint32_t now_ms;
 } strategy_input_t;
 
-/* Um passo de manobra: comando mantido por ms (ms = 0: passo não usado). */
-typedef struct {
-    strategy_cmd_t cmd;
-    uint32_t ms;
-} strategy_maneuver_step_t;
-
 typedef enum {
     SEARCH_SCAN,
-    SEARCH_FORWARD,
-    SEARCH_TURN
+    SEARCH_FORWARD
 } strategy_search_phase_t;
 
 typedef struct {
     strategy_state_t state; /* comportamento que venceu no último passo */
     /* O ticket 10 adiciona aqui o estado de cada comportamento (timers etc.). */
     struct {
-        bool ativa;
-        uint32_t started_ms;                 /* início da manobra atual */
-        unsigned mask;                       /* sensores de borda (bits 1 << BORDA_*) que definiram a manobra */
-        strategy_maneuver_step_t passos[2];  /* executados em sequência */
+        uint32_t until_ms;  /* manobra atual fica no controle até este instante */
+        strategy_cmd_t cmd; /* comando da manobra atual */
+        bool empurrando;           /* empurrando o inimigo com a borda na frente */
+        uint32_t empurra_desde_ms; /* quando a borda apareceu durante o empurrão */
     } fuga;
     struct {
         uint32_t phase_started_ms;
         strategy_search_phase_t phase;
-        int scan_dir; /* sentido da varredura: +1 horário (direita), -1 anti-horário (esquerda) */
     } busca;
+    struct {
+        bool visto;        /* já viu o inimigo alguma vez */
+        uint32_t visto_ms; /* última vez que algum sensor de distância viu o inimigo */
+        uint16_t dist_mm;  /* menor distância nessa última vez */
+        int lado;          /* último lado em que um sensor lateral o viu: -1 = esquerda, +1 = direita */
+    } alvo;
 } strategy_t;
 
 void strategy_init(strategy_t *s);
