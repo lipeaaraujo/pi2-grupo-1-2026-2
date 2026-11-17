@@ -12,6 +12,8 @@
 #define FUGA_AVANCO_SPEED     60  /* % de potência no avanço da fuga leve */
 #define FUGA_GIRO_135_MS      300 /* tempo de giro ≈ 135° */
 #define FUGA_GIRO_90_MS       200 /* tempo de giro ≈ 90° */
+#define FUGA_GIRO_45_MS       100 /* tempo de giro ≈ 45° */
+#define FUGA_RE_MS            150 /* ré curta antes do giro, quando a linha está na frente */
 #define FUGA_AVANCO_MS        300 /* tempo de avanço da fuga leve */
 #define FUGA_DESESPERADA_MS   200 /* fuga desesperada continua isto depois que a borda some */
 
@@ -24,9 +26,8 @@
 #define PUSH_RANGE_MM      150  /* frontal abaixo disso: empurra com tudo */
 #define ATTACK_SPEED       70   /* % de potência ao avançar no oponente ainda longe */
 
-/* Índices dos sensores de borda: mesma ordem de BOARD_BORDA_*_GPIO em board.h. A ordem também é a
- * prioridade quando mais de um sensor vê a linha no mesmo passo. */
-enum { BORDA_FRENTE = 0, BORDA_DIREITA = 1, BORDA_TRAS = 2, BORDA_ESQUERDA = 3 };
+/* Índices dos sensores de borda, um em cada diagonal: mesma ordem de BOARD_BORDA_*_GPIO em board.h. */
+enum { BORDA_FRENTE_ESQ = 0, BORDA_FRENTE_DIR = 1, BORDA_TRAS_DIR = 2, BORDA_TRAS_ESQ = 3 };
 
 typedef enum {
     ST_PARADO,
@@ -47,6 +48,12 @@ typedef struct {
     uint32_t now_ms;
 } strategy_input_t;
 
+/* Um passo de manobra: comando mantido por ms (ms = 0: passo não usado). */
+typedef struct {
+    strategy_cmd_t cmd;
+    uint32_t ms;
+} strategy_maneuver_step_t;
+
 typedef enum {
     SEARCH_SCAN,
     SEARCH_FORWARD,
@@ -57,8 +64,10 @@ typedef struct {
     strategy_state_t state; /* comportamento que venceu no último passo */
     /* O ticket 10 adiciona aqui o estado de cada comportamento (timers etc.). */
     struct {
-        uint32_t until_ms;  /* manobra atual fica no controle até este instante */
-        strategy_cmd_t cmd; /* comando da manobra atual */
+        bool ativa;
+        uint32_t started_ms;                 /* início da manobra atual */
+        unsigned mask;                       /* sensores de borda (bits 1 << BORDA_*) que definiram a manobra */
+        strategy_maneuver_step_t passos[2];  /* executados em sequência */
     } fuga;
     struct {
         uint32_t phase_started_ms;

@@ -38,43 +38,97 @@ static bool inimigo_perto(const strategy_input_t *in)
     return false;
 }
 
-/* FUGA: borda vista → executa uma manobra por um tempo, mesmo depois que a linha some.
+/* Sensores de borda como bits, para a tabela da FUGA. */
+#define FE (1u << BORDA_FRENTE_ESQ)
+#define FD (1u << BORDA_FRENTE_DIR)
+#define TD (1u << BORDA_TRAS_DIR)
+#define TE (1u << BORDA_TRAS_ESQ)
+
+typedef struct {
+    strategy_maneuver_step_t leve[2]; /* inimigo longe: até dois passos em sequência */
+    strategy_cmd_t desesperada;       /* inimigo perto: um comando forte por FUGA_DESESPERADA_MS */
+} fuga_manobra_t;
+
+#define PASSO(l, r, ms) { { (l), (r) }, (ms) }
+#define CMD(l, r)       { (l), (r) }
+
+/* Tabela da FUGA: sensores na linha → manobra para longe dela. Sem encoder/IMU, ângulo do giro = tempo.
+ * Giro horário = (+v, -v); anti-horário = (-v, +v). Curva = uma roda com metade da potência. */
+static fuga_manobra_t fuga_tabela(unsigned mask)
+{
+    const int g = FUGA_GIRO_SPEED, a = FUGA_AVANCO_SPEED, m = MOTOR_SPEED_MAX;
+    switch (mask) {
+    /* Um sensor (quina): gira ou curva para longe dela. */
+    case FE: return (fuga_manobra_t){ { PASSO(g, -g, FUGA_GIRO_45_MS) },     CMD(-m, -m / 2) };
+    case FD: return (fuga_manobra_t){ { PASSO(-g, g, FUGA_GIRO_45_MS) },     CMD(-m / 2, -m) };
+    case TE: return (fuga_manobra_t){ { PASSO(a, a / 2, FUGA_AVANCO_MS) },   CMD(m, m / 2) };
+    case TD: return (fuga_manobra_t){ { PASSO(a / 2, a, FUGA_AVANCO_MS) },   CMD(m / 2, m) };
+    /* Dois sensores do mesmo lado. */
+    case TE | TD: return (fuga_manobra_t){ { PASSO(a, a, FUGA_AVANCO_MS) },   CMD(m, m) };         /* trás */
+    case FE | TE: return (fuga_manobra_t){ { PASSO(g, -g, FUGA_GIRO_90_MS) }, CMD(m, m / 2) };     /* esquerda */
+    case FD | TD: return (fuga_manobra_t){ { PASSO(-g, g, FUGA_GIRO_90_MS) }, CMD(m / 2, m) };     /* direita */
+    /* Três sensores (canto): sai pelo lado do sensor livre. */
+    case FD | TD | TE: return (fuga_manobra_t){ { PASSO(a / 2, a, FUGA_AVANCO_MS) },   CMD(m / 2, m) };   /* livre: FE */
+    case FE | TE | TD: return (fuga_manobra_t){ { PASSO(a, a / 2, FUGA_AVANCO_MS) },   CMD(m, m / 2) };   /* livre: FD */
+    case FE | FD | TE: return (fuga_manobra_t){ { PASSO(-a, -a / 2, FUGA_AVANCO_MS) }, CMD(-m, -m / 2) }; /* livre: TD */
+    case FE | FD | TD: return (fuga_manobra_t){ { PASSO(-a / 2, -a, FUGA_AVANCO_MS) }, CMD(-m / 2, -m) }; /* livre: TE */
+    /* Diagonais opostas: a linha cruza o robô; vale o sensor da frente. */
+    case FE | TD: return fuga_tabela(FE);
+    case FD | TE: return fuga_tabela(FD);
+    /* Frente (FE | FD) e os quatro sensores: ré curta e giro de ~135°. */
+    default:
+        return (fuga_manobra_t){ { PASSO(-a, -a, FUGA_RE_MS), PASSO(-g, g, FUGA_GIRO_135_MS) }, CMD(-m, -m) };
+    }
+}
+
+static void fuga_inicia(strategy_t *s, const strategy_input_t *in, unsigned mask,
+                        strategy_maneuver_step_t p0, strategy_maneuver_step_t p1)
+{
+    s->fuga.ativa = true;
+    s->fuga.started_ms = in->now_ms;
+    s->fuga.mask = mask;
+    s->fuga.passos[0] = p0;
+    s->fuga.passos[1] = p1;
+}
+
+/* FUGA: borda vista → executa a manobra da tabela por um tempo, mesmo depois que a linha some.
+ * - Linha na frente com o inimigo colado na frente: estamos empurrando ele para fora; não foge e o ATAQUE
+ *   continua empurrando.
  * - Inimigo perto (desesperada): sempre (re)aplica, mesmo no meio de outra manobra.
- * - Inimigo longe (leve): só inicia se não há manobra ativa; a borda vista durante o giro não reinicia,
- *   senão o giro passaria do ângulo calibrado.
- * Sem encoder/IMU: ângulo do giro = tempo (FUGA_GIRO_*_MS). Anti-horário = (-giro, +giro). */
+ * - Inimigo longe (leve): inicia se não há manobra ativa. Durante a manobra, os mesmos sensores na linha não a
+ *   reiniciam (senão o giro passaria do ângulo calibrado), mas um sensor novo na linha (ex.: canto) reinicia
+ *   com todos os sensores vistos desde o início. */
 static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
-    int borda = -1;
-    for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT && borda < 0; i++) {
+    unsigned mask = 0;
+    for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
         if (boundary_hit(in, i)) {
-            borda = i;
+            mask |= 1u << i;
         }
     }
-    bool ativa = in->now_ms < s->fuga.until_ms;
-    const int max = MOTOR_SPEED_MAX, giro = FUGA_GIRO_SPEED, avanco = FUGA_AVANCO_SPEED;
+    /* Subtração sem sinal continua válida quando o contador de ms dá a volta. */
+    uint32_t total_ms = s->fuga.passos[0].ms + s->fuga.passos[1].ms;
+    bool ativa = s->fuga.ativa && in->now_ms - s->fuga.started_ms < total_ms;
 
-    if (borda >= 0 && inimigo_perto(in)) {
-        switch (borda) {
-        case BORDA_FRENTE:   s->fuga.cmd = (strategy_cmd_t){ -max, -max };   break; /* ré total */
-        case BORDA_TRAS:     s->fuga.cmd = (strategy_cmd_t){ max, max };     break; /* frente total */
-        case BORDA_ESQUERDA: s->fuga.cmd = (strategy_cmd_t){ max, max / 2 }; break;
-        case BORDA_DIREITA:  s->fuga.cmd = (strategy_cmd_t){ max / 2, max }; break;
-        }
-        s->fuga.until_ms = in->now_ms + FUGA_DESESPERADA_MS;
-    } else if (borda >= 0 && !ativa) {
-        uint32_t ms = 0;
-        switch (borda) {
-        case BORDA_FRENTE:   s->fuga.cmd = (strategy_cmd_t){ -giro, giro };    ms = FUGA_GIRO_135_MS; break; /* anti-horário */
-        case BORDA_TRAS:     s->fuga.cmd = (strategy_cmd_t){ avanco, avanco }; ms = FUGA_AVANCO_MS;   break; /* reto */
-        case BORDA_ESQUERDA: s->fuga.cmd = (strategy_cmd_t){ giro, -giro };    ms = FUGA_GIRO_90_MS;  break; /* horário: para longe da borda */
-        case BORDA_DIREITA:  s->fuga.cmd = (strategy_cmd_t){ -giro, giro };    ms = FUGA_GIRO_90_MS;  break; /* anti-horário */
-        }
-        s->fuga.until_ms = in->now_ms + ms;
-    } else if (!ativa) {
+    if ((mask & (FE | FD)) && distance_mm(in, DIST_FRONT) < PUSH_RANGE_MM) {
+        s->fuga.ativa = false;
         return false;
     }
-    *out = s->fuga.cmd;
+
+    if (mask && inimigo_perto(in)) {
+        strategy_maneuver_step_t forte = { fuga_tabela(mask).desesperada, FUGA_DESESPERADA_MS };
+        fuga_inicia(s, in, mask, forte, (strategy_maneuver_step_t){ 0 });
+    } else if (mask && (!ativa || (mask & ~s->fuga.mask))) {
+        unsigned todos = ativa ? (mask | s->fuga.mask) : mask;
+        fuga_manobra_t m = fuga_tabela(todos);
+        fuga_inicia(s, in, todos, m.leve[0], m.leve[1]);
+    } else if (!ativa) {
+        s->fuga.ativa = false;
+        return false;
+    }
+
+    uint32_t elapsed = in->now_ms - s->fuga.started_ms;
+    *out = elapsed < s->fuga.passos[0].ms ? s->fuga.passos[0].cmd : s->fuga.passos[1].cmd;
     return true;
 }
 
