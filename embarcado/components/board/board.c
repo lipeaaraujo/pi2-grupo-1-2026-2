@@ -6,6 +6,7 @@ static const char *TAG = "board";
 
 static i2c_master_bus_handle_t s_bus = NULL;
 static i2c_master_dev_handle_t s_mux = NULL;
+static adc_oneshot_unit_handle_t s_adc1 = NULL;
 
 esp_err_t board_init(void)
 {
@@ -27,6 +28,12 @@ esp_err_t board_init(void)
     ESP_RETURN_ON_ERROR(i2c_master_bus_add_device(s_bus, &mux_cfg, &s_mux), TAG,
                         "Falha ao adicionar o TCA9548A (0x%02X)", BOARD_TCA9548A_ADDR);
 
+    /* Um único unit do ADC1 para todos os sensores analógicos (cada driver configura seu canal). */
+    adc_oneshot_unit_init_cfg_t adc_cfg = {
+        .unit_id = ADC_UNIT_1,
+    };
+    ESP_RETURN_ON_ERROR(adc_oneshot_new_unit(&adc_cfg, &s_adc1), TAG, "Falha ao criar o ADC1");
+
     gpio_config_t led_cfg = {
         .pin_bit_mask = (1ULL << BOARD_LED_RED_GPIO) | (1ULL << BOARD_LED_GREEN_GPIO),
         .mode = GPIO_MODE_OUTPUT,
@@ -45,6 +52,11 @@ esp_err_t board_init(void)
 i2c_master_bus_handle_t board_i2c_bus(void)
 {
     return s_bus;
+}
+
+adc_oneshot_unit_handle_t board_adc1_unit(void)
+{
+    return s_adc1;
 }
 
 esp_err_t board_mux_selecionar_canal(uint8_t canal)
