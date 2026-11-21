@@ -78,7 +78,7 @@
  * strapping); validar com eletroenergia. Alimentar com 5 V separado, GND comum.
  * Timer próprio: 50 Hz não é compatível com o timer das pontes H.
  */
-#define BOARD_RAMP_SERVO_GPIO GPIO_NUM_13
+#define BOARD_RAMP_SERVO_GPIO GPIO_NUM_16
 #define BOARD_RAMP_SERVO_CHANNEL LEDC_CHANNEL_4
 #define BOARD_RAMP_SERVO_LEDC_TIMER LEDC_TIMER_1
 
