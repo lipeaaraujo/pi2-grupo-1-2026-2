@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bumblebee - Painel</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--fg:#1d2330;--muted:#687082;--line:#dde1e8;--ok:#1f8a4c;--warn:#b7791f;--err:#c53030;--info:#2b6cb0;--accent:#d69e2e}
+@media (prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--fg:#e6e9ef;--muted:#8b93a5;--line:#2b3240;--ok:#48bb78;--warn:#ecc94b;--err:#fc8181;--info:#63b3ed;--accent:#ecc94b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:1}
+header h1{font-size:17px;margin:0;flex:1}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--err);display:inline-block;margin-right:6px}
+.dot.on{background:var(--ok)}
+main{display:grid;gap:12px;padding:12px 16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 10px}
+.big{font-size:26px;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row span:first-child{color:var(--muted)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid currentColor;margin:2px 4px 2px 0}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.err{color:var(--err)}.info{color:var(--info)}.muted{color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.robo{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;text-align:center;font-size:13px}
+.robo div{padding:6px;border-radius:6px;border:1px solid var(--line)}
+.robo .hit{background:var(--err);color:#fff;border-color:var(--err)}
+#logcard{grid-column:1/-1}
+#log{height:340px;overflow:auto;font:12px/1.45 ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;white-space:pre-wrap;word-break:break-word}
+#log .E{color:var(--err)}#log .W{color:var(--warn)}#log .D,#log .V{color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+button,select{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+ul{margin:4px 0 0;padding-left:18px}
+</style>
+</head>
+<body>
+<header><h1>Bumblebee · painel de log</h1><span><i id="conn" class="dot"></i><span id="conntxt">conectando…</span></span></header>
+<main>
+  <section class="card">
+    <h2>Status</h2>
+    <div class="big" id="estado">—</div>
+    <div id="tags"></div>
+    <div class="row"><span>Fase</span><span id="fase">—</span></div>
+    <div class="row"><span>Ligado há</span><span id="uptime">—</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Motores</h2>
+    <div class="row"><span>Comando (esq, dir)</span><span id="motor">—</span></div>
+    <div class="row"><span>Corrente esquerda</span><span id="ie">—</span></div>
+    <div class="bar"><i id="be" style="width:0"></i></div>
+    <div class="row"><span>Corrente direita</span><span id="id">—</span></div>
+    <div class="bar"><i id="bd" style="width:0"></i></div>
+    <div class="row"><span>Pico no último 1 s (esq, dir)</span><span id="pico">—</span></div>
+    <div class="row"><span>Falhas da ponte H</span><span id="falhas">—</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Temperatura · seção inferior</h2>
+    <div class="big" id="temp">—</div>
+    <div id="temps"></div>
+  </section>
+
+  <section class="card">
+    <h2>Sensores</h2>
+    <div class="robo">
+      <div id="b3">borda FE</div><div id="b0">borda FD</div>
+      <div id="b2">borda TE</div><div id="b1">borda TD</div>
+    </div>
+    <div class="row"><span>Distância frente</span><span id="d0">—</span></div>
+    <div class="row"><span>Distância esquerda</span><span id="d1">—</span></div>
+    <div class="row"><span>Distância direita</span><span id="d2">—</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Inicialização</h2>
+    <div class="row"><span>Último reset</span><span id="reset">—</span></div>
+    <div class="row"><span>Erros desde o boot</span><span id="nerros">—</span></div>
+    <div id="initfalhas"></div>
+    <div id="antes"></div>
+  </section>
+
+  <section class="card" id="logcard">
+    <h2>Log</h2>
+    <div class="tools">
+      <select id="nivel"><option value="EWIDV-">Todos</option><option value="EW">Erros e avisos</option><option value="E">Só erros</option></select>
+      <button id="pausa">Pausar</button><button id="limpa">Limpar</button><button id="baixa">Baixar .txt</button>
+    </div>
+    <div id="log"></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const ESTADOS={PARADO:'muted',BUSCA:'info',ATAQUE:'ok',FUGA:'err',REPOSICIONA:'warn'};
+const LIMITE_MA=30000;
+let desde=0,pausado=false,linhas=[];
+
+function amp(ma){return ma==null?'—':(ma/1000).toFixed(2)+' A'}
+function mm(v,ok){return !ok?'<span class="err">falha</span>':v==null?'<span class="muted">nada</span>':v+' mm'}
+function tempo(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+' min '+(s%60)+' s'}
+function tag(txt,cls){return '<span class="tag '+cls+'">'+txt+'</span>'}
+function esc(t){return t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+
+function online(ok){$('conn').className='dot'+(ok?' on':'');$('conntxt').textContent=ok?'conectado':'sem conexão'}
+
+function mostra(s){
+  $('uptime').textContent=tempo(s.uptime_ms);
+  $('reset').textContent=s.reset;
+  $('nerros').innerHTML=s.erros_desde_boot?'<span class="err">'+s.erros_desde_boot+'</span>':'<span class="ok">0</span>';
+  $('initfalhas').innerHTML=s.init_falhas.length?'<div class="err">Falhas na inicialização:</div><ul>'+s.init_falhas.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>':'<div class="ok">Inicialização sem falhas</div>';
+  $('antes').innerHTML=s.erro_antes_reset?'<div class="warn">Último erro antes do reset:</div><code>'+esc(s.erro_antes_reset)+'</code>':'';
+
+  const c=s.controle,tags=[];
+  if(!c){$('estado').textContent='—';$('fase').textContent='aguardando controle';}
+  else{
+    $('estado').innerHTML='<span class="'+(ESTADOS[c.estado]||'')+'">'+c.estado+'</span>';
+    $('fase').textContent=c.fase;
+    if(c.idade_ms>0)tags.push(tag('controle sem resposta','err'));
+    tags.push(c.movendo?tag('movendo','ok'):tag('parado','muted'));
+    if(c.na_borda)tags.push(tag('linha detectada','err'));
+    $('motor').textContent='('+c.motor[0]+'%, '+c.motor[1]+'%)';
+    $('falhas').innerHTML=c.falhas_motor?'<span class="err">'+c.falhas_motor+'</span>':'0';
+    c.borda.forEach((b,i)=>{const e=$('b'+i);e.className=b?'hit':'';if(!c.borda_valida[i])e.className='err';});
+  }
+  const d=s.distancia;
+  if(d){[0,1,2].forEach(i=>$('d'+i).innerHTML=mm(d.mm[i],d.valido[i]));if(d.oponente)tags.push(tag('oponente à vista','warn'));}
+  $('tags').innerHTML=tags.join('');
+
+  const k=s.corrente;
+  if(k){
+    [['ie','be',0],['id','bd',1]].forEach(([t,b,i])=>{
+      $(t).innerHTML=k.valido[i]?amp(k.ma[i]):'<span class="err">falha</span>';
+      $(b).style.width=k.valido[i]?Math.min(100,Math.abs(k.ma[i])/LIMITE_MA*100)+'%':'0';
+    });
+    $('pico').textContent=amp(k.pico_ma[0])+', '+amp(k.pico_ma[1]);
+  }
+  const t=s.temperatura;
+  if(t){
+    const v=t.c.filter((x,i)=>t.valido[i]);
+    $('temp').innerHTML=v.length?Math.max(...v).toFixed(1)+' °C':'<span class="err">sem leitura</span>';
+    $('temps').innerHTML=t.c.length>1?t.c.map((x,i)=>'<div class="row"><span>Sensor '+(i+1)+'</span><span>'+(t.valido[i]?x.toFixed(1)+' °C':'falha')+'</span></div>').join(''):'';
+  }
+}
+
+function desenhaLog(){
+  const f=$('nivel').value,el=$('log'),fim=el.scrollTop+el.clientHeight>=el.scrollHeight-20;
+  el.innerHTML=linhas.filter(l=>f.includes(l.nivel)).map(l=>'<div class="'+l.nivel+'">'+esc(l.texto)+'</div>').join('');
+  if(fim)el.scrollTop=el.scrollHeight;
+}
+
+async function status(){
+  try{const r=await fetch('/api/status',{cache:'no-store'});mostra(await r.json());online(true)}
+  catch(e){online(false)}
+}
+async function log(){
+  if(pausado)return;
+  try{
+    const r=await fetch('/api/log?desde='+desde,{cache:'no-store'}),j=await r.json();
+    if(j.ultimo<desde){linhas.push({nivel:'W',texto:'--- robô reiniciou ---'});desde=0;return}
+    if(j.linhas.length){linhas=linhas.concat(j.linhas).slice(-1000);desde=j.linhas[j.linhas.length-1].n;desenhaLog()}
+  }catch(e){}
+}
+
+$('nivel').onchange=desenhaLog;
+$('pausa').onclick=()=>{pausado=!pausado;$('pausa').textContent=pausado?'Continuar':'Pausar'};
+$('limpa').onclick=()=>{linhas=[];desenhaLog()};
+$('baixa').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([linhas.map(l=>l.texto).join('\n')],{type:'text/plain'}));
+  a.download='bumblebee-log.txt';a.click();
+};
+setInterval(status,500);setInterval(log,1000);status();log();
+</script>
+</body>
+</html>

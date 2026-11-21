@@ -248,3 +248,9 @@ strategy_cmd_t strategy_step(strategy_t *s, const strategy_input_t *in)
     s->state = ST_PARADO;
     return cmd;
 }
+
+const char *strategy_state_name(strategy_state_t st)
+{
+    static const char *const names[] = {"PARADO", "FUGA", "ATAQUE", "REPOSICIONA", "BUSCA"};
+    return (unsigned)st < sizeof(names) / sizeof(names[0]) ? names[st] : "?";
+}

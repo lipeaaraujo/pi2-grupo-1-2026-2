@@ -1,6 +1,14 @@
 #include "application.h"
+
+#include <stdarg.h>
+#include <stdio.h>
+
+#include "acs712.h"
+#include "aht10.h"
 #include "board.h"
 #include "bts7960.h"
+#include "sdkconfig.h"
+#include "telemetry.h"
 #include "esp_check.h"
 #include "esp_err.h"
 #include "esp_log.h"
@@ -79,9 +87,84 @@ static const uint8_t s_dist_canal[EVENTS_DISTANCE_SENSOR_COUNT] = {
     BOARD_DIST_2_MUX_CANAL,
 };
 
+/* Ordem dos índices: ver events_current_idx_t em events.h. */
+static acs712_t s_corrente[EVENTS_CURRENT_SENSOR_COUNT];
+static const gpio_num_t s_corrente_gpio[EVENTS_CURRENT_SENSOR_COUNT] = {
+    BOARD_ACS712_LEFT_GPIO,
+    BOARD_ACS712_RIGHT_GPIO,
+};
+
+/* Quantidade: EVENTS_TEMPERATURE_SENSOR_COUNT em events.h. */
+static aht10_t s_temperatura[EVENTS_TEMPERATURE_SENSOR_COUNT];
+static const uint8_t s_temperatura_addr[EVENTS_TEMPERATURE_SENSOR_COUNT] = {
+    BOARD_AHT10_0_ADDR,
+};
+
+#define INIT_FAILURES_MAX 8
+#define INIT_FAILURE_LEN 96
+static char s_init_failures[INIT_FAILURES_MAX][INIT_FAILURE_LEN];
+static size_t s_init_failure_count;
+
 uint32_t app_now_ms(void)
 {
     return (uint32_t)(esp_timer_get_time() / 1000);
+}
+
+void app_init_failure(const char *fmt, ...)
+{
+    char msg[INIT_FAILURE_LEN];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(msg, sizeof(msg), fmt, ap);
+    va_end(ap);
+
+    ESP_LOGE(TAG, "%s", msg);
+    /* Só a task principal escreve, antes das tasks lerem: sem lock. */
+    if (s_init_failure_count < INIT_FAILURES_MAX) {
+        snprintf(s_init_failures[s_init_failure_count], INIT_FAILURE_LEN, "%s", msg);
+        s_init_failure_count++;
+    }
+}
+
+size_t app_init_failure_count(void)
+{
+    return s_init_failure_count;
+}
+
+const char *app_init_failure_get(size_t i)
+{
+    return i < s_init_failure_count ? s_init_failures[i] : "";
+}
+
+/* Sensores do painel: falha aqui não impede a luta, então não reinicia o chip. */
+static void health_init(void)
+{
+    const acs712_config_t acs_cfg = {
+        .sensitivity_mv_per_a = BOARD_ACS712_MV_PER_A,
+        .divider_num = BOARD_ACS712_DIVIDER_NUM,
+        .divider_den = BOARD_ACS712_DIVIDER_DEN,
+    };
+    for (int i = 0; i < EVENTS_CURRENT_SENSOR_COUNT; i++) {
+        acs712_config_t cfg = acs_cfg;
+        cfg.gpio = s_corrente_gpio[i];
+        esp_err_t err = acs712_init(&s_corrente[i], board_adc1_unit(), &cfg);
+        s_deps.health.current_ok[i] = err == ESP_OK;
+        if (err != ESP_OK) {
+            app_init_failure("Sensor de corrente %d (GPIO %d): %s", i, (int)cfg.gpio, esp_err_to_name(err));
+            continue;
+        }
+        s_deps.health.current[i] = acs712_create(&s_corrente[i]);
+    }
+
+    for (int i = 0; i < EVENTS_TEMPERATURE_SENSOR_COUNT; i++) {
+        esp_err_t err = aht10_init(&s_temperatura[i], board_i2c_bus(), s_temperatura_addr[i]);
+        s_deps.health.temperature_ok[i] = err == ESP_OK;
+        if (err != ESP_OK) {
+            app_init_failure("Sensor de temperatura %d (0x%02X): %s", i, s_temperatura_addr[i], esp_err_to_name(err));
+            continue;
+        }
+        s_deps.health.temperature[i] = aht10_create(&s_temperatura[i]);
+    }
 }
 
 esp_err_t application_init(void)
@@ -102,6 +185,10 @@ esp_err_t application_init(void)
     // esp_log_level_set("sg90", ESP_LOG_DEBUG);
     // esp_log_level_set("tcrt5000", ESP_LOG_DEBUG);
     // esp_log_level_set("vl53l1x_dist", ESP_LOG_DEBUG);
+    // esp_log_level_set("acs712", ESP_LOG_DEBUG);
+    // esp_log_level_set("aht10", ESP_LOG_DEBUG);         /* temperatura e umidade a cada leitura */
+    // esp_log_level_set("telemetry", ESP_LOG_DEBUG);     /* Wi-Fi e servidor do painel */
+    // esp_log_level_set("telemetry_task", ESP_LOG_DEBUG);
     ESP_RETURN_ON_ERROR(bts7960_init(&s_motor, &s_motor_cfg), TAG, "Falha ao inicializar as pontes H");
     s_deps.motor = bts7960_motor_create(&s_motor);
 
@@ -121,6 +208,9 @@ esp_err_t application_init(void)
                             "Falha ao inicializar o sensor de borda %d (GPIO %d)", i, (int)s_borda_gpio[i]);
         s_deps.boundary[i] = tcrt5000_create(&s_borda[i]);
     }
+
+    /* Depois das pontes H: o offset do ACS712 precisa dos motores parados. */
+    health_init();
 
     ESP_LOGI(TAG, "Aplicação inicializada");
     return ESP_OK;
@@ -142,6 +232,26 @@ esp_err_t application_start(void)
         ESP_LOGE(TAG, "Falha ao iniciar a task de distância");
         return ESP_FAIL;
     }
+
+    /* Monitoramento: core 0 e prioridade baixa, longe do controle. Falha aqui não impede a luta. */
+    if (xTaskCreatePinnedToCore(telemetry_task, "telemetry", 3072, &s_deps.health, 2, NULL, 0) != pdPASS) {
+        app_init_failure("Falha ao iniciar a task de telemetria");
+    }
+
+#if CONFIG_BUMBLEBEE_TELEMETRY_WIFI
+    const telemetry_config_t painel = {
+        .ssid = CONFIG_BUMBLEBEE_TELEMETRY_SSID,
+        .password = CONFIG_BUMBLEBEE_TELEMETRY_PASSWORD,
+        .channel = CONFIG_BUMBLEBEE_TELEMETRY_CHANNEL,
+        .status_json = app_status_json,
+    };
+    esp_err_t err = telemetry_start(&painel);
+    if (err != ESP_OK) {
+        app_init_failure("Painel de log via Wi-Fi: %s", esp_err_to_name(err));
+    }
+#else
+    ESP_LOGI(TAG, "Painel de log via Wi-Fi desligado (CONFIG_BUMBLEBEE_TELEMETRY_WIFI)");
+#endif
 
     ESP_LOGI(TAG, "Aplicação iniciada");
     return ESP_OK;

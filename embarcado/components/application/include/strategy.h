@@ -76,3 +76,6 @@ typedef struct {
 
 void strategy_init(strategy_t *s);
 strategy_cmd_t strategy_step(strategy_t *s, const strategy_input_t *in);
+
+/* Nome do estado para logs e para o painel ("?" se inválido). */
+const char *strategy_state_name(strategy_state_t st);

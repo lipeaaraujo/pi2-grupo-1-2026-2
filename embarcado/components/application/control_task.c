@@ -21,10 +21,24 @@
 
 static const char *TAG = "control";
 
-static const char *state_name(strategy_state_t st)
+/* Status para o painel de log (a fila sobrescreve; publicar a cada ciclo é barato). */
+static void publish_status(events_control_phase_t phase, strategy_state_t st, strategy_cmd_t cmd, strategy_cmd_t out,
+                           const events_boundary_data_t *boundary, uint32_t motor_errors)
 {
-    static const char *const names[] = {"PARADO", "FUGA", "ATAQUE", "REPOSICIONA", "BUSCA"};
-    return (unsigned)st < sizeof(names) / sizeof(names[0]) ? names[st] : "?";
+    events_control_status_t status = {
+        .phase = phase,
+        .strategy_state = (uint8_t)st,
+        .cmd_left = (int8_t)cmd.left,
+        .cmd_right = (int8_t)cmd.right,
+        .motor_left = (int8_t)out.left,
+        .motor_right = (int8_t)out.right,
+        .motor_errors = motor_errors,
+        .timestamp_ms = app_now_ms(),
+    };
+    if (boundary != NULL) {
+        status.boundary = *boundary;
+    }
+    events_publish_control_status(&status);
 }
 
 void control_task(void *arg)
@@ -37,6 +51,8 @@ void control_task(void *arg)
     // acende o LED vermelho
     gpio_set_level(BOARD_LED_RED_GPIO, 1);
     ESP_LOGI(TAG, "ESPERA: 5s");
+    const strategy_cmd_t parado = {0, 0};
+    publish_status(EVENTS_PHASE_WAIT, ST_PARADO, parado, parado, NULL, 0);
 
     vTaskDelay(pdMS_TO_TICKS(START_DELAY_MS));
     // TODO(DD3): checar saúde dos sensores
@@ -72,6 +88,7 @@ void control_task(void *arg)
     events_boundary_data_t boundary;
     events_distance_data_t distance;
     uint32_t motor_errors = 0;
+    uint32_t motor_errors_total = 0; /* para o painel; motor_errors zera a cada aviso */
     uint32_t last_error_log_ms = 0;
     uint32_t last_status_log_ms = 0;
     /* Parte do tranco de ré. */
@@ -94,13 +111,15 @@ void control_task(void *arg)
         }
         strategy_cmd_t out = speed_ramp_step(&ramp, cmd, in.now_ms);
         if (in.now_ms - last_status_log_ms >= STATUS_LOG_PERIOD_MS) {
-            ESP_LOGD(TAG, "estado=%s cmd=(%d,%d) motor=(%d,%d)", state_name(strategy.state), cmd.left, cmd.right,
+            ESP_LOGD(TAG, "estado=%s cmd=(%d,%d) motor=(%d,%d)", strategy_state_name(strategy.state), cmd.left, cmd.right,
                      out.left, out.right);
             last_status_log_ms = in.now_ms;
         }
         if (motor_set_speed(&deps->motor, out.left, out.right) != ESP_OK) {
             motor_errors++;
+            motor_errors_total++;
         }
+        publish_status(EVENTS_PHASE_FIGHT, strategy.state, cmd, out, &boundary, motor_errors_total);
         /* Log no máximo 1x/s; não há recuperação definida para falha do motor. */
         if (motor_errors > 0 && in.now_ms - last_error_log_ms >= ERROR_LOG_PERIOD_MS) {
             ESP_LOGW(TAG, "%" PRIu32 " falhas em motor_set_speed desde o último aviso", motor_errors);
