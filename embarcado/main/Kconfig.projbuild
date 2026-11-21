@@ -37,6 +37,33 @@ config BUMBLEBEE_BOUNDARY_REVERSE_MS
         int "Tempo de ré ao detectar a borda (ms)"
         range 0 2000
         default 300
-        
+
+menu "Painel de log (Wi-Fi)"
+
+config BUMBLEBEE_TELEMETRY_WIFI
+        bool "Ligar o painel de log via Wi-Fi"
+        default y
+        help
+            Cria a rede Wi-Fi do robô e serve o painel em http://192.168.4.1
+            (corrente dos motores, temperatura, status e log ao vivo).
+
+config BUMBLEBEE_TELEMETRY_SSID
+        string "Nome da rede Wi-Fi"
+        depends on BUMBLEBEE_TELEMETRY_WIFI
+        default "bumblebee-painel"
+
+config BUMBLEBEE_TELEMETRY_PASSWORD
+        string "Senha da rede Wi-Fi (vazia = aberta, senão mínimo 8 caracteres)"
+        depends on BUMBLEBEE_TELEMETRY_WIFI
+        default "bumblebee01"
+
+config BUMBLEBEE_TELEMETRY_CHANNEL
+        int "Canal do Wi-Fi"
+        depends on BUMBLEBEE_TELEMETRY_WIFI
+        range 1 13
+        default 1
+
+endmenu
+
 
 endmenu
