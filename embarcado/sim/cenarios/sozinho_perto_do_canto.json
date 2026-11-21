@@ -1,0 +1,14 @@
+{
+  "name": "sozinho_perto_do_canto",
+  "criado_em": "2026-11-13T15:53:51-03:00",
+  "editado_em": "2026-11-13T15:53:51-03:00",
+  "expect": "sobrevive",
+  "duration_ms": 30000,
+  "robot": {
+    "x": -561,
+    "y": 320,
+    "angulo_graus": 272.6,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500
+  }
+}

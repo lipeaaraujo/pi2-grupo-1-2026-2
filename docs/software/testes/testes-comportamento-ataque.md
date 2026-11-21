@@ -57,3 +57,14 @@ Em 28/10/2026, com a troca para 5 sensores de distância, o ATAQUE passou a cons
 - S1 a 400 mm e S3 a 100 mm: vale a menor, empurra com (100, 100)
 
 Rodando no host (`sh embarcado/test_app/host/run_strategy_tests.sh <caminho da Unity>`), a suíte da estratégia terminou com `46 Tests 0 Failures 0 Ignored`.
+
+### Terceira sessão
+
+Em 13/11/2026, o teste "Frontal exatamente em `ATTACK_RANGE_MM`" voltou a falhar. Com o simulador, o alcance do ATAQUE passou de 600 mm para `DISTANCE_DETECT_MM` (1800 mm), o mesmo alcance que a BUSCA usa nos sensores laterais, mas o teste guardava uma cópia própria do valor antigo.
+
+- `DISTANCE_DETECT_MM`, `PUSH_RANGE_MM` e `ATTACK_SPEED` passaram de `strategy.c` para `strategy.h`, como as constantes da FUGA, e os testes usam os mesmos valores do código.
+- O teste do limite do alcance usa `DISTANCE_DETECT_MM`.
+
+Rodando no host, a suíte terminou com `59 Tests 0 Failures 0 Ignored`.
+
+Pendência: com 1800 mm, o sensor frontal alcança além do tablado (2,20 m); calibrar na arena o que ele enxerga fora dele.

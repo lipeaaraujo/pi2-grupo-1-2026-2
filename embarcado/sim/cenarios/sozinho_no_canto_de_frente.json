@@ -1,0 +1,14 @@
+{
+  "name": "sozinho_no_canto_de_frente",
+  "criado_em": "2026-11-13T15:53:51-03:00",
+  "editado_em": "2026-11-13T15:53:51-03:00",
+  "expect": "sobrevive",
+  "duration_ms": 20000,
+  "robot": {
+    "x": -780,
+    "y": -780,
+    "angulo_graus": 225.0,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500
+  }
+}

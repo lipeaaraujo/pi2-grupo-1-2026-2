@@ -14,6 +14,20 @@
 #define FUGA_GIRO_90_MS       200 /* tempo de giro ≈ 90° */
 #define FUGA_AVANCO_MS        300 /* tempo de avanço da fuga leve */
 #define FUGA_DESESPERADA_MS   200 /* fuga desesperada continua isto depois que a borda some */
+#define FUGA_EMPURRA_BORDA_MS 250  /* empurrando o inimigo, segue isto depois que a borda aparece na frente */
+
+/* REPOSICIONA — valores iniciais, calibrar na arena. */
+#define REPOSICIONA_EMPURRADO_MM 50 /* sensor lateral até isto (inclusive) = sendo empurrado de lado */
+#define REPOSICIONA_GIRO_SPEED   100 /* % de potência do giro em direção ao inimigo */
+
+/* ATAQUE e alcance dos sensores de distância — valores iniciais, calibrar na arena. */
+#define DISTANCE_DETECT_MM 1800 /* leitura abaixo disso = inimigo */
+#define PUSH_RANGE_MM      150  /* frontal abaixo disso: empurra com tudo */
+#define ATTACK_SPEED       100  /* % de potência ao avançar no oponente ainda longe */
+#define ATTACK_CURVA       50   /* roda de dentro a esta % da de fora ao centralizar o alvo */
+
+/* Índices dos sensores de borda, nas 4 diagonais do robô: mesma ordem de BOARD_BORDA_*_GPIO em board.h. */
+enum { BORDA_FRENTE_DIR = 0, BORDA_TRAS_DIR = 1, BORDA_TRAS_ESQ = 2, BORDA_FRENTE_ESQ = 3 };
 
 typedef enum {
     ST_PARADO,
@@ -36,8 +50,7 @@ typedef struct {
 
 typedef enum {
     SEARCH_SCAN,
-    SEARCH_FORWARD,
-    SEARCH_TURN
+    SEARCH_FORWARD
 } strategy_search_phase_t;
 
 typedef struct {
@@ -46,12 +59,23 @@ typedef struct {
     struct {
         uint32_t until_ms;  /* manobra atual fica no controle até este instante */
         strategy_cmd_t cmd; /* comando da manobra atual */
+        bool empurrando;           /* empurrando o inimigo com a borda na frente */
+        uint32_t empurra_desde_ms; /* quando a borda apareceu durante o empurrão */
     } fuga;
     struct {
         uint32_t phase_started_ms;
         strategy_search_phase_t phase;
     } busca;
+    struct {
+        bool visto;        /* já viu o inimigo alguma vez */
+        uint32_t visto_ms; /* última vez que algum sensor de distância viu o inimigo */
+        uint16_t dist_mm;  /* menor distância nessa última vez */
+        int lado;          /* último lado em que um sensor lateral o viu: -1 = esquerda, +1 = direita */
+    } alvo;
 } strategy_t;
 
 void strategy_init(strategy_t *s);
 strategy_cmd_t strategy_step(strategy_t *s, const strategy_input_t *in);
+
+/* Nome do estado para logs e para o painel ("?" se inválido). */
+const char *strategy_state_name(strategy_state_t st);

@@ -1,0 +1,14 @@
+{
+  "name": "sozinho_nao_sai",
+  "criado_em": "2026-11-12T15:56:06-03:00",
+  "editado_em": "2026-11-12T15:56:06-03:00",
+  "expect": "sobrevive",
+  "duration_ms": 30000,
+  "robot": {
+    "x": 0,
+    "y": 0,
+    "angulo_graus": 0.0,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500.0
+  }
+}

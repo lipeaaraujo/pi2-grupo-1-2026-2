@@ -1,0 +1,22 @@
+{
+  "name": "oponente_no_canto",
+  "criado_em": "2026-11-13T12:00:00-03:00",
+  "editado_em": "2026-11-13T12:00:00-03:00",
+  "expect": "vence",
+  "duration_ms": 20000,
+  "robot": {
+    "x": 0,
+    "y": 0,
+    "angulo_graus": 45.0,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500.0
+  },
+  "opp": {
+    "x": 700,
+    "y": 700,
+    "angulo_graus": 225.0,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500.0,
+    "comportamento": "parado"
+  }
+}

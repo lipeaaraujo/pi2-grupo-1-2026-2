@@ -1,0 +1,22 @@
+{
+  "name": "busca_sem_oscilar_entre_sensores",
+  "criado_em": "2026-11-13T15:53:51-03:00",
+  "editado_em": "2026-11-13T15:53:51-03:00",
+  "expect": "vence",
+  "duration_ms": 15000,
+  "robot": {
+    "x": 191,
+    "y": 570,
+    "angulo_graus": 262.9,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500
+  },
+  "opp": {
+    "x": -606,
+    "y": -339,
+    "angulo_graus": 83.4,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500,
+    "comportamento": "parado"
+  }
+}

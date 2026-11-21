@@ -1,15 +1,8 @@
+#include <string.h>
 
 #include "application.h"
-#include "boundary_sensor.h"
-#include "distance_sensor.h"
-#include "esp_err.h"
-#include "events.h"
-#include "freertos/idf_additions.h"
-#include "freertos/projdefs.h"
-#include "portmacro.h"
-#include <stdint.h>
-#include <string.h>
-#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "logging.h"
 
 #define DISTANCE_MIN_PERIOD_MS 10
@@ -22,21 +15,19 @@ void distance_task(void *arg)
     events_distance_data_t data = {0};
     events_distance_data_t anterior = {0};
     bool primeira = true;
-    bool estava_valido[EVENTS_DISTANCE_SENSOR_COUNT];
     for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
-        estava_valido[i] = true;
+        anterior.valid[i] = true; /* loga a falha já na primeira leitura */
     }
 
     for (;;) {
         for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
             esp_err_t err = distance_sensor_read_mm(&sensors[i], &data.distance_mm[i]);
             data.valid[i] = err == ESP_OK;
-            if (!data.valid[i] && estava_valido[i]) {
+            if (!data.valid[i] && anterior.valid[i]) {
                 ESP_LOGW(TAG, "Falha de leitura no sensor de distância %d: %s", i, esp_err_to_name(err));
             }
-            estava_valido[i] = data.valid[i];
         }
-        data.timestamp_ms = (uint32_t)(esp_timer_get_time() / 1000);
+        data.timestamp_ms = app_now_ms();
         /* Só loga quando algo muda (a task roda a 100 Hz). */
         if (primeira || memcmp(data.distance_mm, anterior.distance_mm, sizeof(data.distance_mm)) != 0 ||
             memcmp(data.valid, anterior.valid, sizeof(data.valid)) != 0) {
