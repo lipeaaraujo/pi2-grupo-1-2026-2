@@ -78,5 +78,5 @@ Para disputar 3 rounds mantendo torque competitivo e preservando a integridade e
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- | --- |
-| 1.0 | 16/11/2026 | Elaboração da análise operacional e energética da bateria em combate (`bateria_combate.pdf`) | Angelo Gabriel de Andrade dos Santos | |
+| 1.0 | 16/11/2026 | Elaboração da análise operacional e energética da bateria em combate  | Angelo | [DiegoCarlito](https://gitlab.com/DiegoCarlito) |
 | 1.1 | 22/11/2026 | Conversão e publicação em Markdown no repositório | [DiegoCarlito](https://gitlab.com/DiegoCarlito) | |

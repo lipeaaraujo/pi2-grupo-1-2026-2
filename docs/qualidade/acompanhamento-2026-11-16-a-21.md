@@ -142,10 +142,9 @@ O status geral da semana é classificado como **Atenção**: a assimetria mecân
 
 #### Aquisições e entregas de materiais
 
-| Item / Serviço | Fornecedor | Custo (R$) | Data compra | Data chegada | Responsável | Evidência (Nota / Comprovante) |
-| --- | --- | --- | --- | --- | --- | --- |
-| Carregador da bateria | [Preencher] | R$ 299,99 | 18/11/2026 | 18/11/2026 | Rodrigo de Andrade Lima Orlandi | [Comprovante #Preencher] |
-| Componentes/materiais para eletrônica | [Preencher] | R$ [Preencher] | 18/11/2026 | 18/11/2026 | Rodrigo de Andrade Lima Orlandi | [Comprovante #Preencher] |
+| Item / Serviço | Custo (R$) | Data compra | Data chegada | Responsável |
+| --- | --- | --- | --- | --- |
+| Carregador da bateria | R$ 299,99 | 18/11/2026 | 18/11/2026 | Rodrigo de Andrade Lima Orlandi |
 
 ### Qualidade e Documentação
 
