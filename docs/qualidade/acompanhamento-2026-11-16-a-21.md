@@ -208,4 +208,4 @@ O status geral da semana é classificado como **Atenção**: a assimetria mecân
 
 | Data | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- |
-| 22/11/2026 | Consolidação do acompanhamento semanal de 16/11/2026 a 21/11/2026 | [DiegoCarlito](https://gitlab.com/DiegoCarlito) | |
+| 22/11/2026 | Consolidação do acompanhamento semanal de 16/11/2026 a 21/11/2026 | [DiegoCarlito](https://gitlab.com/DiegoCarlito) | [Larissa Stéfane](https://gitlab.com/LarissaStefane) |
