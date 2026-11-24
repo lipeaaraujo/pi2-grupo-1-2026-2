@@ -48,6 +48,7 @@ ul{margin:4px 0 0;padding-left:18px}
 
   <section class="card">
     <h2>Motores</h2>
+    <div class="tools"><button id="motores">—</button></div>
     <div class="row"><span>Comando (esq, dir)</span><span id="motor">—</span></div>
     <div class="row"><span>Corrente esquerda</span><span id="ie">—</span></div>
     <div class="bar"><i id="be" style="width:0"></i></div>
@@ -95,7 +96,7 @@ ul{margin:4px 0 0;padding-left:18px}
 const $=id=>document.getElementById(id);
 const ESTADOS={PARADO:'muted',BUSCA:'info',ATAQUE:'ok',FUGA:'err',REPOSICIONA:'warn'};
 const LIMITE_MA=30000;
-let desde=0,pausado=false,linhas=[];
+let desde=0,pausado=false,linhas=[],ligados=null;
 
 function amp(ma){return ma==null?'—':(ma/1000).toFixed(2)+' A'}
 function mm(v,ok){return !ok?'<span class="err">falha</span>':v==null?'<span class="muted">nada</span>':v+' mm'}
@@ -126,7 +127,11 @@ function mostra(s){
   }
   const d=s.distancia;
   if(d){[0,1,2].forEach(i=>$('d'+i).innerHTML=mm(d.mm[i],d.valido[i]));if(d.oponente)tags.push(tag('oponente à vista','warn'));}
+  if(!s.motores_ligados)tags.unshift(tag('motores desligados','err'));
   $('tags').innerHTML=tags.join('');
+  ligados=s.motores_ligados;
+  $('motores').textContent=ligados?'Desligar motores':'Religar motores';
+  $('motores').className=ligados?'err':'ok';
 
   const k=s.corrente;
   if(k){
@@ -164,6 +169,10 @@ async function log(){
 }
 
 $('nivel').onchange=desenhaLog;
+$('motores').onclick=async()=>{
+  if(ligados==null)return;
+  try{await fetch('/api/motores?ligar='+(ligados?0:1),{method:'POST'});await status()}catch(e){}
+};
 $('pausa').onclick=()=>{pausado=!pausado;$('pausa').textContent=pausado?'Continuar':'Pausar'};
 $('limpa').onclick=()=>{linhas=[];desenhaLog()};
 $('baixa').onclick=()=>{

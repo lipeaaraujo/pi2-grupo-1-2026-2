@@ -6,6 +6,7 @@
  *   GET /             página do painel
  *   GET /api/status   JSON gerado pela aplicação (callback status_json)
  *   GET /api/log      últimas linhas do ESP_LOGx (?desde=<seq>)
+ *   POST /api/motores liga/desliga os motores (?ligar=0|1, callback motors_enable)
  *
  * Não colocar aqui lógica do robô: o conteúdo do status vem da aplicação.
  *
@@ -15,6 +16,7 @@
  */
 #pragma once
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -27,11 +29,15 @@
  */
 typedef size_t (*telemetry_status_fn)(char *buf, size_t len);
 
+/* Liga (true) ou desliga (false) os motores. Chamado pela task do servidor HTTP. */
+typedef void (*telemetry_motors_fn)(bool enable);
+
 typedef struct {
     const char *ssid;
     const char *password; /* "" = rede aberta; senão, mínimo de 8 caracteres */
     uint8_t channel;
     telemetry_status_fn status_json;
+    telemetry_motors_fn motors_enable;
 } telemetry_config_t;
 
 /* Liga o Wi-Fi em modo AP e o servidor HTTP. O painel fica em http://192.168.4.1 */

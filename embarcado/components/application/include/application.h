@@ -59,6 +59,10 @@ void app_init_failure(const char *fmt, ...) __attribute__((format(printf, 1, 2))
 size_t app_init_failure_count(void);
 const char *app_init_failure_get(size_t i);
 
+/* Liga/desliga os motores (painel). Desligados, o controle os mantém parados. Começa ligado. */
+void app_set_motors_enabled(bool enable);
+bool app_motors_enabled(void);
+
 /* Escreve em buf o status do robô em JSON, para o painel. Retorna o tamanho escrito. */
 size_t app_status_json(char *buf, size_t len);
 

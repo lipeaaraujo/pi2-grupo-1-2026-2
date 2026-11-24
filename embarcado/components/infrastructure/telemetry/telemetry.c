@@ -24,6 +24,7 @@ extern const char painel_html_start[] asm("_binary_painel_html_start");
 extern const char painel_html_end[] asm("_binary_painel_html_end");
 
 static telemetry_status_fn s_status_json;
+static telemetry_motors_fn s_motors_enable;
 static httpd_handle_t s_server;
 
 /* O servidor atende uma requisição por vez, então um buffer estático basta. */
@@ -100,6 +101,19 @@ static esp_err_t log_get(httpd_req_t *req)
     return httpd_resp_send_chunk(req, NULL, 0);
 }
 
+static esp_err_t motores_post(httpd_req_t *req)
+{
+    char query[16];
+    char valor[2];
+    if (httpd_req_get_url_query_str(req, query, sizeof(query)) != ESP_OK ||
+        httpd_query_key_value(query, "ligar", valor, sizeof(valor)) != ESP_OK ||
+        (valor[0] != '0' && valor[0] != '1')) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "use ?ligar=0 ou ?ligar=1");
+    }
+    s_motors_enable(valor[0] == '1');
+    return httpd_resp_sendstr(req, "ok");
+}
+
 static esp_err_t wifi_ap_start(const telemetry_config_t *cfg)
 {
     /* O Wi-Fi guarda a calibração do rádio na NVS. */
@@ -152,6 +166,7 @@ static esp_err_t http_start(void)
         {.uri = "/", .method = HTTP_GET, .handler = painel_get},
         {.uri = "/api/status", .method = HTTP_GET, .handler = status_get},
         {.uri = "/api/log", .method = HTTP_GET, .handler = log_get},
+        {.uri = "/api/motores", .method = HTTP_POST, .handler = motores_post},
     };
     for (size_t i = 0; i < sizeof(rotas) / sizeof(rotas[0]); i++) {
         ESP_RETURN_ON_ERROR(httpd_register_uri_handler(s_server, &rotas[i]), TAG, "Falha ao registrar %s",
@@ -162,9 +177,11 @@ static esp_err_t http_start(void)
 
 esp_err_t telemetry_start(const telemetry_config_t *cfg)
 {
-    ESP_RETURN_ON_FALSE(cfg != NULL && cfg->ssid != NULL && cfg->password != NULL && cfg->status_json != NULL,
+    ESP_RETURN_ON_FALSE(cfg != NULL && cfg->ssid != NULL && cfg->password != NULL && cfg->status_json != NULL &&
+                            cfg->motors_enable != NULL,
                         ESP_ERR_INVALID_ARG, TAG, "Configuração do painel incompleta");
     s_status_json = cfg->status_json;
+    s_motors_enable = cfg->motors_enable;
 
     ESP_RETURN_ON_ERROR(wifi_ap_start(cfg), TAG, "Falha ao criar a rede do painel");
     ESP_RETURN_ON_ERROR(http_start(), TAG, "Falha ao iniciar o painel");
