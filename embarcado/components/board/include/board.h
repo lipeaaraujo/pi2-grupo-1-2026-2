@@ -20,8 +20,8 @@
 #include "esp_err.h"
 
 /* LEDs de status. TODO: confirmar pinos na montagem. */
-#define BOARD_LED_RED_GPIO GPIO_NUM_18
-#define BOARD_LED_GREEN_GPIO GPIO_NUM_21
+#define BOARD_LED_RED_GPIO GPIO_NUM_39
+#define BOARD_LED_GREEN_GPIO GPIO_NUM_38
 
 /* Barramento I2C compartilhado entre ESP32 e TCA9548A. */
 #define BOARD_I2C_PORT I2C_NUM_0
