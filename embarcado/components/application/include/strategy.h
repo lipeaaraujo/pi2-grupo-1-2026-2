@@ -8,8 +8,8 @@
 /* FUGA — valores iniciais, calibrar na arena. Ficam aqui (e não em strategy.c) para os testes usarem os mesmos
  * valores. */
 #define FUGA_INIMIGO_PERTO_MM 150 /* algum sensor de distância abaixo disso = sendo empurrado */
-#define FUGA_GIRO_SPEED       40  /* % de potência nos giros da fuga leve */
-#define FUGA_AVANCO_SPEED     40  /* % de potência no avanço da fuga leve */
+#define FUGA_GIRO_SPEED       60  /* % de potência nos giros da fuga leve */
+#define FUGA_AVANCO_SPEED     60  /* % de potência no avanço da fuga leve */
 #define FUGA_GIRO_135_MS      300 /* tempo de giro ≈ 135° */
 #define FUGA_GIRO_90_MS       200 /* tempo de giro ≈ 90° */
 #define FUGA_AVANCO_MS        300 /* tempo de avanço da fuga leve */
