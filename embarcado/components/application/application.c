@@ -1,6 +1,7 @@
 #include "application.h"
 
 #include <stdarg.h>
+#include <stdatomic.h>
 #include <stdio.h>
 
 #include "acs712.h"
@@ -44,7 +45,7 @@ static const bts7960_config_t s_motor_cfg = {
         .l_en_gpio = BOARD_MOTOR_RIGHT_L_EN_GPIO,
         .rpwm_channel = BOARD_MOTOR_RIGHT_RPWM_CHANNEL,
         .lpwm_channel = BOARD_MOTOR_RIGHT_LPWM_CHANNEL,
-        .invert = false,
+        .invert = true,
     },
     .timer = BOARD_MOTOR_LEDC_TIMER,
 };
@@ -104,6 +105,21 @@ static const uint8_t s_temperatura_addr[EVENTS_TEMPERATURE_SENSOR_COUNT] = {
 #define INIT_FAILURE_LEN 96
 static char s_init_failures[INIT_FAILURES_MAX][INIT_FAILURE_LEN];
 static size_t s_init_failure_count;
+
+/* Escrito pelo servidor HTTP (core 0), lido pelo controle (core 1). */
+static atomic_bool s_motors_enabled = true;
+
+void app_set_motors_enabled(bool enable)
+{
+    if (atomic_exchange(&s_motors_enabled, enable) != enable) {
+        ESP_LOGW(TAG, "Motores %s pelo painel", enable ? "LIGADOS" : "DESLIGADOS");
+    }
+}
+
+bool app_motors_enabled(void)
+{
+    return atomic_load(&s_motors_enabled);
+}
 
 uint32_t app_now_ms(void)
 {
@@ -244,6 +260,7 @@ esp_err_t application_start(void)
         .password = CONFIG_BUMBLEBEE_TELEMETRY_PASSWORD,
         .channel = CONFIG_BUMBLEBEE_TELEMETRY_CHANNEL,
         .status_json = app_status_json,
+        .motors_enable = app_set_motors_enabled,
     };
     esp_err_t err = telemetry_start(&painel);
     if (err != ESP_OK) {

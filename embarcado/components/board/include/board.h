@@ -20,8 +20,8 @@
 #include "esp_err.h"
 
 /* LEDs de status. TODO: confirmar pinos na montagem. */
-#define BOARD_LED_RED_GPIO GPIO_NUM_18
-#define BOARD_LED_GREEN_GPIO GPIO_NUM_21
+#define BOARD_LED_RED_GPIO GPIO_NUM_39
+#define BOARD_LED_GREEN_GPIO GPIO_NUM_38
 
 /* Barramento I2C compartilhado entre ESP32 e TCA9548A. */
 #define BOARD_I2C_PORT I2C_NUM_0
@@ -47,10 +47,10 @@
  * Atenção: GPIO2 e GPIO15 são pinos de strapping. GPIO2 precisa estar em
  * nível baixo (ou flutuando) no reset para entrar em modo de gravação.
  */
-#define BOARD_BORDA_0_GPIO GPIO_NUM_4 /* posição: frente-direita */
-#define BOARD_BORDA_1_GPIO GPIO_NUM_6  /* posição: trás-direita */
+#define BOARD_BORDA_0_GPIO GPIO_NUM_5 /* posição: frente-direita */
+#define BOARD_BORDA_1_GPIO GPIO_NUM_4  /* posição: trás-direita */
 #define BOARD_BORDA_2_GPIO GPIO_NUM_7  /* posição: trás-esquerda */
-#define BOARD_BORDA_3_GPIO GPIO_NUM_5 /* posição: frente-esquerda */
+#define BOARD_BORDA_3_GPIO GPIO_NUM_6 /* posição: frente-esquerda */
 
 /* Nível (0 ou 1) que o DO dos módulos entrega sobre o branco (confirmado em bancada). */
 #define BOARD_BORDA_WHITE_LEVEL 0

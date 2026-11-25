@@ -145,16 +145,6 @@ static void atualiza_alvo(strategy_t *s, const strategy_input_t *in)
     }
 }
 
-/* BUSCA — valores iniciais, calibrar na arena */
-#define TRACK_SPEED       70   /* giro em direção ao alvo perto (< TRACK_NEAR_MM) */
-#define TRACK_FAR_SPEED   50   /* alvo longe: curva só com a roda de fora, aproximando enquanto gira; giro lento
-                                * para não passar pelo cone do sensor entre duas leituras */
-#define TRACK_NEAR_MM     500
-#define SEARCH_SPEED      40   /* giro no lugar sem alvo */
-#define SEARCH_TIMEOUT_MS 1000 /* ≈ 1 volta a SEARCH_SPEED */
-#define POLY_SPEED        60
-#define POLY_FORWARD_MS   600
-
 /* Busca (ticket 08): comportamento padrão da luta.
  * 0. Alvo num sensor lateral, ou perdido há pouco (ALVO_MEMORIA_MS): gira para o lado dele até o sensor da
  *    frente pegar (ATAQUE). Sem a memória o robô oscila: o alvo sai do cone lateral antes de entrar no da frente.

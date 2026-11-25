@@ -20,6 +20,16 @@
 #define REPOSICIONA_EMPURRADO_MM 50 /* sensor lateral até isto (inclusive) = sendo empurrado de lado */
 #define REPOSICIONA_GIRO_SPEED   100 /* % de potência do giro em direção ao inimigo */
 
+/* BUSCA — valores iniciais, calibrar na arena */
+#define TRACK_SPEED       70   /* giro em direção ao alvo perto (< TRACK_NEAR_MM) */
+#define TRACK_FAR_SPEED   50   /* alvo longe: curva só com a roda de fora, aproximando enquanto gira; giro lento
+                                * para não passar pelo cone do sensor entre duas leituras */
+#define TRACK_NEAR_MM     500
+#define SEARCH_SPEED      40   /* giro no lugar sem alvo */
+#define SEARCH_TIMEOUT_MS 1000 /* ≈ 1 volta a SEARCH_SPEED */
+#define POLY_SPEED        60
+#define POLY_FORWARD_MS   600
+
 /* ATAQUE e alcance dos sensores de distância — valores iniciais, calibrar na arena. */
 #define DISTANCE_DETECT_MM 1800 /* leitura abaixo disso = inimigo */
 #define PUSH_RANGE_MM      150  /* frontal abaixo disso: empurra com tudo */

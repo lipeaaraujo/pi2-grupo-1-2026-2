@@ -64,8 +64,10 @@ void control_task(void *arg)
     gpio_set_level(BOARD_LED_GREEN_GPIO, 1);
 
     // Descida da rampa (RF21): tranco de ré joga a rampa para frente. Bloqueante, mas é curto e o robô está longe da borda.
-    motor_set_speed(&deps->motor, -RAMPA_RE_SPEED, -RAMPA_RE_SPEED);
-    vTaskDelay(pdMS_TO_TICKS(RAMPA_RE_MS));
+    if (app_motors_enabled()) {
+        motor_set_speed(&deps->motor, -RAMPA_RE_SPEED, -RAMPA_RE_SPEED);
+        vTaskDelay(pdMS_TO_TICKS(RAMPA_RE_MS));
+    }
 
     // Teste de transição motor
 //     for (int i=0; i<10; i++) {
@@ -100,6 +102,14 @@ void control_task(void *arg)
             /* Parada imediata, sem rampa: é a falha segura. */
             motor_stop(&deps->motor);
             speed_ramp_reset(&ramp, 0, 0, app_now_ms());
+            continue;
+        }
+        if (!app_motors_enabled()) {
+            /* Desligado pelo painel: parada imediata; ao religar a estratégia recomeça do zero. */
+            motor_stop(&deps->motor);
+            speed_ramp_reset(&ramp, 0, 0, app_now_ms());
+            strategy_init(&strategy);
+            publish_status(EVENTS_PHASE_FIGHT, strategy.state, parado, parado, &boundary, motor_errors_total);
             continue;
         }
         bool has_distance = events_peek_distance(&distance) == ESP_OK;

@@ -261,7 +261,8 @@ size_t app_status_json(char *buf, size_t len)
     uint32_t now = app_now_ms();
     buf[0] = '\0';
 
-    jprintf(&j, "{\"uptime_ms\":%" PRIu32 ",\"heap_livre\":%" PRIu32 ",\"reset\":", now, esp_get_free_heap_size());
+    jprintf(&j, "{\"uptime_ms\":%" PRIu32 ",\"heap_livre\":%" PRIu32 ",\"motores_ligados\":%s,\"reset\":", now,
+            esp_get_free_heap_size(), app_motors_enabled() ? "true" : "false");
     jstr(&j, logging_reset_reason());
     jprintf(&j, ",\"erro_antes_reset\":");
     jstr(&j, logging_error_before_reset());
