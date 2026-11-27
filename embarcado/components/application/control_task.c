@@ -115,13 +115,13 @@ void control_task(void *arg)
         bool has_distance = events_peek_distance(&distance) == ESP_OK;
         strategy_input_t in = { &boundary, has_distance ? &distance : NULL, app_now_ms() };
         strategy_state_t before = strategy.state;
-        strategy_cmd_t cmd = strategy_step(&strategy, &in);
+        strategy_cmd_t out = strategy_step(&strategy, &in);
         if (strategy.state != before) {
             ESP_LOGD(TAG, "estado %d -> %d", before, strategy.state);
         }
-        strategy_cmd_t out = speed_ramp_step(&ramp, cmd, in.now_ms);
+        // strategy_cmd_t out = speed_ramp_step(&ramp, cmd, in.now_ms);
         if (in.now_ms - last_status_log_ms >= STATUS_LOG_PERIOD_MS) {
-            ESP_LOGD(TAG, "estado=%s cmd=(%d,%d) motor=(%d,%d)", strategy_state_name(strategy.state), cmd.left, cmd.right,
+            ESP_LOGD(TAG, "estado=%s cmd=(%d,%d) motor=(%d,%d)", strategy_state_name(strategy.state), out.left, out.right,
                      out.left, out.right);
             last_status_log_ms = in.now_ms;
         }
@@ -129,7 +129,7 @@ void control_task(void *arg)
             motor_errors++;
             motor_errors_total++;
         }
-        publish_status(EVENTS_PHASE_FIGHT, strategy.state, cmd, out, &boundary, motor_errors_total);
+        publish_status(EVENTS_PHASE_FIGHT, strategy.state, out, out, &boundary, motor_errors_total);
         /* Log no máximo 1x/s; não há recuperação definida para falha do motor. */
         if (motor_errors > 0 && in.now_ms - last_error_log_ms >= ERROR_LOG_PERIOD_MS) {
             ESP_LOGW(TAG, "%" PRIu32 " falhas em motor_set_speed desde o último aviso", motor_errors);

@@ -3,18 +3,10 @@
 #include "strategy.h"
 #include "unity.h"
 
-/* Parâmetros iniciais de strategy.c: atualizar ao recalibrar na arena. */
+/* Privado de strategy.c: atualizar ao recalibrar na arena. Os demais vêm de strategy.h. */
 #define ALVO_MEMORIA_MS    600
-#define TRACK_SPEED        70
-#define TRACK_FAR_SPEED    50
-#define TRACK_NEAR_MM      500
-#define SEARCH_SPEED       40
-#define SEARCH_TIMEOUT_MS  1000
-#define POLY_SPEED         60
-#define POLY_FORWARD_MS    600
 
-#define PERTO 300 /* lateral < TRACK_NEAR_MM */
-#define LONGE 800 /* lateral >= TRACK_NEAR_MM */
+#define PERTO (DISTANCE_DETECT_MM / 2) /* lateral dentro do alcance */
 
 static events_boundary_data_t boundary;
 static events_distance_data_t distance;
@@ -72,24 +64,15 @@ static void test_search_spins_toward_near_side_target(void)
     assert_side(&s, 1010, DIST_RIGHT, PERTO, TRACK_SPEED, -TRACK_SPEED);
 }
 
-/* Alvo longe: curva só com a roda de fora, aproximando enquanto gira. */
-static void test_search_arcs_toward_far_side_target(void)
-{
-    strategy_t s;
-    strategy_init(&s);
-    assert_side(&s, 1000, DIST_LEFT, LONGE, 0, TRACK_FAR_SPEED);
-    assert_side(&s, 1010, DIST_RIGHT, LONGE, TRACK_FAR_SPEED, 0);
-}
-
 static void test_search_chooses_nearest_side(void)
 {
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    distance.distance_mm[DIST_LEFT] = 200;
-    distance.distance_mm[DIST_RIGHT] = 400;
+    distance.distance_mm[DIST_LEFT] = PERTO - 50;
+    distance.distance_mm[DIST_RIGHT] = PERTO + 50;
     assert_command(&s, &in, -TRACK_SPEED, TRACK_SPEED);
-    distance.distance_mm[DIST_LEFT] = 450;
+    distance.distance_mm[DIST_LEFT] = PERTO + 100;
     assert_command(&s, &in, TRACK_SPEED, -TRACK_SPEED);
 }
 
@@ -148,15 +131,7 @@ static void test_search_lateral_range_boundary(void)
     strategy_t s;
     strategy_init(&s);
     assert_side(&s, 1000, DIST_LEFT, DISTANCE_DETECT_MM, SEARCH_SPEED, -SEARCH_SPEED);
-    assert_side(&s, 1010, DIST_LEFT, DISTANCE_DETECT_MM - 1, 0, TRACK_FAR_SPEED);
-}
-
-static void test_search_track_near_boundary(void)
-{
-    strategy_t s;
-    strategy_init(&s);
-    assert_side(&s, 1000, DIST_RIGHT, TRACK_NEAR_MM, TRACK_FAR_SPEED, 0);
-    assert_side(&s, 1010, DIST_RIGHT, TRACK_NEAR_MM - 1, TRACK_SPEED, -TRACK_SPEED);
+    assert_side(&s, 1010, DIST_LEFT, DISTANCE_DETECT_MM - 1, -TRACK_SPEED, TRACK_SPEED);
 }
 
 /* Perdeu o alvo: continua girando para o lado dele por ALVO_MEMORIA_MS, depois varre para esse lado. */
@@ -277,14 +252,12 @@ void run_search_tests(void)
 {
     RUN_TEST(test_search_scans_right_without_target);
     RUN_TEST(test_search_spins_toward_near_side_target);
-    RUN_TEST(test_search_arcs_toward_far_side_target);
     RUN_TEST(test_search_chooses_nearest_side);
     RUN_TEST(test_search_ties_turn_right);
     RUN_TEST(test_search_ignores_invalid_side);
     RUN_TEST(test_search_ignores_missing_distance);
     RUN_TEST(test_search_expires_readings_after_200_ms);
     RUN_TEST(test_search_lateral_range_boundary);
-    RUN_TEST(test_search_track_near_boundary);
     RUN_TEST(test_search_remembers_last_side);
     RUN_TEST(test_search_front_only_keeps_last_side);
     RUN_TEST(test_search_polygon_phase_boundaries);

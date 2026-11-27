@@ -65,14 +65,14 @@ static bool fuga(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
     int x = te + td - fe - fd; /* > 0 = fugir para frente */
     int y = fd + td - fe - te; /* > 0 = fugir para a esquerda */
     bool ativa = in->now_ms < s->fuga.until_ms;
-    const int max = MOTOR_SPEED_MAX, giro = FUGA_GIRO_SPEED, avanco = FUGA_AVANCO_SPEED;
+    const int max = FUGA_DESESPERADA_SPEED, giro = FUGA_GIRO_SPEED, avanco = FUGA_AVANCO_SPEED;
 
     if (frente && !tras && distance_mm(in, DIST_FRONT) < PUSH_RANGE_MM) {
         if (!s->fuga.empurrando) {
             s->fuga.empurrando = true;
             s->fuga.empurra_desde_ms = in->now_ms;
         }
-        if (in->now_ms - s->fuga.empurra_desde_ms < FUGA_EMPURRA_BORDA_MS) {
+        if ((int32_t)(in->now_ms - s->fuga.empurra_desde_ms) < FUGA_EMPURRA_BORDA_MS) { /* com sinal: aceita 0 */
             return false;
         }
     } else {
@@ -136,10 +136,7 @@ static void atualiza_alvo(strategy_t *s, const strategy_input_t *in)
     if (left < DISTANCE_DETECT_MM || right < DISTANCE_DETECT_MM) {
         s->alvo.lado = left < right ? -1 : +1;
     }
-    uint16_t mais_perto = front < left ? front : left;
-    mais_perto = right < mais_perto ? right : mais_perto;
-    if (mais_perto < DISTANCE_DETECT_MM) {
-        s->alvo.dist_mm = mais_perto;
+    if (front < DISTANCE_DETECT_MM || left < DISTANCE_DETECT_MM || right < DISTANCE_DETECT_MM) {
         s->alvo.visto = true;
         s->alvo.visto_ms = in->now_ms;
     }
@@ -160,11 +157,7 @@ static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out
         s->busca.phase_started_ms = in->now_ms;
     }
     if (lembra) {
-        if (s->alvo.dist_mm < TRACK_NEAR_MM) {
-            *out = (strategy_cmd_t){ lado * TRACK_SPEED, -lado * TRACK_SPEED };
-        } else {
-            *out = lado > 0 ? (strategy_cmd_t){ TRACK_FAR_SPEED, 0 } : (strategy_cmd_t){ 0, TRACK_FAR_SPEED };
-        }
+        *out = (strategy_cmd_t){ lado * TRACK_SPEED, -lado * TRACK_SPEED };
         return true;
     }
 
@@ -194,7 +187,7 @@ static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *ou
         return false;
     }
     if (front < PUSH_RANGE_MM) {
-        *out = (strategy_cmd_t){ MOTOR_SPEED_MAX, MOTOR_SPEED_MAX };
+        *out = (strategy_cmd_t){ ATTACK_PUSH_SPEED, ATTACK_PUSH_SPEED };
         return true;
     }
     uint16_t left = distance_mm(in, DIST_LEFT);
