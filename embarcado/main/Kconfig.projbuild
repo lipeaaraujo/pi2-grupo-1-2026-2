@@ -38,6 +38,19 @@ config BUMBLEBEE_BOUNDARY_REVERSE_MS
         range 0 2000
         default 300
 
+config BUMBLEBEE_FIGHT_TIME_LIMIT
+        bool "Desligar os motores após o tempo de luta"
+        default n
+        help
+            Após BUMBLEBEE_FIGHT_TIME_LIMIT_S do início da luta, desliga os motores
+            (como o botão do painel; dá para religar por lá).
+
+config BUMBLEBEE_FIGHT_TIME_LIMIT_S
+        int "Tempo de luta (s)"
+        depends on BUMBLEBEE_FIGHT_TIME_LIMIT
+        range 1 600
+        default 120
+
 menu "Painel de log (Wi-Fi)"
 
 config BUMBLEBEE_TELEMETRY_WIFI

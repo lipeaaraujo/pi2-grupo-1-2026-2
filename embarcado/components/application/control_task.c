@@ -10,6 +10,7 @@
 #include "strategy.h"
 #include "speed_ramp.h"
 #include "board.h"
+#include "sdkconfig.h"
 
 #define START_DELAY_MS 5000
 #define CONTROL_WATCHDOG_MS 50
@@ -96,8 +97,20 @@ void control_task(void *arg)
     /* Parte do tranco de ré. */
     speed_ramp_t ramp;
     speed_ramp_reset(&ramp, -RAMPA_RE_SPEED, -RAMPA_RE_SPEED, app_now_ms());
+#if CONFIG_BUMBLEBEE_FIGHT_TIME_LIMIT
+    const uint32_t fight_start_ms = app_now_ms();
+    bool fight_time_over = false;
+#endif
 
     for (;;) {
+#if CONFIG_BUMBLEBEE_FIGHT_TIME_LIMIT
+        /* Uma vez só: depois o painel ainda pode religar. */
+        if (!fight_time_over && app_now_ms() - fight_start_ms >= CONFIG_BUMBLEBEE_FIGHT_TIME_LIMIT_S * 1000u) {
+            fight_time_over = true;
+            ESP_LOGW(TAG, "Tempo de luta esgotado (%ds)", CONFIG_BUMBLEBEE_FIGHT_TIME_LIMIT_S);
+            app_set_motors_enabled(false);
+        }
+#endif
         if (events_wait_boundary(&boundary, CONTROL_WATCHDOG_MS) != ESP_OK) {
             /* Parada imediata, sem rampa: é a falha segura. */
             motor_stop(&deps->motor);
