@@ -7,6 +7,7 @@
  *   GET /api/status   JSON gerado pela aplicação (callback status_json)
  *   GET /api/log      últimas linhas do ESP_LOGx (?desde=<seq>)
  *   POST /api/motores liga/desliga os motores (?ligar=0|1, callback motors_enable)
+ *   POST /api/ota     grava o firmware enviado no corpo e reinicia (desliga os motores antes; ver ota.sh)
  *
  * Não colocar aqui lógica do robô: o conteúdo do status vem da aplicação.
  *

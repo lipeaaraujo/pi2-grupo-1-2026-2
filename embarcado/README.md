@@ -38,6 +38,16 @@ idf.py qemu           # roda o firmware no emulador, sem placa (sair: Ctrl+A e d
 
 Configurações padrão ficam em `sdkconfig.defaults` (versionado). O `sdkconfig` gerado e a pasta `build/` não são versionados.
 
+### Gravar por Wi-Fi (OTA)
+
+Com o PC conectado na rede do robô (a mesma do painel, `http://192.168.4.1`):
+
+```bash
+./ota.sh   # compila e envia; a ESP desliga os motores, grava e reinicia no firmware novo
+```
+
+A flash (16 MB) tem dois apps (`partitions.csv`): a OTA grava no que não está rodando. Se o firmware novo travar antes de subir o Wi-Fi, a ESP volta sozinha para o anterior. A primeira gravação com OTA, ou depois de mudar `partitions.csv`, precisa ser por USB (`idf.py flash`).
+
 ## Testes
 
 A estratégia (`components/application/strategy.c`) e o contrato `motor_t` (fake do motor e validações do driver BTS7960) são testados com Unity no projeto separado `test_app/`, que roda no emulador, sem placa:

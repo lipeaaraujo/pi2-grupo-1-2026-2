@@ -11,3 +11,10 @@ CONFIG_LOG_MAXIMUM_LEVEL_DEBUG=y
 # Painel de log via Wi-Fi: a pilha TCP/IP (prioridade alta) fica no core 0,
 # junto com o Wi-Fi, para não preemptar as tasks de controle no core 1.
 CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU0=y
+
+# ESP32-S3 N16R8: 16 MB de flash. Partições com dois apps para gravar por Wi-Fi (OTA, ver ota.sh).
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+# Firmware novo que trava antes de subir o Wi-Fi volta sozinho para o anterior.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
