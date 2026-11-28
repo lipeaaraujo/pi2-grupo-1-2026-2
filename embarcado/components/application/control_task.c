@@ -50,9 +50,17 @@ void control_task(void *arg)
 
     // acende o LED vermelho
     gpio_set_level(BOARD_LED_RED_GPIO, 1);
-    ESP_LOGI(TAG, "ESPERA: 5s");
     const strategy_cmd_t parado = {0, 0};
     publish_status(EVENTS_PHASE_WAIT, ST_PARADO, parado, parado, NULL, 0);
+
+    /* Com o painel, os motores começam desligados (ver application.c): espera ligar antes de contar os 5 s. */
+    if (!app_motors_enabled()) {
+        ESP_LOGW(TAG, "Motores desligados: ligue pelo painel para começar");
+        while (!app_motors_enabled()) {
+            vTaskDelay(pdMS_TO_TICKS(100));
+        }
+    }
+    ESP_LOGI(TAG, "ESPERA: 5s");
 
     vTaskDelay(pdMS_TO_TICKS(START_DELAY_MS));
     // TODO(DD3): checar saúde dos sensores

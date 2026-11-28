@@ -130,7 +130,7 @@ function mostra(s){
   if(!s.motores_ligados)tags.unshift(tag('motores desligados','err'));
   $('tags').innerHTML=tags.join('');
   ligados=s.motores_ligados;
-  $('motores').textContent=ligados?'Desligar motores':'Religar motores';
+  $('motores').textContent=ligados?'Desligar motores':'Ligar motores';
   $('motores').className=ligados?'err':'ok';
 
   const k=s.corrente;

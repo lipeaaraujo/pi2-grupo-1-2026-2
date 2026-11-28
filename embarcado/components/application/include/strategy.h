@@ -27,7 +27,7 @@
 /* BUSCA — valores iniciais, calibrar na arena */
 #define TRACK_SPEED       30   /* giro no lugar em direção ao alvo visto num lateral */
 #define SEARCH_SPEED      20   /* giro no lugar sem alvo */
-#define SEARCH_TIMEOUT_MS 2000 /* ≈ 1 volta a SEARCH_SPEED */
+#define SEARCH_TIMEOUT_MS 3000 /* ≈ 1 volta a SEARCH_SPEED */
 #define POLY_SPEED        30
 #define POLY_FORWARD_MS   1500
 
