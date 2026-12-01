@@ -58,7 +58,7 @@ config BUMBLEBEE_TELEMETRY_WIFI
         default y
         help
             Cria a rede Wi-Fi do robô e serve o painel em http://192.168.4.1
-            (corrente dos motores, temperatura, status e log ao vivo).
+            (corrente dos motores, status e log ao vivo).
 
 config BUMBLEBEE_TELEMETRY_SSID
         string "Nome da rede Wi-Fi"

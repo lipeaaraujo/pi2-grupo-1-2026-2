@@ -137,7 +137,7 @@ main ──► application ──► board
 | `main` | Composition root: só chama `application_init()` e `application_start()`. | Lógica do robô, acesso a hardware. |
 | `application` | Inicialização, lógica de alto nível, criação das tasks, coordenação de sensores e atuadores. | Acesso direto a GPIO/I2C/SPI/PWM. |
 | `board` | Pinagem, barramentos e hardware compartilhado da placa. | Lógica de controle ou estratégia. |
-| `interfaces` | Contratos (`motor_t`, `distance_sensor_t`, `boundary_sensor_t`, `current_sensor_t`, `temperature_sensor_t`) independentes do hardware. | Implementações concretas. |
+| `interfaces` | Contratos (`motor_t`, `distance_sensor_t`, `boundary_sensor_t`, `current_sensor_t`) independentes do hardware. | Implementações concretas. |
 | `mocks` | Motor e sensores falsos que implementam `interfaces`, para simular o robô sem hardware. | Lógica de controle, acesso a hardware. |
 | `drivers/*` | Um componente por driver de hardware (ex.: `drivers/vl53l1x`). | Lógica de controle ou estratégia. |
 | `infrastructure/logging` | Convenção de logging sobre `ESP_LOGx` e histórico das últimas linhas para o painel. | Framework de logging próprio. |
@@ -212,7 +212,7 @@ Ação segura quando cada peça falha (combinado com o time, atualizar aqui quan
 | Motor | `stop()` |
 | Sensor de distância | Ignorar a leitura (tratar como "nada detectado") |
 | Sensor de borda | A decidir com o time (ex.: assumir borda e recuar, por segurança) |
-| Sensores de corrente e temperatura | Nada: só monitoram. Falha no init também não reinicia o chip (aparece no painel). |
+| Sensores de corrente | Nada: só monitoram. Falha no init também não reinicia o chip (aparece no painel). |
 
 ## Painel de log (Wi-Fi)
 
@@ -225,13 +225,12 @@ Bumblebee → Painel de log). Conectar o celular/notebook nela e abrir
 | --- | --- | --- |
 | Status | Estado da estratégia (BUSCA, ATAQUE...), fase (ESPERA/LUTA), movendo/parado, linha detectada, oponente à vista | `control_task` (`events_publish_control_status`) |
 | Motores | Comando enviado, corrente de cada motor, pico no último 1 s, falhas da ponte H | ACS712 (`drivers/acs712`) |
-| Temperatura | Seção inferior (motores e bateria) | AHT10 (`drivers/aht10`) |
 | Sensores | 4 bordas e 3 distâncias | tasks de borda e distância |
 | Inicialização | Motivo do último reset, erros desde o boot, sensores que falharam no init, último erro antes do reset | `logging` e `app_init_failure()` |
 | Log | Últimas linhas do `ESP_LOGx` (as mesmas do monitor serial), com filtro e download | `logging` |
 
 Para desligar o painel, desmarcar `CONFIG_BUMBLEBEE_TELEMETRY_WIFI`. Com a
-opção desligada, os sensores de corrente e temperatura continuam sendo lidos e
+opção desligada, os sensores de corrente continuam sendo lidos e
 os avisos vão para o serial.
 
 Detalhes:
@@ -243,8 +242,6 @@ Detalhes:
 - A saída do ACS712 (5 V) precisa de divisor antes do pino; a razão fica em
   `BOARD_ACS712_DIVIDER_*`. O offset (corrente zero) é medido no boot, com os
   motores parados.
-- O AHT10 fica direto no barramento I2C, fora do TCA9548A. Um segundo sensor
-  precisa do pino ADDR em nível alto (0x39) e de `EVENTS_TEMPERATURE_SENSOR_COUNT = 2`.
-- Os limites de aviso (`CURRENT_ALERT_MA`, `TEMPERATURE_ALERT_C` em
+- Os limites de aviso (`CURRENT_ALERT_MA` em
   `telemetry_task.c`) são valores iniciais e só geram log: nenhuma proteção
   atua nos motores.

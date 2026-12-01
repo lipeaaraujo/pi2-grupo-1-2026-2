@@ -6,6 +6,7 @@
  *   GET /             página do painel
  *   GET /api/status   JSON gerado pela aplicação (callback status_json)
  *   GET /api/log      últimas linhas do ESP_LOGx (?desde=<seq>)
+ *   GET /api/matriz   o que cada zona do cone dos sensores de distância vê (callback matriz_json; lento, ~3 s)
  *   POST /api/motores liga/desliga os motores (?ligar=0|1, callback motors_enable)
  *   POST /api/ota     grava o firmware enviado no corpo e reinicia (desliga os motores antes; ver ota.sh)
  *
@@ -39,6 +40,7 @@ typedef struct {
     uint8_t channel;
     telemetry_status_fn status_json;
     telemetry_motors_fn motors_enable;
+    telemetry_status_fn matriz_json; /* mesmo formato de status_json */
 } telemetry_config_t;
 
 /* Liga o Wi-Fi em modo AP e o servidor HTTP. O painel fica em http://192.168.4.1 */

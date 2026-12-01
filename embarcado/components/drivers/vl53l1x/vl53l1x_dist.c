@@ -21,6 +21,9 @@
 #define MACRO_TIMING 16
 #define INTERMEASUREMENT_MS 20
 #define READ_TIMEOUT_MS 50
+#define MATRIZ_TIMEOUT_MS 100 /* medição avulsa (single shot) */
+#define MATRIZ_ZONA 4         /* lado da zona da varredura, em SPADs (ROI mínima) */
+_Static_assert(VL53L1X_MATRIZ_N * MATRIZ_ZONA == 16, "zonas cobrem a matriz");
 
 /* ROI: região da matriz 16x16 de SPADs que o sensor usa (cone total ~27°, ~1,7° por linha/coluna). Faixa baixa
  * e deslocada para cima: o cone não pega o chão nem a borda branca. Calibrar com a mão no chão, na frente do
@@ -43,6 +46,11 @@ _Static_assert(ROI_CENTRO_Y - ROI_ALTURA / 2 >= 0 && ROI_CENTRO_Y + (ROI_ALTURA 
 
 static const char *TAG = "vl53l1x_dist";
 
+static uint16_t mm_valido(const vl53l1x_result_t *r)
+{
+    return r->status == STATUS_OK || r->status == STATUS_OUT_OF_BOUNDS ? r->distance_mm : DISTANCE_SENSOR_NO_TARGET;
+}
+
 static esp_err_t vl53l1x_dist_read_mm(void *ctx, uint16_t *distance_mm)
 {
     vl53l1x_dist_t *s = ctx;
@@ -60,8 +68,7 @@ static esp_err_t vl53l1x_dist_read_mm(void *ctx, uint16_t *distance_mm)
 
     ESP_LOGD(TAG, "canal=%u status=%u dist=%u mm sigma=%u mm signal=%u kcps ambient=%u kcps", s->canal_mux,
              r.status, r.distance_mm, r.sigma_mm, r.signal_kcps, r.ambient_kcps);
-    *distance_mm = r.status == STATUS_OK || r.status == STATUS_OUT_OF_BOUNDS ? r.distance_mm
-                                                                              : DISTANCE_SENSOR_NO_TARGET;
+    *distance_mm = mm_valido(&r);
     return ESP_OK;
 }
 
@@ -71,12 +78,54 @@ static uint8_t spad(int x, int y)
     return y > 7 ? 128 + (x << 3) + (15 - y) : ((15 - x) << 3) + y;
 }
 
-static esp_err_t roi_config(void)
+#define ADDR8 (BOARD_VL53L1X_ADDR << 1) /* a API da ST usa o endereço de 8 bits */
+
+static esp_err_t roi_config(int largura, int altura, int centro_x, int centro_y)
 {
-    uint16_t addr8 = BOARD_VL53L1X_ADDR << 1; /* a API da ST usa o endereço de 8 bits */
-    uint8_t st = VL53L1X_ULP_WrByte(addr8, REG_ROI_TAMANHO, ((ROI_ALTURA - 1) << 4) | (ROI_LARGURA - 1));
-    st |= VL53L1X_ULP_WrByte(addr8, REG_ROI_CENTRO, spad(8, ROI_CENTRO_Y));
+    uint8_t st = VL53L1X_ULP_WrByte(ADDR8, REG_ROI_TAMANHO, ((altura - 1) << 4) | (largura - 1));
+    st |= VL53L1X_ULP_WrByte(ADDR8, REG_ROI_CENTRO, spad(centro_x, centro_y));
     return st == 0 ? ESP_OK : ESP_FAIL;
+}
+
+static esp_err_t roi_luta(void)
+{
+    return roi_config(ROI_LARGURA, ROI_ALTURA, 8, ROI_CENTRO_Y);
+}
+
+esp_err_t vl53l1x_dist_matriz(vl53l1x_dist_t *s, uint16_t mm[VL53L1X_MATRIZ_N][VL53L1X_MATRIZ_N])
+{
+    ESP_RETURN_ON_ERROR(board_mux_selecionar_canal(s->canal_mux), TAG, "Falha ao selecionar o canal %u",
+                        s->canal_mux);
+    esp_err_t err = vl53l1x_stop(&s->dev);
+    if (err == ESP_OK && VL53L1X_ULP_ClearInterrupt(ADDR8) != 0) { /* descarta medição contínua pendente */
+        err = ESP_FAIL;
+    }
+    for (int l = 0; l < VL53L1X_MATRIZ_N && err == ESP_OK; l++) {
+        for (int c = 0; c < VL53L1X_MATRIZ_N && err == ESP_OK; c++) {
+            vl53l1x_result_t r;
+            /* Linha 0 = y alto da matriz (o lado para onde ROI_SOBE > 0 desloca a ROI). */
+            err = roi_config(MATRIZ_ZONA, MATRIZ_ZONA, MATRIZ_ZONA / 2 + MATRIZ_ZONA * c,
+                             MATRIZ_ZONA / 2 + MATRIZ_ZONA * (VL53L1X_MATRIZ_N - 1 - l));
+            if (err == ESP_OK) {
+                err = vl53l1x_start_single_shot(&s->dev);
+            }
+            if (err == ESP_OK) {
+                err = vl53l1x_read(&s->dev, &r, MATRIZ_TIMEOUT_MS);
+            }
+            if (err == ESP_OK) {
+                mm[l][c] = mm_valido(&r);
+            }
+        }
+    }
+    /* Volta à ROI de luta e à medição contínua mesmo se a varredura falhou. */
+    esp_err_t err_volta = roi_luta();
+    if (err_volta == ESP_OK) {
+        err_volta = vl53l1x_start(&s->dev);
+    }
+    if (err != ESP_OK || err_volta != ESP_OK) {
+        ESP_LOGE(TAG, "Falha na varredura da matriz do canal %u", s->canal_mux);
+    }
+    return err != ESP_OK ? err : err_volta;
 }
 
 esp_err_t vl53l1x_dist_init(vl53l1x_dist_t *s, i2c_master_bus_handle_t bus, uint8_t canal_mux)
@@ -94,7 +143,7 @@ esp_err_t vl53l1x_dist_init(vl53l1x_dist_t *s, i2c_master_bus_handle_t bus, uint
     ESP_RETURN_ON_ERROR(vl53l1x_set_macro_timing(&s->dev, MACRO_TIMING), TAG, "Falha no macro timing");
     ESP_RETURN_ON_ERROR(vl53l1x_set_intermeasurement_ms(&s->dev, INTERMEASUREMENT_MS), TAG,
                         "Falha no intermeasurement");
-    ESP_RETURN_ON_ERROR(roi_config(), TAG, "Falha ao configurar a ROI do canal %u", canal_mux);
+    ESP_RETURN_ON_ERROR(roi_luta(), TAG, "Falha ao configurar a ROI do canal %u", canal_mux);
     ESP_RETURN_ON_ERROR(vl53l1x_start(&s->dev), TAG, "Falha ao iniciar a medição do canal %u", canal_mux);
 
     ESP_LOGI(TAG, "Sensor do canal %u com ID 0x%04X inicializado", canal_mux, id);

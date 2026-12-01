@@ -6,7 +6,7 @@
  * mailboxes (filas de tamanho 1, sobrescritas a cada publicação) com a última
  * leitura de borda e a última leitura de distância, consumidas pela task de controle;
  * e, para o painel de log, o último status do controle e a última leitura de
- * corrente/temperatura (só copiadas, nunca consumidas).
+ * corrente (só copiadas, nunca consumidas).
  *
  */
 #pragma once
@@ -80,16 +80,11 @@ typedef enum {
     EVENTS_CURRENT_SENSOR_COUNT
 } events_current_idx_t;
 
-/* Quantidade de sensores de temperatura. Endereços: ver BOARD_AHT10_*_ADDR em board.h. */
-#define EVENTS_TEMPERATURE_SENSOR_COUNT 1
-
-/* Leitura de corrente e temperatura, publicada pela task de telemetria. */
+/* Leitura de corrente, publicada pela task de telemetria. */
 typedef struct {
     int32_t current_ma[EVENTS_CURRENT_SENSOR_COUNT];      /* última leitura (negativo = ré) */
     int32_t current_peak_ma[EVENTS_CURRENT_SENSOR_COUNT]; /* maior |corrente| na última janela */
     bool current_valid[EVENTS_CURRENT_SENSOR_COUNT];
-    float temperature_c[EVENTS_TEMPERATURE_SENSOR_COUNT];
-    bool temperature_valid[EVENTS_TEMPERATURE_SENSOR_COUNT];
     uint32_t timestamp_ms;
 } events_health_data_t;
 
@@ -100,9 +95,9 @@ esp_err_t events_publish_control_status(const events_control_status_t *data);
  * ESP_ERR_NOT_FOUND se nada foi publicado ainda. */
 esp_err_t events_peek_control_status(events_control_status_t *data);
 
-/* Publica a leitura de corrente/temperatura. Sobrescreve a anterior e nunca bloqueia. */
+/* Publica a leitura de corrente. Sobrescreve a anterior e nunca bloqueia. */
 esp_err_t events_publish_health(const events_health_data_t *data);
 
-/* Copia a última leitura de corrente/temperatura SEM consumir e SEM esperar.
+/* Copia a última leitura de corrente SEM consumir e SEM esperar.
  * ESP_ERR_NOT_FOUND se nada foi publicado ainda. */
 esp_err_t events_peek_health(events_health_data_t *data);

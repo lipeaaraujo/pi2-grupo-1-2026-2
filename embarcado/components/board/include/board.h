@@ -111,15 +111,6 @@
 #define BOARD_ACS712_DIVIDER_NUM 2
 #define BOARD_ACS712_DIVIDER_DEN 3
 
-/*
- * Sensores de temperatura AHT10 da seção inferior (motores e bateria), direto
- * no barramento I2C (fora do TCA9548A). A ordem e a quantidade seguem
- * EVENTS_TEMPERATURE_SENSOR_COUNT (events.h). Um segundo sensor precisa do
- * pino ADDR em nível alto (0x39).
- * TODO: confirmar quantidade e posição com eletroenergia.
- */
-#define BOARD_AHT10_0_ADDR 0x38 /* seção inferior */
-
 /* Inicializa o hardware compartilhado da placa (I2C + TCA9548A + ADC1 + LEDs apagados). */
 esp_err_t board_init(void);
 

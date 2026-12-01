@@ -30,6 +30,7 @@ extern const char painel_html_end[] asm("_binary_painel_html_end");
 
 static telemetry_status_fn s_status_json;
 static telemetry_motors_fn s_motors_enable;
+static telemetry_status_fn s_matriz_json;
 static httpd_handle_t s_server;
 
 /* O servidor atende uma requisição por vez, então um buffer estático basta. */
@@ -42,12 +43,22 @@ static esp_err_t painel_get(httpd_req_t *req)
     return httpd_resp_send(req, painel_html_start, painel_html_end - painel_html_start - 1);
 }
 
-static esp_err_t status_get(httpd_req_t *req)
+static esp_err_t json_get(httpd_req_t *req, telemetry_status_fn fn)
 {
-    size_t n = s_status_json(s_status_buf, sizeof(s_status_buf));
+    size_t n = fn(s_status_buf, sizeof(s_status_buf));
     httpd_resp_set_type(req, "application/json");
     httpd_resp_set_hdr(req, "Cache-Control", "no-store");
     return httpd_resp_send(req, s_status_buf, n);
+}
+
+static esp_err_t status_get(httpd_req_t *req)
+{
+    return json_get(req, s_status_json);
+}
+
+static esp_err_t matriz_get(httpd_req_t *req)
+{
+    return json_get(req, s_matriz_json);
 }
 
 /* Escreve text em out como string JSON (com aspas). Retorna o tamanho escrito. */
@@ -205,6 +216,7 @@ static esp_err_t http_start(void)
         {.uri = "/", .method = HTTP_GET, .handler = painel_get},
         {.uri = "/api/status", .method = HTTP_GET, .handler = status_get},
         {.uri = "/api/log", .method = HTTP_GET, .handler = log_get},
+        {.uri = "/api/matriz", .method = HTTP_GET, .handler = matriz_get},
         {.uri = "/api/motores", .method = HTTP_POST, .handler = motores_post},
         {.uri = "/api/ota", .method = HTTP_POST, .handler = ota_post},
     };
@@ -218,10 +230,11 @@ static esp_err_t http_start(void)
 esp_err_t telemetry_start(const telemetry_config_t *cfg)
 {
     ESP_RETURN_ON_FALSE(cfg != NULL && cfg->ssid != NULL && cfg->password != NULL && cfg->status_json != NULL &&
-                            cfg->motors_enable != NULL,
+                            cfg->motors_enable != NULL && cfg->matriz_json != NULL,
                         ESP_ERR_INVALID_ARG, TAG, "Configuração do painel incompleta");
     s_status_json = cfg->status_json;
     s_motors_enable = cfg->motors_enable;
+    s_matriz_json = cfg->matriz_json;
 
     ESP_RETURN_ON_ERROR(wifi_ap_start(cfg), TAG, "Falha ao criar a rede do painel");
     ESP_RETURN_ON_ERROR(http_start(), TAG, "Falha ao iniciar o painel");

@@ -5,7 +5,6 @@
 #include <stdio.h>
 
 #include "acs712.h"
-#include "aht10.h"
 #include "board.h"
 #include "bts7960.h"
 #include "sdkconfig.h"
@@ -95,12 +94,6 @@ static const gpio_num_t s_corrente_gpio[EVENTS_CURRENT_SENSOR_COUNT] = {
     BOARD_ACS712_RIGHT_GPIO,
 };
 
-/* Quantidade: EVENTS_TEMPERATURE_SENSOR_COUNT em events.h. */
-static aht10_t s_temperatura[EVENTS_TEMPERATURE_SENSOR_COUNT];
-static const uint8_t s_temperatura_addr[EVENTS_TEMPERATURE_SENSOR_COUNT] = {
-    BOARD_AHT10_0_ADDR,
-};
-
 #define INIT_FAILURES_MAX 8
 #define INIT_FAILURE_LEN 96
 static char s_init_failures[INIT_FAILURES_MAX][INIT_FAILURE_LEN];
@@ -122,6 +115,42 @@ void app_set_motors_enabled(bool enable)
     if (atomic_exchange(&s_motors_enabled, enable) != enable) {
         ESP_LOGW(TAG, "Motores %s pelo painel", enable ? "LIGADOS" : "DESLIGADOS");
     }
+}
+
+static uint16_t s_matriz[EVENTS_DISTANCE_SENSOR_COUNT][VL53L1X_MATRIZ_N][VL53L1X_MATRIZ_N];
+static bool s_matriz_ok[EVENTS_DISTANCE_SENSOR_COUNT];
+
+static void le_matrizes(void *arg)
+{
+    for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
+        s_matriz_ok[i] = vl53l1x_dist_matriz(&s_dist[i], s_matriz[i]) == ESP_OK;
+    }
+}
+
+size_t app_matriz_json(char *buf, size_t len)
+{
+    if (app_motors_enabled()) {
+        return snprintf(buf, len, "{\"erro\":\"desligue os motores para ler a matriz\"}");
+    }
+    distance_task_run(le_matrizes, NULL);
+
+    /* {"n":4,"mm":[[linha 0 ... linha n-1, null = nada] ou null se o sensor falhou, ...]}, na ordem de DIST_*. */
+    size_t n = snprintf(buf, len, "{\"n\":%d,\"mm\":[", VL53L1X_MATRIZ_N);
+    for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT && n < len; i++) {
+        n += snprintf(buf + n, len - n, "%s%s", i ? "," : "", s_matriz_ok[i] ? "[" : "null");
+        for (int z = 0; s_matriz_ok[i] && z < VL53L1X_MATRIZ_N * VL53L1X_MATRIZ_N && n < len; z++) {
+            uint16_t v = s_matriz[i][z / VL53L1X_MATRIZ_N][z % VL53L1X_MATRIZ_N];
+            n += v == DISTANCE_SENSOR_NO_TARGET ? snprintf(buf + n, len - n, "%snull", z ? "," : "")
+                                                : snprintf(buf + n, len - n, "%s%u", z ? "," : "", v);
+        }
+        if (s_matriz_ok[i] && n < len) {
+            n += snprintf(buf + n, len - n, "]");
+        }
+    }
+    if (n < len) {
+        n += snprintf(buf + n, len - n, "]}");
+    }
+    return n < len ? n : len - 1;
 }
 
 bool app_motors_enabled(void)
@@ -179,16 +208,6 @@ static void health_init(void)
         }
         s_deps.health.current[i] = acs712_create(&s_corrente[i]);
     }
-
-    for (int i = 0; i < EVENTS_TEMPERATURE_SENSOR_COUNT; i++) {
-        esp_err_t err = aht10_init(&s_temperatura[i], board_i2c_bus(), s_temperatura_addr[i]);
-        s_deps.health.temperature_ok[i] = err == ESP_OK;
-        if (err != ESP_OK) {
-            app_init_failure("Sensor de temperatura %d (0x%02X): %s", i, s_temperatura_addr[i], esp_err_to_name(err));
-            continue;
-        }
-        s_deps.health.temperature[i] = aht10_create(&s_temperatura[i]);
-    }
 }
 
 esp_err_t application_init(void)
@@ -229,7 +248,6 @@ esp_err_t application_init(void)
     // esp_log_level_set("tcrt5000", ESP_LOG_DEBUG);
     // esp_log_level_set("vl53l1x_dist", ESP_LOG_DEBUG);
     // esp_log_level_set("acs712", ESP_LOG_DEBUG);
-    // esp_log_level_set("aht10", ESP_LOG_DEBUG);
     // esp_log_level_set("telemetry", ESP_LOG_DEBUG);
     // esp_log_level_set("telemetry_task", ESP_LOG_DEBUG);
 
@@ -323,6 +341,7 @@ esp_err_t application_start(void)
         .channel = CONFIG_BUMBLEBEE_TELEMETRY_CHANNEL,
         .status_json = app_status_json,
         .motors_enable = app_set_motors_enabled,
+        .matriz_json = app_matriz_json,
     };
     esp_err_t err = telemetry_start(&painel);
     if (err != ESP_OK) {
