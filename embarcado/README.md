@@ -2,13 +2,11 @@
 
 Firmware em ESP-IDF (v6.0.3) para o robô de sumô do grupo 01 — PI2 / FGA-UnB.
 
-Drivers reais: ponte H BTS7960 (`drivers/bts7960`) e sensores de borda TCRT5000 (`drivers/tcrt5000`). Os sensores de distância ainda usam o fake. A pinagem fica em `components/board/include/board.h`; o que ainda não foi validado com o time de eletroenergia está marcado com `TODO`.
+Drivers reais: ponte H BTS7960 (`drivers/bts7960`), sensores de borda TCRT5000 (`drivers/tcrt5000`), sensores de distância VL53L1X (`drivers/vl53l1x`) e sensores de corrente ACS712 (`drivers/acs712`). A pinagem fica em `components/board/include/board.h`.
 
 ## Como compilar e executar
 
-O alvo usado pelos arquivos de dependências e pela pinagem atual é `esp32`
-(ESP32 clássico). As referências a ESP32-S3 no relatório precisam ser conciliadas
-com a placa física antes de mudar o alvo e a pinagem.
+O alvo é o `esp32s3` (ESP32-S3 N16R8, flash de 16 MB).
 
 No ambiente WSL desta máquina, o ESP-IDF 6.0.3 foi instalado em
 `~/esp/esp-idf-v6.0.3`, com compilador e QEMU em `~/.espressif`.
@@ -54,7 +52,7 @@ A estratégia (`components/application/strategy.c`) e o contrato `motor_t` (fake
 
 ```bash
 cd test_app
-idf.py set-target esp32   # só na primeira vez
+idf.py set-target esp32s3   # só na primeira vez
 idf.py build qemu         # compila e roda os testes (sair: Ctrl+A e depois X)
 ```
 
@@ -89,38 +87,17 @@ cabeçalhos dos contratos. Não compila nem simula os drivers, as tasks ou o mot
 O binário fica em `test_app/build/host/strategy_tests`; falhas retornam código
 diferente de zero. Não é necessário baixar o Unity novamente para repetir o teste.
 
-### Busca — ticket 08
+### Estratégia
 
-A busca combina orientação pelos sensores laterais com o deslocamento em
-polígono. A cada passo, fuga, ataque e reposicionamento têm a chance de assumir
-antes dela. Nesta branch, esses três comportamentos ainda são TODOs; sua integração
-precisa ser feita com as branches responsáveis antes do ensaio completo do robô.
+A cada ciclo, `strategy_step()` avalia os comportamentos por prioridade:
+fuga → ataque → reposicionamento → busca. O primeiro que assume define o comando
+dos motores. Os parâmetros ficam em `components/application/include/strategy.h`.
 
-Sem alvo lateral, gira sobre o eixo por 2.000 ms, depois alterna avanço de 400 ms
-e giro de 250 ms. Uma leitura lateral válida, com até 200 ms de idade e distância
-menor que 600 mm, interrompe qualquer fase e orienta o giro para esse lado.
-Se ambos detectam, escolhe o mais próximo; no empate, gira à direita.
-Após perder o alvo, espera uma nova varredura de 2.000 ms antes do polígono.
-Ao retomar o controle após outro comportamento, também começa uma nova varredura.
-Todos os tempos são verificados sem bloquear o loop de controle.
-
-Os valores iniciais estão nas constantes `SEARCH_*` e `POLY_*` de
-`components/application/strategy.c`: giro de busca a 40% e avanço/giro do polígono
-a 50%. Essa rotina usa as constantes diretamente; a opção de velocidade de busca
-existente no `menuconfig` ainda não está ligada a elas.
-Os tempos não garantem um ângulo ou distância físicos: precisam ser calibrados
-com os motores, rodas e piso reais.
-
-Os 18 testes locais cobrem inicialização, orientação lateral, escolha do alvo,
-leituras inválidas/ausentes/vencidas, limite de alcance, transições do polígono,
-ciclos atrasados, detecção durante o polígono, retomada de controle e a virada do
-contador `uint32_t`. A retomada é simulada alterando o estado anterior, pois os
-demais comportamentos ainda não foram implementados nesta branch.
-
-Validação restante na bancada/arena: confirmar o sentido real dos motores e a
-ordem dos sensores, integrar a prioridade de fuga ao detectar borda e calibrar
-velocidades/tempos. A compilação com ESP-IDF e os testes no emulador foram
-concluídos; eles não validam a resposta física do robô.
+A busca é o comportamento padrão: com o alvo visto há pouco num sensor lateral
+(`ALVO_MEMORIA_MS`), gira para esse lado até o sensor da frente pegar (ataque);
+sem alvo, alterna avanço (`POLY_FORWARD_MS`) e uma volta no lugar
+(`SEARCH_TIMEOUT_MS`). Os tempos não garantem um ângulo ou distância físicos:
+dependem dos motores, rodas e piso reais.
 
 ## Arquitetura
 
@@ -211,7 +188,7 @@ Ação segura quando cada peça falha (combinado com o time, atualizar aqui quan
 | --- | --- |
 | Motor | `stop()` |
 | Sensor de distância | Ignorar a leitura (tratar como "nada detectado") |
-| Sensor de borda | A decidir com o time (ex.: assumir borda e recuar, por segurança) |
+| Sensor de borda | Ignorar a leitura (falha não é tratada como "sem borda" nem como borda) |
 | Sensores de corrente | Nada: só monitoram. Falha no init também não reinicia o chip (aparece no painel). |
 
 ## Painel de log (Wi-Fi)

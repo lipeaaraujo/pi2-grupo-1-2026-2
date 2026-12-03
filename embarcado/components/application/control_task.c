@@ -64,7 +64,6 @@ void control_task(void *arg)
     ESP_LOGI(TAG, "ESPERA: 5s");
 
     vTaskDelay(pdMS_TO_TICKS(START_DELAY_MS));
-    // TODO(DD3): checar saúde dos sensores
 
     ESP_LOGI(TAG, "LUTA");
     // apagar o LED vermelho e acender o verde

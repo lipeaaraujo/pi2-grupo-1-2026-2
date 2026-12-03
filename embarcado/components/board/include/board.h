@@ -19,7 +19,7 @@
 #include "esp_adc/adc_oneshot.h"
 #include "esp_err.h"
 
-/* LEDs de status. TODO: confirmar pinos na montagem. */
+/* LEDs de status. */
 #define BOARD_LED_RED_GPIO GPIO_NUM_39
 #define BOARD_LED_GREEN_GPIO GPIO_NUM_38
 #define BOARD_LED_YELLOW_GPIO GPIO_NUM_40
@@ -64,7 +64,7 @@
 #define BOARD_MOTOR_LEFT_RPWM_CHANNEL LEDC_CHANNEL_0
 #define BOARD_MOTOR_LEFT_LPWM_CHANNEL LEDC_CHANNEL_1
 
-/* Ponte H do motor direito (BTS7960). TODO validar com eletroenergia. Valores provisórios. */
+/* Ponte H do motor direito (BTS7960). */
 #define BOARD_MOTOR_RIGHT_RPWM_GPIO GPIO_NUM_10
 #define BOARD_MOTOR_RIGHT_LPWM_GPIO GPIO_NUM_11
 #define BOARD_MOTOR_RIGHT_R_EN_GPIO GPIO_NUM_15
@@ -79,7 +79,6 @@
  * Sensores de corrente ACS712-30A, um em série com cada motor. A ordem segue
  * events_current_idx_t (events.h).
  * Precisam ser pinos do ADC1 (GPIO1..10): o ADC2 não funciona com o Wi-Fi.
- * TODO: pinos provisórios (únicos do ADC1 ainda livres); validar com eletroenergia.
  */
 #define BOARD_ACS712_LEFT_GPIO GPIO_NUM_1
 #define BOARD_ACS712_RIGHT_GPIO GPIO_NUM_2
@@ -87,7 +86,6 @@
 /*
  * Divisor entre a saída do ACS712 (5 V) e o pino (máx. ~3,1 V): tensão no
  * pino = saída * NUM / DEN. Ex.: 10 kΩ em série e 20 kΩ para o GND = 2/3.
- * TODO: confirmar os resistores usados pela eletroenergia.
  */
 #define BOARD_ACS712_DIVIDER_NUM 2
 #define BOARD_ACS712_DIVIDER_DEN 3
