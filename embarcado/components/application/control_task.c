@@ -87,13 +87,6 @@ void control_task(void *arg)
 //         vTaskDelay(pdMS_TO_TICKS(2000));
 //     }
 
-    // Trava a rampa embaixo para ela não subir durante a luta.
-    for (int i = 0; i < BOARD_RAMP_SERVO_COUNT; i++) {
-        if (servo_set_angle(&deps->ramp_servo[i], BOARD_RAMP_SERVO_LOCKED_DEG) != ESP_OK) {
-            ESP_LOGW(TAG, "Falha ao travar a rampa (servo %d)", i);
-        }
-    }
-
     strategy_t strategy;
     strategy_init(&strategy);
     events_boundary_data_t boundary;

@@ -20,7 +20,6 @@
 #include "esp_err.h"
 #include "events.h"
 #include "motor.h"
-#include "servo.h"
 #include "board.h"
 
 /* Sensores só de monitoramento (painel de log). Não são essenciais para lutar:
@@ -33,7 +32,6 @@ typedef struct {
 /* Tudo que as tasks precisam para funcionar. Preenchido em application_init(). */
 typedef struct {
     motor_t motor;
-    servo_t ramp_servo[BOARD_RAMP_SERVO_COUNT]; /* trava da rampa, um por haste */
     distance_sensor_t distance[EVENTS_DISTANCE_SENSOR_COUNT];
     boundary_sensor_t boundary[EVENTS_BOUNDARY_SENSOR_COUNT];
     app_health_deps_t health;

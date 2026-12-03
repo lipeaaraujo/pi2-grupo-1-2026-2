@@ -147,13 +147,16 @@ static void atualiza_alvo(strategy_t *s, const strategy_input_t *in)
  *    frente pegar (ATAQUE). Sem a memória o robô oscila: o alvo sai do cone lateral antes de entrar no da frente.
  * 1. Sem alvo, busca em polígono: alterna uma volta no lugar (varrendo a arena com os sensores de distância,
  *    para o último lado visto) e um avanço para outra posição. A FUGA desvia o avanço nas bordas.
+ *    Entra na busca sem alvo recente (largada, saída da FUGA): começa pelo avanço.
  * Sem delays: os comportamentos prioritários podem assumir a cada passo. */
 static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
     int lado = s->alvo.lado ? s->alvo.lado : +1; /* nunca viu: gira à direita */
     bool lembra = s->alvo.visto && in->now_ms - s->alvo.visto_ms < ALVO_MEMORIA_MS;
     if (s->state != ST_BUSCA || lembra) {
-        s->busca.phase = SEARCH_SCAN;
+        /* Sem alvo recente (início da luta, saída da FUGA): avança antes de girar, para se aproximar do inimigo
+         * que começa à frente e se afastar da borda. Alvo recente: gira, ele está perto. */
+        s->busca.phase = lembra ? SEARCH_SCAN : SEARCH_FORWARD;
         s->busca.phase_started_ms = in->now_ms;
     }
     if (lembra) {

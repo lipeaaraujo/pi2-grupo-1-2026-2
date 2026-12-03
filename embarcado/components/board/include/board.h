@@ -76,25 +76,6 @@
 #define BOARD_MOTOR_LEDC_TIMER LEDC_TIMER_0
 
 /*
- * Servos SG-90 da trava da rampa, um em cada haste. TODO: pinos provisórios
- * (livres e sem strapping); validar com eletroenergia. Alimentar com 5 V
- * separado, GND comum. Timer próprio (compartilhado pelos dois): 50 Hz não é
- * compatível com o timer das pontes H.
- */
-#define BOARD_RAMP_SERVO_COUNT 2
-#define BOARD_RAMP_SERVO_LEFT_GPIO GPIO_NUM_16
-#define BOARD_RAMP_SERVO_LEFT_CHANNEL LEDC_CHANNEL_4
-#define BOARD_RAMP_SERVO_RIGHT_GPIO GPIO_NUM_17
-#define BOARD_RAMP_SERVO_RIGHT_CHANNEL LEDC_CHANNEL_5
-#define BOARD_RAMP_SERVO_LEDC_TIMER LEDC_TIMER_1
-
-/* Calibração do servo e posições da trava. TODO: calibrar em bancada. */
-#define BOARD_RAMP_SERVO_MIN_US 500
-#define BOARD_RAMP_SERVO_MAX_US 2400
-#define BOARD_RAMP_SERVO_RELEASED_DEG 0 /* fora do caminho: rampa livre para descer */
-#define BOARD_RAMP_SERVO_LOCKED_DEG 90  /* segura a rampa embaixo */
-
-/*
  * Sensores de corrente ACS712-30A, um em série com cada motor. A ordem segue
  * events_current_idx_t (events.h).
  * Precisam ser pinos do ADC1 (GPIO1..10): o ADC2 não funciona com o Wi-Fi.

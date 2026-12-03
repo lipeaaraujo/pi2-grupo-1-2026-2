@@ -18,7 +18,6 @@
 #include "freertos/projdefs.h"
 #include "logging.h"
 #include "vl53l1x_dist.h"
-#include "sg90.h"
 #include "tcrt5000.h"
 
 static const char *TAG = "application";
@@ -47,27 +46,6 @@ static const bts7960_config_t s_motor_cfg = {
         .invert = true,
     },
     .timer = BOARD_MOTOR_LEDC_TIMER,
-};
-
-/* Começa liberado para não atrapalhar a descida da rampa. */
-static sg90_t s_ramp_servo[BOARD_RAMP_SERVO_COUNT];
-static const sg90_config_t s_ramp_servo_cfg[BOARD_RAMP_SERVO_COUNT] = {
-    {
-        .gpio = BOARD_RAMP_SERVO_LEFT_GPIO,
-        .channel = BOARD_RAMP_SERVO_LEFT_CHANNEL,
-        .timer = BOARD_RAMP_SERVO_LEDC_TIMER,
-        .min_us = BOARD_RAMP_SERVO_MIN_US,
-        .max_us = BOARD_RAMP_SERVO_MAX_US,
-        .initial_deg = BOARD_RAMP_SERVO_RELEASED_DEG,
-    },
-    {
-        .gpio = BOARD_RAMP_SERVO_RIGHT_GPIO,
-        .channel = BOARD_RAMP_SERVO_RIGHT_CHANNEL,
-        .timer = BOARD_RAMP_SERVO_LEDC_TIMER,
-        .min_us = BOARD_RAMP_SERVO_MIN_US,
-        .max_us = BOARD_RAMP_SERVO_MAX_US,
-        .initial_deg = BOARD_RAMP_SERVO_RELEASED_DEG,
-    },
 };
 
 /* Ordem dos índices: ver BOARD_BORDA_*_GPIO em board.h. */
@@ -244,7 +222,6 @@ esp_err_t application_init(void)
     // esp_log_level_set("boundary_task", ESP_LOG_DEBUG);
     // esp_log_level_set("distance_task", ESP_LOG_DEBUG);
     // esp_log_level_set("bts7960", ESP_LOG_DEBUG);
-    // esp_log_level_set("sg90", ESP_LOG_DEBUG);
     // esp_log_level_set("tcrt5000", ESP_LOG_DEBUG);
     // esp_log_level_set("vl53l1x_dist", ESP_LOG_DEBUG);
     // esp_log_level_set("acs712", ESP_LOG_DEBUG);
@@ -259,19 +236,6 @@ esp_err_t application_init(void)
     }
 
     s_deps.motor = bts7960_motor_create(&s_motor);
-
-    for (int i = 0; i < BOARD_RAMP_SERVO_COUNT; i++) {
-        err = sg90_init(&s_ramp_servo[i], &s_ramp_servo_cfg[i]);
-
-        if (err != ESP_OK) {
-            gpio_set_level(BOARD_LED_YELLOW_GPIO, 1);
-            ESP_LOGE(TAG,
-                     "Falha ao inicializar o servo da rampa %d", i);
-            return err;
-        }
-
-        s_deps.ramp_servo[i] = sg90_servo_create(&s_ramp_servo[i]);
-    }
 
     for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
         err = vl53l1x_dist_init(&s_dist[i],
