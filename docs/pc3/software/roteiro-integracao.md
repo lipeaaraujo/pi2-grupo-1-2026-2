@@ -196,7 +196,7 @@ Prioridade dos comportamentos: `FUGA` > `ATAQUE` > `REPOSICIONA` > `BUSCA`.
 - Em repouso: corrente próxima de 0 mA nos dois motores, `valido = true`.
 - Em movimento: corrente de cada motor correspondente ao motor acionado; o pico do último 1 s registra os trancos.
 - Acima de 20 A (`CURRENT_ALERT_MA`) é gerado um aviso `Corrente alta no motor ...` no log (apenas aviso; nenhuma proteção atua nos motores).
-- Sensor desconectado: `Sensor de corrente N` aparece nas falhas de inicialização do painel e o campo `valido` fica `false` para ele; o robô **não** reinicia e a luta segue normalmente.
+- Sensor desconectado: `acs712_init()` registra um aviso (`ESP_LOGW`: `GPIO<N>: offset de ... mV, esperado ~... mV. Conferir alimentação e divisor.`) e retorna `ESP_OK`; o robô **não** reinicia, a luta segue normalmente e o sensor continua com `valido = true` (uma entrada `Sensor de corrente N` em `init_falhas` com `valido = false` só ocorre se houver falha na inicialização/calibração do ADC).
 
 ---
 
@@ -585,14 +585,14 @@ Prioridade dos comportamentos: `FUGA` > `ATAQUE` > `REPOSICIONA` > `BUSCA`.
 1. Desconectar o cabo I2C de um sensor de distância (ou o canal correspondente do multiplexador) e ligar o robô.
 2. Observar os LEDs e o log.
 3. Reconectar o sensor e repetir a partida.
-4. Repetir desconectando um sensor de borda (alternativa: falha das pontes H ou do mux).
+4. Repetir desconectando o multiplexador I2C (TCA9548A). *(Nota: desconectar fisicamente sensores de borda TCRT5000 ou pontes H BTS7960 não falha a inicialização, pois `tcrt5000_init()` e `bts7960_init()` apenas configuram pinos GPIO/LEDC sem comunicação de retorno.)*
 5. Repetir desconectando um sensor de corrente (não essencial).
 
 **Resultado esperado**:
 
-- Sensor de distância/borda ausente: log de erro (`Falha ao inicializar o sensor de distância N (canal X)` ou `... de borda N (GPIO X)`), LED amarelo aceso e reinício do chip (`ESP_ERROR_CHECK` em `app_main`), repetindo a sequência a cada reinício (LED amarelo piscando por causa dos resets). O robô não chega à espera nem à luta.
+- Sensor de distância ou mux I2C ausente: log de erro (`Falha ao inicializar o sensor de distância N (canal X)`), LED amarelo aceso e reinício do chip (`ESP_ERROR_CHECK` em `app_main`), repetindo a sequência a cada reinício (LED amarelo piscando por causa dos resets). O robô não chega à espera nem à luta.
 - Com o sensor reconectado: partida normal, LED amarelo apagado, sem falhas de inicialização no painel.
-- Sensor de corrente ausente: sem LED amarelo, sem reinício; a falha aparece só na lista de falhas de inicialização do painel (`TS-04`).
+- Sensor de corrente ausente: sem LED amarelo e sem reinício; `acs712_init()` apenas emite aviso (`ESP_LOGW`) de offset fora da faixa esperada no log e segue com `valido = true` (a falha só entra em `init_falhas` do painel se falhar a inicialização/calibração do ADC, ver `TS-04`).
 - O motivo do reset aparece no painel após o reinício (campos de motivo do reset e último erro antes do reset).
 
 ---

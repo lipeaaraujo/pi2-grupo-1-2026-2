@@ -37,7 +37,7 @@ Fonte: elaborado pelos autores.
 | `drivers/tcrt5000` | Driver | Sensor de borda (reflexão); implementa `boundary_sensor`. |
 | `drivers/vl53l1x` | Driver | Sensor de distância ToF via mux I2C; implementa `distance_sensor`. |
 | `drivers/acs712` | Driver | Sensor de corrente dos motores via ADC; implementa `current_sensor`. |
-| `infrastructure/events` | Mailboxes FreeRTOS | Comunicação entre tasks: borda e distância (consumidas pelo controle), status do controle e corrente (apenas lidas). |
+| `infrastructure/events` | Mailboxes FreeRTOS | Comunicação entre tasks: borda (consumida pelo controle via `xQueueReceive`), distância, status do controle e corrente (apenas lidas via `xQueuePeek`, sem consumir). |
 | `infrastructure/logging` | Log | Encapsula o log do ESP-IDF e mantém o buffer lido pelo painel. |
 | `infrastructure/telemetry` | `telemetry.c`, `painel.html` | Ponto de acesso Wi-Fi, servidor HTTP, painel e atualização OTA. Recebe callbacks da aplicação, sem depender de `application` nem de `events`. |
 | `mocks` | `mock_motor`, `mock_distance_sensor`, `mock_boundary_sensor` | Implementações falsas das interfaces para testes sem hardware. |

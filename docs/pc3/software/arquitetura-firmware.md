@@ -214,7 +214,7 @@ Fonte: elaborado pelos autores.
 
 | Peça | Se falhar durante a luta |
 | --- | --- |
-| Motor | `stop()`. A `control_task` conta as falhas de `motor_set_speed` (`motor_errors`), avisa no máximo 1 vez por segundo e as exibe no painel. |
+| Motor | Sem rotina de recuperação (`stop()` não é chamado). A `control_task` conta as falhas de `motor_set_speed` (`motor_errors`), avisa no máximo 1 vez por segundo e as exibe no painel. |
 | Sensor de distância | Ignorar a leitura (`valid = false`; tratar como "nada detectado"). |
 | Sensor de borda | Ignorar a leitura (`valid = false`): falha não é tratada como "sem borda" nem como borda. |
 | Sensores de corrente | Nada: só monitoram. Falha no init não reinicia o chip e aparece no painel. |
