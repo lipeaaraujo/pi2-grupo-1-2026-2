@@ -1,0 +1,51 @@
+flowchart TD
+    subgraph MAIN["app_main"]
+        direction TB
+        M1([Boot]) --> M2["application_init<br/>logging, eventos, placa, motores, distância, bordas"]
+        M2 --> M3{"init OK?"}
+        M3 -- não --> M4["LED amarelo<br/>ESP_ERROR_CHECK reinicia"]
+        M3 -- sim --> M5["application_start<br/>cria tasks boundary, control,<br/>distance, telemetry, painel Wi-Fi"]
+    end
+    subgraph BORDA["boundary_task, 10 ms"]
+        direction TB
+        B1["lê 4 sensores de borda"] --> B2["publica evento de borda"]
+        B2 --> B1
+    end
+    subgraph DIST["distance_task"]
+        direction TB
+        D1["lê 3 sensores de distância"] --> D2["publica evento de distância"]
+        D2 --> D1
+    end
+    subgraph CTRL["control_task"]
+        direction TB
+        C1["motores parados, LED vermelho aceso"] --> C2{"motores ligados<br/>pelo painel?"}
+        C2 -- não --> C2
+        C2 -- sim --> C3["espera 5 s"]
+        C3 --> C4["apaga LED vermelho, acende verde<br/>tranco de ré 100% por 150 ms"]
+        C4 --> C5["strategy_init"]
+        C5 --> L1{"tempo de luta esgotado?<br/>opcional"}
+        L1 -- sim --> L2["desliga motores"]
+        L1 -- não --> L3
+        L2 --> L3{"evento de borda<br/>em 50 ms?"}
+        L3 -- não, watchdog --> L4["motor_stop"]
+        L3 -- sim --> L5{"motores ligados?"}
+        L5 -- não --> L6["motor_stop e strategy_init"]
+        L5 -- sim --> L7["lê distância mais recente"]
+        L7 --> L8["strategy_step<br/>FUGA, ATAQUE, REPOSICIONA, BUSCA"]
+        L8 --> L9["motor_set_speed"]
+        L9 --> L10["publica status para o painel"]
+        L4 --> L1
+        L6 --> L1
+        L10 --> L1
+    end
+    M5 --> B1
+    M5 --> D1
+    M5 --> C1
+    B2 -. evento de borda .-> L3
+    D2 -. evento de distância .-> L7
+    classDef dec fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef term fill:#1e293b,stroke:#1e293b,color:#ffffff
+    classDef err fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    class M3,C2,L1,L3,L5 dec
+    class M1 term
+    class M4 err
