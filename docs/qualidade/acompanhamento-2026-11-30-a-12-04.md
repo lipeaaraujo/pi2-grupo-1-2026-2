@@ -157,7 +157,7 @@ As evidências desta semana são compostas principalmente por registros em víde
 ### Última pesagem do robô
 
 <figure id="fig-pesagem-final">
-  <img src="../../assets/pesagem_final_robo.jpg.jpg" alt="Robô sobre a balança durante a última pesagem, após a substituição do capacete e da chapa de alumínio por componentes impressos em 3D" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/pesagem_final_robo.jpg" alt="Robô sobre a balança durante a última pesagem, após a substituição do capacete e da chapa de alumínio por componentes impressos em 3D" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 1: Última pesagem do robô após a substituição do capacete de alumínio e da chapa de isolamento das baterias por componentes produzidos por impressão 3D. A massa registrada foi de 2.950 g, ficando 50 g abaixo do limite regulamentar de 3.000 g.</em></figcaption>
 </figure>
 
