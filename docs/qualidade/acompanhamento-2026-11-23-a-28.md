@@ -184,7 +184,24 @@ O status geral foi classificado como **Atenção** porque o objetivo central do 
 
 #### Evidências visuais da frente
 
-O teste de campo de 27/11 está registrado em vídeo e disponível em [https://youtu.be/muPZvS4G2Uk](https://youtu.be/muPZvS4G2Uk). O material mostra o robô no ringue, os componentes da montagem, os testes de tração e empurrão, a simulação com carrinho carregado de peso e o remanejamento da estratégia de giro parafuso até o resultado final.
+O teste de campo de 27/11 está registrado em vídeo e disponível abaixo. O material mostra o robô no ringue, os componentes da montagem, os testes de tração e empurrão, a simulação com carrinho carregado de peso e o remanejamento da estratégia de giro parafuso até o resultado final.
+
+<figure id="fig-campo-video">
+    <iframe
+        width="100%"
+        height="450"
+        src="https://www.youtube.com/embed/muPZvS4G2Uk"
+        title="Teste de campo do robô sumô - 27/11/2026"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+    <figcaption>
+        <em>Vídeo 1: Registro do teste de campo realizado em 27/11,
+        mostrando o robô no ringue, os testes de tração e empurrão,
+        a simulação com carrinho carregado e o comportamento final
+        após os ajustes na estratégia de giro parafuso.</em>
+    </figcaption>
+</figure>
 
 ## Teste de campo e apresentação do PC3 (27/11)
 
@@ -301,4 +318,5 @@ Na demonstração aos professores, o robô girou sem parar no tablado. A causa f
 
 | Data | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- |
-| 29/11/2026 | Consolidação do acompanhamento semanal referente ao período 23 a 28/11 | [Larissa Stéfane](https://gitlab.com/LarissaStefane) | |
+| 29/11/2026 | Consolidação do acompanhamento semanal referente ao período 23 a 28/11 | [Larissa Stéfane](https://gitlab.com/LarissaStefane) | [Brunna Louise](https://gitlab.com/brunna-martins) |
+| 04/12/2026 | Adição de player embutido para mostrar vídeo do robô funcionando. | [Brunna Louise](https://gitlab.com/brunna-martins) | |
