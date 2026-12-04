@@ -72,27 +72,27 @@ O status geral foi classificado como **Atenção** porque o objetivo central do 
 #### Evidências visuais da frente
 
 <figure id="fig-mec-01">
-  <img src="../../assets/acompanhamento/2026-11-23-a-28/20261123_pesagem.jpeg" alt="Robô sobre balança de precisão durante aferição parcial de massa" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-23-a-28/pesagem.jpeg" alt="Robô sobre balança de precisão durante aferição parcial de massa" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 1: Aferição parcial de massa do conjunto sem a tampa, registrando 2.713 g, utilizada como linha de base para o cálculo do capacete e das peças a substituir. Componentes visíveis: chassi de alumínio em caixa, rampa frontal encurvada e barra de sensores (23/11).</em></figcaption>
 </figure>
 
 <figure id="fig-mec-02">
-  <img src="../../assets/acompanhamento/2026-11-23-a-28/20261125_travas.jpeg" alt="Travas da rampa instaladas junto aos servomotores do robô" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-23-a-28/travas.jpeg" alt="Travas da rampa instaladas junto aos servomotores do robô" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 2: Instalação das travas da rampa nos servomotores, etapa que permitiu preparar o carrinho de teste com 4 kg para a simulação de empurrão. Componentes visíveis: travas metálicas, servomotores e rampa frontal (25/11).</em></figcaption>
 </figure>
 
 <figure id="fig-mec-03">
-  <img src="../../assets/acompanhamento/2026-11-23-a-28/27112026_sistema_mola_substituicao_servo_motor_03.jpg" alt="Substituição do servo motor do sistema de mola da rampa" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-23-a-28/sistema_mola_substituicao_servo_motor_03.jpg" alt="Substituição do servo motor do sistema de mola da rampa" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 3: Substituição do servo motor do sistema de mola responsável pelo acionamento da rampa móvel, intervenção executada na preparação para a demonstração. Componentes visíveis: servo motor, conjunto de mola e pontos de fixação da rampa (27/11).</em></figcaption>
 </figure>
 
 <figure id="fig-mec-04">
-  <img src="../../assets/acompanhamento/2026-11-23-a-28/27112026_furar_lixar_capacete_robo_01.jpg" alt="Capacete de alumínio do chassi em processo de furação e lixamento na bancada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-23-a-28/furar_lixar_capacete_robo_01.jpg" alt="Capacete de alumínio do chassi em processo de furação e lixamento na bancada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 4: Furação e lixamento do capacete do chassi metálico para retirada de material e redução de massa, com a estrutura ainda em alumínio. Componentes visíveis: capacete, furos abertos e bordas lixadas (27/11).</em></figcaption>
 </figure>
 
 <figure id="fig-mec-05">
-  <img src="../../assets/acompanhamento/2026-11-23-a-28/27112026_pesagem_apos_furar.jpg" alt="Robô completo sobre a balança após a furação do capacete" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-23-a-28/pesagem_apos_furar.jpg" alt="Robô completo sobre a balança após a furação do capacete" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 5: Aferição do conjunto completo após a furação e o lixamento do capacete, registrando 3.380 g e confirmando excesso de 380 g sobre o limite regulamentar. Componentes visíveis: robô montado, balança de precisão e rampa frontal (27/11).</em></figcaption>
 </figure>
 
@@ -113,12 +113,12 @@ O status geral foi classificado como **Atenção** porque o objetivo central do 
 #### Evidências visuais da frente
 
 <figure id="fig-ele-01">
-  <img src="../../assets/acompanhamento/2026-11-23-a-28/20261123_painel_de_monitoramento.jpeg" alt="Painel web de telemetria do robô exibindo leituras de corrente, temperatura e estado dos sensores" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-23-a-28/painel_de_monitoramento.jpeg" alt="Painel web de telemetria do robô exibindo leituras de corrente, temperatura e estado dos sensores" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 6: Painel Wi-Fi de telemetria em operação, com leitura de corrente dos motores, temperatura da seção inferior, estado dos sensores de borda e terminal de logs exportável. Componentes visíveis: interface do painel e valores em tempo real (23/11).</em></figcaption>
 </figure>
 
 <figure id="fig-ele-02">
-  <img src="../../assets/acompanhamento/2026-11-23-a-28/27112026_ajustes_finais_robo_01.jpg" alt="Ajustes finais na eletrônica e no isolamento do robô antes da demonstração" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-23-a-28/ajustes_finais_robo_01.jpg" alt="Ajustes finais na eletrônica e no isolamento do robô antes da demonstração" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 7: Ajustes finais de eletrônica e isolamento executados na preparação para a demonstração, com verificação do acionamento dos dois motores. Componentes visíveis: placa eletrônica, fiação de potência, isolamento em EVA e baterias (27/11).</em></figcaption>
 </figure>
 
@@ -140,12 +140,12 @@ O status geral foi classificado como **Atenção** porque o objetivo central do 
 #### Evidências visuais da frente
 
 <figure id="fig-sw-01">
-  <img src="../../assets/acompanhamento/2026-11-23-a-28/20261123_busca_5.jpeg" alt="Robô em deslocamento no tablado durante teste da rotina de busca" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-23-a-28/busca_5.jpeg" alt="Robô em deslocamento no tablado durante teste da rotina de busca" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 8: Registro do quinto ciclo de teste da rotina de busca e de contenção de borda em tablado, etapa em que foram mapeadas as falhas parciais de contenção corrigidas no dia seguinte. Componentes visíveis: robô no dohyo e barra de sensores frontais (23/11).</em></figcaption>
 </figure>
 
 <figure id="fig-sw-02">
-  <img src="../../assets/acompanhamento/2026-11-23-a-28/20261125_robo_de_teste.jpeg" alt="Robô montado em versão de teste sobre o tablado" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-23-a-28/robo_de_teste.jpeg" alt="Robô montado em versão de teste sobre o tablado" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 9: Robô em versão de teste, configuração usada nos testes de integração e na validação do LED de erro e das constantes de busca. Componentes visíveis: chassi fechado, rampa frontal, painel elétrico e sinalização por LEDs (25/11).</em></figcaption>
 </figure>
 
@@ -325,3 +325,4 @@ Na demonstração aos professores, o robô girou sem parar no tablado. A causa f
 | 29/11/2026 | Consolidação do acompanhamento semanal referente ao período 23 a 28/11 | [Larissa Stéfane](https://gitlab.com/LarissaStefane) | [Brunna Louise](https://gitlab.com/brunna-martins) |
 | 04/12/2026 | Adição de player embutido para mostrar vídeo do robô funcionando. | [Brunna Louise](https://gitlab.com/brunna-martins) | |
 | 04/12/2026 | Revisão de padronização dos títulos e elementos visuais; adequação de imagens e players para exibição responsiva no MkDocs/GitLab Pages, preservando os caminhos originais e sem alteração do conteúdo das atividades. | [Brunna Louise](https://gitlab.com/brunna-martins) | - |
+| 04/12/2026 | Corrige caminhos imagens. | [Brunna Louise](https://gitlab.com/brunna-martins) | - |
