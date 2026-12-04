@@ -131,7 +131,7 @@ function mostra(s){
     c.borda.forEach((b,i)=>{const e=$('b'+i);e.className=b?'hit':'';if(!c.borda_valida[i])e.className='err';});
   }
   const d=s.distancia;
-  if(d){[0,1,2].forEach(i=>$('d'+i).innerHTML=mm(d.mm[i],d.valido[i]));if(d.oponente)tags.push(tag('oponente à vista','warn'));}
+  if(d){alcance=d.alcance_mm;[0,1,2].forEach(i=>$('d'+i).innerHTML=mm(d.mm[i],d.valido[i]));if(d.oponente)tags.push(tag('oponente à vista','warn'));}
   if(!s.motores_ligados)tags.unshift(tag('motores desligados','err'));
   $('tags').innerHTML=tags.join('');
   ligados=s.motores_ligados;
@@ -168,7 +168,7 @@ async function log(){
 }
 
 const SENSORES=[[1,'Esquerda'],[0,'Frente'],[2,'Direita']]; /* ordem de DIST_* no firmware */
-const PERTO_MM=600;
+let alcance=800; /* DISTANCE_DETECT_MM (strategy.h), atualizado por /api/status */
 let lendo=false;
 async function matriz(){
   if(lendo)return;lendo=true;$('matrizmsg').textContent=' lendo…';
@@ -177,7 +177,7 @@ async function matriz(){
     if(j.erro){$('matrizmsg').textContent=' '+j.erro;$('repete').checked=false;return}
     $('matrizmsg').textContent='';
     $('matrizes').innerHTML=SENSORES.map(([i,nome])=>'<div><h3>'+nome+'</h3>'+(j.mm[i]?'<div class="grade">'+j.mm[i].map(v=>{
-      const a=v==null?0:Math.max(0,1-v/PERTO_MM);
+      const a=v==null?0:Math.max(0,1-v/alcance);
       return '<div style="background:rgba(214,158,46,'+a.toFixed(2)+')">'+(v==null?'<span class="muted">—</span>':v)+'</div>'}).join('')+'</div>':'<div class="err">falha</div>')+'</div>').join('');
   }catch(e){$('matrizmsg').textContent=' sem resposta'}
   finally{lendo=false;if($('repete').checked)setTimeout(matriz,200)}

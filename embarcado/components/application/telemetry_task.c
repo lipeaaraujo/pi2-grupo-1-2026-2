@@ -157,9 +157,9 @@ static void json_control(json_t *j, uint32_t now)
     /* Na espera o controle não publica: só conta como travado durante a luta. */
     uint32_t idade = c.phase == EVENTS_PHASE_FIGHT ? now - c.timestamp_ms : 0;
 
-    jprintf(j, "{\"fase\":\"%s\",\"estado\":\"%s\",\"cmd\":[%d,%d],\"motor\":[%d,%d],\"movendo\":%s,",
+    jprintf(j, "{\"fase\":\"%s\",\"estado\":\"%s\",\"motor\":[%d,%d],\"movendo\":%s,",
             c.phase == EVENTS_PHASE_FIGHT ? "LUTA" : "ESPERA", strategy_state_name(c.strategy_state), c.cmd_left,
-            c.cmd_right, c.motor_left, c.motor_right, (c.motor_left != 0 || c.motor_right != 0) ? "true" : "false");
+            c.cmd_right, (c.cmd_left != 0 || c.cmd_right != 0) ? "true" : "false");
     jprintf(j, "\"borda\":");
     jbools(j, c.boundary.on_boundary, EVENTS_BOUNDARY_SENSOR_COUNT);
     jprintf(j, ",\"borda_valida\":");
@@ -187,7 +187,7 @@ static void json_distance(json_t *j)
     }
     jprintf(j, "],\"valido\":");
     jbools(j, d.valid, EVENTS_DISTANCE_SENSOR_COUNT);
-    jprintf(j, ",\"oponente\":%s}", oponente ? "true" : "false");
+    jprintf(j, ",\"oponente\":%s,\"alcance_mm\":%d}", oponente ? "true" : "false", DISTANCE_DETECT_MM);
 }
 
 static void json_health(json_t *j)

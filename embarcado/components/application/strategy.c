@@ -142,7 +142,7 @@ static void atualiza_alvo(strategy_t *s, const strategy_input_t *in)
     }
 }
 
-/* Busca (ticket 08): comportamento padrão da luta.
+/* BUSCA: comportamento padrão da luta.
  * 0. Alvo num sensor lateral, ou perdido há pouco (ALVO_MEMORIA_MS): gira para o lado dele até o sensor da
  *    frente pegar (ATAQUE). Sem a memória o robô oscila: o alvo sai do cone lateral antes de entrar no da frente.
  * 1. Sem alvo, busca em polígono: alterna uma volta no lugar (varrendo a arena com os sensores de distância,
@@ -185,6 +185,7 @@ static bool busca(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out
  * curva para centralizar (só antes do contato, para não perder força no empurrão). */
 static bool ataque(strategy_t *s, const strategy_input_t *in, strategy_cmd_t *out)
 {
+    (void)s;
     uint16_t front = distance_mm(in, DIST_FRONT);
     if (front >= DISTANCE_DETECT_MM) {
         return false;

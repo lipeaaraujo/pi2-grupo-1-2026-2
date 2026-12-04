@@ -16,7 +16,7 @@
 #define FUGA_GIRO_135_MS      300 /* tempo de giro ≈ 135° */
 #define FUGA_GIRO_90_MS       200 /* tempo de giro ≈ 90° */
 #define FUGA_AVANCO_MS        300 /* tempo de avanço da fuga leve */
-#define FUGA_DESESPERADA_SPEED 60 /* % de potência máxima da fuga desesperada */
+#define FUGA_DESESPERADA_SPEED 60 /* % de potência da fuga desesperada */
 #define FUGA_DESESPERADA_MS   200 /* fuga desesperada continua isto depois que a borda some */
 #define FUGA_EMPURRA_BORDA_MS 0    /* empurrando, segue isto após a borda aparecer na frente; 0 = desligado (temporário; antes 250) */
 
@@ -67,7 +67,6 @@ typedef enum {
 
 typedef struct {
     strategy_state_t state; /* comportamento que venceu no último passo */
-    /* O ticket 10 adiciona aqui o estado de cada comportamento (timers etc.). */
     struct {
         uint32_t until_ms;  /* manobra atual fica no controle até este instante */
         strategy_cmd_t cmd; /* comando da manobra atual */

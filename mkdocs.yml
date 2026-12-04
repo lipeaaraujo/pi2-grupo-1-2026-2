@@ -32,9 +32,21 @@ nav:
     - PC1: relatorios/pc1.md
     - PC2: relatorios/pc2.md
   - Entrega - PC3:
-    - Testes:
-      - Testes de integração:
-        - Roteiro: software/testes/testes-integracao/roteiro.md
+    - Software:
+      - Arquitetura do Firmware: pc3/software/arquitetura-firmware.md
+      - Pinagem e Hardware: pc3/software/pinagem-hardware.md
+      - Estratégia e Sequência de Luta: pc3/software/estrategia-luta.md
+      - Painel de Telemetria e OTA: pc3/software/painel-telemetria-ota.md
+      - Simulador da Estratégia: pc3/software/simulador.md
+      - Testes Automatizados: pc3/software/testes-automatizados.md
+      - Roteiro de Testes de Integração: pc3/software/roteiro-integracao.md
+      - Diagramas:
+        - Estados: pc3/software/diagramas/estados.md
+        - Decisão: pc3/software/diagramas/decisao.md
+        - Atividades: pc3/software/diagramas/atividades.md
+        - Fluxo de Dados: pc3/software/diagramas/fluxo-dados.md
+        - Pacotes: pc3/software/diagramas/pacotes.md
+        - Sequência: pc3/software/diagramas/sequencia.md
   - Entrega - PC2:
     - 1. Modelagem:
       - A. Estrutura:

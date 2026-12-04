@@ -188,27 +188,35 @@ static void health_init(void)
     }
 }
 
+/* Acende o LED amarelo de erro de inicialização. Configura o pino aqui porque a falha pode vir antes de
+ * board_init(). */
+static void led_erro_init(void)
+{
+    gpio_set_direction(BOARD_LED_YELLOW_GPIO, GPIO_MODE_OUTPUT);
+    gpio_set_level(BOARD_LED_YELLOW_GPIO, 1);
+}
+
 esp_err_t application_init(void)
 {
     esp_err_t err;
 
     err = logging_init();
     if (err != ESP_OK) {
-        gpio_set_level(BOARD_LED_YELLOW_GPIO, 1);
+        led_erro_init();
         ESP_LOGE(TAG, "Falha ao inicializar o logging");
         return err;
     }
 
     err = events_init();
     if (err != ESP_OK) {
-        gpio_set_level(BOARD_LED_YELLOW_GPIO, 1);
+        led_erro_init();
         ESP_LOGE(TAG, "Falha ao inicializar infra de eventos");
         return err;
     }
 
     err = board_init();
     if (err != ESP_OK) {
-        gpio_set_level(BOARD_LED_YELLOW_GPIO, 1);
+        led_erro_init();
         ESP_LOGE(TAG, "Falha ao inicializar a placa");
         return err;
     }
@@ -230,7 +238,7 @@ esp_err_t application_init(void)
 
     err = bts7960_init(&s_motor, &s_motor_cfg);
     if (err != ESP_OK) {
-        gpio_set_level(BOARD_LED_YELLOW_GPIO, 1);
+        led_erro_init();
         ESP_LOGE(TAG, "Falha ao inicializar as pontes H");
         return err;
     }
@@ -243,7 +251,7 @@ esp_err_t application_init(void)
                                s_dist_canal[i]);
 
         if (err != ESP_OK) {
-            gpio_set_level(BOARD_LED_YELLOW_GPIO, 1);
+            led_erro_init();
             ESP_LOGE(TAG,
                      "Falha ao inicializar o sensor de distância %d (canal %u)",
                      i, s_dist_canal[i]);
@@ -259,7 +267,7 @@ esp_err_t application_init(void)
                            BOARD_BORDA_WHITE_LEVEL);
 
         if (err != ESP_OK) {
-            gpio_set_level(BOARD_LED_YELLOW_GPIO, 1);
+            led_erro_init();
             ESP_LOGE(TAG,
                      "Falha ao inicializar o sensor de borda %d (GPIO %d)",
                      i, (int)s_borda_gpio[i]);

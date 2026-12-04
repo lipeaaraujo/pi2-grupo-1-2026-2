@@ -66,8 +66,7 @@ typedef enum {
 typedef struct {
     events_control_phase_t phase;
     uint8_t strategy_state;    /* strategy_state_t (strategy.h); nome em strategy_state_name() */
-    int8_t cmd_left, cmd_right;     /* comando da estratégia (-100..100) */
-    int8_t motor_left, motor_right; /* comando enviado aos motores, após a rampa */
+    int8_t cmd_left, cmd_right;     /* comando enviado aos motores (-100..100) */
     events_boundary_data_t boundary; /* leitura de borda usada nesta decisão */
     uint32_t motor_errors;     /* falhas em motor_set_speed desde o boot */
     uint32_t timestamp_ms;

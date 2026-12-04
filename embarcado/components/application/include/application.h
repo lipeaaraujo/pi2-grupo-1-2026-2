@@ -1,7 +1,7 @@
 /*
  * Camada de orquestração da aplicação.
  *
- * Responsabilidades futuras:
+ * Responsabilidades:
  * - inicializar serviços (board, logging, events, drivers);
  * - criar as tasks principais de controle;
  * - coordenar sensores e atuadores através das interfaces (components/interfaces).
