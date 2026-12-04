@@ -75,57 +75,57 @@ O status geral deve seguir estes critérios:
 #### Evidências visuais da frente
 
 <figure id="fig-mec-01">
-  <img src="<img src="" alt="Rodas do robô após desmoldagem, com pneus em resina montados nos eixos" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-Estrutura-montagem-definitiva-das-rodas.jpeg" alt="Rodas do robô após desmoldagem, com pneus em resina montados nos eixos" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 1: Rodas desmoldadas e verificadas após a aplicação de resina para aumento de diâmetro, com os pneus montados nos eixos do motor. 11/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-02">
-  <img src="<img src="" alt="Montagem definitiva do conjunto de correntes de transmissão" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-2026-montagem-definitiva-correntes-img01.jpeg" alt="Montagem definitiva do conjunto de correntes de transmissão" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 2: Montagem definitiva das correntes de transmissão sobre o chassi, com o conjunto posicionado nos eixos dianteiro e traseiro. 11/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-03">
-  <img src="<img src="" alt="Detalhe do tensionamento da corrente no eixo de transmissão" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-2026-montagem-definitiva-correntes-img2.jpeg" alt="Detalhe do tensionamento da corrente no eixo de transmissão" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 3: Detalhe do tensionamento e alinhamento da corrente no eixo de transmissão após a montagem definitiva. 11/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-04">
-  <img src="<img src="" alt="Estrutura do robô com as correntes instaladas e carcaça fechada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-2026-montagem-definitiva-correntes-img3.jpeg" alt="Estrutura do robô com as correntes instaladas e carcaça fechada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 4: Estrutura do robô com as correntes de transmissão instaladas e a carcaça fechada, pronta para a etapa de testes. 11/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-05">
-  <img src="<img src="" alt="Conexão entre a roda e o eixo do motor, com detalhe do acoplamento" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-Estrutura-conexao-da-roda-com-o-motor.jpeg" alt="Conexão entre a roda e o eixo do motor, com detalhe do acoplamento" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 5: Conexão da roda com o eixo do motor, evidenciando o acoplamento e a fixação utilizados na montagem final. 11/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-06">
-  <img src="<img src="" alt="Medição dimensional do robô com instrumento de precisão sobre a bancada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/12-11-2016-medicao-tamanho-robo.jpeg" alt="Medição dimensional do robô com instrumento de precisão sobre a bancada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 6: Medição dimensional do robô, confirmando conformidade com os limites máximos permitidos pelo regulamento. 12/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-07">
-  <img src="<img src="" alt="Aplicação de vaselina nos moldes das rodas para facilitar a desmoldagem" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/09-11-2026-aplicacao-vasilina-roda-img01.jpeg" alt="Aplicação de vaselina nos moldes das rodas para facilitar a desmoldagem" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 7: Aplicação de vaselina nos moldes dos pneus, etapa preparatória para a desmoldagem da resina. 09/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-08">
-  <img src="<img src="" alt="Instalação da trava da rampa no servomotor durante a montagem" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/20261113_instalacao_travas_rampa_servomotor.jpg" alt="Instalação da trava da rampa no servomotor durante a montagem" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 8: Instalação da trava da rampa diretamente no servomotor. A peça apresentou folga e saída do eixo durante os testes. 13/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-09">
-  <img src="<img src="" alt="Ajuste no diâmetro da roda e fixação no eixo" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-2026-aumentar-rula-fixar-roda-img01.jpeg" alt="Ajuste no diâmetro da roda e fixação no eixo" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 9: Ajuste de dimensionamento e fixação da roda no eixo, com verificação do diâmetro após a desmoldagem. 11/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-10">
-  <img src="<img src="" alt="Motor apresentando falha durante o teste de acionamento em bancada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/10-11-2026-falha-motor.jpeg" alt="Motor apresentando falha durante o teste de acionamento em bancada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 10: Motor durante o diagnóstico da falha de acionamento em bancada, com travamento contínuo identificado nos testes. 10/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-11">
-  <img src="<img src="" alt="Bancada de teste com os dois motores acionados simultaneamente" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/10-11-2026-teste-dos-motores-img01.png" alt="Bancada de teste com os dois motores acionados simultaneamente" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 11: Bancada de teste com os dois motores em acionamento conjunto, etapa de verificação após a recuperação do motor com falha. 10/11/2026.</em></figcaption>
 </figure>
 
@@ -145,37 +145,37 @@ O status geral deve seguir estes critérios:
 #### Evidências visuais da frente
 
 <figure id="fig-ele-01">
-  <img src="<img src="" alt="Placa eletrônica com o motor em análise durante o diagnóstico de falha" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/10-11-Eletronica-motor-problematico.jpeg" alt="Placa eletrônica com o motor em análise durante o diagnóstico de falha" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 12: Conjunto motor e placa durante a análise do travamento contínuo apresentado nos testes de acionamento. 10/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-ele-02">
-  <img src="<img src="" alt="Teste de emparelhamento dos dois motores com o sistema lógico em operação" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-2026-teste-emparelhamento-motores-img01.png" alt="Teste de emparelhamento dos dois motores com o sistema lógico em operação" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 13: Teste de emparelhamento dos dois motores com o sistema lógico em operação, validando o acionamento conjunto após a recuperação. 11/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-ele-03">
-  <img src="<img src="" alt="Soldagem dos fios da ESP nas conexões definitivas da placa" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-Eletronica-soldagem-fios-da-esp.jpeg" alt="Soldagem dos fios da ESP nas conexões definitivas da placa" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 14: Soldagem das conexões definitivas dos fios da ESP na placa eletrônica, eliminando os conectores provisórios de bancada. 11/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-ele-04">
-  <img src="<img src="" alt="Teste de transmissão com a placa eletrônica já soldada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-Eletronica-teste-de-transmissao.jpeg" alt="Teste de transmissão com a placa eletrônica já soldada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 15: Teste de transmissão executado após a soldagem definitiva das conexões, com a placa em operação. 11/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-ele-05">
-  <img src="<img src="" alt="Verificação do acionamento da transmissão durante os testes com o motor corrigido" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-2026-teste-transmissao-img01.jpeg" alt="Verificação do acionamento da transmissão durante os testes com o motor corrigido" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 16: Acionamento da transmissão durante os testes com o motor corrigido, com os motores operando normalmente. 11/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-ele-06">
-  <img src="<img src="" alt="Refazimento das conexões na nova placa eletrônica" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/20261113_refazendo_conexoes_placa_eletronica_05.jpg" alt="Refazimento das conexões na nova placa eletrônica" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 17: Refazimento das conexões na nova placa eletrônica, com revisão dos pontos de solda e continuidade. 13/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-ele-07">
-  <img src="<img src="" alt="Verificação de mau contato nos 5 V da ponte H" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/20261113_correcao_mau_contato_ponte_h_03.jpg" alt="Verificação de mau contato nos 5 V da ponte H" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 18: Verificação do mau contato nos 5 V da ponte H. A investigação concluiu que a ponte H havia queimado, e não se tratava de mau contato. 13/11/2026.</em></figcaption>
 </figure>
 
@@ -194,7 +194,7 @@ O status geral deve seguir estes critérios:
 #### Evidências visuais da frente
 
 <figure id="fig-sw-01">
-  <img src="<img src="" alt="Tela do simulador de robô desenvolvido pela frente de Software e Integração" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-Software-simulador.jpeg" alt="Tela do simulador de robô desenvolvido pela frente de Software e Integração" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 19: Simulador de robô desenvolvido pela frente de Software e Integração, utilizado para validar lógica de estados, sensores e estratégia sem dependência da bancada física. 11/11/2026.</em></figcaption>
 </figure>
 
@@ -227,7 +227,7 @@ O status geral deve seguir estes critérios:
 #### Evidências visuais da frente
 
 <figure id="fig-doc-01">
-  <img src="<img src="" alt="Registro do teste de emparelhamento dos motores documentado pela frente de Qualidade e Documentação" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-09-a-14/11-11-2026-teste-emparelhamento-motores-img02.png" alt="Registro do teste de emparelhamento dos motores documentado pela frente de Qualidade e Documentação" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 20: Registro fotográfico do teste de emparelhamento dos motores, evidência documental da validação de acionamento conjunto. 11/11/2026.</em></figcaption>
 </figure>
 
@@ -297,3 +297,4 @@ O status geral deve seguir estes critérios:
 | --- | --- | --- | --- |
 | 17/11/2026 | Consolidação do acompanhamento semanal de 09/11/2026 a 14/11/2026 | [Larissa Stéfane Barboza Santos](https://gitlab.com/LarissaStefane) |   |
 | 04/12/2026 | Revisão de padronização dos títulos e elementos visuais; adequação de imagens e players para exibição responsiva no MkDocs/GitLab Pages, preservando os caminhos originais e sem alteração do conteúdo das atividades. | [Brunna Louise](https://gitlab.com/brunna-martins) | - |
+| 04/12/2026 | Corrige caminhos das imagens. | [Brunna Louise](https://gitlab.com/brunna-martins) | - |
