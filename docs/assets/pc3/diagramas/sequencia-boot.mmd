@@ -1,0 +1,40 @@
+sequenceDiagram
+  autonumber
+  actor Op as Operador
+  participant M as main (app_main)
+  participant A as application
+  participant D as drivers e board
+  participant T as tasks (boundary, control, distance, telemetry)
+  participant P as painel (telemetry)
+  participant Mt as Motores
+  Op->>M: liga a chave de energia
+  M->>A: application_init()
+  A->>D: logging_init, events_init, board_init
+  A->>D: bts7960_init
+  loop 3 sensores de distância
+    A->>D: vl53l1x_dist_init(canal do mux)
+  end
+  loop 4 sensores de borda
+    A->>D: tcrt5000_init
+  end
+  A->>D: health_init (acs712_init, motores parados)
+  A-->>M: ESP_OK
+  M->>A: application_start()
+  A->>T: cria boundary (prio 6), control (5), distance (3) no core 1
+  A->>T: cria telemetry (prio 2) no core 0
+  A->>P: telemetry_start (Wi-Fi AP + HTTP)
+  A-->>M: ESP_OK
+  Note over T: control_task: motor_stop,<br/>LED vermelho, status WAIT
+  alt painel ativo (CONFIG_BUMBLEBEE_TELEMETRY_WIFI)
+    loop aguarda
+      T->>T: espera 100 ms
+    end
+    Op->>P: POST /api/motores?ligar=1
+    P->>A: app_set_motors_enabled(true)
+  end
+  T->>T: espera de 5 s (START_DELAY_MS)
+  T->>T: LED vermelho apaga, LED verde acende
+  opt motores habilitados
+    T->>Mt: motor_set_speed(-100, -100) por 150 ms (tranco de ré na rampa)
+  end
+  T->>T: strategy_init, entra no laço de luta

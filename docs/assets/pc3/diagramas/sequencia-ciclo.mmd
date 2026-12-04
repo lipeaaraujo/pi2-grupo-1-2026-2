@@ -1,0 +1,37 @@
+sequenceDiagram
+  autonumber
+  participant B as boundary_task
+  participant MB as mailbox borda
+  participant C as control_task
+  participant MD as mailbox distância
+  participant S as strategy
+  participant Mt as motor (bts7960)
+  participant MS as mailbox status
+  participant P as painel HTTP
+  participant Nav as navegador
+  loop a cada 10 ms
+    B->>B: lê 4 TCRT5000
+    B->>MB: events_publish_boundary (sobrescreve)
+  end
+  C->>MB: events_wait_boundary(50 ms)
+  alt timeout (sem leitura de borda)
+    MB--)C: ESP_ERR_TIMEOUT
+    C->>Mt: motor_stop (falha segura)
+  else leitura nova
+    MB-->>C: events_boundary_data_t
+    alt motores desligados pelo painel
+      C->>Mt: motor_stop
+      C->>S: strategy_init
+    else motores ligados
+      C->>MD: events_peek_distance
+      MD-->>C: events_distance_data_t (ou NOT_FOUND)
+      C->>S: strategy_step(borda, distância, now)
+      S-->>C: strategy_cmd_t (esq, dir)
+      C->>Mt: motor_set_speed(esq, dir)
+    end
+    C->>MS: events_publish_control_status
+  end
+  Nav->>P: GET /api/status (polling)
+  P->>MS: app_status_json -> events_peek_control_status
+  MS-->>P: fase, estado, comandos, borda
+  P-->>Nav: JSON de status
