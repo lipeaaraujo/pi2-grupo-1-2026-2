@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant PC as ota.sh (PC)
+    participant HTTP as Servidor HTTP (core 0)
+    participant App as Controle (core 1)
+    participant Flash as Partição ota_N
+    PC->>PC: idf.py build
+    PC->>HTTP: POST /api/ota (corpo = .bin)
+    HTTP->>Flash: esp_ota_begin (partição inativa)
+    HTTP->>App: app_set_motors_enabled(false)
+    App->>App: motor_stop
+    loop blocos de 1 KiB
+        HTTP->>Flash: esp_ota_write
+    end
+    HTTP->>Flash: esp_ota_end + esp_ota_set_boot_partition
+    HTTP-->>PC: ok, reiniciando
+    HTTP->>HTTP: esp_restart após 500 ms
+    Note over HTTP: Novo app em PENDING_VERIFY.<br/>Marcado válido em telemetry_start,<br/>após Wi-Fi e HTTP no ar

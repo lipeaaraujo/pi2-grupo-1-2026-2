@@ -1,0 +1,47 @@
+stateDiagram-v2
+    direction TB
+    [*] --> INIT
+    INIT: INICIALIZAÇÃO
+    INIT --> ERRO_INIT: falha em logging, events, placa, motores, sensor de distância ou de borda
+    ERRO_INIT: ERRO DE INIT (LED amarelo, ESP_ERROR_CHECK reinicia o chip)
+    ERRO_INIT --> INIT: reinício do chip
+    INIT --> MOTORES_OFF: init OK e tasks criadas (painel ativo)
+    MOTORES_OFF: AGUARDA MOTORES LIGADOS (LED vermelho, motores parados)
+    MOTORES_OFF --> ESPERA: painel liga os motores
+    INIT --> ESPERA: init OK e tasks criadas (sem painel)
+    ESPERA: ESPERA 5 s (LED vermelho)
+    ESPERA --> RAMPA: 5000 ms decorridos
+    RAMPA: TRANCO DE RÉ (LED verde, ré 100% por 150 ms)
+    RAMPA --> LUTA: 150 ms decorridos
+    state LUTA {
+        direction TB
+        state AVALIA <<choice>>
+        [*] --> PARADO
+        PARADO --> AVALIA: 1º ciclo
+        AVALIA --> FUGA: 1. borda vista ou manobra ativa
+        AVALIA --> ATAQUE: 2. frontal < 800 mm
+        AVALIA --> REPOSICIONA: 3. lateral ≤ 50 mm
+        AVALIA --> BUSCA: 4. nenhuma anterior
+        FUGA --> AVALIA
+        ATAQUE --> AVALIA
+        REPOSICIONA --> AVALIA
+        BUSCA --> AVALIA
+    }
+    LUTA --> PARADA_WD: sem leitura de borda em 50 ms
+    PARADA_WD: PARADA POR WATCHDOG (motores parados)
+    PARADA_WD --> LUTA: leitura de borda volta
+    LUTA --> DESLIGADO: painel desliga os motores
+    DESLIGADO: MOTORES DESLIGADOS PELO PAINEL (parada imediata, estratégia zerada)
+    DESLIGADO --> LUTA: painel religa (recomeça em PARADO)
+    LUTA --> DESLIGADO: tempo de luta esgotado (opcional)
+    classDef err fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef wait fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef stop fill:#f1f5f9,stroke:#64748b,color:#334155
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    class ERRO_INIT err
+    class MOTORES_OFF,ESPERA wait
+    class RAMPA,PARADO blue
+    class FUGA err
+    class ATAQUE,REPOSICIONA,BUSCA ok
+    class PARADA_WD,DESLIGADO stop
