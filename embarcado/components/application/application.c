@@ -77,16 +77,8 @@ static const gpio_num_t s_corrente_gpio[EVENTS_CURRENT_SENSOR_COUNT] = {
 static char s_init_failures[INIT_FAILURES_MAX][INIT_FAILURE_LEN];
 static size_t s_init_failure_count;
 
-/* Com o painel, os motores começam desligados e a luta só começa quando alguém liga pelo painel: o robô não sai
- * andando antes de dar tempo de conectar. Sem o painel não há como ligar, então começam ligados. */
-#if CONFIG_BUMBLEBEE_TELEMETRY_WIFI
-#define MOTORES_LIGADOS_NO_BOOT false
-#else
-#define MOTORES_LIGADOS_NO_BOOT true
-#endif
-
 /* Escrito pelo servidor HTTP (core 0), lido pelo controle (core 1). */
-static atomic_bool s_motors_enabled = MOTORES_LIGADOS_NO_BOOT;
+static atomic_bool s_motors_enabled = true;
 
 void app_set_motors_enabled(bool enable)
 {
@@ -318,7 +310,6 @@ esp_err_t application_start(void)
     esp_err_t err = telemetry_start(&painel);
     if (err != ESP_OK) {
         app_init_failure("Painel de log via Wi-Fi: %s", esp_err_to_name(err));
-        app_set_motors_enabled(true); /* sem painel não há como ligar: segue para a luta como sem Wi-Fi */
     }
 #else
     ESP_LOGI(TAG, "Painel de log via Wi-Fi desligado (CONFIG_BUMBLEBEE_TELEMETRY_WIFI)");

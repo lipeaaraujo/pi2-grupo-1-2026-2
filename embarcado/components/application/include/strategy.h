@@ -22,7 +22,7 @@
 
 /* REPOSICIONA — valores iniciais, calibrar na arena. */
 #define REPOSICIONA_EMPURRADO_MM 50 /* sensor lateral até isto (inclusive) = sendo empurrado de lado */
-#define REPOSICIONA_GIRO_SPEED   50  /* % de potência do giro em direção ao inimigo */
+#define REPOSICIONA_GIRO_SPEED   40  /* % de potência do giro em direção ao inimigo */
 
 /* BUSCA — valores iniciais, calibrar na arena */
 #define TRACK_SPEED       30   /* giro no lugar em direção ao alvo visto num lateral */
@@ -35,8 +35,8 @@
 #define DISTANCE_DETECT_MM 800  /* leitura abaixo disso = inimigo (temporário; antes 600) */
 #define PUSH_RANGE_MM      150  /* frontal abaixo disso: empurra a ATTACK_PUSH_SPEED */
 #define ATTACK_PUSH_SPEED  100   /* % de potência no empurrão: máximo do ataque */
-#define ATTACK_SPEED       40   /* % de potência ao avançar no oponente ainda longe */
-#define ATTACK_CURVA       30   /* roda de dentro a esta % da de fora ao centralizar o alvo */
+#define ATTACK_SPEED       30   /* % de potência ao avançar no oponente ainda longe */
+#define ATTACK_CURVA       20   /* roda de dentro a esta % da de fora ao centralizar o alvo */
 
 /* Índices dos sensores de borda, nas 4 diagonais do robô: mesma ordem de BOARD_BORDA_*_GPIO em board.h. */
 enum { BORDA_FRENTE_DIR = 0, BORDA_TRAS_DIR = 1, BORDA_TRAS_ESQ = 2, BORDA_FRENTE_ESQ = 3 };
