@@ -81,17 +81,17 @@ O status geral da semana foi classificado como **Atenção** devido à necessida
 </figure>
 
 <figure id="fig-mec-furo-servo">
-  <img src="../../assets/acompanhamento/2026-11-02-a-07/20261105_furo_chassi_instalacao_servo_motor_05.jpg.jpg" alt="Chassi metálico perfurado para acomodação e fixação do servomotor da rampa" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-02-a-07/20261105_furo_chassi_instalacao_servo_motor_05.jpg" alt="Chassi metálico perfurado para acomodação e fixação do servomotor da rampa" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 3: Usinagem e furação da estrutura do chassi para acomodação do servomotores (05/11).</em></figcaption>
 </figure>
 
 <figure id="fig-mec-servos-rampa">
-  <img src="../../assets/acompanhamento/2026-11-02-a-07/colocacao-servos-rampa-06-novembro-img01.png" alt="Posicionamento dos servomotores e articulação da rampa instalados no robô" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-02-a-07/colocação-servos-rampa-06-novembro-img01.png" alt="Posicionamento dos servomotores e articulação da rampa instalados no robô" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 4: Posicionamento e verificação do mecanismo de articulação dos servomotores acoplados à rampa (06/11).</em></figcaption>
 </figure>
 
 <figure id="fig-mec-moldes-novos">
-  <img src="../../assets/acompanhamento/2026-11-02-a-07/Colocacao-novos-moldes-motores-07-novembro.jpeg" alt="Novos suportes impressos em 3D instalados para fixação de dois pontos dos motores no chassi" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-02-a-07/Colocaçao-novos-moldes-motores-07-novembro.jpeg" alt="Novos suportes impressos em 3D instalados para fixação de dois pontos dos motores no chassi" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 5: Instalação dos novos moldes impressos em 3D para fixação em dois pontos e alinhamento dos motores no chassi (07/11).</em></figcaption>
 </figure>
 
@@ -115,7 +115,7 @@ O status geral da semana foi classificado como **Atenção** devido à necessida
 </figure>
 
 <figure id="fig-ele-cabo-bateria">
-  <img src="../../assets/acompanhamento/2026-11-02-a-07/Extensao-cabo-bateria-06-novembro-imag01.jpeg" alt="Soldagem e isolamento da extensão dos cabos de alimentação da bateria LiPo" width="600" loading="lazy" style="max-width: 100%; height: auto;">
+  <img src="../../assets/acompanhamento/2026-11-02-a-07/Extensão-cabo-bateria-06-novembro-imag01.jpeg" alt="Soldagem e isolamento da extensão dos cabos de alimentação da bateria LiPo" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 7: Extensão dos cabos de alimentação e carregamento da bateria para adequação ao layout interno do chassi (06/11).</em></figcaption>
 </figure>
 
@@ -229,3 +229,4 @@ O status geral da semana foi classificado como **Atenção** devido à necessida
 | --- | --- | --- | --- |
 | 08/11/2026 | Consolidação do acompanhamento semanal referente ao período 02 a 07/11 | [Brunna Louise](https://gitlab.com/brunna-martins), [Samuel Campos](https://gitlab.com/samuelcamposrocha5), [Marcos Castilhos](https://gitlab.com/marcosatc147), [Felipe Amorim](https://gitlab.com/lipeaaraujo), [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) | [Diego Carlito](https://gitlab.com/DiegoCarlito) |
 | 04/12/2026 | Revisão de padronização dos títulos e elementos visuais; adequação de imagens e players para exibição responsiva no MkDocs/GitLab Pages, preservando os caminhos originais e sem alteração do conteúdo das atividades. | [Brunna Louise](https://gitlab.com/brunna-martins) | - |
+| 04/12/2026 | Correção de caminhos | [Brunna Louise](https://gitlab.com/brunna-martins) | - |
