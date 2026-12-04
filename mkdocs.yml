@@ -41,17 +41,23 @@ nav:
       - Acompanhamento 16/11 a 21/11: qualidade/acompanhamento-2026-11-16-a-21.md
       - Acompanhamento 23/11 a 28/11: qualidade/acompanhamento-2026-11-23-a-28.md
       - Acompanhamento 30/11 a 04/12: qualidade/acompanhamento-2026-11-30-a-12-04.md
+    - Testes:
+      - Testes de integração:
+        - Roteiro: software/testes/testes-integracao/roteiro.md
+    - Organizacional:
+      - Planilha de Tesouraria: organizacao/planilha-de-tesouraria.md
+      - Plano de Restituição: organizacao/plano-de-restituicao.md
   - Entrega - PC2:
     - 1. Modelagem:
       - A. Estrutura:
         - Relatório CAD Completo: estruturas/relatorio-cad-2.md
-        - Rampa Articulada: pc2/rampa-articulada.md 
-        - Sistema de Transmissão: pc2/sistema-transmissao.md 
+        - Rampa Articulada: pc2/rampa-articulada.md
+        - Sistema de Transmissão: pc2/sistema-transmissao.md
         - Posição de Sensores: pc2/posicionamento-sensores.md
         - Relatório Técnico de modelagem CAD: estruturas/relatorio-cad-2.md
       - B. Eletroenergia: eletroenergia/retificacao_pc2.md
       - C. Software: pc2/relatorio-codigo-desenvolvido.md
-    - 2. Testes:      
+    - 2. Testes:
         - Componentes:
           - Multiplexador: eletroenergia/componentes/multiplexador.md
           - Sensor de Distância: eletroenergia/componentes/sensor_distancia_laser.md
@@ -59,15 +65,15 @@ nav:
           - Sensor de Borda: eletroenergia/componentes/sensor-de-borda.md
         - Testes dos componentes:
           - Ponte H e Motor (Código): testes/motor-bts7960.md
-          - Sensor de Distância: eletroenergia/testes/testes-sensor-distancia.md     
+          - Sensor de Distância: eletroenergia/testes/testes-sensor-distancia.md
         - Testes de subsistemas:
           - Sensores Integrados: pc2/integracao_sensores.md
           - Ponte H e Motor: eletroenergia/testes/docs-testes-ponte-h.md
           - Rotação do Motor: pc2/rotacao-motor.md
-    - 3. Simulações: 
+    - 3. Simulações:
         - Simulação Estrutural: pc2/simulacao-estrutural.md
   - Entrega - PC1:
-    - Organizacional: 
+    - Organizacional:
       - Estrutura analítica do projeto: Modelo_EAP.md
       - Cronograma: organizacao/Cronograma-de-Desenvolvimento.md
       - Gerênciamento de Riscos: gerenciamento-de-riscos.md
@@ -108,6 +114,6 @@ nav:
         - Guia operacional: benchmark/Guia_Operacional_Medicoes_Benchmark_ESP32-S3.md
         - Ficha Benchmark C vs Rust: benchmark/Ficha_Benchmark_C_vs_Rust_ESP32-S3.md
         - Relatório Preliminar: benchmark/relatorio_preliminar.md
-  
+
 extra_css:
   - stylesheets/extra.css

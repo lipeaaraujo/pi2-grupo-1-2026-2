@@ -1,0 +1,14 @@
+{
+  "name": "sozinho_chegando_inclinado_na_borda",
+  "criado_em": "2026-11-13T12:00:00-03:00",
+  "editado_em": "2026-11-13T12:00:00-03:00",
+  "expect": "sobrevive",
+  "duration_ms": 30000,
+  "robot": {
+    "x": 500,
+    "y": 0,
+    "angulo_graus": 30.0,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500.0
+  }
+}

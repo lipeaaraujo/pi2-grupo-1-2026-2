@@ -1,0 +1,7 @@
+{
+  "name": "empurra_lento_em_diagonal_ate_sair",
+  "expect": "vence",
+  "duration_ms": 15000,
+  "robot": {"x": -181, "y": 158, "angulo_graus": 317, "forca": 1.0, "velocidade_mm_s": 800},
+  "opp": {"x": 503, "y": -676, "angulo_graus": 305, "forca": 1.0, "velocidade_mm_s": 800, "comportamento": "parado"}
+}

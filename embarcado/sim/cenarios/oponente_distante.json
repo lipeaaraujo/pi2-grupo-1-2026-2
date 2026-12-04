@@ -1,0 +1,22 @@
+{
+  "name": "oponente_distante",
+  "criado_em": "2026-11-12T19:26:17-03:00",
+  "editado_em": "2026-11-12T19:27:02-03:00",
+  "expect": "vence",
+  "duration_ms": 20000,
+  "robot": {
+    "x": -663,
+    "y": 674,
+    "angulo_graus": 0.0,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500.0
+  },
+  "opp": {
+    "x": 736,
+    "y": -719,
+    "angulo_graus": 180.0,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500.0,
+    "comportamento": "parado"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "empurra_inimigo_de_quina_na_borda",
+  "criado_em": "2026-11-13T15:53:51-03:00",
+  "editado_em": "2026-11-13T15:53:51-03:00",
+  "expect": "vence",
+  "duration_ms": 15000,
+  "robot": {
+    "x": -99,
+    "y": 102,
+    "angulo_graus": 207.5,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500
+  },
+  "opp": {
+    "x": 381,
+    "y": 552,
+    "angulo_graus": 160.1,
+    "forca": 1.0,
+    "velocidade_mm_s": 1500,
+    "comportamento": "parado"
+  }
+}

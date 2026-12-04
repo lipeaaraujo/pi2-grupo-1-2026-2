@@ -1,0 +1,69 @@
+menu "Bumblebee"
+
+config BUMBLEBEE_START_DELAY_MS
+        int "Espera após o início antes de se mover (ms)"
+        range 0 10000
+        default 5000
+        help
+            Regra de competição: o robô deve esperar 5 s após o sinal de início.
+
+config BUMBLEBEE_MAX_SPEED_PCT
+        int "Velocidade máxima dos motores (%)"
+        range 0 100
+        default 100
+        help
+            Limite global. Útil para testar na bancada com velocidade reduzida.
+
+config BUMBLEBEE_SEARCH_SPEED_PCT
+        int "Velocidade ao procurar o oponente (%)"
+        range 0 100
+        default 40
+
+config BUMBLEBEE_CONTROL_PERIOD_MS
+        int "Período do loop de controle (ms)"
+        range 1 100
+        default 10
+        help
+            De quanto em quanto tempo a task de controle lê os sensores e decide.
+
+config BUMBLEBEE_OPPONENT_DETECT_MM
+        int "Distância para considerar o oponente detectado (mm)"
+        range 0 2000
+        default 600
+        help
+            Ajustar ao tamanho da arena e ao alcance do sensor escolhido.
+
+config BUMBLEBEE_BOUNDARY_REVERSE_MS
+        int "Tempo de ré ao detectar a borda (ms)"
+        range 0 2000
+        default 300
+
+menu "Painel de log (Wi-Fi)"
+
+config BUMBLEBEE_TELEMETRY_WIFI
+        bool "Ligar o painel de log via Wi-Fi"
+        default y
+        help
+            Cria a rede Wi-Fi do robô e serve o painel em http://192.168.4.1
+            (corrente dos motores, temperatura, status e log ao vivo).
+
+config BUMBLEBEE_TELEMETRY_SSID
+        string "Nome da rede Wi-Fi"
+        depends on BUMBLEBEE_TELEMETRY_WIFI
+        default "bumblebee-painel"
+
+config BUMBLEBEE_TELEMETRY_PASSWORD
+        string "Senha da rede Wi-Fi (vazia = aberta, senão mínimo 8 caracteres)"
+        depends on BUMBLEBEE_TELEMETRY_WIFI
+        default "bumblebee01"
+
+config BUMBLEBEE_TELEMETRY_CHANNEL
+        int "Canal do Wi-Fi"
+        depends on BUMBLEBEE_TELEMETRY_WIFI
+        range 1 13
+        default 1
+
+endmenu
+
+
+endmenu
