@@ -35,6 +35,9 @@ nav:
     - Testes:
       - Testes de integração:
         - Roteiro: software/testes/testes-integracao/roteiro.md
+    - Organizacional:
+      - Planilha de Tesouraria: organizacao/planilha-de-tesouraria.md
+      - Plano de Restituição: organizacao/plano-de-restituicao.md
   - Entrega - PC2:
     - 1. Modelagem:
       - A. Estrutura:
