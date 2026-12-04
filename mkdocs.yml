@@ -32,6 +32,7 @@ nav:
     - PC1: relatorios/pc1.md
     - PC2: relatorios/pc2.md
   - Entrega - PC3:
+    - Banner do robô: pc3/banner-robo.md
     - Eletroenergia:
       - Análise da Bateria em Combate: eletroenergia/analise-bateria-combate.md
     - Qualidade e Documentação:
@@ -57,7 +58,7 @@ nav:
         - Relatório Técnico de modelagem CAD: estruturas/relatorio-cad-2.md
       - B. Eletroenergia: eletroenergia/retificacao_pc2.md
       - C. Software: pc2/relatorio-codigo-desenvolvido.md
-    - 2. Testes:
+    - 2. Componentes e Testes:
         - Componentes:
           - Multiplexador: eletroenergia/componentes/multiplexador.md
           - Sensor de Distância: eletroenergia/componentes/sensor_distancia_laser.md
