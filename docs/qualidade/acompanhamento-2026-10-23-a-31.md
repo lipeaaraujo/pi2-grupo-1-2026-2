@@ -71,22 +71,22 @@ O status geral da semana foi classificado como **Em atraso** devido a inconformi
 #### Evidências visuais da frente
 
 <figure id="fig-mec-rampa">
-  <img src="../../assets/acompanhamento/2026-10-23-a-31/mec-rampa-angulo-arena.jpg" alt="Estrutura do chassi metálico com rampa articulada posicionada na arena de combate" width="600">
+  <img src="../../assets/acompanhamento/2026-10-23-a-31/mec-rampa-angulo-arena.jpg" alt="Estrutura do chassi metálico com rampa articulada posicionada na arena de combate" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 1: Verificação experimental do ângulo da rampa articulada e aberturas dos sensores sobre a superfície da arena (30/10).</em></figcaption>
 </figure>
 
 <figure id="fig-mec-pneus">
-  <img src="../../assets/acompanhamento/2026-10-23-a-31/mec-pneus-silicone.jpg" alt="Rodas azuis impressas em 3D com camada de silicone resinado curando em bancada" width="600">
+  <img src="../../assets/acompanhamento/2026-10-23-a-31/mec-pneus-silicone.jpg" alt="Rodas azuis impressas em 3D com camada de silicone resinado curando em bancada" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 2: Conjunto de rodas azuis com banda de rodagem em silicone para aumento de aderência durante processo de cura (29/10).</em></figcaption>
 </figure>
 
 <figure id="fig-mec-corte">
-  <img src="../../assets/acompanhamento/2026-10-23-a-31/mec-ajuste-chassi-morsa.jpg" alt="Membro da equipe utilizando arco de serra manual para corte e ajuste da chapa de alumínio presa na morsa" width="600">
+  <img src="../../assets/acompanhamento/2026-10-23-a-31/mec-ajuste-chassi-morsa.jpg" alt="Membro da equipe utilizando arco de serra manual para corte e ajuste da chapa de alumínio presa na morsa" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 3: Ajuste mecânico corretivo na base de alumínio utilizando serra manual na morsa para evitar curtos e eliminar interferências (29/10).</em></figcaption>
 </figure>
 
 <figure id="fig-mec-pesagem">
-  <img src="../../assets/acompanhamento/2026-10-23-a-31/mec-pesagem-conjunto.jpg" alt="Conjunto do robô e componentes sobre balança de precisão marcando 2889 gramas" width="600">
+  <img src="../../assets/acompanhamento/2026-10-23-a-31/mec-pesagem-conjunto.jpg" alt="Conjunto do robô e componentes sobre balança de precisão marcando 2889 gramas" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 4: Ensaio de pesagem de verificação estrutural registrando 2.889 g, atendendo ao teto regulamentar de 3.000 g da categoria (28/10).</em></figcaption>
 </figure>
 
@@ -106,12 +106,12 @@ O status geral da semana foi classificado como **Em atraso** devido a inconformi
 #### Evidências visuais da frente
 
 <figure id="fig-ele-placa">
-  <img src="../../assets/acompanhamento/2026-10-23-a-31/ele-placa-esp32-sensores.jpg" alt="Placa perfurada montada com ESP32-S3, multiplexador I2C e sensores de distância a laser frontais" width="600">
+  <img src="../../assets/acompanhamento/2026-10-23-a-31/ele-placa-esp32-sensores.jpg" alt="Placa perfurada montada com ESP32-S3, multiplexador I2C e sensores de distância a laser frontais" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 5: Placa perfurada montada com microcontrolador ESP32-S3 (trilhas restauradas com máscara UV), multiplexador e 3 sensores de distância a laser (27/10).</em></figcaption>
 </figure>
 
 <figure id="fig-ele-solda">
-  <img src="../../assets/acompanhamento/2026-10-23-a-31/ele-solda-conector-bateria.jpg" alt="Integrante realizando solda de conector XT60 em bancada com ferro de solda e carregador IMAX B6 visível" width="600">
+  <img src="../../assets/acompanhamento/2026-10-23-a-31/ele-solda-conector-bateria.jpg" alt="Integrante realizando solda de conector XT60 em bancada com ferro de solda e carregador IMAX B6 visível" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 6: Procedimento de soldagem e termorretrátil do conector de alta corrente XT60 na bateria de LiPo ao lado da estação de recarga IMAX B6 (28/10).</em></figcaption>
 </figure>
 
@@ -131,12 +131,12 @@ O status geral da semana foi classificado como **Em atraso** devido a inconformi
 #### Evidências visuais da frente
 
 <figure id="fig-int-bancada">
-  <img src="../../assets/acompanhamento/2026-10-23-a-31/int-visao-geral-bancada.jpg" alt="Visão ampla de bancada reunindo placa eletrônica montada, módulos de potência, rodas, engrenagens e chapas metálicas" width="600">
+  <img src="../../assets/acompanhamento/2026-10-23-a-31/int-visao-geral-bancada.jpg" alt="Visão ampla de bancada reunindo placa eletrônica montada, módulos de potência, rodas, engrenagens e chapas metálicas" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 7: Disposição geral em bancada dos subsistemas de hardware antes da montagem final (28/10).</em></figcaption>
 </figure>
 
 <figure id="fig-int-arena">
-  <img src="../../assets/acompanhamento/2026-10-23-a-31/int-teste-arena.jpg" alt="Equipe multidisciplinar em círculo ao redor do dohyo oficial observando o chassi com rampa na arena" width="600">
+  <img src="../../assets/acompanhamento/2026-10-23-a-31/int-teste-arena.jpg" alt="Equipe multidisciplinar em círculo ao redor do dohyo oficial observando o chassi com rampa na arena" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 8: Ensaio de posicionamento e verificação espacial do chassi com a rampa na arena oficial do laboratório (28/10).</em></figcaption>
 </figure>
 
@@ -221,4 +221,4 @@ O status geral da semana foi classificado como **Em atraso** devido a inconformi
 | Data | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- |
 | 01/11/2026 | Consolidação do acompanhamento semanal referente ao período 23 a 31/10 | [Brunna Louise](https://gitlab.com/brunna-martins), [Samuel Campos](https://gitlab.com/samuelcamposrocha5), [Marcos Castilhos](https://gitlab.com/marcosatc147), [Felipe Amorim](https://gitlab.com/lipeaaraujo), [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo) | [Diego Carlito](https://gitlab.com/DiegoCarlito) |
-
+| 04/12/2026 | Revisão de padronização dos títulos e elementos visuais; adequação de imagens e players para exibição responsiva no MkDocs/GitLab Pages, preservando os caminhos originais e sem alteração do conteúdo das atividades. | [Brunna Louise](https://gitlab.com/brunna-martins) | - |

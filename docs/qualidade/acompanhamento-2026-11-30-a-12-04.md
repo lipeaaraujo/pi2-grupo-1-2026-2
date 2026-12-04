@@ -157,7 +157,7 @@ As evidências desta semana são compostas principalmente por registros em víde
 ### Última pesagem do robô
 
 <figure id="fig-pesagem-final">
-  <img src="../../assets/pesagem_final_robo.jpg.jpg" alt="Robô sobre a balança durante a última pesagem, após a substituição do capacete e da chapa de alumínio por componentes impressos em 3D" width="600">
+  <img src="../../assets/pesagem_final_robo.jpg.jpg" alt="Robô sobre a balança durante a última pesagem, após a substituição do capacete e da chapa de alumínio por componentes impressos em 3D" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 1: Última pesagem do robô após a substituição do capacete de alumínio e da chapa de isolamento das baterias por componentes produzidos por impressão 3D. A massa registrada foi de 2.950 g, ficando 50 g abaixo do limite regulamentar de 3.000 g.</em></figcaption>
 </figure>
 
@@ -166,26 +166,32 @@ As evidências desta semana são compostas principalmente por registros em víde
 Os vídeos a seguir registram os dois rounds disputados contra o Grupo 7. Durante esse confronto, o robô permaneceu em modo de stand-by e não iniciou os movimentos esperados.
 
 <figure id="fig-competicao-round-1">
-    <iframe
-        width="100%"
-        height="506"
-        src="https://www.youtube.com/embed/a2ma8lXgXyA?si=xBcynYPZUsqskuWr"
-        title="Competição 02/12 - Grupo 7 - Primeiro round"
-        frameborder="0"
-        allowfullscreen>
-    </iframe>
+    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9;">
+  <iframe
+      src="https://www.youtube.com/embed/a2ma8lXgXyA?si=xBcynYPZUsqskuWr"
+      title="Competição 02/12 - Grupo 7 - Primeiro round"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;">
+  </iframe>
+</div>
     <figcaption><em>Vídeo 1: Registro do primeiro round da competição, disputado contra o Grupo 7 (02/12).</em></figcaption>
 </figure>
 
 <figure id="fig-competicao-round-2">
-    <iframe
-        width="100%"
-        height="506"
-        src="https://www.youtube.com/embed/C1KEXlqhvb8?si=GBD62dq9WjRO5083"
-        title="Competição 02/12 - Grupo 7 - Segundo round"
-        frameborder="0"
-        allowfullscreen>
-    </iframe>
+    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9;">
+  <iframe
+      src="https://www.youtube.com/embed/C1KEXlqhvb8?si=GBD62dq9WjRO5083"
+      title="Competição 02/12 - Grupo 7 - Segundo round"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;">
+  </iframe>
+</div>
     <figcaption><em>Vídeo 2: Registro do segundo round da competição, disputado contra o Grupo 7 (02/12).</em></figcaption>
 </figure>
 
@@ -194,38 +200,47 @@ Os vídeos a seguir registram os dois rounds disputados contra o Grupo 7. Durant
 Após a identificação e a correção do problema de conexão da ponte H, ainda no dia da competição, a equipe conseguiu fazer o robô funcionar novamente. Os três vídeos abaixo registram o funcionamento do robô após o reparo.
 
 <figure id="fig-pos-correcao-01">
-    <iframe
-        width="100%"
-        height="506"
-        src="https://www.youtube.com/embed/xkg0aeT61cw?si=jGEhlRIYwH2k0sNF"
-        title="Funcionamento do robô após correção da ponte H - Vídeo 1"
-        frameborder="0"
-        allowfullscreen>
-    </iframe>
+    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9;">
+  <iframe
+      src="https://www.youtube.com/embed/xkg0aeT61cw?si=jGEhlRIYwH2k0sNF"
+      title="Funcionamento do robô após correção da ponte H - Vídeo 1"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;">
+  </iframe>
+</div>
     <figcaption><em>Vídeo 3: Registro do funcionamento do robô após a correção da conexão da ponte H, realizada no mesmo dia da competição (02/12).</em></figcaption>
 </figure>
 
 <figure id="fig-pos-correcao-02">
-    <iframe
-        width="100%"
-        height="506"
-        src="https://www.youtube.com/embed/OgZqLyIXAS8?si=WCV14g0eou30LpP7"
-        title="Funcionamento do robô após correção da ponte H - Vídeo 2"
-        frameborder="0"
-        allowfullscreen>
-    </iframe>
+    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9;">
+  <iframe
+      src="https://www.youtube.com/embed/OgZqLyIXAS8?si=WCV14g0eou30LpP7"
+      title="Funcionamento do robô após correção da ponte H - Vídeo 2"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;">
+  </iframe>
+</div>
     <figcaption><em>Vídeo 4: Segundo registro do funcionamento do robô após a correção da conexão da ponte H (02/12).</em></figcaption>
 </figure>
 
 <figure id="fig-pos-correcao-03">
-    <iframe
-        width="100%"
-        height="506"
-        src="https://www.youtube.com/embed/uf2C2OdL2ew?si=2Pz_pQfjpmfikASo"
-        title="Funcionamento do robô após correção da ponte H - Vídeo 3"
-        frameborder="0"
-        allowfullscreen>
-    </iframe>
+    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9;">
+  <iframe
+      src="https://www.youtube.com/embed/uf2C2OdL2ew?si=2Pz_pQfjpmfikASo"
+      title="Funcionamento do robô após correção da ponte H - Vídeo 3"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;">
+  </iframe>
+</div>
     <figcaption><em>Vídeo 5: Terceiro registro do funcionamento do robô após a correção da conexão da ponte H (02/12).</em></figcaption>
 </figure>
 
@@ -234,30 +249,32 @@ Após a identificação e a correção do problema de conexão da ponte H, ainda
 Os vídeos registram os dois rounds do duelo extra realizado contra o Grupo 2. A equipe venceu ambos os rounds.
 
 <figure id="fig-duelo-extra-round-1">
-    <div align="center">
-        <iframe
-            width="315"
-            height="560"
-            src="https://www.youtube.com/embed/DsKX2waNfs8"
-            title="Duelo extra 04/12 - Grupo 2 - Primeiro round"
-            frameborder="0"
-            allowfullscreen>
-        </iframe>
-    </div>
+    <div style="position: relative; width: 100%; max-width: 315px; margin: 0 auto; aspect-ratio: 9 / 16;">
+  <iframe
+      src="https://www.youtube.com/embed/DsKX2waNfs8"
+      title="Duelo extra 04/12 - Grupo 2 - Primeiro round"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;">
+  </iframe>
+</div>
     <figcaption><em>Vídeo 6: Registro do primeiro round do duelo extra contra o Grupo 2, no qual o robô da equipe conseguiu derrubar o adversário (04/12).</em></figcaption>
 </figure>
 
 <figure id="fig-duelo-extra-round-2">
-    <div align="center">
-        <iframe
-            width="315"
-            height="560"
-            src="https://www.youtube.com/embed/PbXlshI3R8I"
-            title="Duelo extra 04/12 - Grupo 2 - Segundo round"
-            frameborder="0"
-            allowfullscreen>
-        </iframe>
-    </div>
+    <div style="position: relative; width: 100%; max-width: 315px; margin: 0 auto; aspect-ratio: 9 / 16;">
+  <iframe
+      src="https://www.youtube.com/embed/PbXlshI3R8I"
+      title="Duelo extra 04/12 - Grupo 2 - Segundo round"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;">
+  </iframe>
+</div>
     <figcaption><em>Vídeo 7: Registro do segundo round do duelo extra contra o Grupo 2, no qual o adversário não conseguiu empurrar o robô da equipe para fora da arena (04/12).</em></figcaption>
 </figure>
 
@@ -283,3 +300,4 @@ Com a atualização da documentação técnica e do GitLab Pages, foram concluí
 | Data | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- |
 | 04/12/2026 | Consolidação do acompanhamento semanal referente ao período de 30/11 a 04/12 | [Brunna Louise](https://gitlab.com/brunna-martins) | - |
+| 04/12/2026 | Revisão de padronização dos títulos e elementos visuais; adequação de imagens e players para exibição responsiva no MkDocs/GitLab Pages, preservando os caminhos originais e sem alteração do conteúdo das atividades. | [Brunna Louise](https://gitlab.com/brunna-martins) | - |

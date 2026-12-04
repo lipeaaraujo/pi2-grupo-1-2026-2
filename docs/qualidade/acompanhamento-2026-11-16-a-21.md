@@ -1,10 +1,4 @@
-# Acompanhamento semanal — 16/11/2026 a 21/11/2026
-
-<!--
-Documento consolidado da semana conforme o Modelo de acompanhamento semanal.
-Diretório de evidências: docs/assets/acompanhamento/2026-11-16-a-21/
-Consolidação: Diego Carlito
--->
+# Acompanhamento semanal (16/11/2026 a 21/11/2026)
 
 ## Identificação
 
@@ -75,12 +69,12 @@ O status geral da semana é classificado como **Atenção**: a assimetria mecân
 #### Evidências visuais da frente
 
 <figure id="fig-mec-01">
-  <img src="../../assets/acompanhamento/2026-11-16-a-21/mec-sensores-borda-diagonais.jpeg" alt="Sensores de borda HW-870 / TCRT5000 instalados nos cantos da estrutura de alumínio ao lado do motor RS550" width="600">
+  <img src="../../assets/acompanhamento/2026-11-16-a-21/mec-sensores-borda-diagonais.jpeg" alt="Sensores de borda HW-870 / TCRT5000 instalados nos cantos da estrutura de alumínio ao lado do motor RS550" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 1: Instalação e posicionamento dos sensores ópticos de borda (TCRT5000 / HW-870) nas diagonais da estrutura metálica ao lado do conjunto motriz RS550. 18/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-mec-02">
-  <img src="../../assets/acompanhamento/2026-11-16-a-21/mec-encaixe-dissipadores-ponte-h.jpeg" alt="Chassi de alumínio recortado com os dissipadores pretos das duas pontes H BTS7960 encaixados" width="600">
+  <img src="../../assets/acompanhamento/2026-11-16-a-21/mec-encaixe-dissipadores-ponte-h.jpeg" alt="Chassi de alumínio recortado com os dissipadores pretos das duas pontes H BTS7960 encaixados" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 2: Cortes e encaixes na carcaça de alumínio para acomodação dos dissipadores e pinos das pontes H BTS7960, com chicotes dos servomotores visíveis. 18/11/2026.</em></figcaption>
 </figure>
 
@@ -99,17 +93,17 @@ O status geral da semana é classificado como **Atenção**: a assimetria mecân
 #### Evidências visuais da frente
 
 <figure id="fig-ele-01">
-  <img src="../../assets/acompanhamento/2026-11-16-a-21/ele-placa-eletronica-conexoes.jpg" alt="Placa eletrônica perfurada com ESP32-S3-N16R8, multiplexador PCA9548A, regulador de tensão e conectores JST" width="600">
+  <img src="../../assets/acompanhamento/2026-11-16-a-21/ele-placa-eletronica-conexoes.jpg" alt="Placa eletrônica perfurada com ESP32-S3-N16R8, multiplexador PCA9548A, regulador de tensão e conectores JST" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 3: Avanço da montagem da placa eletrônica principal no LDTEA (~88% concluída), com ESP32-S3, multiplexador I2C PCA9548A e chicotes com conectores JST. 18/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-ele-02">
-  <img src="../../assets/acompanhamento/2026-11-16-a-21/ele-ponte-h-capacitor-carcaca.jpg" alt="Módulo ponte H BTS7960 conectado aos fios azul e preto com capacitor eletrolítico de 330 uF próximo ao recorte metálico do chassi" width="600">
+  <img src="../../assets/acompanhamento/2026-11-16-a-21/ele-ponte-h-capacitor-carcaca.jpg" alt="Módulo ponte H BTS7960 conectado aos fios azul e preto com capacitor eletrolítico de 330 uF próximo ao recorte metálico do chassi" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 4: Integração da ponte H BTS7960 na estrutura metálica, evidenciando a proximidade do capacitor de 330 µF / 50 V com a chapa de alumínio (ponto crítico para isolamento). 18/11/2026.</em></figcaption>
 </figure>
 
 <figure id="fig-ele-03">
-  <img src="../../assets/acompanhamento/2026-11-16-a-21/ele-troca-fio-fusivel-4mm.jpeg" alt="Suporte de fusível automotivo com fusível roxo e novo cabo vermelho de bitola 4 mm" width="600">
+  <img src="../../assets/acompanhamento/2026-11-16-a-21/ele-troca-fio-fusivel-4mm.jpeg" alt="Suporte de fusível automotivo com fusível roxo e novo cabo vermelho de bitola 4 mm" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 5: Substituição do cabeamento do suporte do fusível de ~2 mm para 4 mm (capacidade até 32 A) para suportar a corrente dos motores. 18/11/2026.</em></figcaption>
 </figure>
 
@@ -127,7 +121,7 @@ O status geral da semana é classificado como **Atenção**: a assimetria mecân
 #### Evidências visuais da frente
 
 <figure id="fig-sw-01">
-  <img src="../../assets/acompanhamento/2026-11-16-a-21/sw-painel-monitoramento-wifi.jpeg" alt="Interface web do painel de monitoramento Wi-Fi exibindo estado ATAQUE, correntes dos motores em 12,71 A e 12,72 A, temperatura 34,4 °C, sensores e console de logs" width="600">
+  <img src="../../assets/acompanhamento/2026-11-16-a-21/sw-painel-monitoramento-wifi.jpeg" alt="Interface web do painel de monitoramento Wi-Fi exibindo estado ATAQUE, correntes dos motores em 12,71 A e 12,72 A, temperatura 34,4 °C, sensores e console de logs" width="600" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption><em>Figura 6: Captura de tela do painel de monitoramento Wi-Fi (rede bumblebee-painel) exibindo status ATAQUE, corrente individual dos motores (ACS712), temperatura da seção inferior (AHT10), leituras de borda/ToF, diagnóstico de inicialização e logs exportáveis em .txt. 20/11/2026.</em></figcaption>
 </figure>
 
@@ -209,3 +203,4 @@ O status geral da semana é classificado como **Atenção**: a assimetria mecân
 | Data | Descrição | Autor(es) | Revisor(es) |
 | --- | --- | --- | --- |
 | 22/11/2026 | Consolidação do acompanhamento semanal de 16/11/2026 a 21/11/2026 | [DiegoCarlito](https://gitlab.com/DiegoCarlito) | [Larissa Stéfane](https://gitlab.com/LarissaStefane) |
+| 04/12/2026 | Revisão de padronização dos títulos e elementos visuais; adequação de imagens e players para exibição responsiva no MkDocs/GitLab Pages, preservando os caminhos originais e sem alteração do conteúdo das atividades. | [Brunna Louise](https://gitlab.com/brunna-martins) | - |
