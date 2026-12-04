@@ -189,12 +189,13 @@ O teste de campo de 27/11 está registrado em vídeo e disponível abaixo. O mat
 <figure id="fig-campo-video">
     <iframe
         width="100%"
-        height="450"
+        height="506"
         src="https://www.youtube.com/embed/muPZvS4G2Uk"
-        title="Teste de campo do robô sumô - 27/11/2026"
+        title="PI2 - Teste em Campo: Robô Sumô"
         frameborder="0"
         allowfullscreen>
     </iframe>
+
     <figcaption>
         <em>Vídeo 1: Registro do teste de campo realizado em 27/11,
         mostrando o robô no ringue, os testes de tração e empurrão,
