@@ -206,6 +206,8 @@ A apresentação no PC3 foi a primeira demonstração de Bumblebee funcionando c
 
 Após a apresentação do PC3, o robô foi desmontado para ajustes quanto à eletrônica e para instalar o capacete impresso por impressão 3D, o que infelizmente resultou em não funcionar no dia do torneio, 02 de dezembro de 2026\. O peso final de Bumblebee, no entanto, ficou dentro do esperado após o ajuste, ficando abaixo de 3kg com 2,95kg, ilustrado na imagem a seguir.
 
+
+
 ![Pesagem final do robô](../assets/imagens_relatorio/peso_final.jpeg){: .center}
 
 /// caption | <
@@ -239,6 +241,10 @@ Durante e depois da duração do torneio, foi identificado que o conector realiz
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowfullscreen>
 </iframe>
+
+O acompanhamento em detalhes desse último período pode ser visto no link a seguir [https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01/software/-/blob/main/docs/qualidade/acompanhamento-2026-11-30-a-12-04.md?ref_type=heads](https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01/software/-/blob/main/docs/qualidade/acompanhamento-2026-11-30-a-12-04.md?ref_type=heads).
+
+### 2.7 Resumo das tarefas cumpridas
 
 A figura a seguir demonstra o cumprimento do planejamento cruzado com a realização para cada semana.
 
