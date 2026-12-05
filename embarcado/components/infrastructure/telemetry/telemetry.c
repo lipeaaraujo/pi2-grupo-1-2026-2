@@ -7,8 +7,12 @@
 #include "esp_check.h"
 #include "esp_event.h"
 #include "esp_http_server.h"
+#include "esp_ota_ops.h"
+#include "esp_system.h"
 #include "esp_netif.h"
 #include "esp_wifi.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "logging.h"
 #include "nvs_flash.h"
 
@@ -18,6 +22,7 @@ static const char *TAG = "telemetry";
 #define STATUS_BUF_SIZE 2048
 #define LOG_LINES_PER_REQUEST 40
 #define WIFI_PASSWORD_MIN 8
+#define OTA_CHUNK 1024
 
 /* Página do painel, embutida no binário (EMBED_TXTFILES em CMakeLists.txt). */
 extern const char painel_html_start[] asm("_binary_painel_html_start");
@@ -25,6 +30,7 @@ extern const char painel_html_end[] asm("_binary_painel_html_end");
 
 static telemetry_status_fn s_status_json;
 static telemetry_motors_fn s_motors_enable;
+static telemetry_status_fn s_matriz_json;
 static httpd_handle_t s_server;
 
 /* O servidor atende uma requisição por vez, então um buffer estático basta. */
@@ -37,12 +43,22 @@ static esp_err_t painel_get(httpd_req_t *req)
     return httpd_resp_send(req, painel_html_start, painel_html_end - painel_html_start - 1);
 }
 
-static esp_err_t status_get(httpd_req_t *req)
+static esp_err_t json_get(httpd_req_t *req, telemetry_status_fn fn)
 {
-    size_t n = s_status_json(s_status_buf, sizeof(s_status_buf));
+    size_t n = fn(s_status_buf, sizeof(s_status_buf));
     httpd_resp_set_type(req, "application/json");
     httpd_resp_set_hdr(req, "Cache-Control", "no-store");
     return httpd_resp_send(req, s_status_buf, n);
+}
+
+static esp_err_t status_get(httpd_req_t *req)
+{
+    return json_get(req, s_status_json);
+}
+
+static esp_err_t matriz_get(httpd_req_t *req)
+{
+    return json_get(req, s_matriz_json);
 }
 
 /* Escreve text em out como string JSON (com aspas). Retorna o tamanho escrito. */
@@ -114,6 +130,40 @@ static esp_err_t motores_post(httpd_req_t *req)
     return httpd_resp_sendstr(req, "ok");
 }
 
+/* Recebe o .bin no corpo e grava no app que não está rodando; se tudo der certo, reinicia nele.
+ * Desliga os motores antes: a gravação leva segundos e o robô não pode ficar andando sem controle. */
+static esp_err_t ota_post(httpd_req_t *req)
+{
+    static char buf[OTA_CHUNK]; /* uma requisição por vez */
+    const esp_partition_t *destino = esp_ota_get_next_update_partition(NULL);
+    esp_ota_handle_t ota;
+    if (destino == NULL || esp_ota_begin(destino, req->content_len, &ota) != ESP_OK) {
+        return httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "falha ao iniciar a OTA");
+    }
+    s_motors_enable(false);
+    ESP_LOGW(TAG, "OTA: recebendo %d bytes para %s", (int)req->content_len, destino->label);
+
+    for (size_t falta = req->content_len; falta > 0;) {
+        int n = httpd_req_recv(req, buf, falta < sizeof(buf) ? falta : sizeof(buf));
+        if (n == HTTPD_SOCK_ERR_TIMEOUT) {
+            continue;
+        }
+        if (n <= 0 || esp_ota_write(ota, buf, n) != ESP_OK) {
+            esp_ota_abort(ota);
+            return httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "falha ao receber/gravar");
+        }
+        falta -= n;
+    }
+    if (esp_ota_end(ota) != ESP_OK || esp_ota_set_boot_partition(destino) != ESP_OK) {
+        return httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "imagem inválida");
+    }
+    ESP_LOGW(TAG, "OTA ok, reiniciando em %s", destino->label);
+    httpd_resp_sendstr(req, "ok, reiniciando");
+    vTaskDelay(pdMS_TO_TICKS(500)); /* deixa a resposta sair */
+    esp_restart();
+    return ESP_OK;
+}
+
 static esp_err_t wifi_ap_start(const telemetry_config_t *cfg)
 {
     /* O Wi-Fi guarda a calibração do rádio na NVS. */
@@ -166,7 +216,9 @@ static esp_err_t http_start(void)
         {.uri = "/", .method = HTTP_GET, .handler = painel_get},
         {.uri = "/api/status", .method = HTTP_GET, .handler = status_get},
         {.uri = "/api/log", .method = HTTP_GET, .handler = log_get},
+        {.uri = "/api/matriz", .method = HTTP_GET, .handler = matriz_get},
         {.uri = "/api/motores", .method = HTTP_POST, .handler = motores_post},
+        {.uri = "/api/ota", .method = HTTP_POST, .handler = ota_post},
     };
     for (size_t i = 0; i < sizeof(rotas) / sizeof(rotas[0]); i++) {
         ESP_RETURN_ON_ERROR(httpd_register_uri_handler(s_server, &rotas[i]), TAG, "Falha ao registrar %s",
@@ -178,13 +230,21 @@ static esp_err_t http_start(void)
 esp_err_t telemetry_start(const telemetry_config_t *cfg)
 {
     ESP_RETURN_ON_FALSE(cfg != NULL && cfg->ssid != NULL && cfg->password != NULL && cfg->status_json != NULL &&
-                            cfg->motors_enable != NULL,
+                            cfg->motors_enable != NULL && cfg->matriz_json != NULL,
                         ESP_ERR_INVALID_ARG, TAG, "Configuração do painel incompleta");
     s_status_json = cfg->status_json;
     s_motors_enable = cfg->motors_enable;
+    s_matriz_json = cfg->matriz_json;
 
     ESP_RETURN_ON_ERROR(wifi_ap_start(cfg), TAG, "Falha ao criar a rede do painel");
     ESP_RETURN_ON_ERROR(http_start(), TAG, "Falha ao iniciar o painel");
+
+    /* Firmware novo chegou até aqui com o Wi-Fi no ar (dá para regravar): cancela o rollback. */
+    esp_ota_img_states_t estado;
+    if (esp_ota_get_state_partition(esp_ota_get_running_partition(), &estado) == ESP_OK &&
+        estado == ESP_OTA_IMG_PENDING_VERIFY) {
+        esp_ota_mark_app_valid_cancel_rollback();
+    }
 
     ESP_LOGI(TAG, "Painel de log no ar: rede \"%s\", http://192.168.4.1", cfg->ssid);
     return ESP_OK;

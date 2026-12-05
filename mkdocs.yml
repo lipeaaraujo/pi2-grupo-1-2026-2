@@ -42,6 +42,21 @@ nav:
       - Acompanhamento 16/11 a 21/11: qualidade/acompanhamento-2026-11-16-a-21.md
       - Acompanhamento 23/11 a 28/11: qualidade/acompanhamento-2026-11-23-a-28.md
       - Acompanhamento 30/11 a 04/12: qualidade/acompanhamento-2026-11-30-a-12-04.md
+    - Software:
+      - Arquitetura do Firmware: pc3/software/arquitetura-firmware.md
+      - Pinagem e Hardware: pc3/software/pinagem-hardware.md
+      - Estratégia e Sequência de Luta: pc3/software/estrategia-luta.md
+      - Painel de Telemetria e OTA: pc3/software/painel-telemetria-ota.md
+      - Simulador da Estratégia: pc3/software/simulador.md
+      - Testes Automatizados: pc3/software/testes-automatizados.md
+      - Roteiro de Testes de Integração: pc3/software/roteiro-integracao.md
+      - Diagramas:
+        - Estados: pc3/software/diagramas/estados.md
+        - Decisão: pc3/software/diagramas/decisao.md
+        - Atividades: pc3/software/diagramas/atividades.md
+        - Fluxo de Dados: pc3/software/diagramas/fluxo-dados.md
+        - Pacotes: pc3/software/diagramas/pacotes.md
+        - Sequência: pc3/software/diagramas/sequencia.md
     - Testes:
       - Testes de integração:
         - Roteiro: software/testes/testes-integracao/roteiro.md

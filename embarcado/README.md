@@ -2,13 +2,11 @@
 
 Firmware em ESP-IDF (v6.0.3) para o robô de sumô do grupo 01 — PI2 / FGA-UnB.
 
-Drivers reais: ponte H BTS7960 (`drivers/bts7960`) e sensores de borda TCRT5000 (`drivers/tcrt5000`). Os sensores de distância ainda usam o fake. A pinagem fica em `components/board/include/board.h`; o que ainda não foi validado com o time de eletroenergia está marcado com `TODO`.
+Drivers reais: ponte H BTS7960 (`drivers/bts7960`), sensores de borda TCRT5000 (`drivers/tcrt5000`), sensores de distância VL53L1X (`drivers/vl53l1x`) e sensores de corrente ACS712 (`drivers/acs712`). A pinagem fica em `components/board/include/board.h`.
 
 ## Como compilar e executar
 
-O alvo usado pelos arquivos de dependências e pela pinagem atual é `esp32`
-(ESP32 clássico). As referências a ESP32-S3 no relatório precisam ser conciliadas
-com a placa física antes de mudar o alvo e a pinagem.
+O alvo é o `esp32s3` (ESP32-S3 N16R8, flash de 16 MB).
 
 No ambiente WSL desta máquina, o ESP-IDF 6.0.3 foi instalado em
 `~/esp/esp-idf-v6.0.3`, com compilador e QEMU em `~/.espressif`.
@@ -38,9 +36,19 @@ idf.py qemu           # roda o firmware no emulador, sem placa (sair: Ctrl+A e d
 
 Configurações padrão ficam em `sdkconfig.defaults` (versionado). O `sdkconfig` gerado e a pasta `build/` não são versionados.
 
+### Gravar por Wi-Fi (OTA)
+
+Com o PC conectado na rede do robô (a mesma do painel, `http://192.168.4.1`):
+
+```bash
+./ota.sh   # compila e envia; a ESP desliga os motores, grava e reinicia no firmware novo
+```
+
+A flash (16 MB) tem dois apps (`partitions.csv`): a OTA grava no que não está rodando. Se o firmware novo travar antes de subir o Wi-Fi, a ESP volta sozinha para o anterior. A primeira gravação com OTA, ou depois de mudar `partitions.csv`, precisa ser por USB (`idf.py flash`).
+
 ## Testes
 
-A estratégia (`components/application/strategy.c`) e o contrato `motor_t` (fake do motor e validações do driver BTS7960) são testados com Unity no projeto separado `test_app/`, que roda no emulador, sem placa:
+A estratégia (`components/application/strategy.c`) e o contrato `motor_t` (fake do motor e validações do driver BTS7960) são testados com Unity no projeto separado `test_app/`, que roda no emulador, sem placa. O `test_app` usa o alvo `esp32` (o firmware usa `esp32s3`), pois os testes não dependem da placa:
 
 ```bash
 cd test_app
@@ -52,17 +60,15 @@ Na primeira vez, instale o QEMU do ESP-IDF com `python $IDF_PATH/tools/idf_tools
 
 O resultado aparece no fim do log (`N Tests 0 Failures 0 Ignored` / `OK`).
 
-Validação em 18/10/2026, com ESP-IDF 6.0.3 e alvo `esp32`:
+O `test_app` tem 77 testes: 52 de estratégia, 17 de busca e 8 de contrato do
+motor/validações do BTS7960. Os testes do motor verificam o contrato e os
+argumentos antes de acessar os periféricos; não medem PWM, força ou movimento
+físico.
 
-- Firmware completo: `idf.py -DIDF_TARGET=esp32 build` concluído.
-- Projeto `test_app`: compilado e executado com `idf.py qemu`.
-- Resultado no emulador: **26 testes, 0 falhas, 0 ignorados** — 18 de
-  estratégia/busca e 8 de contrato do motor/validações do BTS7960.
-- Log local: `test_app/build/qemu-test.log` (arquivo gerado, não versionado).
-
-Os testes do motor verificam o contrato e os argumentos antes de acessar os
-periféricos; não medem PWM, força ou movimento físico. O firmware completo foi
-compilado; o programa executado no emulador foi o `test_app`.
+Validação em 04/12/2026, com ESP-IDF 6.0.3: firmware completo compilado para
+`esp32s3` e suíte de estratégia/busca no host (seção abaixo) com
+**69 testes, 0 falhas, 1 ignorado** (o teste do empurrão na borda se ignora
+enquanto `FUGA_EMPURRA_BORDA_MS` vale 0). O QEMU não foi executado nessa data.
 
 ### Testar a estratégia no computador, sem ESP-IDF
 
@@ -74,43 +80,22 @@ sh test_app/host/run_strategy_tests.sh /tmp/bumblebee-unity
 ```
 
 O runner compila o `strategy.c` real e os mesmos testes Unity de estratégia e busca
-usados no projeto ESP-IDF. O único substituto é o tipo `esp_err_t`, necessário aos
+usados no projeto ESP-IDF (não roda os testes do motor). O único substituto é o tipo `esp_err_t`, necessário aos
 cabeçalhos dos contratos. Não compila nem simula os drivers, as tasks ou o motor.
 O binário fica em `test_app/build/host/strategy_tests`; falhas retornam código
 diferente de zero. Não é necessário baixar o Unity novamente para repetir o teste.
 
-### Busca — ticket 08
+### Estratégia
 
-A busca combina orientação pelos sensores laterais com o deslocamento em
-polígono. A cada passo, fuga, ataque e reposicionamento têm a chance de assumir
-antes dela. Nesta branch, esses três comportamentos ainda são TODOs; sua integração
-precisa ser feita com as branches responsáveis antes do ensaio completo do robô.
+A cada ciclo, `strategy_step()` avalia os comportamentos por prioridade:
+fuga → ataque → reposicionamento → busca. O primeiro que assume define o comando
+dos motores. Os parâmetros ficam em `components/application/include/strategy.h`.
 
-Sem alvo lateral, gira sobre o eixo por 2.000 ms, depois alterna avanço de 400 ms
-e giro de 250 ms. Uma leitura lateral válida, com até 200 ms de idade e distância
-menor que 600 mm, interrompe qualquer fase e orienta o giro para esse lado.
-Se ambos detectam, escolhe o mais próximo; no empate, gira à direita.
-Após perder o alvo, espera uma nova varredura de 2.000 ms antes do polígono.
-Ao retomar o controle após outro comportamento, também começa uma nova varredura.
-Todos os tempos são verificados sem bloquear o loop de controle.
-
-Os valores iniciais estão nas constantes `SEARCH_*` e `POLY_*` de
-`components/application/strategy.c`: giro de busca a 40% e avanço/giro do polígono
-a 50%. Essa rotina usa as constantes diretamente; a opção de velocidade de busca
-existente no `menuconfig` ainda não está ligada a elas.
-Os tempos não garantem um ângulo ou distância físicos: precisam ser calibrados
-com os motores, rodas e piso reais.
-
-Os 18 testes locais cobrem inicialização, orientação lateral, escolha do alvo,
-leituras inválidas/ausentes/vencidas, limite de alcance, transições do polígono,
-ciclos atrasados, detecção durante o polígono, retomada de controle e a virada do
-contador `uint32_t`. A retomada é simulada alterando o estado anterior, pois os
-demais comportamentos ainda não foram implementados nesta branch.
-
-Validação restante na bancada/arena: confirmar o sentido real dos motores e a
-ordem dos sensores, integrar a prioridade de fuga ao detectar borda e calibrar
-velocidades/tempos. A compilação com ESP-IDF e os testes no emulador foram
-concluídos; eles não validam a resposta física do robô.
+A busca é o comportamento padrão: com o alvo visto há pouco num sensor lateral
+(`ALVO_MEMORIA_MS`), gira para esse lado até o sensor da frente pegar (ataque);
+sem alvo, alterna avanço (`POLY_FORWARD_MS`) e uma volta no lugar
+(`SEARCH_TIMEOUT_MS`). Os tempos não garantem um ângulo ou distância físicos:
+dependem dos motores, rodas e piso reais.
 
 ## Arquitetura
 
@@ -127,7 +112,7 @@ main ──► application ──► board
 | `main` | Composition root: só chama `application_init()` e `application_start()`. | Lógica do robô, acesso a hardware. |
 | `application` | Inicialização, lógica de alto nível, criação das tasks, coordenação de sensores e atuadores. | Acesso direto a GPIO/I2C/SPI/PWM. |
 | `board` | Pinagem, barramentos e hardware compartilhado da placa. | Lógica de controle ou estratégia. |
-| `interfaces` | Contratos (`motor_t`, `distance_sensor_t`, `boundary_sensor_t`, `current_sensor_t`, `temperature_sensor_t`) independentes do hardware. | Implementações concretas. |
+| `interfaces` | Contratos (`motor_t`, `distance_sensor_t`, `boundary_sensor_t`, `current_sensor_t`) independentes do hardware. | Implementações concretas. |
 | `mocks` | Motor e sensores falsos que implementam `interfaces`, para simular o robô sem hardware. | Lógica de controle, acesso a hardware. |
 | `drivers/*` | Um componente por driver de hardware (ex.: `drivers/vl53l1x`). | Lógica de controle ou estratégia. |
 | `infrastructure/logging` | Convenção de logging sobre `ESP_LOGx` e histórico das últimas linhas para o painel. | Framework de logging próprio. |
@@ -136,9 +121,8 @@ main ──► application ──► board
 
 Drivers concretos (ex.: ponte H escolhida) devem implementar as structs de `interfaces` e ser injetados na `application`.
 
-Os [contratos e a preparação dos fakes](components/interfaces/README.md) detalham
-retornos, ciclo de vida, regras de acesso, cenários para os futuros testes e
-integrações ainda pendentes com a aplicação e os drivers.
+Os [contratos e os fakes](components/interfaces/README.md) detalham
+retornos, ciclo de vida e regras de acesso.
 
 Cada componente declara suas dependências no próprio `CMakeLists.txt` (`REQUIRES`/`PRIV_REQUIRES`). O projeto usa `MINIMAL_BUILD`, então toda dependência precisa ser explícita.
 
@@ -170,13 +154,16 @@ Não logar a cada ciclo dos loops rápidos (controle, leitura de sensores): escr
 
 Quase toda função do ESP-IDF devolve `esp_err_t`, e esses retornos são tratados de forma diferente dependendo do momento da luta.
 
-**Na inicialização (antes da luta):** se algo falhar aqui, o melhor lugar para investigar é a bancada. Deixar o erro subir até o `app_main` com `ESP_RETURN_ON_ERROR`, que loga o problema e reinicia o chip — comportamento esperado nessa fase:
+**Na inicialização (antes da luta):** se algo essencial falhar aqui (logging, events, placa, pontes H, sensores de distância ou de borda), o melhor lugar para investigar é a bancada. `application_init()` acende o LED amarelo, loga o erro e o devolve; o `ESP_ERROR_CHECK` do `app_main` reinicia o chip — comportamento esperado nessa fase:
 
-    esp_err_t application_init(void)
-    {
-        ESP_RETURN_ON_ERROR(board_init(), TAG, "falha ao inicializar a placa");
-        // ...
+    err = board_init();
+    if (err != ESP_OK) {
+        led_erro_init();   // LED amarelo
+        ESP_LOGE(TAG, "Falha ao inicializar a placa");
+        return err;
     }
+
+Falhas que não impedem a luta (sensores de corrente, painel Wi-Fi) não reiniciam: são registradas com `app_init_failure()` e aparecem no painel.
 
 **Durante a luta:** reiniciar aqui é péssimo (o robô fica parado alguns segundos e pode ser empurrado para fora), então `ESP_ERROR_CHECK` é proibido nesse contexto. Tratar o erro, tomar uma ação segura e seguir ativo:
 
@@ -199,10 +186,10 @@ Ação segura quando cada peça falha (combinado com o time, atualizar aqui quan
 
 | Peça | Se falhar durante a luta |
 | --- | --- |
-| Motor | `stop()` |
+| Motor | Conta as falhas e loga no máximo 1x/s (aparece no painel); sem rotina de recuperação |
 | Sensor de distância | Ignorar a leitura (tratar como "nada detectado") |
-| Sensor de borda | A decidir com o time (ex.: assumir borda e recuar, por segurança) |
-| Sensores de corrente e temperatura | Nada: só monitoram. Falha no init também não reinicia o chip (aparece no painel). |
+| Sensor de borda | Ignorar a leitura (falha não é tratada como "sem borda" nem como borda) |
+| Sensores de corrente | Nada: só monitoram. Falha no init também não reinicia o chip (aparece no painel). |
 
 ## Painel de log (Wi-Fi)
 
@@ -213,15 +200,15 @@ Bumblebee → Painel de log). Conectar o celular/notebook nela e abrir
 
 | Bloco | Conteúdo | Fonte |
 | --- | --- | --- |
-| Status | Estado da estratégia (BUSCA, ATAQUE...), fase (ESPERA/LUTA), movendo/parado, linha detectada, oponente à vista | `control_task` (`events_publish_control_status`) |
+| Status | Estado da estratégia (BUSCA, ATAQUE...), fase (ESPERA/LUTA), movendo/parado, linha detectada, oponente à vista, botão para ligar/desligar os motores | `control_task` (`events_publish_control_status`) |
 | Motores | Comando enviado, corrente de cada motor, pico no último 1 s, falhas da ponte H | ACS712 (`drivers/acs712`) |
-| Temperatura | Seção inferior (motores e bateria) | AHT10 (`drivers/aht10`) |
 | Sensores | 4 bordas e 3 distâncias | tasks de borda e distância |
+| Matriz | O que cada zona (4×4) do cone de cada sensor de distância vê; mais forte quanto mais perto de `DISTANCE_DETECT_MM`. Só com os motores desligados | `vl53l1x_dist_matriz()` |
 | Inicialização | Motivo do último reset, erros desde o boot, sensores que falharam no init, último erro antes do reset | `logging` e `app_init_failure()` |
 | Log | Últimas linhas do `ESP_LOGx` (as mesmas do monitor serial), com filtro e download | `logging` |
 
 Para desligar o painel, desmarcar `CONFIG_BUMBLEBEE_TELEMETRY_WIFI`. Com a
-opção desligada, os sensores de corrente e temperatura continuam sendo lidos e
+opção desligada, os sensores de corrente continuam sendo lidos e
 os avisos vão para o serial.
 
 Detalhes:
@@ -233,8 +220,6 @@ Detalhes:
 - A saída do ACS712 (5 V) precisa de divisor antes do pino; a razão fica em
   `BOARD_ACS712_DIVIDER_*`. O offset (corrente zero) é medido no boot, com os
   motores parados.
-- O AHT10 fica direto no barramento I2C, fora do TCA9548A. Um segundo sensor
-  precisa do pino ADDR em nível alto (0x39) e de `EVENTS_TEMPERATURE_SENSOR_COUNT = 2`.
-- Os limites de aviso (`CURRENT_ALERT_MA`, `TEMPERATURE_ALERT_C` em
+- Os limites de aviso (`CURRENT_ALERT_MA` em
   `telemetry_task.c`) são valores iniciais e só geram log: nenhuma proteção
   atua nos motores.

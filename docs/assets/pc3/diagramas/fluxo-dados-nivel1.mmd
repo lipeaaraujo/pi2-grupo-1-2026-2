@@ -1,0 +1,55 @@
+flowchart TB
+  AR["Arena (borda)"]
+  OPN["Oponente"]
+  PN["Operador via painel"]
+  LED["LEDs"]
+  subgraph FW["Firmware (core 1: tempo real / core 0: monitoramento)"]
+    P1["1.1 boundary_task<br/>10 ms, prio 6"]
+    P2["1.2 distance_task<br/>10 ms, prio 3"]
+    P3["1.3 control_task<br/>prio 5<br/>strategy_step"]
+    P4["1.4 telemetry_task<br/>20 ms, prio 2, core 0"]
+    P5["1.5 painel HTTP + OTA<br/>telemetry (core 0)"]
+    D1[("M1 mailbox borda")]
+    D2[("M2 mailbox distância")]
+    D3[("M3 mailbox status controle")]
+    D4[("M4 mailbox corrente")]
+    D5[("D5 buffer de log")]
+    D6[("D6 flag motors_enabled")]
+  end
+  DRV1["driver tcrt5000"]
+  DRV2["driver vl53l1x"]
+  DRV3["driver bts7960"]
+  DRV4["driver acs712"]
+  MOT["Motores"]
+  FLASH[("Partição OTA")]
+  AR -- "F6" --> DRV1
+  OPN -- "F7" --> DRV2
+  DRV1 -- "F11 on_boundary[4]" --> P1
+  DRV2 -- "F12 distance_mm[3]" --> P2
+  P1 -- "F13 publish" --> D1
+  P2 -- "F14 publish" --> D2
+  D1 -- "F15 wait (consome, 50 ms)" --> P3
+  D2 -- "F16 peek" --> P3
+  D6 -- "F17 habilitado?" --> P3
+  P3 -- "F18 speed L/R" --> DRV3
+  DRV3 -- "F8 PWM" --> MOT
+  P3 -- "F19 publish status" --> D3
+  P3 -- "F10" --> LED
+  MOT -- "corrente" --> DRV4
+  DRV4 -- "F20 corrente (mA)" --> P4
+  P4 -- "F21 publish" --> D4
+  D3 -- "F22 peek" --> P5
+  D4 -- "F23 peek" --> P5
+  D5 -- "F24 leitura" --> P5
+  PN -- "F2/F4 HTTP" --> P5
+  PN -- "F3 firmware" --> P5
+  P5 -- "F5 JSON" --> PN
+  P5 -- "F25 escreve" --> FLASH
+  P5 -- "F26 enable" --> D6
+  P5 -. "F27 pede leitura da matriz" .-> P2
+  classDef ext fill:#f1f5f9,stroke:#64748b,color:#334155
+  classDef store fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+  classDef dec fill:#fef3c7,stroke:#d97706,color:#78350f
+  class AR,OPN,PN,LED,MOT ext
+  class D1,D2,D3,D4,D5,D6,FLASH store
+  class DRV1,DRV2,DRV3,DRV4 dec

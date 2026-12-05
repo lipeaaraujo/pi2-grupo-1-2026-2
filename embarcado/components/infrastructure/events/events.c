@@ -60,7 +60,7 @@ esp_err_t events_init(void)
 
     s_health_queue = xQueueCreate(SENSOR_QUEUE_CAPACITY, sizeof(events_health_data_t));
     if (s_health_queue == NULL) {
-        ESP_LOGE(TAG, "Falha ao alocar fila de corrente/temperatura");
+        ESP_LOGE(TAG, "Falha ao alocar fila de corrente");
         return ESP_ERR_NO_MEM;
     }
 
