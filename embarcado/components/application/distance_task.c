@@ -1,13 +1,30 @@
+#include <stdatomic.h>
 #include <string.h>
 
 #include "application.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "logging.h"
 
 #define DISTANCE_MIN_PERIOD_MS 10
 
 static const char *TAG = "distance_task";
+
+/* Pedido de distance_task_run: só uma chamada por vez (task do servidor HTTP). */
+static _Atomic(distance_task_fn) s_pedido;
+static void *s_pedido_arg;
+static SemaphoreHandle_t s_pedido_feito;
+
+void distance_task_run(distance_task_fn fn, void *arg)
+{
+    if (s_pedido_feito == NULL) {
+        s_pedido_feito = xSemaphoreCreateBinary();
+    }
+    s_pedido_arg = arg;
+    atomic_store(&s_pedido, fn);
+    xSemaphoreTake(s_pedido_feito, portMAX_DELAY);
+}
 
 void distance_task(void *arg)
 {
@@ -38,6 +55,13 @@ void distance_task(void *arg)
         anterior = data;
         primeira = false;
         events_publish_distance(&data);
+
+        distance_task_fn fn = atomic_load(&s_pedido);
+        if (fn != NULL) {
+            fn(s_pedido_arg);
+            atomic_store(&s_pedido, NULL);
+            xSemaphoreGive(s_pedido_feito);
+        }
         vTaskDelay(pdMS_TO_TICKS(DISTANCE_MIN_PERIOD_MS)); /* sem isso a task ocupa a CPU e o watchdog reinicia */
     }
 }

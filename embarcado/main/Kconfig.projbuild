@@ -1,42 +1,17 @@
 menu "Bumblebee"
 
-config BUMBLEBEE_START_DELAY_MS
-        int "Espera após o início antes de se mover (ms)"
-        range 0 10000
-        default 5000
+config BUMBLEBEE_FIGHT_TIME_LIMIT
+        bool "Desligar os motores após o tempo de luta"
+        default n
         help
-            Regra de competição: o robô deve esperar 5 s após o sinal de início.
+            Após BUMBLEBEE_FIGHT_TIME_LIMIT_S do início da luta, desliga os motores
+            (como o botão do painel; dá para religar por lá).
 
-config BUMBLEBEE_MAX_SPEED_PCT
-        int "Velocidade máxima dos motores (%)"
-        range 0 100
-        default 100
-        help
-            Limite global. Útil para testar na bancada com velocidade reduzida.
-
-config BUMBLEBEE_SEARCH_SPEED_PCT
-        int "Velocidade ao procurar o oponente (%)"
-        range 0 100
-        default 40
-
-config BUMBLEBEE_CONTROL_PERIOD_MS
-        int "Período do loop de controle (ms)"
-        range 1 100
-        default 10
-        help
-            De quanto em quanto tempo a task de controle lê os sensores e decide.
-
-config BUMBLEBEE_OPPONENT_DETECT_MM
-        int "Distância para considerar o oponente detectado (mm)"
-        range 0 2000
-        default 600
-        help
-            Ajustar ao tamanho da arena e ao alcance do sensor escolhido.
-
-config BUMBLEBEE_BOUNDARY_REVERSE_MS
-        int "Tempo de ré ao detectar a borda (ms)"
-        range 0 2000
-        default 300
+config BUMBLEBEE_FIGHT_TIME_LIMIT_S
+        int "Tempo de luta (s)"
+        depends on BUMBLEBEE_FIGHT_TIME_LIMIT
+        range 1 600
+        default 120
 
 menu "Painel de log (Wi-Fi)"
 
@@ -45,7 +20,8 @@ config BUMBLEBEE_TELEMETRY_WIFI
         default y
         help
             Cria a rede Wi-Fi do robô e serve o painel em http://192.168.4.1
-            (corrente dos motores, temperatura, status e log ao vivo).
+            (status, sensores, corrente dos motores, matriz dos sensores de
+            distância, log ao vivo, liga/desliga dos motores e gravação OTA).
 
 config BUMBLEBEE_TELEMETRY_SSID
         string "Nome da rede Wi-Fi"
@@ -64,6 +40,5 @@ config BUMBLEBEE_TELEMETRY_CHANNEL
         default 1
 
 endmenu
-
 
 endmenu

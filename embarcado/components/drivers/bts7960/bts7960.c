@@ -5,8 +5,6 @@
  * o BTS7960 liga os dois transistores de baixo e o motor fica em curto, o que
  * freia (para mais rápido). Se os enables fossem para nível baixo, seria roda
  * livre. Usamos frenagem: stop() e velocidade 0 só zeram o PWM.
- * TODO: confirmar em bancada (o motor deve parar mais rápido com stop() do que
- * desligando a bateria) e anotar o resultado aqui.
  *
  * RPWM e LPWM nunca ficam ligados ao mesmo tempo: set_side() sempre zera
  * primeiro o sentido que vai ficar desligado.

@@ -1,0 +1,50 @@
+flowchart TD
+    A([Início do ciclo<br/>strategy_step]) --> B["atualiza_alvo<br/>guarda lado e instante<br/>em que o inimigo foi visto"]
+    B --> C{"1. FUGA<br/>borda vista ou<br/>manobra ativa?"}
+    C -- sim --> C1{"frente na borda,<br/>traseira não e<br/>frontal < 150 mm?"}
+    C1 -- sim --> C2{"empurrando há<br/>≥ 0 ms?"}
+    C2 -- não --> D
+    C2 -- sim --> C3
+    C1 -- não --> C3{"borda vista e algum<br/>sensor < 150 mm?"}
+    C3 -- sim --> C4["Desesperada, 60% por 200 ms<br/>x<0: ré total<br/>lateral: curva para longe<br/>demais: frente total"]
+    C3 -- não --> C5{"manobra inativa ou<br/>leva para a borda?"}
+    C5 -- sim --> C6["Leve, 40%<br/>borda atrás: avança 300 ms<br/>borda na frente: gira<br/>90° 200 ms ou 135° 300 ms"]
+    C5 -- não --> C7["Mantém a manobra"]
+    C -- não --> D{"2. ATAQUE<br/>frontal < 800 mm?"}
+    D -- sim --> D1{"frontal < 150 mm?"}
+    D1 -- sim --> D2["Empurra<br/>100% / 100%"]
+    D1 -- não --> D3{"lateral < 800 mm?"}
+    D3 -- esquerda --> D4["Curva à esquerda<br/>12% / 40%"]
+    D3 -- direita --> D5["Curva à direita<br/>40% / 12%"]
+    D3 -- nenhuma --> D6["Avança reto<br/>40% / 40%"]
+    D -- não --> E{"3. REPOSICIONA<br/>lateral ≤ 50 mm?"}
+    E -- sim --> E1["Gira no lugar a 50%<br/>para o lado mais próximo<br/>empate: direita"]
+    E -- não --> F{"4. BUSCA<br/>viu alvo há<br/>< 600 ms?"}
+    F -- sim --> F1["Rastreia: gira a 30%<br/>para o último lado visto"]
+    F -- não --> F2{"fase"}
+    F2 -- SCAN --> F3["Gira a 20%<br/>por 3000 ms"]
+    F2 -- FORWARD --> F4["Avança a 30%<br/>por 1500 ms"]
+    C4 --> Z
+    C6 --> Z
+    C7 --> Z
+    D2 --> Z
+    D4 --> Z
+    D5 --> Z
+    D6 --> Z
+    E1 --> Z
+    F1 --> Z
+    F3 --> Z
+    F4 --> Z
+    Z([Retorna comando<br/>esquerda e direita<br/>e o estado vencedor])
+    classDef dec fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef term fill:#1e293b,stroke:#1e293b,color:#ffffff
+    classDef err fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef wait fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class C,C1,C2,C3,C5,D,D1,D3,E,F,F2 dec
+    class A,Z term
+    class C4,C6,C7 err
+    class D2,D4,D5,D6 wait
+    class E1 blue
+    class F1,F3,F4 ok

@@ -1,6 +1,6 @@
 /*
- * Task de telemetria: lê corrente dos motores e temperatura da seção
- * inferior e publica para o painel de log. Também monta o JSON de status
+ * Task de telemetria: lê corrente dos motores e publica para o painel de
+ * log. Também monta o JSON de status
  * servido pelo painel.
  *
  * Roda no core 0, com prioridade baixa: não interfere nas tasks de controle
@@ -21,12 +21,10 @@
 #include "strategy.h"
 
 #define TELEMETRY_PERIOD_MS 20     /* corrente a 50 Hz: o pico de 1 s pega os trancos */
-#define TEMPERATURE_PERIOD_MS 1000 /* AHT10 precisa de > 75 ms entre leituras */
 #define PEAK_WINDOW_MS 1000
 
 /* Limites para aviso no log — valores iniciais, calibrar com eletroenergia. */
 #define CURRENT_ALERT_MA 20000
-#define TEMPERATURE_ALERT_C 60.0f
 
 /* Status do controle mais velho que isso, durante a luta, = task de controle parada. */
 #define CONTROL_STALE_MS 200
@@ -65,32 +63,6 @@ static void read_currents(const app_health_deps_t *deps, events_health_data_t *d
     }
 }
 
-static void read_temperatures(const app_health_deps_t *deps, events_health_data_t *data, bool *was_ok,
-                              bool *was_hot)
-{
-    for (int i = 0; i < EVENTS_TEMPERATURE_SENSOR_COUNT; i++) {
-        if (!deps->temperature_ok[i]) {
-            data->temperature_valid[i] = false;
-            continue;
-        }
-        esp_err_t err = temperature_sensor_read_celsius(&deps->temperature[i], &data->temperature_c[i]);
-        data->temperature_valid[i] = err == ESP_OK;
-        if (!data->temperature_valid[i] && was_ok[i]) {
-            ESP_LOGW(TAG, "Falha de leitura do sensor de temperatura %d: %s", i, esp_err_to_name(err));
-        }
-        was_ok[i] = data->temperature_valid[i];
-        if (!data->temperature_valid[i]) {
-            continue;
-        }
-
-        bool hot = data->temperature_c[i] >= TEMPERATURE_ALERT_C;
-        if (hot && !was_hot[i]) {
-            ESP_LOGW(TAG, "Temperatura alta na seção inferior: %.1f C", data->temperature_c[i]);
-        }
-        was_hot[i] = hot;
-    }
-}
-
 void telemetry_task(void *arg)
 {
     const app_health_deps_t *deps = arg;
@@ -98,18 +70,11 @@ void telemetry_task(void *arg)
     int32_t window_peak[EVENTS_CURRENT_SENSOR_COUNT] = {0};
     bool current_was_ok[EVENTS_CURRENT_SENSOR_COUNT];
     bool current_was_high[EVENTS_CURRENT_SENSOR_COUNT] = {0};
-    bool temp_was_ok[EVENTS_TEMPERATURE_SENSOR_COUNT];
-    bool temp_was_hot[EVENTS_TEMPERATURE_SENSOR_COUNT] = {0};
     for (int i = 0; i < EVENTS_CURRENT_SENSOR_COUNT; i++) {
         current_was_ok[i] = true;
     }
-    for (int i = 0; i < EVENTS_TEMPERATURE_SENSOR_COUNT; i++) {
-        temp_was_ok[i] = true;
-    }
 
     uint32_t window_start_ms = app_now_ms();
-    /* Primeira temperatura só depois do intervalo: o init já disparou a medição. */
-    uint32_t last_temp_ms = window_start_ms;
     TickType_t last_wake = xTaskGetTickCount();
 
     for (;;) {
@@ -119,10 +84,6 @@ void telemetry_task(void *arg)
             memcpy(data.current_peak_ma, window_peak, sizeof(window_peak));
             memset(window_peak, 0, sizeof(window_peak));
             window_start_ms = now;
-        }
-        if (now - last_temp_ms >= TEMPERATURE_PERIOD_MS) {
-            read_temperatures(deps, &data, temp_was_ok, temp_was_hot);
-            last_temp_ms = now;
         }
         data.timestamp_ms = now;
         events_publish_health(&data);
@@ -196,9 +157,9 @@ static void json_control(json_t *j, uint32_t now)
     /* Na espera o controle não publica: só conta como travado durante a luta. */
     uint32_t idade = c.phase == EVENTS_PHASE_FIGHT ? now - c.timestamp_ms : 0;
 
-    jprintf(j, "{\"fase\":\"%s\",\"estado\":\"%s\",\"cmd\":[%d,%d],\"motor\":[%d,%d],\"movendo\":%s,",
+    jprintf(j, "{\"fase\":\"%s\",\"estado\":\"%s\",\"motor\":[%d,%d],\"movendo\":%s,",
             c.phase == EVENTS_PHASE_FIGHT ? "LUTA" : "ESPERA", strategy_state_name(c.strategy_state), c.cmd_left,
-            c.cmd_right, c.motor_left, c.motor_right, (c.motor_left != 0 || c.motor_right != 0) ? "true" : "false");
+            c.cmd_right, (c.cmd_left != 0 || c.cmd_right != 0) ? "true" : "false");
     jprintf(j, "\"borda\":");
     jbools(j, c.boundary.on_boundary, EVENTS_BOUNDARY_SENSOR_COUNT);
     jprintf(j, ",\"borda_valida\":");
@@ -226,14 +187,14 @@ static void json_distance(json_t *j)
     }
     jprintf(j, "],\"valido\":");
     jbools(j, d.valid, EVENTS_DISTANCE_SENSOR_COUNT);
-    jprintf(j, ",\"oponente\":%s}", oponente ? "true" : "false");
+    jprintf(j, ",\"oponente\":%s,\"alcance_mm\":%d}", oponente ? "true" : "false", DISTANCE_DETECT_MM);
 }
 
 static void json_health(json_t *j)
 {
     events_health_data_t h;
     if (events_peek_health(&h) != ESP_OK) {
-        jprintf(j, "\"corrente\":null,\"temperatura\":null");
+        jprintf(j, "\"corrente\":null");
         return;
     }
     jprintf(j, "\"corrente\":{\"ma\":[");
@@ -246,12 +207,6 @@ static void json_health(json_t *j)
     }
     jprintf(j, "],\"valido\":");
     jbools(j, h.current_valid, EVENTS_CURRENT_SENSOR_COUNT);
-    jprintf(j, "},\"temperatura\":{\"c\":[");
-    for (int i = 0; i < EVENTS_TEMPERATURE_SENSOR_COUNT; i++) {
-        jprintf(j, "%s%.1f", i ? "," : "", h.temperature_c[i]);
-    }
-    jprintf(j, "],\"valido\":");
-    jbools(j, h.temperature_valid, EVENTS_TEMPERATURE_SENSOR_COUNT);
     jprintf(j, "}");
 }
 

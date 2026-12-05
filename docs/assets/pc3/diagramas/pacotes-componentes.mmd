@@ -1,0 +1,63 @@
+flowchart TB
+  main["main<br/>app_main"]
+  app["application<br/>application, tasks, strategy"]
+  subgraph IF["Contratos"]
+    interfaces["interfaces<br/>motor, boundary_sensor,<br/>distance_sensor, current_sensor"]
+  end
+  board["board<br/>pinos, I2C, ADC, LEDC, mux"]
+  subgraph DRV["drivers"]
+    bts["bts7960"]
+    tcrt["tcrt5000"]
+    vl["vl53l1x"]
+    acs["acs712"]
+  end
+  subgraph INFRA["infrastructure"]
+    events["events"]
+    logging["logging"]
+    telemetry["telemetry<br/>Wi-Fi AP, HTTP, OTA, painel.html"]
+  end
+  subgraph TEST["Verificação"]
+    mocks["mocks"]
+    test_app["test_app<br/>Unity"]
+    sim["sim<br/>simulador PC"]
+  end
+  main --> app
+  app --> interfaces
+  app --> events
+  app --> board
+  app --> logging
+  app --> telemetry
+  app --> bts
+  app --> tcrt
+  app --> vl
+  app --> acs
+  bts --> interfaces
+  tcrt --> interfaces
+  vl --> interfaces
+  acs --> interfaces
+  vl --> board
+  mocks --> interfaces
+  board --> logging
+  events --> logging
+  telemetry --> logging
+  bts --> logging
+  tcrt --> logging
+  vl --> logging
+  acs --> logging
+  mocks --> logging
+  test_app --> app
+  test_app --> mocks
+  test_app --> bts
+  sim -. "compila strategy.c" .-> app
+  classDef term fill:#1e293b,stroke:#1e293b,color:#ffffff
+  classDef blue fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  classDef ok fill:#dcfce7,stroke:#16a34a,color:#14532d
+  classDef wait fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+  classDef stop fill:#f1f5f9,stroke:#64748b,color:#334155
+  classDef store fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+  class main term
+  class app blue
+  class interfaces store
+  class board,bts,tcrt,vl,acs wait
+  class events,logging,telemetry ok
+  class mocks,test_app,sim stop

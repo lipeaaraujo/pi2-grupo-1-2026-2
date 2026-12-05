@@ -1,0 +1,18 @@
+flowchart LR
+  OP["Operador<br/>(chave de energia)"]
+  PN["Operador via painel<br/>(navegador, Wi-Fi)"]
+  AR["Arena / dojô<br/>(borda branca)"]
+  OPN["Oponente"]
+  R(("0<br/>Robô de sumô<br/>(firmware ESP32-S3)"))
+  OP -- "F1 energia (boot)" --> R
+  PN -- "F2 ligar/desligar motores,<br/>F3 pacote OTA, F4 consultas" --> R
+  R -- "F5 status, log, matriz,<br/>corrente (JSON)" --> PN
+  AR -- "F6 reflexão do piso (borda)" --> R
+  OPN -- "F7 distância (ToF)" --> R
+  R -- "F8 movimento (PWM)" --> AR
+  R -- "F9 empurrão no oponente" --> OPN
+  R -- "F10 LEDs de estado" --> OP
+  classDef ext fill:#f1f5f9,stroke:#64748b,color:#334155
+  classDef blue fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  class OP,PN,AR,OPN ext
+  class R blue

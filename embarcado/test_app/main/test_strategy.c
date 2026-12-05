@@ -54,7 +54,7 @@ static void set_bordas(int bordas)
 #define T0      10000 /* longe de 0 para os testes de leitura velha */
 #define PERTO   (FUGA_INIMIGO_PERTO_MM - 50)
 #define LONGE   DISTANCE_SENSOR_NO_TARGET
-#define VEL_MAX     100
+#define VEL_MAX     FUGA_DESESPERADA_SPEED
 #define GIRO    FUGA_GIRO_SPEED
 #define AVANCO  FUGA_AVANCO_SPEED
 
@@ -278,14 +278,17 @@ static void test_fuga_leve_avanco_interrompido_por_borda_na_frente(void)
 /* Inimigo colado na frente e a borda aparece na frente: segue empurrando por FUGA_EMPURRA_BORDA_MS, depois ré. */
 static void test_fuga_empurrando_segue_ate_o_limite_e_recua(void)
 {
+    if (FUGA_EMPURRA_BORDA_MS == 0) {
+        TEST_IGNORE_MESSAGE("FUGA_EMPURRA_BORDA_MS = 0: empurrão na borda desligado");
+    }
     strategy_t s;
     strategy_init(&s);
     const int bordas = FRENTE;
 
     strategy_cmd_t cmd = step_bordas(&s, T0, bordas, DIST_FRONT, PUSH_RANGE_MM - 1);
     TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
-    TEST_ASSERT_EQUAL_INT(VEL_MAX, cmd.left);
-    TEST_ASSERT_EQUAL_INT(VEL_MAX, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ATTACK_PUSH_SPEED, cmd.left);
+    TEST_ASSERT_EQUAL_INT(ATTACK_PUSH_SPEED, cmd.right);
     step_bordas(&s, T0 + FUGA_EMPURRA_BORDA_MS - 1, bordas, DIST_FRONT, PUSH_RANGE_MM - 1);
     TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
     assert_fuga(-VEL_MAX, -VEL_MAX, step_bordas(&s, T0 + FUGA_EMPURRA_BORDA_MS, bordas, DIST_FRONT, 100), &s);
@@ -360,6 +363,8 @@ static void test_fuga_sem_borda_nao_assume(void)
 
 /* ---------- ATAQUE ---------- */
 
+#define DENTRO ((PUSH_RANGE_MM + DISTANCE_DETECT_MM) / 2) /* frontal no alcance, ainda sem contato */
+
 static void test_attack_pushes_when_opponent_is_close(void)
 {
     strategy_t s;
@@ -369,8 +374,8 @@ static void test_attack_pushes_when_opponent_is_close(void)
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
 
-    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.left);
-    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ATTACK_PUSH_SPEED, cmd.left);
+    TEST_ASSERT_EQUAL_INT(ATTACK_PUSH_SPEED, cmd.right);
     TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
 }
 
@@ -379,7 +384,7 @@ static void test_attack_advances_when_opponent_is_in_range(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_FRONT] = 400;
+    s_distance.distance_mm[DIST_FRONT] = DENTRO;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
 
@@ -394,15 +399,15 @@ static void test_attack_curves_toward_side_that_also_sees(void)
     strategy_t s;
     strategy_init(&s);
     strategy_input_t in = make_input(1000);
-    s_distance.distance_mm[DIST_FRONT] = 400;
-    s_distance.distance_mm[DIST_LEFT] = 500;
+    s_distance.distance_mm[DIST_FRONT] = DENTRO;
+    s_distance.distance_mm[DIST_LEFT] = DISTANCE_DETECT_MM - 1;
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
     TEST_ASSERT_EQUAL_INT(ATTACK_SPEED * ATTACK_CURVA / 100, cmd.left);
     TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.right);
 
     s_distance.distance_mm[DIST_LEFT] = DISTANCE_SENSOR_NO_TARGET;
-    s_distance.distance_mm[DIST_RIGHT] = 500;
+    s_distance.distance_mm[DIST_RIGHT] = DISTANCE_DETECT_MM - 1;
     cmd = strategy_step(&s, &in);
     TEST_ASSERT_EQUAL_INT(ATTACK_SPEED, cmd.left);
     TEST_ASSERT_EQUAL_INT(ATTACK_SPEED * ATTACK_CURVA / 100, cmd.right);
@@ -419,8 +424,8 @@ static void test_attack_pushes_straight_in_contact(void)
 
     strategy_cmd_t cmd = strategy_step(&s, &in);
     TEST_ASSERT_EQUAL_INT(ST_ATAQUE, s.state);
-    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.left);
-    TEST_ASSERT_EQUAL_INT(MOTOR_SPEED_MAX, cmd.right);
+    TEST_ASSERT_EQUAL_INT(ATTACK_PUSH_SPEED, cmd.left);
+    TEST_ASSERT_EQUAL_INT(ATTACK_PUSH_SPEED, cmd.right);
 }
 
 /* Nos casos abaixo só se verifica que o ATAQUE não assumiu: outro comportamento

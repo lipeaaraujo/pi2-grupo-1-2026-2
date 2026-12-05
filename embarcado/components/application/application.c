@@ -5,7 +5,6 @@
 #include <stdio.h>
 
 #include "acs712.h"
-#include "aht10.h"
 #include "board.h"
 #include "bts7960.h"
 #include "sdkconfig.h"
@@ -19,7 +18,6 @@
 #include "freertos/projdefs.h"
 #include "logging.h"
 #include "vl53l1x_dist.h"
-#include "sg90.h"
 #include "tcrt5000.h"
 
 static const char *TAG = "application";
@@ -50,27 +48,6 @@ static const bts7960_config_t s_motor_cfg = {
     .timer = BOARD_MOTOR_LEDC_TIMER,
 };
 
-/* Começa liberado para não atrapalhar a descida da rampa. */
-static sg90_t s_ramp_servo[BOARD_RAMP_SERVO_COUNT];
-static const sg90_config_t s_ramp_servo_cfg[BOARD_RAMP_SERVO_COUNT] = {
-    {
-        .gpio = BOARD_RAMP_SERVO_LEFT_GPIO,
-        .channel = BOARD_RAMP_SERVO_LEFT_CHANNEL,
-        .timer = BOARD_RAMP_SERVO_LEDC_TIMER,
-        .min_us = BOARD_RAMP_SERVO_MIN_US,
-        .max_us = BOARD_RAMP_SERVO_MAX_US,
-        .initial_deg = BOARD_RAMP_SERVO_RELEASED_DEG,
-    },
-    {
-        .gpio = BOARD_RAMP_SERVO_RIGHT_GPIO,
-        .channel = BOARD_RAMP_SERVO_RIGHT_CHANNEL,
-        .timer = BOARD_RAMP_SERVO_LEDC_TIMER,
-        .min_us = BOARD_RAMP_SERVO_MIN_US,
-        .max_us = BOARD_RAMP_SERVO_MAX_US,
-        .initial_deg = BOARD_RAMP_SERVO_RELEASED_DEG,
-    },
-};
-
 /* Ordem dos índices: ver BOARD_BORDA_*_GPIO em board.h. */
 static tcrt5000_t s_borda[EVENTS_BOUNDARY_SENSOR_COUNT];
 static const gpio_num_t s_borda_gpio[EVENTS_BOUNDARY_SENSOR_COUNT] = {
@@ -95,12 +72,6 @@ static const gpio_num_t s_corrente_gpio[EVENTS_CURRENT_SENSOR_COUNT] = {
     BOARD_ACS712_RIGHT_GPIO,
 };
 
-/* Quantidade: EVENTS_TEMPERATURE_SENSOR_COUNT em events.h. */
-static aht10_t s_temperatura[EVENTS_TEMPERATURE_SENSOR_COUNT];
-static const uint8_t s_temperatura_addr[EVENTS_TEMPERATURE_SENSOR_COUNT] = {
-    BOARD_AHT10_0_ADDR,
-};
-
 #define INIT_FAILURES_MAX 8
 #define INIT_FAILURE_LEN 96
 static char s_init_failures[INIT_FAILURES_MAX][INIT_FAILURE_LEN];
@@ -114,6 +85,42 @@ void app_set_motors_enabled(bool enable)
     if (atomic_exchange(&s_motors_enabled, enable) != enable) {
         ESP_LOGW(TAG, "Motores %s pelo painel", enable ? "LIGADOS" : "DESLIGADOS");
     }
+}
+
+static uint16_t s_matriz[EVENTS_DISTANCE_SENSOR_COUNT][VL53L1X_MATRIZ_N][VL53L1X_MATRIZ_N];
+static bool s_matriz_ok[EVENTS_DISTANCE_SENSOR_COUNT];
+
+static void le_matrizes(void *arg)
+{
+    for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
+        s_matriz_ok[i] = vl53l1x_dist_matriz(&s_dist[i], s_matriz[i]) == ESP_OK;
+    }
+}
+
+size_t app_matriz_json(char *buf, size_t len)
+{
+    if (app_motors_enabled()) {
+        return snprintf(buf, len, "{\"erro\":\"desligue os motores para ler a matriz\"}");
+    }
+    distance_task_run(le_matrizes, NULL);
+
+    /* {"n":4,"mm":[[linha 0 ... linha n-1, null = nada] ou null se o sensor falhou, ...]}, na ordem de DIST_*. */
+    size_t n = snprintf(buf, len, "{\"n\":%d,\"mm\":[", VL53L1X_MATRIZ_N);
+    for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT && n < len; i++) {
+        n += snprintf(buf + n, len - n, "%s%s", i ? "," : "", s_matriz_ok[i] ? "[" : "null");
+        for (int z = 0; s_matriz_ok[i] && z < VL53L1X_MATRIZ_N * VL53L1X_MATRIZ_N && n < len; z++) {
+            uint16_t v = s_matriz[i][z / VL53L1X_MATRIZ_N][z % VL53L1X_MATRIZ_N];
+            n += v == DISTANCE_SENSOR_NO_TARGET ? snprintf(buf + n, len - n, "%snull", z ? "," : "")
+                                                : snprintf(buf + n, len - n, "%s%u", z ? "," : "", v);
+        }
+        if (s_matriz_ok[i] && n < len) {
+            n += snprintf(buf + n, len - n, "]");
+        }
+    }
+    if (n < len) {
+        n += snprintf(buf + n, len - n, "]}");
+    }
+    return n < len ? n : len - 1;
 }
 
 bool app_motors_enabled(void)
@@ -171,57 +178,94 @@ static void health_init(void)
         }
         s_deps.health.current[i] = acs712_create(&s_corrente[i]);
     }
+}
 
-    for (int i = 0; i < EVENTS_TEMPERATURE_SENSOR_COUNT; i++) {
-        esp_err_t err = aht10_init(&s_temperatura[i], board_i2c_bus(), s_temperatura_addr[i]);
-        s_deps.health.temperature_ok[i] = err == ESP_OK;
-        if (err != ESP_OK) {
-            app_init_failure("Sensor de temperatura %d (0x%02X): %s", i, s_temperatura_addr[i], esp_err_to_name(err));
-            continue;
-        }
-        s_deps.health.temperature[i] = aht10_create(&s_temperatura[i]);
-    }
+/* Acende o LED amarelo de erro de inicialização. Configura o pino aqui porque a falha pode vir antes de
+ * board_init(). */
+static void led_erro_init(void)
+{
+    gpio_set_direction(BOARD_LED_YELLOW_GPIO, GPIO_MODE_OUTPUT);
+    gpio_set_level(BOARD_LED_YELLOW_GPIO, 1);
 }
 
 esp_err_t application_init(void)
 {
-    ESP_RETURN_ON_ERROR(logging_init(), TAG, "Falha ao inicializar o logging");
-    ESP_RETURN_ON_ERROR(events_init(), TAG, "Falha ao inicializar infra de eventos");
-    ESP_RETURN_ON_ERROR(board_init(), TAG, "Falha ao inicializar a placa");
+    esp_err_t err;
 
-    /* Logs de debug por módulo: descomente para ativar (precisa de CONFIG_LOG_MAXIMUM_LEVEL >= Debug). */
+    err = logging_init();
+    if (err != ESP_OK) {
+        led_erro_init();
+        ESP_LOGE(TAG, "Falha ao inicializar o logging");
+        return err;
+    }
+
+    err = events_init();
+    if (err != ESP_OK) {
+        led_erro_init();
+        ESP_LOGE(TAG, "Falha ao inicializar infra de eventos");
+        return err;
+    }
+
+    err = board_init();
+    if (err != ESP_OK) {
+        led_erro_init();
+        ESP_LOGE(TAG, "Falha ao inicializar a placa");
+        return err;
+    }
+
+    /* Logs de debug por módulo. */
     // esp_log_level_set("application", ESP_LOG_DEBUG);
     // esp_log_level_set("board", ESP_LOG_DEBUG);
     // esp_log_level_set("events", ESP_LOG_DEBUG);
     // esp_log_level_set("logging", ESP_LOG_DEBUG);
-    // esp_log_level_set("control", ESP_LOG_DEBUG);       /* estado + motores a cada 1 s */
-    // esp_log_level_set("boundary_task", ESP_LOG_DEBUG);    /* leituras dos sensores de borda */
-    // esp_log_level_set("distance_task", ESP_LOG_DEBUG);    /* leituras dos sensores de distância */
-    // esp_log_level_set("bts7960", ESP_LOG_DEBUG);       /* ponte H */
-    // esp_log_level_set("sg90", ESP_LOG_DEBUG);
+    // esp_log_level_set("control", ESP_LOG_DEBUG);
+    // esp_log_level_set("boundary_task", ESP_LOG_DEBUG);
+    // esp_log_level_set("distance_task", ESP_LOG_DEBUG);
+    // esp_log_level_set("bts7960", ESP_LOG_DEBUG);
     // esp_log_level_set("tcrt5000", ESP_LOG_DEBUG);
     // esp_log_level_set("vl53l1x_dist", ESP_LOG_DEBUG);
     // esp_log_level_set("acs712", ESP_LOG_DEBUG);
-    // esp_log_level_set("aht10", ESP_LOG_DEBUG);         /* temperatura e umidade a cada leitura */
-    // esp_log_level_set("telemetry", ESP_LOG_DEBUG);     /* Wi-Fi e servidor do painel */
+    // esp_log_level_set("telemetry", ESP_LOG_DEBUG);
     // esp_log_level_set("telemetry_task", ESP_LOG_DEBUG);
-    ESP_RETURN_ON_ERROR(bts7960_init(&s_motor, &s_motor_cfg), TAG, "Falha ao inicializar as pontes H");
+
+    err = bts7960_init(&s_motor, &s_motor_cfg);
+    if (err != ESP_OK) {
+        led_erro_init();
+        ESP_LOGE(TAG, "Falha ao inicializar as pontes H");
+        return err;
+    }
+
     s_deps.motor = bts7960_motor_create(&s_motor);
 
-    for (int i = 0; i < BOARD_RAMP_SERVO_COUNT; i++) {
-        ESP_RETURN_ON_ERROR(sg90_init(&s_ramp_servo[i], &s_ramp_servo_cfg[i]), TAG,
-                            "Falha ao inicializar o servo da rampa %d", i);
-        s_deps.ramp_servo[i] = sg90_servo_create(&s_ramp_servo[i]);
-    }
-
     for (int i = 0; i < EVENTS_DISTANCE_SENSOR_COUNT; i++) {
-        ESP_RETURN_ON_ERROR(vl53l1x_dist_init(&s_dist[i], board_i2c_bus(), s_dist_canal[i]), TAG,
-                            "Falha ao inicializar o sensor de distância %d (canal %u)", i, s_dist_canal[i]);
+        err = vl53l1x_dist_init(&s_dist[i],
+                               board_i2c_bus(),
+                               s_dist_canal[i]);
+
+        if (err != ESP_OK) {
+            led_erro_init();
+            ESP_LOGE(TAG,
+                     "Falha ao inicializar o sensor de distância %d (canal %u)",
+                     i, s_dist_canal[i]);
+            return err;
+        }
+
         s_deps.distance[i] = vl53l1x_dist_create(&s_dist[i]);
     }
+
     for (int i = 0; i < EVENTS_BOUNDARY_SENSOR_COUNT; i++) {
-        ESP_RETURN_ON_ERROR(tcrt5000_init(&s_borda[i], s_borda_gpio[i], BOARD_BORDA_WHITE_LEVEL), TAG,
-                            "Falha ao inicializar o sensor de borda %d (GPIO %d)", i, (int)s_borda_gpio[i]);
+        err = tcrt5000_init(&s_borda[i],
+                           s_borda_gpio[i],
+                           BOARD_BORDA_WHITE_LEVEL);
+
+        if (err != ESP_OK) {
+            led_erro_init();
+            ESP_LOGE(TAG,
+                     "Falha ao inicializar o sensor de borda %d (GPIO %d)",
+                     i, (int)s_borda_gpio[i]);
+            return err;
+        }
+
         s_deps.boundary[i] = tcrt5000_create(&s_borda[i]);
     }
 
@@ -261,6 +305,7 @@ esp_err_t application_start(void)
         .channel = CONFIG_BUMBLEBEE_TELEMETRY_CHANNEL,
         .status_json = app_status_json,
         .motors_enable = app_set_motors_enabled,
+        .matriz_json = app_matriz_json,
     };
     esp_err_t err = telemetry_start(&painel);
     if (err != ESP_OK) {

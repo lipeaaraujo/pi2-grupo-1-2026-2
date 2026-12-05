@@ -1,0 +1,4 @@
+.node rect, .statediagram-state rect, rect.basic { rx: 8px; ry: 8px; }
+.cluster rect { rx: 10px; ry: 10px; }
+line[id^="actor"] { stroke: #cbd5e1 !important; stroke-width: 1.2px !important; }
+.labelBox, .loopLine { stroke: #94a3b8 !important; }

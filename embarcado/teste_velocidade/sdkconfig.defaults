@@ -1,2 +1,0 @@
-# Mesmo alvo do firmware principal: dispensa o idf.py set-target.
-CONFIG_IDF_TARGET="esp32s3"

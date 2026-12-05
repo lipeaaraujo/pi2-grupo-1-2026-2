@@ -35,14 +35,13 @@ esp_err_t board_init(void)
     ESP_RETURN_ON_ERROR(adc_oneshot_new_unit(&adc_cfg, &s_adc1), TAG, "Falha ao criar o ADC1");
 
     gpio_config_t led_cfg = {
-        .pin_bit_mask = (1ULL << BOARD_LED_RED_GPIO) | (1ULL << BOARD_LED_GREEN_GPIO),
+        .pin_bit_mask = (1ULL << BOARD_LED_RED_GPIO) | (1ULL << BOARD_LED_GREEN_GPIO) | (1ULL << BOARD_LED_YELLOW_GPIO),
         .mode = GPIO_MODE_OUTPUT,
     };
     ESP_RETURN_ON_ERROR(gpio_config(&led_cfg), TAG, "Falha ao configurar os LEDs");
     ESP_RETURN_ON_ERROR(gpio_set_level(BOARD_LED_RED_GPIO, 0), TAG, "Falha ao apagar LED vermelho");
     ESP_RETURN_ON_ERROR(gpio_set_level(BOARD_LED_GREEN_GPIO, 0), TAG, "Falha ao apagar LED verde");
-
-    // TODO: Configurar o botão de início
+    ESP_RETURN_ON_ERROR(gpio_set_level(BOARD_LED_YELLOW_GPIO, 0), TAG, "Falha ao apagar LED amarelo");
 
     ESP_LOGI(TAG, "Placa inicializada (I2C SDA=%d SCL=%d, TCA 0x%02X)", (int)BOARD_I2C_SDA_GPIO,
              (int)BOARD_I2C_SCL_GPIO, BOARD_TCA9548A_ADDR);
