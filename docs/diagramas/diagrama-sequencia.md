@@ -91,12 +91,12 @@ Fonte: elaborado pelos autores.
 <div class="fragmentos-grid">
 <figure>
 <figcaption><b>Figura 5</b> — Fragmento combinado <em>loop</em>. </figcaption>
-<img src="/assets/diagrama-sequencia/loop.png" alt="Fragmento loop">
+<img src="../../assets/diagrama-sequencia/loop.png" alt="Fragmento loop">
 <figcaption>Fonte: elaborado pelos autores.</figcaption>
 </figure>
 <figure>
 <figcaption><b>Figura 6</b> — Fragmento combinado <em>alt</em>. </figcaption>
-<img src="/assets/diagrama-sequencia/alternative.png" alt="Fragmento alternative">
+<img src="../../assets/diagrama-sequencia/alternative.png" alt="Fragmento alternative">
 <figcaption>Fonte: elaborado pelos autores.</figcaption>
 </figure>
 </div>
