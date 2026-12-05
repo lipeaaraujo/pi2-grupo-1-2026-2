@@ -315,6 +315,17 @@ Fonte: Autores
 Fonte: Autores
 ///
 
+#### 3.1.1 Desenhos técnicos
+
+Desenhos técnicos cotados do CAD final, elaborados no SolidWorks:
+
+1. [Robô montado](../assets/imagens_relatorio/desenhos-tecnicos/01-robo-montado.pdf)
+2. [Vista explodida e tabela de componentes](../assets/imagens_relatorio/desenhos-tecnicos/02-vista-explodida.pdf)
+3. [Chassi](../assets/imagens_relatorio/desenhos-tecnicos/03-chassi.pdf)
+4. [Superior eletrônica](../assets/imagens_relatorio/desenhos-tecnicos/04-superior-eletronica.pdf)
+5. [Capa](../assets/imagens_relatorio/desenhos-tecnicos/05-capa.pdf)
+6. [Rampa](../assets/imagens_relatorio/desenhos-tecnicos/06-rampa.pdf)
+
 ### 3.2 Eletroenergia
 
 
