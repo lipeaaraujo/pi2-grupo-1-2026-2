@@ -32,6 +32,16 @@ nav:
     - PC1: relatorios/pc1.md
     - PC2: relatorios/pc2.md
   - Entrega - PC3:
+    - Banner do robô: pc3/banner-robo.md
+    - Eletroenergia:
+      - Análise da Bateria em Combate: eletroenergia/analise-bateria-combate.md
+    - Qualidade e Documentação:
+      - Acompanhamento 23/10 a 31/10: qualidade/acompanhamento-2026-10-23-a-31.md
+      - Acompanhamento 02/11 a 07/11: qualidade/acompanhamento-2026-11-02-a-07.md
+      - Acompanhamento 09/11 a 14/11: qualidade/acompanhamento-2026-11-09-a-14.md
+      - Acompanhamento 16/11 a 21/11: qualidade/acompanhamento-2026-11-16-a-21.md
+      - Acompanhamento 23/11 a 28/11: qualidade/acompanhamento-2026-11-23-a-28.md
+      - Acompanhamento 30/11 a 04/12: qualidade/acompanhamento-2026-11-30-a-12-04.md
     - Software:
       - Arquitetura do Firmware: pc3/software/arquitetura-firmware.md
       - Pinagem e Hardware: pc3/software/pinagem-hardware.md
@@ -47,6 +57,12 @@ nav:
         - Fluxo de Dados: pc3/software/diagramas/fluxo-dados.md
         - Pacotes: pc3/software/diagramas/pacotes.md
         - Sequência: pc3/software/diagramas/sequencia.md
+    - Testes:
+      - Testes de integração:
+        - Roteiro: software/testes/testes-integracao/roteiro.md
+    - Organizacional:
+      - Planilha de Tesouraria: organizacao/planilha-de-tesouraria.md
+      - Plano de Restituição: organizacao/plano-de-restituicao.md
   - Entrega - PC2:
     - 1. Modelagem:
       - A. Estrutura:
@@ -57,7 +73,7 @@ nav:
         - Relatório Técnico de modelagem CAD: estruturas/relatorio-cad-2.md
       - B. Eletroenergia: eletroenergia/retificacao_pc2.md
       - C. Software: pc2/relatorio-codigo-desenvolvido.md
-    - 2. Testes:
+    - 2. Componentes e Testes:
         - Componentes:
           - Multiplexador: eletroenergia/componentes/multiplexador.md
           - Sensor de Distância: eletroenergia/componentes/sensor_distancia_laser.md
