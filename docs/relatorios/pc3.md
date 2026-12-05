@@ -24,6 +24,9 @@ toc_depth: 5
 
 </div>
 
+## Sumário
+
+[TOC]
 
 ## 1. Introdução
 
@@ -334,7 +337,7 @@ Fonte: Autores
 
 #### 3.2.2 Subsistema de Energia
 
-O relatório de subsistema de energia foi subido em \[link pro gitlab, mesmo se subirmos no github\].
+O relatório de subsistema de energia pode ser visto em [GitLab](https://gitlab.com/unb-esw/fga-pi2/semestre-2026-02/grupo-01/software/-/blob/main/docs/eletroenergia/subs-energia.md?ref_type=heads).
 
 
 ### 3.3 Software
@@ -361,7 +364,7 @@ Os custos totais do robô foram contabilizados e congelados no dia 04 de dezembr
 6. Custos de ferramentas não considerados inicialmente.
 7. Proposta de projeto mais complexa do que o esperado, em comparação a semestres passados da matéria de PI2.
 
-Até o momento de submissão deste relatório, R\$302,31 foram coletados como doações de membros da equipe, não fatorados na vaquinha, o que traz o valor a ser dividido entre os 25 integrantes para R$ 3.122,54, ou R\$ 124,90 por pessoa.
+Até o momento de submissão deste relatório, R\$302,31 foram coletados como doações de membros da equipe, não fatorados na vaquinha, o que traz o valor a ser dividido entre os 25 integrantes para R\$3.122,54, ou R\$124,90 por pessoa.
 
 
 ### 4.2 Plano de Restituição
@@ -377,34 +380,34 @@ Pode ser destacada também a possibilidade de remontar as furadeiras (motores) e
 
 |Nome | Valor  |
 |--------|--------|
-| Motores | R$139,80 |
-| Engrenagens | R$136,00|
-| Esp32 | R$77,78|
-| Pneus para teste | R$39,60|
-| Rodas para teste | R$71,60|
-| Sensores tof | R$296,25|
-| Multiplexador | R$9,95|
-| Fazedor de rosca | R$69,00|
-| Pontes-H | R$126,66|
-| Sensores IR | R$28,00|
-| Bateria | R$289,49|
-| Carregador da bateria | R$299,99|
-| Sensores de corrente | R$34,00|
-| Fresa | R$55,00|
-| Parafusos, porcas, arruelas | R$17,00 + R$22,24 + R$9,20 + R$50,00 + R$ 26,00 + R$2,68|
-| Capacitores |R$12,00 |
-| Resistor | R$1,75|
-| Mola da trava da rampa | R$19,00|
-| Tesoura | R$24,99|
-| Serra copo | R$35,00|
-| Suporte serra copo | R$25,00|
-| Sensores reserva | R$40,50 + R$25,00|
-| Fonte da bateria | R$10,00|
-| Fusíveis | R$6,00|
-| Interruptor | R$15,00|
-| Trava de ferrolho | R$47,00|
-| Leds e resistores | R$11,70|
-| **Total** | **R$2073,18**|
+| Motores | R\$139,80 |
+| Engrenagens | R\$136,00|
+| Esp32 | R\$77,78|
+| Pneus para teste | R\$39,60|
+| Rodas para teste | R\$71,60|
+| Sensores tof | R\$296,25|
+| Multiplexador | R\$9,95|
+| Fazedor de rosca | R\$69,00|
+| Pontes-H | R\$126,66|
+| Sensores IR | R\$28,00|
+| Bateria | R\$289,49|
+| Carregador da bateria | R\$299,99|
+| Sensores de corrente | R\$34,00|
+| Fresa | R\$55,00|
+| Parafusos, porcas, arruelas | R\$17,00 + R\$22,24 + R\$9,20 + R\$50,00 + R\$ 26,00 + R\$2,68|
+| Capacitores |R\$12,00 |
+| Resistor | R\$1,75|
+| Mola da trava da rampa | R\$19,00|
+| Tesoura | R\$24,99|
+| Serra copo | R\$35,00|
+| Suporte serra copo | R\$25,00|
+| Sensores reserva | R\$40,50 + R\$25,00|
+| Fonte da bateria | R\$10,00|
+| Fusíveis | R\$6,00|
+| Interruptor | R\$15,00|
+| Trava de ferrolho | R\$47,00|
+| Leds e resistores | R\$11,70|
+| **Total** | **R\$2073,18**|
 /// caption | <
 **Tabela 1** — Componentes Íntegros e Ferramentas
 ///
@@ -419,20 +422,20 @@ A viabilidade de recuperação de custo de componentes danificados, \*mas não d
 
 |Nome | Valor  |
 |--------|--------|
-| Corrente | R$79,90 |
-| Emenda | R$21,00 |
-| Placa perfurada | R$8,64 |
-| Poliacetal | R$111,82 |
-| Rolamentos | R$38,40 |
-| Jumpers | R$14,00 |
-| Servo motores | R$37,78 |
-| Corrente extra | R$90,66 |
-| Fios e conectores | R$26,00 + R$13,40 + R$5,70 + R$21,57|
-| Fita | R$20,99 |
-| Plug banana, terminal fêmea | R$5,20 |
-| Solda estanho | R$22,00 |
-| Cegueta | R$10,00 |
-| **Total** | **R$527,06**|
+| Corrente | R\$79,90 |
+| Emenda | R\$21,00 |
+| Placa perfurada | R\$8,64 |
+| Poliacetal | R\$111,82 |
+| Rolamentos | R\$38,40 |
+| Jumpers | R\$14,00 |
+| Servo motores | R\$37,78 |
+| Corrente extra | R\$90,66 |
+| Fios e conectores | R\$26,00 + R\$13,40 + R\$5,70 + R\$21,57|
+| Fita | R\$20,99 |
+| Plug banana, terminal fêmea | R\$5,20 |
+| Solda estanho | R\$22,00 |
+| Cegueta | R\$10,00 |
+| **Total** | **R\$527,06**|
 /// caption | <
 **Tabela 2** — Componentes danificados, modificados e materia prima
 ///
@@ -447,12 +450,12 @@ As rodas finais, chassi, rampa, capa são específicos ao projeto do robô e, po
 
 |Nome | Valor  |
 |--------|--------|
-| Molde das rodas | R$80,00 + R$99,00 |
-| Chassi, capa, assoalho metálicos| R$300,00 |
-| Assoalho 3d | R$20,00 |
-| Suportes dos motores | R$25,00 |
-| Capa e assoalho novo 3d | R$50,00 |
-| **Total** | **R$574,00** |
+| Molde das rodas | R\$80,00 + R\$99,00 |
+| Chassi, capa, assoalho metálicos| R\$300,00 |
+| Assoalho 3d | R\$20,00 |
+| Suportes dos motores | R\$25,00 |
+| Capa e assoalho novo 3d | R\$50,00 |
+| **Total** | **R\$574,00** |
 /// caption | <
 **Tabela 3** — Componentes feitos sob medida
 ///
@@ -467,14 +470,14 @@ Valores relacionados a fretes, componentes destruídos e materiais consumidos de
 
 |Nome | Valor  |
 |--------|--------|
-|Silicone | R$64,87 |
-|Pontes-H | R$84,44 |
-|Fretes | R$33,66 + R$11,10 + R$12,99 |
-|Serra copo | R$48,50 |
-|Vaselina | R$11,50 |
-|Encaixe dos servos motores | R$5,00 |
-|EVA | R$5,99 |
-| **Total** | **R$278,05**|
+|Silicone | R\$64,87 |
+|Pontes-H | R\$84,44 |
+|Fretes | R\$33,66 + R\$11,10 + R\$12,99 |
+|Serra copo | R\$48,50 |
+|Vaselina | R\$11,50 |
+|Encaixe dos servos motores | R\$5,00 |
+|EVA | R\$5,99 |
+| **Total** | **R\$278,05**|
 /// caption | <
 **Tabela 4** — Perdas irrecuperáveis
 ///
@@ -491,7 +494,7 @@ Utilizando valores aproximados e atribuindo um percentual de restituição para 
 
 Assumindo que somente são recuperados 50% do valor dos componentes integros, temos:
 
-$$C_{\text{íntegros}} \cdot 0.5 \Rightarrow \text{R$}2073,18 \times 0.5 = \text{R$}1036,59$$
+$$C_{\text{íntegros}} \cdot 0.5 \Rightarrow \text{R\$}2073,18 \times 0.5 = \text{R\$}1036,59$$
 
 *Cenário médio*
 
@@ -499,7 +502,7 @@ Assumindo que são recuperados 70% do valor dos componentes integros, 40% dos mo
 
 $$C_{\text{íntegros}} \cdot 0.7 + C_{\text{modificados}} \cdot 0.4$$
 
-$$\Rightarrow \text{R$} 2073,18 \times 0.7 + \text{R$}527,06 \times 0.4  = \text{R$}1662,05$$
+$$\Rightarrow \text{R\$} 2073,18 \times 0.7 + \text{R\$}527,06 \times 0.4  = \text{R\$}1662,05$$
 
 *Cenário Otimista*
 
@@ -507,12 +510,12 @@ Assumindo que são recuperados 80% do valor dos componentes integros, 60% dos mo
 
 $$C_{\text{íntegros}} \cdot 0.8 + C_{\text{modificados}} \cdot 0.6 + C_{\text{sob\_medida}} \cdot 0.5$$
 
-$$\Rightarrow \text{R$} 2073,18 \times 0.8 + \text{R$}527,06 \times 0.6 + \text{R$}574,00 \times 0.5 = \text{R$}2261,78$$
+$$\Rightarrow \text{R\$} 2073,18 \times 0.8 + \text{R\$}527,06 \times 0.6 + \text{R\$}574,00 \times 0.5 = \text{R\$}2261,78$$
 
 
 ### 4.3 Planilha de Tesouraria
 
-Para o acompanhamento de despesas, estoque, e pagamentos à vaquinha, a equipe utilizou uma planilha pelo Google Sheets ao longo do semestre, acessível a todos os integrantes do grupo. Por ela foi possível registrar despesas, acompanhar dívidas individuais e movimentação da verba do grupo. Um template para essa planilha pode ser acessado em [https://docs.google.com/spreadsheets/d/1he7vv9QAUrh6G4PF8HUG9g6H2JC1aIxuiYlH95J6PKo/edit?usp=sharing](https\://docs.google.com/spreadsheets/d/1he7vv9QAUrh6G4PF8HUG9g6H2JC1aIxuiYlH95J6PKo/edit?usp=sharing).
+Para o acompanhamento de despesas, estoque, e pagamentos à vaquinha, a equipe utilizou uma planilha pelo Google Sheets ao longo do semestre, acessível a todos os integrantes do grupo. Por ela foi possível registrar despesas, acompanhar dívidas individuais e movimentação da verba do grupo. Um template para essa planilha pode ser acessado em [https://docs.google.com/spreadsheets/d/1he7vv9QAUrh6G4PF8HUG9g6H2JC1aIxuiYlH95J6PKo/edit?usp=sharing](https://docs.google.com/spreadsheets/d/1he7vv9QAUrh6G4PF8HUG9g6H2JC1aIxuiYlH95J6PKo/edit?usp=sharing).
 
 ![Visão geral](../assets/tesouraria/geral.png){: .center}
 
@@ -645,3 +648,11 @@ Embora o funcionamento tenha sido demonstrado em testes e na apresentação do P
 Do ponto de vista organizacional, a divisão em frentes de trabalho contribuiu para o acompanhamento das atividades, embora a concentração de responsabilidades, especialmente na equipe de Eletroenergia, e os retrabalhos tenham comprometido o cronograma e elevado os custos. Como lições aprendidas, destacam-se a necessidade de antecipar os testes físicos integrados, prever margens de massa e orçamento, aprimorar a acessibilidade dos componentes e distribuir as responsabilidades de forma mais equilibrada.
 
 Apesar das dificuldades, o projeto proporcionou aprendizado técnico e prático, além de experiências de colaboração entre as diferentes áreas de engenharia. O Grupo 1 reconhece o empenho dos integrantes que contribuíram para transformar as soluções concebidas ao longo do semestre em um protótipo funcional, bem como a importância das limitações identificadas para o aprimoramento de projetos futuros.
+
+
+## Histórico de Versões
+| Versão | Data | Descrição | Autor(es) | Revisor(es) |
+| ------ | ---- | --------- | --------- | ----------- |
+|0.1| 04/12/2026| Versão Inicial, port do docs |  [Rodrigo Orlandi](https://gitlab.com/OrlandiRodrigo)  |  [Laís Soares](https://gitlab.com/Laisczt) |
+|1.0| 04/12/2026| Table of contents, Link do relatório de energia, fixes de latex |  [Laís Soares](https://gitlab.com/Laisczt) |  |
+
